@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yu-Gi-Oh! Duel Monsters — Biên Niên Sử Huyền Thoại</title>
+  <!-- Google Fonts: Cinzel (Tiêu đề huyền thoại) & Be Vietnam Pro (Nội dung tiếng Việt sắc nét) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Cinzel:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              DEFAULT: '#d4af37',
+              light: '#f3e5ab',
+              dark: '#996515',
+            },
+            obsidian: '#060913',
+            lapis: '#0f172a',
+            crimson: '#b91c1c',
+            cyanrad: '#38bdf8',
+          },
+          fontFamily: {
+            mythic: ['Cinzel', 'serif'],
+            sans: ['Be Vietnam Pro', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --obsidian: #060913;
+      --lapis: #0f172a;
+      --crimson: #b91c1c;
+      --cyan: #38bdf8;
+    }
+
+    body {
+      background-color: var(--obsidian);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(185, 28, 28, 0.07) 0%, transparent 50%);
+      color: #e2e8f0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Egyptian Gold Border & Glow */
+    .egypt-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(6, 9, 19, 0.96));
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      box-shadow: 0 10px 35px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(243, 229, 171, 0.12);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .egypt-card:hover {
+      border-color: rgba(212, 175, 55, 0.65);
+      box-shadow: 0 14px 40px -8px rgba(212, 175, 55, 0.15), inset 0 1px 0 rgba(243, 229, 171, 0.22);
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #fff6d6 0%, #d4af37 45%, #b38728 80%, #f3e5ab 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Comic Panel Frame */
+    .comic-panel {
+      position: relative;
+      border: 2px solid rgba(212, 175, 55, 0.55);
+      border-radius: 1rem;
+      overflow: hidden;
+      background: #04070f;
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.12);
+    }
+    .comic-caption {
+      background: linear-gradient(90deg, rgba(6,9,19,0.92), rgba(15,23,42,0.85));
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    /* Card Badges by Yu-Gi-Oh Type */
+    .badge-monster { background: rgba(234, 179, 8, 0.18); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.45); }
+    .badge-spell { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .badge-trap { background: rgba(192, 38, 211, 0.18); color: #f0abfc; border: 1px solid rgba(192, 38, 211, 0.45); }
+    .badge-god-red { background: rgba(220, 38, 38, 0.24); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.6); }
+    .badge-god-blue { background: rgba(37, 99, 235, 0.24); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.6); }
+    .badge-god-gold { background: rgba(212, 175, 55, 0.28); color: #fef08a; border: 1px solid rgba(250, 204, 21, 0.7); }
+
+    /* 3D Tilt Card in Vault */
+    .ygo-card-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .ygo-card-3d::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, transparent 20%, rgba(255, 245, 200, 0.16) 45%, rgba(56, 189, 248, 0.12) 55%, transparent 80%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .ygo-card-3d:hover::after {
+      opacity: 1;
+    }
+
+    /* Pulse Glow for Millennium Puzzle */
+    @keyframes puzzleGlow {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.65)); }
+      50% { filter: drop-shadow(0 0 18px rgba(243, 229, 171, 0.95)); }
+    }
+    .puzzle-glow {
+      animation: puzzleGlow 3.2s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #060913; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.4); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.75); }
+
+    /* Hide scrollbar for horizontal tab bar on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-gold-light">
+
+  <!-- 1. FIXED READING PROGRESS BAR -->
+  <div class="fixed top-0 left-0 right-0 h-1.5 z-50 bg-slate-900/90">
+    <div id="readingProgress" class="h-full w-0 bg-gradient-to-r from-gold-dark via-gold to-cyanrad transition-all duration-100"></div>
+  </div>
+
+  <!-- 2. LUXURY HEADER WITH GLOWING MILLENNIUM PUZZLE -->
+  <header class="sticky top-1.5 z-40 backdrop-blur-xl bg-obsidian/88 border-b border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 flex-shrink-0 puzzle-glow">
+          <!-- Custom Inline SVG: Millennium Puzzle -->
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <defs>
+              <linearGradient id="hdrGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff5c2"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#7c530b"/>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="14" r="7" fill="none" stroke="url(#hdrGold)" stroke-width="4"/>
+            <polygon points="10,22 90,22 50,92" fill="url(#hdrGold)" stroke="#fff6d6" stroke-width="2"/>
+            <polygon points="22,28 78,28 50,78" fill="#1e1505" opacity="0.35"/>
+            <!-- Eye of Wdjat -->
+            <path d="M32,44 Q50,31 68,44 Q50,57 32,44 Z" fill="none" stroke="#fff6d6" stroke-width="2.5"/>
+            <circle cx="50" cy="44" r="5" fill="#38bdf8"/>
+            <path d="M50,53 L50,68 M50,58 Q61,62 63,70" fill="none" stroke="#fff6d6" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-mythic text-lg sm:text-xl font-extrabold tracking-wider gold-text leading-tight">
+            YU-GI-OH! DUEL MONSTERS
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-400 tracking-wide">
+            Biên Niên Sử 3000 Năm • Trọn Bộ Cốt Truyện &amp; Phân Tích Chiến Thuật
+          </p>
+        </div>
+      </div>
+
+      <!-- Mode Toggle: Tab View vs Continuous Reading -->
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-xl bg-lapis p-1 border border-gold/30">
+          <button id="btnModeTab" onclick="setViewMode('tab')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-gold text-obsidian shadow">
+            Xem Theo Tab
+          </button>
+          <button id="btnModeScroll" onclick="setViewMode('scroll')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-gold-light">
+            Đọc Liền Mạch
+          </button>
+        </div>
+        <button onclick="toggleMobileToc()" class="lg:hidden p-2 rounded-xl bg-lapis border border-gold/30 text-gold hover:bg-gold/10" title="Mục lục nhanh">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 6-TAB NAVIGATION BAR -->
+    <nav id="tabNavBar" class="max-w-7xl mx-auto px-4 sm:px-6 pb-2.5 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-2 min-w-max">
+        <button onclick="switchTab('tab-origin')" data-tab="tab-origin" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-gold/20 border-gold text-gold-light">
+          1. Khởi Nguyên &amp; Bảo Vật
+        </button>
+        <button onclick="switchTab('tab-arc1')" data-tab="tab-arc1" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-lapis/70 border-slate-700 text-slate-300 hover:border-gold/50">
+          2. Hồi I: Đảo Pegasus
+        </button>
+        <button onclick="switchTab('tab-arc2')" data-tab="tab-arc2" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-lapis/70 border-slate-700 text-slate-300 hover:border-gold/50">
+          3. Hồi II: Battle City
+        </button>
+        <button onclick="switchTab('tab-arc3')" data-tab="tab-arc3" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-lapis/70 border-slate-700 text-slate-300 hover:border-gold/50">
+          4. Hồi III: Ký Ức Pharaoh
+        </button>
+        <button onclick="switchTab('tab-arc4')" data-tab="tab-arc4" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-lapis/70 border-slate-700 text-slate-300 hover:border-gold/50">
+          5. Hồi IV: Tập Cuối
+        </button>
+        <button onclick="switchTab('tab-vault')" data-tab="tab-vault" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-lapis/70 border-slate-700 text-slate-300 hover:border-gold/50">
+          6. Kho Báu &amp; Tìm Kiếm
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN LAYOUT WITH DESKTOP FLOATING TOC -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 lg:grid lg:grid-cols-12 lg:gap-8">
+
+    <!-- MAIN CONTENT COLUMN -->
+    <main class="lg:col-span-9 space-y-12">
+
+      <!-- ===================================================================== -->
+      <!-- TAB 1: KHỞI NGUYÊN & BẢN ĐỒ CỐT TRUYỆN -->
+      <!-- ===================================================================== -->
+      <section id="tab-origin" class="story-section space-y-8">
+        <!-- Hero Banner -->
+        <div class="egypt-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-gold/15 text-gold-light border border-gold/40">
+                ✦ KHỞI NGUYÊN HUYỀN THOẠI • 3000 NĂM
+              </span>
+              <h2 class="font-mythic text-2xl sm:text-4xl font-black gold-text leading-tight">
+                TRÒ CHƠI NGÀN NĂM &amp; SỰ RA ĐỜI CỦA YAMI YUGI
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Cậu bé nhút nhát <strong class="text-white">Yugi Mutou</strong> nhận được chiếc hộp vàng chứa các mảnh ghép cổ xưa từ ông nội <strong class="text-gold-light">Sugoroku Mutou</strong>. Sau 8 năm kiên trì, vào đúng khoảnh khắc Yugi lắp ghép hoàn chỉnh <strong class="text-gold">Trò Chơi Ngàn Năm (Millennium Puzzle)</strong>, luồng ánh sáng vàng rực bùng nổ: linh hồn vị Pharaoh cổ đại — <strong class="text-cyanrad">Yami Yugi</strong> — chính thức thức tỉnh, bước ra bảo vệ và dẫn dắt chú nhóc Yugi bước vào hành trình giải mã định mệnh kéo dài 3000 năm.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <button onclick="switchTab('tab-arc1')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-obsidian font-bold text-sm hover:brightness-110 transition">
+                  Bắt đầu đọc Hồi I →
+                </button>
+                <button onclick="switchTab('tab-vault')" class="px-4 py-2.5 rounded-xl bg-lapis border border-gold/40 text-gold-light font-semibold text-sm hover:bg-gold/10 transition">
+                  Mở Kho Báu Lá Bài
+                </button>
+              </div>
+            </div>
+            <!-- SVG Panel 1: Millennium Puzzle Awakening -->
+            <div class="md:col-span-5">
+              <div class="comic-panel">
+                <svg viewBox="0 0 360 240" class="w-full h-auto block">
+                  <defs>
+                    <radialGradient id="awakeningBg" cx="50%" cy="50%" r="60%">
+                      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.45"/>
+                      <stop offset="55%" stop-color="#1e293b" stop-opacity="0.8"/>
+                      <stop offset="100%" stop-color="#04070f"/>
+                    </radialGradient>
+                    <linearGradient id="pyrGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fff8d6"/>
+                      <stop offset="50%" stop-color="#d4af37"/>
+                      <stop offset="100%" stop-color="#784f08"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="360" height="240" fill="url(#awakeningBg)"/>
+                  <!-- Light rays -->
+                  <g stroke="#f3e5ab" stroke-opacity="0.28" stroke-width="2">
+                    <line x1="180" y1="120" x2="20" y2="20"/>
+                    <line x1="180" y1="120" x2="340" y2="20"/>
+                    <line x1="180" y1="120" x2="10" y2="140"/>
+                    <line x1="180" y1="120" x2="350" y2="140"/>
+                    <line x1="180" y1="120" x2="80" y2="230"/>
+                    <line x1="180" y1="120" x2="280" y2="230"/>
+                  </g>
+                  <!-- Glowing aura ring -->
+                  <circle cx="180" cy="120" r="78" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.7"/>
+                  <!-- Millennium Puzzle -->
+                  <circle cx="180" cy="54" r="9" fill="none" stroke="url(#pyrGold)" stroke-width="4"/>
+                  <polygon points="118,66 242,66 180,186" fill="url(#pyrGold)" stroke="#fff8d6" stroke-width="2.5"/>
+                  <polygon points="138,76 222,76 180,162" fill="#060913" opacity="0.28"/>
+                  <path d="M155,102 Q180,82 205,102 Q180,122 155,102 Z" fill="none" stroke="#fff8d6" stroke-width="3"/>
+                  <circle cx="180" cy="102" r="7" fill="#38bdf8"/>
+                  <path d="M180,115 L180,140 M180,124 Q198,130 202,144" fill="none" stroke="#fff8d6" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Floating hieroglyphs -->
+                  <text x="26" y="45" fill="#d4af37" opacity="0.6" font-size="18">☥</text>
+                  <text x="315" y="55" fill="#d4af37" opacity="0.6" font-size="18">𓂀</text>
+                  <text x="38" y="210" fill="#38bdf8" opacity="0.5" font-size="16">✦</text>
+                  <text x="308" y="205" fill="#38bdf8" opacity="0.5" font-size="16">✦</text>
+                </svg>
+                <div class="comic-caption px-3 py-2 text-[11px] text-gold-light font-medium text-center">
+                  Khoảnh khắc mảnh ghép cuối cùng khớp lại — Linh hồn Yami Yugi thức tỉnh
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Arc Roadmap -->
+        <div class="space-y-4">
+          <h3 class="font-mythic text-xl font-bold gold-text flex items-center gap-2">
+            <span>◈</span> SƠ ĐỒ LỘ TRÌNH 4 HỒI TRUYỆN
+          </h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div onclick="switchTab('tab-arc1')" class="egypt-card rounded-xl p-4 cursor-pointer hover:-translate-y-1">
+              <div class="text-xs font-bold text-gold mb-1">HỒI I</div>
+              <div class="font-bold text-white text-base mb-1">Vương Quốc Bài Thủ</div>
+              <p class="text-xs text-slate-400 leading-relaxed">Huyền thoại Exodia, Đảo Pegasus, phát hiện nhân cách thứ 2 trước Bakura &amp; phá giải Con mắt Ngàn Năm.</p>
+            </div>
+            <div onclick="switchTab('tab-arc2')" class="egypt-card rounded-xl p-4 cursor-pointer hover:-translate-y-1">
+              <div class="text-xs font-bold text-cyanrad mb-1">HỒI II</div>
+              <div class="font-bold text-white text-base mb-1">Thành Phố Trận Chiến</div>
+              <p class="text-xs text-slate-400 leading-relaxed">Battle City khốc liệt: Thu phục Slifer, Obelisk và đánh bại Yami Marik để sở hữu Thần Ra.</p>
+            </div>
+            <div onclick="switchTab('tab-arc3')" class="egypt-card rounded-xl p-4 cursor-pointer hover:-translate-y-1">
+              <div class="text-xs font-bold text-red-400 mb-1">HỒI III</div>
+              <div class="font-bold text-white text-base mb-1">Ký Ức Pharaoh</div>
+              <p class="text-xs text-slate-400 leading-relaxed">Ai Cập 3000 năm: Pharaoh thứ 18, Bakura &amp; Diabound, sự hy sinh của Kalim &amp; Shadi, Thần Horakhty diệt Zorc, Kisara cứu Seto.</p>
+            </div>
+            <div onclick="switchTab('tab-arc4')" class="egypt-card rounded-xl p-4 cursor-pointer hover:-translate-y-1">
+              <div class="text-xs font-bold text-emerald-400 mb-1">HỒI IV</div>
+              <div class="font-bold text-white text-base mb-1">Cuộc Chiến Nghi Thức</div>
+              <p class="text-xs text-slate-400 leading-relaxed">Tập cuối huyền thoại: Yugi Mutou đối đầu Pharaoh Atem, Chiếc Rương Vàng phong ấn Monster Reborn &amp; lời chia tay.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 7 Millennium Items -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-mythic text-xl font-bold gold-text flex items-center gap-2">
+              <span>☥</span> 7 BẢO VẬT NGÀN NĂM (BẤM XEM CHI TIẾT)
+            </h3>
+            <span class="text-xs text-slate-400">Nguồn gốc từ ngôi làng Kul Elna 3000 năm trước</span>
+          </div>
+          <div id="millenniumGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3"></div>
+          <!-- Detail Box for Selected Millennium Item -->
+          <div id="millenniumDetail" class="egypt-card rounded-2xl p-5 border-gold/50"></div>
+        </div>
+
+        <!-- Key Characters -->
+        <div class="space-y-4">
+          <h3 class="font-mythic text-xl font-bold gold-text flex items-center gap-2">
+            <span>⚔</span> HỒ SƠ NHÂN VẬT TRỌNG TÂM
+          </h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="egypt-card rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-gold-light">Yugi Mutou &amp; Pharaoh Atem</h4>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-gold/20 text-gold">Nhân vật chính</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">Hai tâm hồn chung một thể xác. Yugi đại diện cho lòng nhân hậu và sự trưởng thành; Yami Yugi (Pharaoh thứ 18 Atem) là bậc thầy chiến thuật mang ý chí sắt đá.</p>
+            </div>
+            <div class="egypt-card rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-cyanrad">Seto Kaiba &amp; Tư Tế Seto</h4>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-cyanrad/20 text-cyanrad">Kỳ phùng địch thủ</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">Chủ tịch KaibaCorp kiêu hãnh với 3 Rồng Trắng Mắt Xanh. Kiếp trước là Đại Tư tế Seto — người được Atem tin tưởng trao lại ngai vàng Ai Cập sau khi Kisara cứu sống.</p>
+            </div>
+            <div class="egypt-card rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-red-400">Yami Bakura &amp; Zorc</h4>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-red-500/20 text-red-300">Phản diện tối thượng</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">Linh hồn Đạo chích Bakura mang mối hận làng Kul Elna và là hiện thân của Đại Tà Thần Zorc Necrophades, sở hữu bóng ma Diabound gieo rắc kinh hoàng.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 2: HỒI I - VƯƠNG QUỐC BÀI THỦ (ĐẢO PEGASUS) -->
+      <!-- ===================================================================== -->
+      <section id="tab-arc1" class="story-section hidden space-y-8">
+        <div class="border-l-4 border-gold pl-4 space-y-1">
+          <div class="text-xs font-bold tracking-widest text-gold uppercase">HỒI I • DUELIST KINGDOM</div>
+          <h2 class="font-mythic text-2xl sm:text-3xl font-black text-white">VƯƠNG QUỐC BÀI THỦ — ĐẢO PEGASUS</h2>
+          <p class="text-sm text-slate-400">Hành trình cứu linh hồn ông nội Sugoroku, khám phá nhân cách thứ 2 và sự thật tà ác đằng sau các Bảo vật Ngàn Năm.</p>
+        </div>
+
+        <!-- DUEL 1: YAMI YUGI VS KAIBA (EXODIA) -->
+        <article id="duel-1" class="duel-card egypt-card rounded-2xl p-5 sm:p-6 space-y-5" data-arc="Hồi I" data-search="yami yugi seto kaiba exodia blue eyes white dragon swords of revealing light">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-gold/20 pb-4">
+            <div>
+              <div class="text-xs font-bold text-gold">TRẬN 1 • TẬP MỞ MÀN</div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Yami Yugi vs Seto Kaiba — Huyền Thoại Exodia</h3>
+              <p class="text-xs text-slate-400 mt-1">Bối cảnh: Phòng đấu KaibaCorp • Luật: 2000 LP • Cược: Danh dự ông nội Sugoroku</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">🏆 Thắng: Yami Yugi</span>
+          </div>
+
+          <!-- SVG Comic Panel: Exodia -->
+          <div class="comic-panel">
+            <svg viewBox="0 0 640 200" class="w-full h-auto block">
+              <defs>
+                <radialGradient id="exoGlow" cx="50%" cy="50%" r="55%">
+                  <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85"/>
+                  <stop offset="45%" stop-color="#d4af37" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#050814"/>
+                </radialGradient>
+              </defs>
+              <rect width="640" height="200" fill="url(#exoGlow)"/>
+              <!-- 5 Exodia Cards Fan -->
+              <g transform="translate(320,105)">
+                <rect x="-195" y="-52" width="66" height="94" rx="6" fill="#1e293b" stroke="#d4af37" stroke-width="2" transform="rotate(-18)"/>
+                <rect x="-115" y="-62" width="66" height="94" rx="6" fill="#1e293b" stroke="#d4af37" stroke-width="2" transform="rotate(-9)"/>
+                <rect x="-33" y="-68" width="66" height="94" rx="6" fill="#451a03" stroke="#fef08a" stroke-width="3"/>
+                <rect x="49" y="-62" width="66" height="94" rx="6" fill="#1e293b" stroke="#d4af37" stroke-width="2" transform="rotate(9)"/>
+                <rect x="129" y="-52" width="66" height="94" rx="6" fill="#1e293b" stroke="#d4af37" stroke-width="2" transform="rotate(18)"/>
+                <text x="0" y="-12" text-anchor="middle" fill="#fef08a" font-size="22" font-weight="900">EXODIA</text>
+                <text x="0" y="10" text-anchor="middle" fill="#f3e5ab" font-size="10">5 MẢNH HỢP NHẤT</text>
+              </g>
+              <text x="20" y="30" fill="#fde047" font-size="12" font-weight="700">OBLITERATE! — HỦY DIỆT TUYỆT ĐỐI</text>
+            </svg>
+            <div class="comic-caption px-4 py-2 text-xs text-slate-300">
+              Ánh sáng vàng chói lòa từ 5 mảnh Vị Thần Sức Mạnh quét sạch cả 3 Rồng Trắng Mắt Xanh của Kaiba.
+            </div>
+          </div>
+
+          <!-- Step-by-step -->
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-lapis/80 border border-slate-700/80">
+              <strong class="text-gold-light">Bước 1 — Biến cố xé bài:</strong> Kaiba ép ông nội Yugi đấu bài để cướp lá <span class="px-1.5 py-0.5 rounded text-xs badge-monster">Blue-Eyes White Dragon</span> thứ 4 rồi xé nát nó ngay trước mặt Yugi để không ai có thể dùng nó chống lại mình.
+            </div>
+            <div class="p-3.5 rounded-xl bg-lapis/80 border border-slate-700/80">
+              <strong class="text-gold-light">Bước 2 — Bức tường 3 Rồng Trắng:</strong> Kaiba triệu hồi liên tiếp cả 3 Rồng Trắng Mắt Xanh (3000 ATK mỗi con), đẩy Yami Yugi vào thế ngàn cân treo sợi tóc.
+            </div>
+            <div class="p-3.5 rounded-xl bg-lapis/80 border border-slate-700/80">
+              <strong class="text-gold-light">Bước 3 — Cầm cự bằng phép thuật:</strong> Yami Yugi kích hoạt <span class="px-1.5 py-0.5 rounded text-xs badge-spell">Swords of Revealing Light</span> (Gươm Ánh Sáng) đóng băng đòn tấn công của Kaiba trong 3 lượt để câu giờ rút bài.
+            </div>
+            <div class="p-3.5 rounded-xl bg-lapis/80 border border-slate-700/80">
+              <strong class="text-gold-light">Bước 4 — Đòn kết liễu:</strong> Ở lượt cuối cùng khi chỉ còn 1 lá rút quyết định, Yugi tin vào "Trái tim của những lá bài", rút đúng mảnh cuối cùng của <span class="px-1.5 py-0.5 rounded text-xs badge-god-gold">Exodia the Forbidden One</span>.
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl bg-emerald-950/35 border border-emerald-500/35 text-xs sm:text-sm">
+              <div class="font-bold text-emerald-300 mb-1">💡 LÝ DO THẮNG CUỘC (PHÂN TÍCH CHIẾN THUẬT)</div>
+              <p class="text-slate-300">Tập hợp đủ 5 mảnh Exodia trên tay kích hoạt <strong>Điều kiện thắng tuyệt đối (Instant Win)</strong>, bỏ qua hoàn toàn chỉ số ATK áp đảo của 3 Rồng Trắng Mắt Xanh. Sau trận này, Yami Yugi dùng Mind Crush thanh tẩy tâm trí kiêu ngạo của Kaiba.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-gold/10 border border-gold/30 text-xs sm:text-sm">
+              <div class="font-bold text-gold-light mb-1">🔗 MẮC XÍCH CỐT TRUYỆN</div>
+              <p class="text-slate-300">Chiến thắng chấn động này khiến Maximillion Pegasus chú ý, gửi băng video bắt cóc linh hồn ông nội Sugoroku để ép Yugi đến Đảo Vương Quốc Bài Thủ.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- DUEL 2: HAGA & KAJIKI -->
+        <article id="duel-2" class="duel-card egypt-card rounded-2xl p-5 sm:p-6 space-y-5" data-arc="Hồi I" data-search="weevil haga mako kajiki giant soldier of stone attack the moon summoned skull burning land">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-gold/20 pb-4">
+            <div>
+              <div class="text-xs font-bold text-gold">TRẬN 2 • VÒNG LOẠI ĐẢO PEGASUS</div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Yami Yugi vs Haga (Weevil) &amp; Kajiki (Mako) — Phá Luật Địa Hình</h3>
+              <p class="text-xs text-slate-400 mt-1">Bối cảnh: Sân Rừng Rậm &amp; Sân Đại Dương • Luật: Địa hình cộng 30% sức mạnh</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">🏆 Thắng: Yami Yugi</span>
+          </div>
+
+          <!-- SVG Comic Panel: Attack the Moon -->
+          <div class="comic-panel">
+            <svg viewBox="0 0 640 190" class="w-full h-auto block">
+              <defs>
+                <linearGradient id="seaNight" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0b132b"/>
+                  <stop offset="65%" stop-color="#1e3a5f"/>
+                  <stop offset="100%" stop-color="#060913"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="190" fill="url(#seaNight)"/>
+              <!-- Shattering Moon -->
+              <circle cx="480" cy="62" r="38" fill="#fef9c3" opacity="0.92"/>
+              <path d="M452,42 L485,65 L508,46 M470,60 L495,88" stroke="#060913" stroke-width="3.5" fill="none"/>
+              <!-- Stone Giant Sword Beam -->
+              <line x1="150" y1="155" x2="460" y2="65" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+              <line x1="150" y1="155" x2="460" y2="65" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+              <!-- Stone Silhouette -->
+              <polygon points="90,190 120,115 165,120 185,190" fill="#64748b" stroke="#cbd5e1" stroke-width="2"/>
+              <!-- Receding Water -->
+              <path d="M0,165 Q160,145 320,168 T640,160 L640,190 L0,190 Z" fill="#0284c7" opacity="0.55"/>
+              <text x="20" y="32" fill="#38bdf8" font-size="13" font-weight="800">"GIANT SOLDIER OF STONE — TẤN CÔNG MẶT TRĂNG!"</text>
+            </svg>
+            <div class="comic-caption px-4 py-2 text-xs text-slate-300">
+              Nước đi phá cách kinh điển bậc nhất Yu-Gi-Oh: Phá hủy lá bài Mặt Trăng làm thủy triều rút cạn.
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-lapis/80 border border-slate-700/80 space-y-2">
+              <div class="font-bold text-gold-light">Trận 2A: vs Haga (Weevil Underwood)</div>
+              <p class="text-xs text-slate-300 leading-relaxed">Haga lừa ném 5 lá Exodia của Yugi xuống biển, sau đó dùng địa hình Rừng Rậm nuôi <span class="px-1.5 py-0.5 rounded badge-monster">Great Moth</span> tiến hóa.</p>
+              <p class="text-xs text-emerald-300"><strong>Lý do thắng:</strong> Yugi dùng <span class="px-1 py-0.5 rounded badge-spell">Burning Land</span> thiêu rụi rừng rậm, rồi kết hợp <span class="px-1 py-0.5 rounded badge-spell">Makiu, the Magical Mist</span> tạo mưa dẫn điện giúp <span class="px-1 py-0.5 rounded badge-monster">Summoned Skull</span> giật sét quét sạch dàn côn trùng.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-lapis/80 border border-slate-700/80 space-y-2">
+              <div class="font-bold text-cyanrad">Trận 2B: vs Kajiki (Mako Tsunami)</div>
+              <p class="text-xs text-slate-300 leading-relaxed">Kajiki giấu toàn bộ thủy quái dưới lòng Đại Dương khiến Yugi không thể xác định mục tiêu tấn công.</p>
+              <p class="text-xs text-emerald-300"><strong>Lý do thắng:</strong> Yami Yugi ra lệnh <span class="px-1 py-0.5 rounded badge-monster">Giant Soldier of Stone</span> đâm vỡ lá bài <span class="px-1 py-0.5 rounded badge-spell">Full Moon</span> trên bầu trời. Không còn lực hút Mặt Trăng, thủy triều rút cạn để lộ toàn bộ quái thú biển phơi bày trên cạn và bị tiêu diệt ngay lập tức!</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- DUEL 3: VS YAMI BAKURA (CRITICAL PLOT POINT) -->
+        <article id="duel-3" class="duel-card egypt-card rounded-2xl p-5 sm:p-6 space-y-5 border-red-500/45" data-arc="Hồi I" data-search="yami bakura nhan cach thu hai shadow game change of heart dark magician">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-red-500/30 pb-4">
+            <div>
+              <div class="text-xs font-bold text-red-400">TRẬN 3 • BƯỚC NGOẶT CỐT TRUYỆN CỰC QUAN TRỌNG</div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Yugi &amp; Yami Yugi vs Yami Bakura — Phát Hiện Nhân Cách Thứ Hai</h3>
+              <p class="text-xs text-slate-400 mt-1">Bối cảnh: Khu rừng đêm trên đảo • Luật: Trò Chơi Bóng Tối (Shadow Game)</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">🏆 Thắng: Yugi &amp; Yami Yugi</span>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-lapis/80 border border-slate-700/80">
+              <strong class="text-red-300">Bước 1 — Bẫy linh hồn của Vòng tròn Ngàn Năm:</strong> Yami Bakura nhốt linh hồn Joey (Flame Swordsman), Tea (Magician of Faith), Tristan (Cyber Commander) và chính <strong>Yugi Mutou thật</strong> (Dark Magician) vào các lá bài trên bàn đấu.
+            </div>
+            <div class="p-3.5 rounded-xl bg-red-950/30 border border-red-500/40">
+              <strong class="text-gold-light">Bước 2 — Sự thật chấn động:</strong> Khi nhìn thấy linh hồn mình đứng riêng biệt trên bàn bài đối diện với cơ thể đang cầm bài của Yami Yugi, <strong>Yugi lần đầu tiên phát hiện ra Yami Yugi chính là NHÂN CÁCH THỨ HAI</strong> độc lập tồn tại trong mình!
+            </div>
+            <div class="p-3.5 rounded-xl bg-lapis/80 border border-slate-700/80">
+              <strong class="text-gold-light">Bước 3 — Sự hợp tác đầu tiên:</strong> Thay vì sợ hãi, Yugi thật và Yami Yugi đặt trọn niềm tin vào nhau. Yami Yugi dùng <span class="px-1.5 py-0.5 rounded text-xs badge-spell">Change of Heart</span> đưa linh hồn Bakura thật (đang bị giam trong lá bài) sang sân mình để giải cứu, đồng thời hóa giải bẫy tử thần của Yami Bakura.
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-950/35 border border-emerald-500/35 text-xs sm:text-sm">
+            <div class="font-bold text-emerald-300 mb-1">💡 LÝ DO THẮNG CUỘC &amp; Ý NGHĨA</div>
+            <p class="text-slate-300">Sự đồng lòng lần đầu tiên giữa hai nhân cách (Yugi và Yami Yugi) cùng sự phản kháng từ bên trong của Bakura thật đã phá vỡ Shadow Game. Từ thời điểm này, Yugi và Yami Yugi chính thức gọi nhau là "Cộng sự" (Partner).</p>
+          </div>
+        </article>
+
+        <!-- DUEL 4: VS KAIBA ON CASTLE WALL -->
+        <article id="duel-4" class="duel-card egypt-card rounded-2xl p-5 sm:p-6 space-y-4" data-arc="Hồi I" data-search="kaiba blue eyes ultimate dragon mammoth graveyard living arrow tuong thanh">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-gold/20 pb-4">
+            <div>
+              <div class="text-xs font-bold text-gold">TRẬN 4 • ĐỈNH TƯỜNG THÀNH LÂU ĐÀI PEGASUS</div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Yami Yugi vs Seto Kaiba — Trận Thua Cao Thượng</h3>
+              <p class="text-xs text-slate-400 mt-1">Bối cảnh: Đỉnh tường thành • Mục tiêu: Đủ 10 sao để vào lâu đài cứu Mokuba &amp; ông nội</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">⚖ Kết quả: Yugi chấp nhận thua</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Kaiba tung ra <span class="px-1.5 py-0.5 rounded text-xs badge-monster">Blue-Eyes Ultimate Dragon</span> (4500 ATK). Yami Yugi tung chiến thuật xuất thần: dùng <span class="px-1.5 py-0.5 rounded text-xs badge-spell">Living Arrow</span> kết hợp <span class="px-1.5 py-0.5 rounded text-xs badge-spell">Polymerization</span> dung hợp quái thú xác sống <span class="px-1.5 py-0.5 rounded text-xs badge-monster">Mammoth Graveyard</span> vào cơ thể Rồng Ba Đầu khiến nó bị thối rữa và giảm công liên tục, mở đường cho đòn kết liễu.
+          </p>
+          <div class="p-4 rounded-xl bg-amber-950/30 border border-amber-500/35 text-xs sm:text-sm">
+            <div class="font-bold text-amber-300 mb-1">💡 LÝ DO KẾT QUẢ (BẢN LĨNH YUGI MUTOU)</div>
+            <p class="text-slate-300">Tuyệt vọng vì muốn cứu em trai Mokuba, Kaiba đứng trên mép vực tường thành dọa sẽ rơi xuống nếu trúng đòn phản lực. <strong>Yugi Mutou</strong> kiên quyết ngăn Yami Yugi ra đòn cuối. Yugi chọn thua trận để bảo vệ mạng sống đối thủ — một khoảnh khắc cho thấy trái tim nhân hậu của Yugi mới là thứ kìm giữ sự tàn nhẫn của Pharaoh cổ đại.</p>
+          </div>
+        </article>
+
+        <!-- DUEL 5: FINALE ARC 1 - VS PEGASUS -->
+        <article id="duel-5" class="duel-card egypt-card rounded-2xl p-5 sm:p-6 space-y-5" data-arc="Hồi I" data-search="maximillion pegasus millennium eye mind shuffle toon world relinquished thousand eyes restrict magician of black chaos">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-gold/20 pb-4">
+            <div>
+              <div class="text-xs font-bold text-gold">TRẬN 5 • CHUNG KẾT HỒI I</div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Yami Yugi vs Maximillion Pegasus — Phá Giải Con Mắt Ngàn Năm</h3>
+              <p class="text-xs text-slate-400 mt-1">Bối cảnh: Đấu trường Lâu đài Pegasus • Luật: Shadow Game (Rút sinh lực)</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">🏆 Thắng: Yami Yugi</span>
+          </div>
+
+          <!-- SVG Comic Panel: Mind Shuffle -->
+          <div class="comic-panel">
+            <svg viewBox="0 0 640 190" class="w-full h-auto block">
+              <rect width="640" height="190" fill="#070b18"/>
+              <!-- Left: Millennium Eye -->
+              <g transform="translate(150,95)">
+                <circle r="48" fill="none" stroke="#d4af37" stroke-width="2" stroke-dasharray="5 5"/>
+                <path d="M-36,0 Q0,-28 36,0 Q0,28 -36,0 Z" fill="#451a03" stroke="#f3e5ab" stroke-width="2.5"/>
+                <circle r="11" fill="#ef4444"/>
+                <text y="68" text-anchor="middle" fill="#f87171" font-size="11" font-weight="700">CON MẮT NGÀN NĂM (BỊ MÙ)</text>
+              </g>
+              <!-- Center: Blocked X -->
+              <line x1="255" y1="95" x2="365" y2="95" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 4"/>
+              <text x="310" y="85" text-anchor="middle" fill="#fde047" font-size="12" font-weight="800">MIND SHUFFLE</text>
+              <!-- Right: Dual Souls Swapping -->
+              <g transform="translate(475,95)">
+                <circle cx="-35" cy="0" r="32" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2.5"/>
+                <text x="-35" y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">YUGI</text>
+                <circle cx="35" cy="0" r="32" fill="#4c1d95" stroke="#d4af37" stroke-width="2.5"/>
+                <text x="35" y="4" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="700">YAMI</text>
+                <path d="M-20,-38 Q0,-55 20,-38" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                <path d="M20,38 Q0,55 -20,38" fill="none" stroke="#d4af37" stroke-width="2.5"/>
+                <text y="72" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">HOÁN ĐỔI TÂM TRÍ LIÊN TỤC</text>
+              </g>
+            </svg>
+            <div class="comic-caption px-4 py-2 text-xs text-slate-300">
+              Chiến thuật "Mind Shuffle": Người này úp bài, người kia không biết — vô hiệu hóa hoàn toàn năng lực đọc tâm trí của Pegasus.
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-lapis/80 border border-slate-700/80">
+              <strong class="text-gold-light">Bước 1 — Áp đảo từ Con mắt Ngàn Năm:</strong> Pegasus đọc thấu mọi lá bài trên tay Yugi, dùng <span class="px-1.5 py-0.5 rounded text-xs badge-spell">Toon World</span> khiến quái thú hoạt hình né mọi đòn tấn công.
+            </div>
+            <div class="p-3.5 rounded-xl bg-lapis/80 border border-slate-700/80">
+              <strong class="text-gold-light">Bước 2 — Mind Shuffle thiên tài:</strong> Yugi và Yami Yugi liên tục hoán đổi quyền kiểm soát cơ thể. Yugi đặt úp bài rồi lui vào Trò chơi Ngàn Năm; Yami Yugi bước ra mà không hề biết lá bài úp là gì — khiến Con mắt Ngàn Năm hoàn toàn bất lực!
+            </div>
+            <div class="p-3.5 rounded-xl bg-lapis/80 border border-slate-700/80">
+              <strong class="text-gold-light">Bước 3 — Kết liễu Thousand-Eyes Restrict:</strong> Khi Pegasus tung <span class="px-1.5 py-0.5 rounded text-xs badge-monster">Thousand-Eyes Restrict</span> khóa sân và hút quái thú, Yugi dùng <span class="px-1.5 py-0.5 rounded text-xs badge-monster">Kuriboh</span> + <span class="px-1.5 py-0.5 rounded text-xs badge-spell">Multiply</span> làm mù hàng ngàn con mắt, rồi để <span class="px-1.5 py-0.5 rounded text-xs badge-monster">Magician of Black Chaos</span> tung đòn quyết định!
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl bg-emerald-950/35 border border-emerald-500/35 text-xs sm:text-sm">
+              <div class="font-bold text-emerald-300 mb-1">💡 LÝ DO THẮNG CUỘC</div>
+              <p class="text-slate-300">Lợi thế độc nhất vô nhị "2 tâm hồn trong 1 cơ thể" đã biến điểm yếu bị đọc bài thành vũ khí <strong>Mind Shuffle</strong> đánh bại Pegasus. Ông nội Sugoroku cùng anh em Kaiba được giải thoát.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-gold/10 border border-gold/30 text-xs sm:text-sm">
+              <div class="font-bold text-gold-light mb-1">🔗 MẮC XÍCH CỐT TRUYỆN</div>
+              <p class="text-slate-300">Sau khi bị đánh bại (và bị Bakura cướp Con mắt Ngàn Năm), Pegasus tiết lộ cho Yami Yugi về <strong>sự tà ác của các Bảo vật Ngàn Năm</strong>. Từ đây, Yami Yugi quyết tâm đi tìm về quá khứ thật sự của mình.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 3: HỒI II - THÀNH PHỐ TRẬN CHIẾN (BATTLE CITY) -->
+      <!-- ===================================================================== -->
+      <section id="tab-arc2" class="story-section hidden space-y-8">
+        <div class="border-l-4 border-cyanrad pl-4 space-y-1">
+          <div class="text-xs font-bold tracking-widest text-cyanrad uppercase">HỒI II • BATTLE CITY</div>
+          <h2 class="font-mythic text-2xl sm:text-3xl font-black text-white">THÀNH PHỐ TRẬN CHIẾN — 3 LÁ BÀI THẦN LINH</h2>
+          <p class="text-sm text-slate-400">Giải đấu do Kaiba tổ chức với luật hiến tế hiện đại và cuộc săn lùng 3 Vị Thần Ai Cập: Slifer, Obelisk và The Winged Dragon of Ra.</p>
+        </div>
+
+        <!-- DUEL 6: VS STRINGS (SLIFER INFINITE LOOP) -->
+        <article id="duel-6" class="duel-card egypt-card rounded-2xl p-5 sm:p-6 space-y-5" data-arc="Hồi II" data-search="strings marik slifer the sky dragon osiris revival jam infinite loop brain control deck out">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-red-500/30 pb-4">
+            <div>
+              <div class="text-xs font-bold text-red-400">TRẬN 6 • THU PHỤC VỊ THẦN ĐẦU TIÊN</div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Yami Yugi vs Strings (Con rối Marik) — Vòng Lặp Vô Hạn Diệt Thần Slifer</h3>
+              <p class="text-xs text-slate-400 mt-1">Bối cảnh: Bến cảng Domino • Luật: Battle City (4000 LP, người thắng lấy lá bài hiếm nhất)</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">🏆 Thắng: Yami Yugi (+Slifer)</span>
+          </div>
+
+          <!-- SVG Comic Panel: Slifer Infinite Loop -->
+          <div class="comic-panel">
+            <svg viewBox="0 0 640 190" class="w-full h-auto block">
+              <defs>
+                <linearGradient id="sliferBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#450a0a"/>
+                  <stop offset="50%" stop-color="#0f172a"/>
+                  <stop offset="100%" stop-color="#04070f"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="190" fill="url(#sliferBg)"/>
+              <!-- Red Dragon silhouette -->
+              <path d="M50,150 Q120,30 220,70 T370,55 Q420,45 450,70" fill="none" stroke="#ef4444" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+              <path d="M50,150 Q120,30 220,70 T370,55 Q420,45 450,70" fill="none" stroke="#fca5a5" stroke-width="3" stroke-linecap="round"/>
+              <!-- Infinity Loop Diagram -->
+              <g transform="translate(495,100)">
+                <path d="M-70,0 C-70,-35 -20,-35 0,0 C20,35 70,35 70,0 C70,-35 20,-35 0,0 C-20,35 -70,35 -70,0 Z" fill="none" stroke="#38bdf8" stroke-width="4"/>
+                <text y="48" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="800">INFINITE LOOP → DECK OUT!</text>
+              </g>
+              <text x="20" y="30" fill="#fca5a5" font-size="13" font-weight="800">SLIFER THE SKY DRAGON vs REVIVAL JAM</text>
+            </svg>
+            <div class="comic-caption px-4 py-2 text-xs text-slate-300">
+              Combo bất tử của Marik bị Yugi biến thành cái bẫy rút cạn sạch bộ bài (Deck Out) chỉ trong 1 lượt!
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-lapis/80 border border-slate-700/80">
+              <strong class="text-red-300">Bước 1 — Bức tường bất tử của Marik:</strong> Marik triệu hồi <span class="px-1.5 py-0.5 rounded text-xs badge-god-red">Slifer the Sky Dragon</span> (1000 ATK mỗi lá trên tay) kết hợp <span class="px-1.5 py-0.5 rounded text-xs badge-monster">Revival Jam</span> (tự hồi sinh) + <span class="px-1.5 py-0.5 rounded text-xs badge-trap">Jam Defender</span> + <span class="px-1.5 py-0.5 rounded text-xs badge-spell">Card of Safe Return</span> (mỗi lần hồi sinh rút 3 lá).
+            </div>
+            <div class="p-3.5 rounded-xl bg-lapis/80 border border-slate-700/80">
+              <strong class="text-gold-light">Bước 2 — Cú bẻ lái thiên tài:</strong> Yugi dùng <span class="px-1.5 py-0.5 rounded text-xs badge-spell">Brain Control</span> cướp <span class="px-1.5 py-0.5 rounded text-xs badge-monster">Revival Jam</span> sang sân mình. Khi Revival Jam hồi sinh bên sân Yugi, năng lực tự động bắn của Slifer lập tức tiêu diệt nó → Revival Jam lại hồi sinh → Marik <strong>bắt buộc</strong> rút 3 lá bài!
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-950/35 border border-emerald-500/35 text-xs sm:text-sm">
+            <div class="font-bold text-emerald-300 mb-1">💡 LÝ DO THẮNG CUỘC (PHÂN TÍCH CHIẾN THUẬT)</div>
+            <p class="text-slate-300">Vòng lặp vô hạn (Infinite Loop) ép Marik rút bài liên tục cho đến khi <strong>HẾT SẠCH BỘ BÀI (Deck Out)</strong> và thua ngay lập tức mà Yugi không cần đánh bại chỉ số ATK khổng lồ của Slifer! Yugi chính thức sở hữu lá bài Thần đầu tiên.</p>
+          </div>
+        </article>
+
+        <!-- DUEL 7: VS JOEY MIND CONTROLLED -->
+        <article id="duel-7" class="duel-card egypt-card rounded-2xl p-5 sm:p-6 space-y-4" data-arc="Hồi II" data-search="joey wheeler jonouchi marik red eyes black dragon xich chan ben tau">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-gold/20 pb-4">
+            <div>
+              <div class="text-xs font-bold text-cyanrad">TRẬN 7 • BẾN TÀU SINH TỬ</div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Yami Yugi vs Joey Wheeler (Bị Marik Khống Chế Tâm Trí)</h3>
+              <p class="text-xs text-slate-400 mt-1">Bối cảnh: Xích chân nối mỏ neo tại bến tàu • Người thắng lấy chìa khóa sống sót</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">🏆 Thắng: Tình bạn (Cả 2 sống sót)</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Marik dùng Quyền trượng Ngàn Năm tẩy não Joey, ép cậu dùng bộ bài sát thương trực tiếp để tiêu diệt Yugi. Yugi đặt lá <span class="px-1.5 py-0.5 rounded text-xs badge-monster">Red-Eyes Black Dragon</span> của Joey lên sân và để Yugi thật trò chuyện đánh thức ký ức.
+          </p>
+          <div class="p-4 rounded-xl bg-emerald-950/35 border border-emerald-500/35 text-xs sm:text-sm">
+            <div class="font-bold text-emerald-300 mb-1">💡 LÝ DO THẮNG CUỘC</div>
+            <p class="text-slate-300">Ý chí tình bạn của Joey mạnh hơn Quyền trượng Ngàn Năm. Joey tự phá vỡ sự khống chế ở giây cuối, chủ động hứng đòn cuối để giao chìa khóa cho Yugi, và sau đó được Serenity cùng Yugi cứu lên khỏi đáy biển.</p>
+          </div>
+        </article>
+
+        <!-- DUEL 8: SEMIFINAL - YUGI VS KAIBA (SLIFER VS OBELISK) -->
+        <article id="duel-8" class="duel-card egypt-card rounded-2xl p-5 sm:p-6 space-y-5" data-arc="Hồi II" data-search="kaiba obelisk the tormentor slifer dark paladin de-fusion diffusion wave-motion ban ket">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-cyanrad/30 pb-4">
+            <div>
+              <div class="text-xs font-bold text-cyanrad">TRẬN 8 • BÁN KẾT THÁP BATTLE CITY</div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Yami Yugi vs Seto Kaiba — Cuộc Chiến Giữa Hai Vị Thần</h3>
+              <p class="text-xs text-slate-400 mt-1">Bối cảnh: Đỉnh Tháp Đấu Trường • Slifer vs Obelisk • Cược: Lá bài Thần</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">🏆 Thắng: Yami Yugi (+Obelisk)</span>
+          </div>
+
+          <!-- SVG Comic Panel: Obelisk vs Slifer -->
+          <div class="comic-panel">
+            <svg viewBox="0 0 640 185" class="w-full h-auto block">
+              <rect width="640" height="185" fill="#060b19"/>
+              <rect x="0" y="0" width="320" height="185" fill="#7f1d1d" opacity="0.28"/>
+              <rect x="320" y="0" width="320" height="185" fill="#1e3a8a" opacity="0.32"/>
+              <line x1="320" y1="0" x2="320" y2="185" stroke="#fef08a" stroke-width="3" stroke-dasharray="8 4"/>
+              <text x="160" y="88" text-anchor="middle" fill="#fca5a5" font-size="22" font-weight="900">SLIFER</text>
+              <text x="160" y="112" text-anchor="middle" fill="#f87171" font-size="12">THẦN RỒNG BẦU TRỜI</text>
+              <text x="480" y="88" text-anchor="middle" fill="#93c5fd" font-size="22" font-weight="900">OBELISK</text>
+              <text x="480" y="112" text-anchor="middle" fill="#60a5fa" font-size="12">CỰ THẦN BINH</text>
+              <circle cx="320" cy="92" r="24" fill="#060913" stroke="#d4af37" stroke-width="3"/>
+              <text x="320" y="97" text-anchor="middle" fill="#fef08a" font-size="14" font-weight="900">VS</text>
+            </svg>
+            <div class="comic-caption px-4 py-2 text-xs text-slate-300">
+              Hai vị thần đồng quy ư tận — Trận đấu được định đoạt bởi Dark Paladin trước 3 Rồng Trắng Mắt Xanh.
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-950/35 border border-emerald-500/35 text-xs sm:text-sm">
+            <div class="font-bold text-emerald-300 mb-1">💡 LÝ DO THẮNG CUỘC (COMBO DARK PALADIN)</div>
+            <p class="text-slate-300">Sau khi Slifer và Obelisk cùng bị tiêu diệt, Kaiba tung <span class="px-1.5 py-0.5 rounded badge-monster">Blue-Eyes Ultimate Dragon</span>. Yugi kích hoạt <span class="px-1.5 py-0.5 rounded badge-spell">De-Fusion</span> tách nó thành 3 Rồng Trắng Mắt Xanh riêng lẻ (nhằm tăng tối đa chỉ số cho <span class="px-1.5 py-0.5 rounded badge-monster">Dark Paladin</span> +500 ATK mỗi Rồng), rồi dùng <span class="px-1.5 py-0.5 rounded badge-spell">Diffusion Wave-Motion</span> quét sạch cả 3 Rồng Trắng trong 1 đòn! Yugi nhận lá <span class="px-1.5 py-0.5 rounded badge-god-blue">Obelisk the Tormentor</span>.</p>
+          </div>
+        </article>
+
+        <!-- DUEL 9: FINALE BATTLE CITY - VS YAMI MARIK -->
+        <article id="duel-9" class="duel-card egypt-card rounded-2xl p-5 sm:p-6 space-y-5" data-arc="Hồi II" data-search="yami marik winged dragon of ra phoenix mode ragnarok de-fusion chung ket battle city">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-gold/30 pb-4">
+            <div>
+              <div class="text-xs font-bold text-gold">TRẬN 9 • CHUNG KẾT BATTLE CITY</div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Yami Yugi vs Yami Marik — Thu Phục Thần Ra</h3>
+              <p class="text-xs text-slate-400 mt-1">Bối cảnh: Đỉnh Tháp • Shadow Game rút linh hồn Yugi thật &amp; Marik thật</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">🏆 Thắng: Yami Yugi (+Ra)</span>
+          </div>
+
+          <!-- SVG Comic Panel: Ra Phoenix Mode -->
+          <div class="comic-panel">
+            <svg viewBox="0 0 640 185" class="w-full h-auto block">
+              <defs>
+                <radialGradient id="raSun" cx="50%" cy="50%" r="55%">
+                  <stop offset="0%" stop-color="#fef08a"/>
+                  <stop offset="45%" stop-color="#ea580c" stop-opacity="0.7"/>
+                  <stop offset="100%" stop-color="#060913"/>
+                </radialGradient>
+              </defs>
+              <rect width="640" height="185" fill="url(#raSun)"/>
+              <path d="M120,130 Q220,40 320,95 Q420,40 520,130 Q420,105 320,145 Q220,105 120,130 Z" fill="#fef08a" stroke="#f97316" stroke-width="3"/>
+              <text x="320" y="34" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">THE WINGED DRAGON OF RA — IMMORTAL PHOENIX</text>
+            </svg>
+            <div class="comic-caption px-4 py-2 text-xs text-slate-300">
+              Thần Mặt Trời Ra ở trạng thái Phượng Hoàng Bất Tử thiêu đốt đấu trường trước khi bị hóa giải bởi De-Fusion &amp; Ragnarok.
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl bg-emerald-950/35 border border-emerald-500/35 text-xs sm:text-sm">
+              <div class="font-bold text-emerald-300 mb-1">💡 LÝ DO THẮNG CUỘC</div>
+              <p class="text-slate-300">Khi Yami Marik dung hợp với <span class="px-1.5 py-0.5 rounded badge-god-gold">The Winged Dragon of Ra</span>, Yugi dùng <span class="px-1.5 py-0.5 rounded badge-spell">De-Fusion</span> tách hợp thể của Marik khỏi Ra (đưa ATK của Ra về 0) và tung <span class="px-1.5 py-0.5 rounded badge-spell">Ragnarok</span> quét sạch sức mạnh hắc ám. Marik thật giành lại cơ thể và <strong>chủ động đầu hàng</strong> để xóa sổ vĩnh viễn Yami Marik!</p>
+            </div>
+            <div class="p-4 rounded-xl bg-gold/10 border border-gold/30 text-xs sm:text-sm">
+              <div class="font-bold text-gold-light mb-1">🔗 MẮC XÍCH CỐT TRUYỆN</div>
+              <p class="text-slate-300">Hạ gục Yami Marik và quy tụ đủ <strong>3 Lá Bài Thần Linh</strong> (Slifer, Obelisk, Ra), Yami Yugi chính thức mở Cánh cổng Ký ức để bắt đầu hành trình đi về quá khứ 3000 năm trước!</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 4: HỒI III - KÝ ỨC PHARAOH (AI CẬP 3000 NĂM TRƯỚC) -->
+      <!-- ===================================================================== -->
+      <section id="tab-arc3" class="story-section hidden space-y-8">
+        <div class="border-l-4 border-red-500 pl-4 space-y-1">
+          <div class="text-xs font-bold tracking-widest text-red-400 uppercase">HỒI III • PHARAOH'S MEMORIES</div>
+          <h2 class="font-mythic text-2xl sm:text-3xl font-black text-white">KÝ ỨC PHARAOH — AI CẬP 3000 NĂM TRƯỚC</h2>
+          <p class="text-sm text-slate-400">Hành trình tìm về quá khứ của Pharaoh thứ 18, trận chiến đẫm máu với Bakura, Zorc và sự dung hợp tối thượng của Thần Ánh Sáng Horakhty.</p>
+        </div>
+
+        <!-- CHƯƠNG 1 & 2: PHARAOH THỨ 18 & THE THIEF BAKURA / DIABOUND -->
+        <article id="mem-1" class="duel-card egypt-card rounded-2xl p-5 sm:p-6 space-y-5" data-arc="Hồi III" data-search="pharaoh thu 18 the thief bakura diabound shadi shada ai cap 3000 nam">
+          <div class="border-b border-red-500/30 pb-3">
+            <div class="text-xs font-bold text-gold">CHƯƠNG 1 &amp; 2 • THÂN PHẬN THỰC SỰ &amp; BÓNG MA DIABOUND</div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Pharaoh Thứ 18 Đối Đầu The Thief Bakura &amp; Bóng Ma Diabound</h3>
+          </div>
+
+          <!-- SVG Comic Panel: Diabound attacking Shadi -->
+          <div class="comic-panel">
+            <svg viewBox="0 0 640 190" class="w-full h-auto block">
+              <defs>
+                <radialGradient id="diaShadow" cx="35%" cy="50%" r="60%">
+                  <stop offset="0%" stop-color="#7e22ce" stop-opacity="0.65"/>
+                  <stop offset="60%" stop-color="#1e1b4b"/>
+                  <stop offset="100%" stop-color="#05070e"/>
+                </radialGradient>
+              </defs>
+              <rect width="640" height="190" fill="url(#diaShadow)"/>
+              <!-- Diabound Dark Spirit -->
+              <path d="M90,160 Q140,40 240,75 Q290,95 330,65 Q295,125 230,135 Q165,145 90,160 Z" fill="#09090b" stroke="#c084fc" stroke-width="2.5"/>
+              <circle cx="245" cy="88" r="5" fill="#ef4444"/>
+              <!-- Energy Blast hitting Shadi -->
+              <line x1="275" y1="95" x2="490" y2="110" stroke="#a855f7" stroke-width="10" opacity="0.8"/>
+              <line x1="275" y1="95" x2="490" y2="110" stroke="#ffffff" stroke-width="3"/>
+              <!-- Shield / Shadi silhouette -->
+              <circle cx="510" cy="112" r="28" fill="none" stroke="#d4af37" stroke-width="3" stroke-dasharray="5 3"/>
+              <text x="510" y="116" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="800">SHADI</text>
+              <text x="20" y="30" fill="#e9d5ff" font-size="13" font-weight="800">DIABOUND — BÓNG MA CỦA THE THIEF BAKURA</text>
+            </svg>
+            <div class="comic-caption px-4 py-2 text-xs text-slate-300">
+              Trong trận chiến dũng cảm của Pharaoh trước The Thief Bakura, Shadi đã bị dính đòn trực tiếp từ Diabound.
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm text-slate-300 leading-relaxed">
+            <p><strong class="text-gold-light">1. Thân phận thực sự:</strong> Khi bước vào quá khứ 3000 năm trước, Yami Yugi mới biết mình chính là <strong>Pharaoh thứ 18 của Ai Cập cổ đại</strong>, trị vì cùng 6 Đại Tư tế nắm giữ các Bảo vật Ngàn Năm (Seto, Mahad, Isis, Kalim, Shadi/Shada và Akunadin).</p>
+            <p><strong class="text-red-300">2. Cuộc tập kích của Đạo Chích Bakura:</strong> <strong>The Thief Bakura</strong> đột nhập hoàng cung với lòng thù hận sâu sắc, triệu hồi bóng ma tinh linh đáng sợ <span class="px-1.5 py-0.5 rounded text-xs badge-trap">Diabound</span>. Pharaoh đã chiến đấu vô cùng dũng cảm trước The Thief Bakura; trong trận đụng độ khốc liệt đó, <strong>Shadi</strong> chính là người bị dính đòn trực tiếp của Diabound — bóng ma của Bakura.</p>
+          </div>
+        </article>
+
+        <!-- CHƯƠNG 3: AKUNADIN PHẢN BỘI & NHỮNG SỰ HY SINH -->
+        <article id="mem-2" class="duel-card egypt-card rounded-2xl p-5 sm:p-6 space-y-4 border-red-500/40" data-arc="Hồi III" data-search="akunadin akhunadin phap su bong toi kalim karim shadi hasan shadel zorc">
+          <div class="border-b border-red-500/30 pb-3">
+            <div class="text-xs font-bold text-red-400">CHƯƠNG 3 • BÓNG TỐI BAO TRÙM AI CẬP</div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Akunadin Bán Linh Hồn &amp; Sự Hy Sinh Bi Tráng Của Kalim, Shadi, Hasan</h3>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-4 rounded-xl bg-red-950/30 border border-red-500/35">
+              <div class="font-bold text-red-300 mb-1">☠ Akunadin trở thành Pháp sư Bóng tối</div>
+              <p class="text-slate-300">Trong trận chiến với sức mạnh bóng tối, <strong>Akunadin</strong> vì dã tâm đưa con trai Seto lên ngôi đã bán linh hồn mình cho bóng tối, biến thành <strong>Pháp sư Bóng tối</strong> và góp phần đánh thức đại tà thần <strong>Zorc</strong>.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-lapis/85 border border-slate-700">
+              <div class="font-bold text-amber-300 mb-1">🕯 Kalim thiệt mạng đầu tiên</div>
+              <p class="text-slate-300">Giữa vòng vây bóng tối tàn khốc, vị tư tế <strong>Kalim (Karim)</strong> đã dốc cạn sinh lực chiến đấu và là người thiệt mạng đầu tiên.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-lapis/85 border border-slate-700">
+              <div class="font-bold text-gold-light mb-1">🛡 Shadi đỡ đòn cho Yugi</div>
+              <p class="text-slate-300">Kế tiếp, khi đòn đánh chí mạng lao về phía Pharaoh (Yugi), <strong>Shadi</strong> đã anh dũng lao ra đỡ đòn thay cho cậu rồi cũng thiệt mạng.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-lapis/85 border border-slate-700">
+              <div class="font-bold text-cyanrad mb-1">🎭 Hasan (Shadel) bị Zorc tiêu diệt</div>
+              <p class="text-slate-300">Chiến binh đeo mặt nạ bí ẩn <strong>Hasan</strong> (thực chất chính là linh hồn bảo hộ của <strong>Shadel / Shadi</strong>) xuất hiện cứu nguy nhưng sau đó cũng bị sức mạnh khủng khiếp của <strong>Zorc</strong> tiêu diệt.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- CHƯƠNG 4: DANH XƯNG ATEM & HORAKHTY TIÊU DIỆT ZORC -->
+        <article id="mem-3" class="duel-card egypt-card rounded-2xl p-5 sm:p-6 space-y-5 border-gold/60" data-arc="Hồi III" data-search="atem horakhty the creator of light zorc 3 vi than dung hop anh sang">
+          <div class="border-b border-gold/30 pb-3">
+            <div class="text-xs font-bold text-gold">CHƯƠNG 4 • CAO TRÀO SỬ THI</div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Danh Xưng ATEM &amp; Thần Ánh Sáng Horakhty Tiêu Diệt Zorc</h3>
+          </div>
+
+          <!-- SVG Comic Panel: Horakhty vs Zorc -->
+          <div class="comic-panel">
+            <svg viewBox="0 0 640 200" class="w-full h-auto block">
+              <defs>
+                <radialGradient id="horaLight" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="30%" stop-color="#fef08a" stop-opacity="0.9"/>
+                  <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#060913"/>
+                </radialGradient>
+              </defs>
+              <rect width="640" height="200" fill="url(#horaLight)"/>
+              <!-- 3 God Orbs converging -->
+              <circle cx="140" cy="145" r="20" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+              <text x="140" y="149" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">SLIFER</text>
+              <circle cx="320" cy="160" r="20" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+              <text x="320" y="164" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">OBELISK</text>
+              <circle cx="500" cy="145" r="20" fill="#eab308" stroke="#fff" stroke-width="2"/>
+              <text x="500" y="149" text-anchor="middle" fill="#060913" font-size="10" font-weight="800">RA</text>
+              <!-- Merging Beams -->
+              <line x1="155" y1="132" x2="320" y2="75" stroke="#fca5a5" stroke-width="4"/>
+              <line x1="320" y1="140" x2="320" y2="75" stroke="#93c5fd" stroke-width="4"/>
+              <line x1="485" y1="132" x2="320" y2="75" stroke="#fef08a" stroke-width="4"/>
+              <!-- Horakhty Halo -->
+              <circle cx="320" cy="70" r="38" fill="#fef08a" stroke="#fff" stroke-width="3"/>
+              <text x="320" y="66" text-anchor="middle" fill="#78350f" font-size="12" font-weight="900">HORAKHTY</text>
+              <text x="320" y="81" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">THẦN ÁNH SÁNG</text>
+              <text x="320" y="22" text-anchor="middle" fill="#060913" font-size="12" font-weight="900">CÂU THẦN CHÚ TỐI THƯỢNG: "TÊN TA LÀ ATEM!"</text>
+            </svg>
+            <div class="comic-caption px-4 py-2 text-xs text-slate-300">
+              3 Vị Thần trên bầu trời dung hợp thành Vị Thần Tạo Ra Ánh Sáng Horakhty, quét sạch bóng tối của Zorc.
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm text-slate-300 leading-relaxed">
+            <p><strong class="text-cyanrad">Bước ngoặt cứu rỗi:</strong> Giữa lúc tuyệt vọng khi Zorc áp đảo cả 3 vị thần riêng lẻ, <strong>Yugi Mutou và các bạn</strong> đã vượt qua mê cung ký ức đến kịp lúc, nói cho Yami Yugi biết tên thật của cậu chính là <strong class="text-gold-light text-base">ATEM</strong>.</p>
+            <p><strong class="text-gold-light">Đòn kết liễu tối thượng:</strong> Atem dõng dạc gọi vang tên thật của chính mình. Đó chính là <strong>câu thần chú</strong> khiến cả 3 Vị Thần trong xấp bài của Yugi xuất hiện rực rỡ trên bầu trời, dung hợp tạo thành <span class="px-1.5 py-0.5 rounded text-xs badge-god-gold">Horakhty — Vị Thần Tạo Ra Ánh Sáng</span>, tung luồng ánh sáng sáng thế đánh thắng hoàn toàn sức mạnh bóng tối của <strong>Zorc</strong>!</p>
+          </div>
+        </article>
+
+        <!-- CHƯƠNG 5: QUYẾT ĐẤU SETO, KISARA DIỆT AKUNADIN & TRAO NGÔI -->
+        <article id="mem-4" class="duel-card egypt-card rounded-2xl p-5 sm:p-6 space-y-5" data-arc="Hồi III" data-search="seto kisara blue eyes white dragon rong trang mat xanh akunadin nhuong ngoi">
+          <div class="border-b border-cyanrad/30 pb-3">
+            <div class="text-xs font-bold text-cyanrad">CHƯƠNG 5 • HOÀNG CUNG AI CẬP</div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Atem vs Seto, Kisara Tiêu Diệt Akunadin &amp; Trao Lại Ngôi Báu</h3>
+          </div>
+
+          <!-- SVG Comic Panel: Kisara & Blue-Eyes -->
+          <div class="comic-panel">
+            <svg viewBox="0 0 640 185" class="w-full h-auto block">
+              <defs>
+                <linearGradient id="kisaraSky" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0c4a6e"/>
+                  <stop offset="50%" stop-color="#1e293b"/>
+                  <stop offset="100%" stop-color="#060913"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="185" fill="url(#kisaraSky)"/>
+              <!-- Blue-Eyes White Dragon Wings -->
+              <path d="M80,145 Q190,25 320,85 Q450,25 560,145 Q440,105 320,130 Q200,105 80,145 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="3"/>
+              <circle cx="320" cy="95" r="24" fill="#0ea5e9" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="320" y="99" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="900">KISARA</text>
+              <text x="320" y="28" text-anchor="middle" fill="#bae6fd" font-size="13" font-weight="800">LINH HỒN RỒNG TRẮNG MẮT XANH TIÊU DIỆT AKUNADIN</text>
+            </svg>
+            <div class="comic-caption px-4 py-2 text-xs text-slate-300">
+              Kisara — người yêu kiếp trước của Seto — hiện thân cùng ánh sáng Rồng Trắng Mắt Xanh thanh tẩy bóng tối Akunadin.
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm text-slate-300 leading-relaxed">
+            <p>Khi quay về hoàng cung tìm <strong>Seto</strong>, Atem buộc phải quyết đấu với Seto lúc này đang bị linh hồn tà ác của <strong>Akunadin</strong> điều khiển.</p>
+            <p>Đúng thời khắc quyết định, <strong>Kisara</strong> — cô gái mang linh hồn sở hữu <strong>Thần Rồng Trắng Mắt Xanh</strong> và được coi như người yêu kiếp trước của Seto — đã xuất hiện với ánh sáng thuần khiết, đánh tan và <strong>tiêu diệt hoàn toàn Akunadin</strong>, giải thoát cho Seto.</p>
+            <div class="p-4 rounded-xl bg-gold/10 border border-gold/35 text-xs sm:text-sm">
+              <strong class="text-gold-light">👑 Kết thúc Thế giới Ký ức:</strong> Sau khi Ai Cập bình yên, <strong>Atem trao lại ngai vàng Pharaoh cho Seto</strong> tiếp tục trị vì, rồi thanh thản rời khỏi Thế giới Ký ức để trở về hiện tại thực hiện nghi thức cuối cùng.
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 5: HỒI IV - TẬP CUỐI: CUỘC CHIẾN NGHI THỨC -->
+      <!-- ===================================================================== -->
+      <section id="tab-arc4" class="story-section hidden space-y-8">
+        <div class="border-l-4 border-emerald-400 pl-4 space-y-1">
+          <div class="text-xs font-bold tracking-widest text-emerald-400 uppercase">HỒI IV • TẬP CUỐI HUYỀN THOẠI</div>
+          <h2 class="font-mythic text-2xl sm:text-3xl font-black text-white">CUỘC CHIẾN NGHI THỨC (CEREMONIAL BATTLE)</h2>
+          <p class="text-sm text-slate-400">Trận đấu cuối cùng giữa hai nửa linh hồn: Yugi Mutou vs Pharaoh Atem — Chứng minh sự trưởng thành và lời tiễn biệt về thế giới bên kia.</p>
+        </div>
+
+        <!-- DUEL 10: YUGI MUTOU VS PHARAOH ATEM -->
+        <article id="duel-10" class="duel-card egypt-card rounded-2xl p-5 sm:p-6 space-y-5 border-gold/50" data-arc="Hồi IV" data-search="yugi mutou pharaoh atem ceremonial battle cuoc chien nghi thuc gold sarcophagus monster reborn silent magician">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-gold/25 pb-4">
+            <div>
+              <div class="text-xs font-bold text-gold">TRẬN 10 • TRẬN ĐẤU CUỐI CÙNG</div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Yugi Mutou vs Pharaoh Atem — Chiếc Rương Vàng Định Mệnh</h3>
+              <p class="text-xs text-slate-400 mt-1">Bối cảnh: Ngôi đền cổ Ai Cập • Nếu Yugi thắng, linh hồn Atem được về thế giới bên kia</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">🏆 Thắng: Yugi Mutou</span>
+          </div>
+
+          <!-- SVG Comic Panel: Gold Sarcophagus Sealing Monster Reborn -->
+          <div class="comic-panel">
+            <svg viewBox="0 0 640 195" class="w-full h-auto block">
+              <defs>
+                <radialGradient id="sarcBg" cx="50%" cy="50%" r="60%">
+                  <stop offset="0%" stop-color="#d4af37" stop-opacity="0.35"/>
+                  <stop offset="65%" stop-color="#0f172a"/>
+                  <stop offset="100%" stop-color="#050814"/>
+                </radialGradient>
+              </defs>
+              <rect width="640" height="195" fill="url(#sarcBg)"/>
+              <!-- Gold Sarcophagus -->
+              <rect x="210" y="45" width="220" height="105" rx="12" fill="#451a03" stroke="#f3e5ab" stroke-width="3.5"/>
+              <rect x="224" y="57" width="192" height="81" rx="8" fill="#1c1917" stroke="#d4af37" stroke-width="1.5"/>
+              <!-- Monster Reborn Ankh Inside -->
+              <text x="320" y="92" text-anchor="middle" fill="#6ee7b7" font-size="15" font-weight="900">MONSTER REBORN</text>
+              <text x="320" y="114" text-anchor="middle" fill="#f87171" font-size="11" font-weight="700">ĐÃ BỊ PHONG ẤN!</text>
+              <text x="320" y="26" text-anchor="middle" fill="#fef08a" font-size="13" font-weight="800">GOLD SARCOPHAGUS — "LINH HỒN NGƯỜI ĐÃ KHUẤT KHÔNG NÊN BỊ NÍU GIỮ"</text>
+            </svg>
+            <div class="comic-caption px-4 py-2 text-xs text-slate-300">
+              Nước cờ cảm động nhất lịch sử Yu-Gi-Oh: Yugi đọc thấu lá bài cuối cùng của Atem từ đầu trận.
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-lapis/80 border border-slate-700/80">
+              <strong class="text-gold-light">Bước 1 — Đỉnh cao áp đảo của Pharaoh:</strong> Atem không hề nương tay, triệu hồi <strong>CẢ 3 VỊ THẦN AI CẬP</strong> (Slifer, Obelisk, Ra) cùng đứng trên sân đấu một lúc.
+            </div>
+            <div class="p-3.5 rounded-xl bg-lapis/80 border border-slate-700/80">
+              <strong class="text-cyanrad">Bước 2 — Bản lĩnh trưởng thành của Yugi Mutou:</strong> Yugi vận dụng bộ bài độc lập (<span class="px-1.5 py-0.5 rounded text-xs badge-monster">Silent Magician</span>, <span class="px-1.5 py-0.5 rounded text-xs badge-monster">Silent Swordsman</span>, Bộ ba Nam châm) kết hợp <span class="px-1.5 py-0.5 rounded text-xs badge-trap">Magnetic Force</span> phản đòn hiệu ứng, khiến cả 3 Vị Thần tự tiêu diệt lẫn nhau!
+            </div>
+            <div class="p-3.5 rounded-xl bg-lapis/80 border border-slate-700/80">
+              <strong class="text-emerald-300">Bước 3 — Chiếc Rương Vàng định mệnh:</strong> Ở lượt cuối, Atem úp lá <span class="px-1.5 py-0.5 rounded text-xs badge-spell">Monster Reborn</span> định hồi sinh Slifer lật kèo. Nhưng Yugi đã mở <span class="px-1.5 py-0.5 rounded text-xs badge-spell">Gold Sarcophagus</span> đã phong ấn từ đầu trận — bên trong chính là <strong>Monster Reborn</strong>, vô hiệu hóa hoàn toàn nước đi của Atem!
+            </div>
+            <div class="p-3.5 rounded-xl bg-lapis/80 border border-slate-700/80">
+              <strong class="text-gold-light">Bước 4 — Lời chia tay:</strong> Silent Magician tung đòn cuối hạ gục Dark Magician. Atem thua cuộc, mỉm cười tự hào bước qua Cánh cổng Ánh sáng về thế giới bên kia.
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-gold/10 border border-gold/40 text-xs sm:text-sm">
+            <div class="font-bold text-gold-light mb-1">✦ Ý NGHĨA SÂU SẮC CỦA CUỘC CHIẾN NGHI THỨC</div>
+            <p class="text-slate-300">Đúng như bản chất của Cuộc Chiến Nghi Thức, trận đấu này mang tính hình thức thiêng liêng với kết quả đã được sắp đặt trước bởi định mệnh — để chứng minh chú nhóc Yugi nhút nhát năm nào giờ đã đủ bản lĩnh tự đứng trên đôi chân mình, giúp linh hồn Pharaoh Atem thanh thản trở về nơi thuộc về mình.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 6: KHO BÁU LÁ BÀI 3D & TÌM KIẾM TRẬN ĐẤU -->
+      <!-- ===================================================================== -->
+      <section id="tab-vault" class="story-section hidden space-y-8">
+        <div class="border-l-4 border-gold pl-4 space-y-1">
+          <div class="text-xs font-bold tracking-widest text-gold uppercase">KHO BÁU &amp; TRA CỨU</div>
+          <h2 class="font-mythic text-2xl sm:text-3xl font-black text-white">THẺ BÀI HUYỀN THOẠI 3D &amp; TÌM KIẾM TRẬN ĐẤU</h2>
+          <p class="text-sm text-slate-400">Di chuột lên thẻ bài để xem hiệu ứng 3D foil lấp lánh, hoặc tìm nhanh bất kỳ trận đấu, nhân vật hay lá bài nào.</p>
+        </div>
+
+        <!-- Search & Filter Box -->
+        <div class="egypt-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="grid sm:grid-cols-3 gap-3">
+            <input id="searchInput" type="text" oninput="filterDuelsAndCards()" placeholder="Tìm tên nhân vật, lá bài (vd: Exodia, Horakhty, Slifer, Kisara...)" class="sm:col-span-2 w-full px-4 py-2.5 rounded-xl bg-obsidian border border-gold/35 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold"/>
+            <select id="arcFilter" onchange="filterDuelsAndCards()" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-gold/35 text-sm text-gold-light focus:outline-none focus:border-gold">
+              <option value="all">Tất cả các Hồi</option>
+              <option value="Hồi I">Hồi I: Đảo Pegasus</option>
+              <option value="Hồi II">Hồi II: Battle City</option>
+              <option value="Hồi III">Hồi III: Ký Ức Pharaoh</option>
+              <option value="Hồi IV">Hồi IV: Tập Cuối</option>
+            </select>
+          </div>
+          <!-- Quick Search Results for Duels -->
+          <div id="duelSearchResults" class="space-y-2"></div>
+        </div>
+
+        <!-- 3D Legendary Cards Grid -->
+        <div class="space-y-3">
+          <h3 class="font-mythic text-lg font-bold gold-text">✦ BỘ SƯU TẬP 12 LÁ BÀI BIỂU TƯỢNG</h3>
+          <div id="cardVaultGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FLOATING QUICK-JUMP TOC (DESKTOP) -->
+    <aside class="hidden lg:block lg:col-span-3">
+      <div class="sticky top-32 egypt-card rounded-2xl p-4 space-y-3 max-h-[calc(100vh-9rem)] overflow-y-auto">
+        <div class="font-mythic text-xs font-bold tracking-widest text-gold border-b border-gold/25 pb-2">
+          ☥ MỤC LỤC NHANH
+        </div>
+        <ul id="desktopTocList" class="space-y-1.5 text-xs"></ul>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- MOBILE TOC DRAWER -->
+  <div id="mobileTocDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleMobileToc()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-72 bg-obsidian border-l border-gold/35 p-5 overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between border-b border-gold/25 pb-3">
+        <span class="font-mythic text-sm font-bold text-gold">☥ MỤC LỤC NHANH</span>
+        <button onclick="toggleMobileToc()" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+      <ul id="mobileTocList" class="space-y-2 text-xs"></ul>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="mt-16 border-t border-gold/25 bg-obsidian/95">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <div class="font-mythic text-sm font-bold gold-text">YU-GI-OH! DUEL MONSTERS — BIÊN NIÊN SỬ HUYỀN THOẠI</div>
+        <p class="text-xs text-slate-400 mt-1">
+          "Trái tim của những lá bài không phải phép màu — đó là niềm tin, tình bạn và lòng dũng cảm."
+        </p>
+      </div>
+      <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="px-4 py-2 rounded-xl bg-lapis border border-gold/40 text-xs font-semibold text-gold-light hover:bg-gold/15 transition">
+        ↑ Lên Đầu Trang
+      </button>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. DATA: 7 MILLENNIUM ITEMS
+    // =========================================================================
+    const millenniumItems = [
+      {
+        id: 'puzzle', symbol: '△', name: 'Trò Chơi Ngàn Năm', en: 'Millennium Puzzle',
+        modern: 'Yugi Mutou', ancient: 'Pharaoh Atem (Pharaoh thứ 18)',
+        power: 'Chứa đựng linh hồn Pharaoh Atem, tăng cường vận may rút bài ("Trái tim của những lá bài") và mở ra Trò Chơi Bóng Tối.',
+        role: 'Bảo vật trung tâm gắn kết hai tâm hồn Yugi và Atem xuyên suốt 3000 năm.'
+      },
+      {
+        id: 'ring', symbol: '◎', name: 'Vòng Tròn Ngàn Năm', en: 'Millennium Ring',
+        modern: 'Ryou Bakura / Yami Bakura', ancient: 'The Thief Bakura (Zorc)',
+        power: 'Dò tìm các Bảo vật Ngàn Năm khác, phong ấn linh hồn vào lá bài hoặc đồ vật.',
+        role: 'Nơi trú ngụ của linh hồn tà ác Yami Bakura — kẻ châm ngòi cho cuộc chiến cuối cùng với Zorc.'
+      },
+      {
+        id: 'eye', symbol: '◉', name: 'Con Mắt Ngàn Năm', en: 'Millennium Eye',
+        modern: 'Maximillion Pegasus', ancient: 'Đại Tư tế Akunadin',
+        power: 'Đọc thấu suy nghĩ đối phương, nhìn xuyên lá bài úp và phong ấn linh hồn vào thẻ bài.',
+        role: 'Vũ khí giúp Pegasus thống trị Đảo Bài Thủ trước khi bị Yugi phá giải bằng Mind Shuffle.'
+      },
+      {
+        id: 'rod', symbol: '☥', name: 'Quyền Trượng Ngàn Năm', en: 'Millennium Rod',
+        modern: 'Marik Ishtar / Yami Marik', ancient: 'Đại Tư tế Seto',
+        power: 'Khống chế tâm trí người khác, biến họ thành con rối và phát động đòn tấn công tinh thần.',
+        role: 'Biểu tượng quyền lực của Tư tế Seto kiếp trước và là vũ khí của Marik tại Battle City.'
+      },
+      {
+        id: 'key', symbol: '⚷', name: 'Chìa Khóa Ngàn Năm', en: 'Millennium Key',
+        modern: 'Shadi', ancient: 'Đại Tư tế Shada (Shadi)',
+        power: 'Mở cánh cửa bước vào căn phòng tâm trí của bất kỳ ai để khám phá hoặc chỉnh sửa ký ức.',
+        role: 'Bảo vật của người bảo vệ lăng mộ Pharaoh — Shadi đã dùng nó để thử thách Yugi.'
+      },
+      {
+        id: 'scale', symbol: '⚖', name: 'Cân Ngàn Năm', en: 'Millennium Scale',
+        modern: 'Shadi', ancient: 'Đại Tư tế Karim (Kalim)',
+        power: 'Cân đo sự thiện ác trong trái tim con người và dung hợp quái thú (tiền thân của Polymerization).',
+        role: 'Thuộc về vị tư tế dũng cảm Kalim — người đầu tiên hy sinh trong cuộc chiến chống Zorc.'
+      },
+      {
+        id: 'necklace', symbol: '◈', name: 'Vòng Cổ Ngàn Năm', en: 'Millennium Necklace',
+        modern: 'Ishizu Ishtar', ancient: 'Đại Tư tế Isis',
+        power: 'Nhìn thấy trước tương lai và quá khứ một cách chính xác (chỉ bị đảo ngược bởi sức mạnh ý chí cực đại).',
+        role: 'Giúp Ishizu dẫn dắt Kaiba và Yugi đến với giải đấu Battle City để cứu em trai Marik.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. DATA: 12 LEGENDARY 3D CARDS
+    // =========================================================================
+    const legendaryCards = [
+      { name: 'Exodia the Forbidden One', type: 'God / Monster', badge: 'badge-god-gold', arc: 'Hồi I', atk: '∞', desc: 'Tập hợp đủ 5 mảnh trên tay lập tức chiến thắng tuyệt đối. Hạ gục 3 Rồng Trắng của Kaiba.' },
+      { name: 'Dark Magician', type: 'Monster', badge: 'badge-monster', arc: 'Hồi I', atk: '2500 / 2100', desc: 'Phù thủy áo đen trung thành — kiếp trước là Đại Tư tế Mahad đã hiến thân bảo vệ Pharaoh.' },
+      { name: 'Blue-Eyes White Dragon', type: 'Monster', badge: 'badge-monster', arc: 'Hồi III', atk: '3000 / 2500', desc: 'Thần Rồng Trắng Mắt Xanh — linh hồn của Kisara, người yêu kiếp trước của Seto.' },
+      { name: 'Slifer the Sky Dragon', type: 'God Card', badge: 'badge-god-red', arc: 'Hồi II', atk: 'X000 / X000', desc: 'Thần Rồng Bầu Trời (Osiris), tăng 1000 ATK mỗi lá trên tay và tự bắn giảm 2000 ATK quái địch.' },
+      { name: 'Obelisk the Tormentor', type: 'God Card', badge: 'badge-god-blue', arc: 'Hồi II', atk: '4000 / 4000', desc: 'Cự Thần Binh sở hữu sức mạnh vật lý hủy diệt, hiến tế 2 quái thú để đạt sức công vô hạn.' },
+      { name: 'The Winged Dragon of Ra', type: 'God Card', badge: 'badge-god-gold', arc: 'Hồi II', atk: '? / ?', desc: 'Thần Mặt Trời tối cao với 3 trạng thái: Cầu Vàng, Chiến Đấu và Phượng Hoàng Bất Tử.' },
+      { name: 'Horakhty, Creator of Light', type: 'Creator God', badge: 'badge-god-gold', arc: 'Hồi III', atk: '∞ (Thắng ngay)', desc: 'Dung hợp của 3 Vị Thần khi Atem gọi tên thật. Tiêu diệt hoàn toàn Đại Tà Thần Zorc.' },
+      { name: 'Diabound', type: 'Shadow Spirit', badge: 'badge-trap', arc: 'Hồi III', atk: 'Tiến hóa', desc: 'Bóng ma tinh linh của The Thief Bakura — kẻ đã đánh trọng thương Shadi trong hoàng cung.' },
+      { name: 'Silent Magician', type: 'Monster', badge: 'badge-monster', arc: 'Hồi IV', atk: '1000 → 3500+', desc: 'Lá bài biểu tượng cho sự trưởng thành độc lập của Yugi Mutou trong Cuộc Chiến Nghi Thức.' },
+      { name: 'Gold Sarcophagus', type: 'Spell Card', badge: 'badge-spell', arc: 'Hồi IV', atk: 'Phong ấn', desc: 'Chiếc Rương Vàng Yugi dùng để phong ấn Monster Reborn, khóa chặt đòn cuối của Atem.' },
+      { name: 'Monster Reborn', type: 'Spell Card', badge: 'badge-spell', arc: 'Hồi IV', atk: 'Hồi sinh', desc: 'Lá bài biểu tượng bị phong ấn ở tập cuối với thông điệp: người đã khuất nên được yên nghỉ.' },
+      { name: 'Mind Shuffle (Chiến thuật)', type: 'Tactic', badge: 'badge-trap', arc: 'Hồi I', atk: 'Vô hiệu hóa', desc: 'Hoán đổi tâm trí liên tục giữa Yugi và Yami Yugi để làm mù Con Mắt Ngàn Năm của Pegasus.' }
+    ];
+
+    // =========================================================================
+    // 3. DATA: QUICK-JUMP TOC ITEMS
+    // =========================================================================
+    const tocItems = [
+      { label: '✦ Khởi Nguyên & 7 Bảo Vật', tab: 'tab-origin', id: 'tab-origin' },
+      { label: 'Trận 1: Yugi vs Kaiba (Exodia)', tab: 'tab-arc1', id: 'duel-1' },
+      { label: 'Trận 2: Phá Địa Hình (Haga & Kajiki)', tab: 'tab-arc1', id: 'duel-2' },
+      { label: 'Trận 3: vs Bakura (Nhân cách thứ 2)', tab: 'tab-arc1', id: 'duel-3' },
+      { label: 'Trận 4: vs Kaiba (Tường thành)', tab: 'tab-arc1', id: 'duel-4' },
+      { label: 'Trận 5: vs Pegasus (Mind Shuffle)', tab: 'tab-arc1', id: 'duel-5' },
+      { label: 'Trận 6: vs Strings (Vòng lặp Slifer)', tab: 'tab-arc2', id: 'duel-6' },
+      { label: 'Trận 7: vs Joey (Bến tàu sinh tử)', tab: 'tab-arc2', id: 'duel-7' },
+      { label: 'Trận 8: Bán kết (Slifer vs Obelisk)', tab: 'tab-arc2', id: 'duel-8' },
+      { label: 'Trận 9: Chung kết (vs Yami Marik)', tab: 'tab-arc2', id: 'duel-9' },
+      { label: 'Ký Ức 1-2: Pharaoh 18 & Diabound', tab: 'tab-arc3', id: 'mem-1' },
+      { label: 'Ký Ức 3: Akunadin, Kalim & Shadi', tab: 'tab-arc3', id: 'mem-2' },
+      { label: 'Ký Ức 4: Tên ATEM & Thần Horakhty', tab: 'tab-arc3', id: 'mem-3' },
+      { label: 'Ký Ức 5: Seto, Kisara & Trao Ngôi', tab: 'tab-arc3', id: 'mem-4' },
+      { label: 'Trận 10: Tập Cuối (Yugi vs Atem)', tab: 'tab-arc4', id: 'duel-10' },
+      { label: '✦ Kho Báu 3D & Tìm Kiếm', tab: 'tab-vault', id: 'tab-vault' }
+    ];
+
+    let currentMode = 'tab'; // 'tab' or 'scroll'
+    let activeTab = 'tab-origin';
+
+    // =========================================================================
+    // 4. RENDER FUNCTIONS
+    // =========================================================================
+    function renderMillenniumItems(selectedId = 'puzzle') {
+      const grid = document.getElementById('millenniumGrid');
+      const detail = document.getElementById('millenniumDetail');
+      grid.innerHTML = millenniumItems.map(item => `
+        <button onclick="renderMillenniumItems('${item.id}')" class="p-3 rounded-xl border text-center transition-all ${
+          item.id === selectedId
+            ? 'bg-gold/20 border-gold text-gold-light shadow-lg scale-[1.02]'
+            : 'bg-lapis/80 border-slate-700 text-slate-300 hover:border-gold/50'
+        }">
+          <div class="text-2xl mb-1 text-gold">${item.symbol}</div>
+          <div class="text-[11px] font-bold leading-tight">${item.name}</div>
+        </button>
+      `).join('');
+
+      const sel = millenniumItems.find(i => i.id === selectedId) || millenniumItems[0];
+      detail.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h4 class="font-mythic text-lg font-bold gold-text">${sel.symbol} ${sel.name} (${sel.en})</h4>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-gold/15 text-gold-light border border-gold/30">Bảo Vật Ngàn Năm</span>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm mb-2">
+          <div class="p-2.5 rounded-lg bg-obsidian/70 border border-slate-800"><strong class="text-cyanrad">Hiện đại:</strong> ${sel.modern}</div>
+          <div class="p-2.5 rounded-lg bg-obsidian/70 border border-slate-800"><strong class="text-gold-light">Cổ đại (3000 năm):</strong> ${sel.ancient}</div>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 mb-1"><strong class="text-white">Năng lực:</strong> ${sel.power}</p>
+        <p class="text-xs sm:text-sm text-slate-400"><strong class="text-gold-light">Vai trò:</strong> ${sel.role}</p>
+      `;
+    }
+
+    function renderCardVault(cards = legendaryCards) {
+      const grid = document.getElementById('cardVaultGrid');
+      if (!cards.length) {
+        grid.innerHTML = `<p class="text-sm text-slate-400 col-span-full">Không tìm thấy lá bài phù hợp.</p>`;
+        return;
+      }
+      grid.innerHTML = cards.map(c => `
+        <div class="ygo-card-3d egypt-card rounded-2xl p-4 space-y-2.5 cursor-pointer" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${c.badge}">${c.type}</span>
+            <span class="text-[10px] font-semibold text-slate-400">${c.arc}</span>
+          </div>
+          <h4 class="font-mythic text-base font-bold text-gold-light">${c.name}</h4>
+          <div class="text-xs font-bold text-cyanrad">Chỉ số / Hiệu ứng: ${c.atk}</div>
+          <p class="text-xs text-slate-300 leading-relaxed">${c.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderToc() {
+      const html = tocItems.map(item => `
+        <li>
+          <button onclick="jumpToSection('${item.tab}', '${item.id}')" class="w-full text-left px-2.5 py-1.5 rounded-lg text-slate-300 hover:bg-gold/15 hover:text-gold-light transition truncate">
+            ${item.label}
+          </button>
+        </li>
+      `).join('');
+      document.getElementById('desktopTocList').innerHTML = html;
+      document.getElementById('mobileTocList').innerHTML = html;
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION, MODE TOGGLE & SEARCH
+    // =========================================================================
+    function switchTab(tabId) {
+      activeTab = tabId;
+      if (currentMode === 'scroll') {
+        document.getElementById(tabId).scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      document.querySelectorAll('.story-section').forEach(sec => {
+        sec.classList.toggle('hidden', sec.id !== tabId);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.className = `tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${
+          isActive
+            ? 'bg-gold/20 border-gold text-gold-light'
+            : 'bg-lapis/70 border-slate-700 text-slate-300 hover:border-gold/50'
+        }`;
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setViewMode(mode) {
+      currentMode = mode;
+      const btnTab = document.getElementById('btnModeTab');
+      const btnScroll = document.getElementById('btnModeScroll');
+      if (mode === 'scroll') {
+        btnScroll.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-gold text-obsidian shadow';
+        btnTab.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-gold-light';
+        document.querySelectorAll('.story-section').forEach(sec => sec.classList.remove('hidden'));
+      } else {
+        btnTab.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-gold text-obsidian shadow';
+        btnScroll.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-gold-light';
+        switchTab(activeTab);
+      }
+    }
+
+    function jumpToSection(tabId, elementId) {
+      if (currentMode === 'tab') {
+        switchTab(tabId);
+      }
+      setTimeout(() => {
+        const el = document.getElementById(elementId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+      document.getElementById('mobileTocDrawer').classList.add('hidden');
+    }
+
+    function toggleMobileToc() {
+      document.getElementById('mobileTocDrawer').classList.toggle('hidden');
+    }
+
+    function filterDuelsAndCards() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const arc = document.getElementById('arcFilter').value;
+
+      // Filter 3D Cards
+      const filteredCards = legendaryCards.filter(c => {
+        const matchArc = arc === 'all' || c.arc === arc;
+        const matchText = !q || (c.name + ' ' + c.desc + ' ' + c.type).toLowerCase().includes(q);
+        return matchArc && matchText;
+      });
+      renderCardVault(filteredCards);
+
+      // Filter Duels & Show Quick Jump Links
+      const resultsBox = document.getElementById('duelSearchResults');
+      if (!q && arc === 'all') {
+        resultsBox.innerHTML = '';
+        return;
+      }
+      const duels = Array.from(document.querySelectorAll('.duel-card'));
+      const matched = duels.filter(d => {
+        const matchArc = arc === 'all' || d.dataset.arc === arc;
+        const matchText = !q || (d.dataset.search + ' ' + d.innerText).toLowerCase().includes(q);
+        return matchArc && matchText;
+      });
+
+      if (!matched.length) {
+        resultsBox.innerHTML = `<div class="text-xs text-slate-400">Không tìm thấy trận đấu nào khớp với từ khóa "${q}".</div>`;
+        return;
+      }
+      resultsBox.innerHTML = `
+        <div class="text-xs font-bold text-gold-light mb-1">Tìm thấy ${matched.length} trận đấu / chương truyện:</div>
+        <div class="flex flex-wrap gap-2">
+          ${matched.map(d => {
+            const title = d.querySelector('h3')?.innerText || 'Trận đấu';
+            const parentTab = d.closest('.story-section')?.id || 'tab-arc1';
+            return `<button onclick="jumpToSection('${parentTab}', '${d.id}')" class="px-3 py-1.5 rounded-lg bg-obsidian border border-gold/40 text-xs text-cyanrad hover:bg-gold/15 transition text-left">→ ${title}</button>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. 3D CARD TILT & READING PROGRESS BAR
+    // =========================================================================
+    function tiltCard(e, el) {
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      el.style.transform = `perspective(700px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg) scale(1.02)`;
+    }
+    function resetTilt(el) {
+      el.style.transform = 'perspective(700px) rotateY(0deg) rotateX(0deg) scale(1)';
+    }
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      document.getElementById('readingProgress').style.width = pct + '%';
+    });
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMillenniumItems('puzzle');
+      renderCardVault();
+      renderToc();
+    });
+  </script>
+</body>
+</html>
