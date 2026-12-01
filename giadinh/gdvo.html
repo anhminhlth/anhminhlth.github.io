@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hồ Sơ Gia Đình Bên Vợ (Xuân Trường / Nam Định - Ninh Bình)</title>
+  <title>Hồ Sơ Gia Đình Bên Vợ (Xuân Trường - Nạm Định cũ - Ninh Bình) — Cập Nhật 01/12/2026</title>
   <style>
     :root {
       --bg: #f4f1ea;
@@ -31,6 +31,7 @@
       --radius: 13px;
       --radius-sm: 8px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * { box-sizing: border-box; }
@@ -41,7 +42,7 @@
       font-family: var(--font-sans);
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.56;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -133,7 +134,7 @@
       color: var(--ink);
       border-radius: 999px;
       font-family: inherit;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 650;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -149,9 +150,11 @@
     }
     .tab-btn.tab-quick { border-color: #c98c24; }
     .tab-btn.tab-quick.active { background: #855a0e; border-color: #855a0e; }
+    .tab-btn.tab-ai { border-color: #1d4ed8; }
+    .tab-btn.tab-ai.active { background: #1d4ed8; border-color: #1d4ed8; }
 
     /* Main Panels */
-    .main-wrap { padding: 14px 14px 48px; }
+    .main-wrap { padding: 14px 14px 52px; }
     .tab-panel { display: none; animation: fadeIn 0.18s ease; }
     .tab-panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -171,7 +174,7 @@
     }
 
     .card-warm { background: var(--surface-warm); border-color: #e6d3a5; }
-    .card-compact { padding: 12px 14px; margin-bottom: 10px; }
+    .card-done { background: #f2f7f4; border-color: #a7d1bc; }
 
     .card-title {
       margin: 0 0 10px;
@@ -186,7 +189,6 @@
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 
     /* Callouts */
     .callout {
@@ -216,6 +218,7 @@
     .pill-red { background: var(--danger-soft); color: var(--danger); }
     .pill-blue { background: var(--info-soft); color: var(--info); }
     .pill-purple { background: var(--purple-soft); color: var(--purple); }
+    .pill-gray { background: #e5e7eb; color: #374151; }
 
     /* Tables */
     .table-wrap {
@@ -277,15 +280,22 @@
     }
     .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .action-btn {
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--primary);
       background: var(--primary-soft);
       color: var(--primary);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
+    .action-btn:hover { background: var(--primary); color: #fff; }
+    .action-btn.blue { border-color: var(--info); background: var(--info-soft); color: var(--info); }
+    .action-btn.blue:hover { background: var(--info); color: #fff; }
+
     .search-input {
       flex: 1 1 200px;
       padding: 7px 11px;
@@ -343,6 +353,7 @@
     .date-badge.blue { background: var(--info); }
     .date-badge.gold { background: var(--gold); }
     .date-badge.purple { background: var(--purple); }
+    .date-badge.gray { background: #4b5563; }
 
     .check-item { display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-alt); margin-bottom: 7px; cursor: pointer; }
     .check-item input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--primary); flex: 0 0 auto; }
@@ -352,6 +363,28 @@
 
     .script-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid var(--info); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.85rem; margin-top: 8px; }
     .script-box .label { font-size: 0.72rem; font-weight: 750; text-transform: uppercase; color: var(--info); margin-bottom: 3px; display: block; }
+
+    /* Copyable / Docx Export Box */
+    .copy-area {
+      width: 100%;
+      min-height: 460px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      color: #0f172a;
+      resize: vertical;
+    }
+
+    .copy-status {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 8px;
+    }
 
     .svg-box { width: 100%; overflow-x: auto; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px; }
     .progress-bar-wrap { background: #e5e7eb; border-radius: 999px; height: 9px; overflow: hidden; margin: 6px 0 12px; }
@@ -371,18 +404,18 @@
 <body>
   <header class="hero">
     <div class="container">
-      <span class="hero-badge">HỒ SƠ NỘI BỘ MINH – HIỀN • CẬP NHẬT MỚI NHẤT</span>
+      <span class="hero-badge">HỒ SƠ NỘI BỘ MINH – HIỀN • CẬP NHẬT SAU CHUYẾN VỀ QUÊ (01/12/2026)</span>
       <h1>Hồ Sơ Gia Đình Bên Vợ &amp; Kế Hoạch 2026–2027</h1>
-      <p class="hero-sub">Quê gốc: Xuân Trường, Nam Định (nay thuộc tỉnh Ninh Bình) • Điều trị: Bệnh viện Hải Hậu • Chuyến về quê: 28–30/11/2026</p>
+      <p class="hero-sub">Quê gốc: Xuân Trường, Nam Định (nay thuộc tỉnh Ninh Bình) • Bệnh viện Hải Hậu • Đã hoàn tất chuyển mộ anh Dũng về Lăng (29/11/2026) &amp; Minh – Hiền đã về lại TP.HCM</p>
 
       <div class="context-strip">
         <div class="context-item">
           <strong>Gia Đình Nòng Cốt</strong>
-          Minh (rể, bố gốc Bắc, mẹ gốc Nam, sống tại miền Nam) &amp; Hiền (SN 1983, con út Xuân Trường), cưới 2009 ở TP.HCM; con trai Tom (2011).
+          Minh (bố gốc Bắc, mẹ gốc Nam, định cư tại TP.HCM) &amp; Hiền (SN 1983, con út Xuân Trường, giáo viên/cựu học sinh địa phương), cưới 2009; con trai Tom (2011).
         </div>
         <div class="context-item">
-          <strong>Hai Việc Lớn Cuối 11/2026</strong>
-          (1) Mẹ Mai nằm BV Hải Hậu (zona/áp xe nền tiểu đường, lẫn nặng); (2) Lễ chuyển mộ anh cả Dũng (1971–2013) sáng CN 29/11/2026.
+          <strong>Trạng Thái Mới Nhất (01/12/2026)</strong>
+          Lễ cải táng – chuyển mộ anh cả Dũng (1971–2013) về Lăng <strong>đã hoàn tất tốt đẹp</strong>; vợ chồng Minh – Hiền đã bay về TP.HCM. Trọng tâm tiếp theo là chăm mẹ Mai (BV Hải Hậu) &amp; chuẩn bị Tết 2027.
         </div>
         <div class="context-item">
           <strong>Tết 2027 (Tang Bố Minh)</strong>
@@ -394,54 +427,55 @@
 
   <nav class="tab-nav-wrap" aria-label="Điều hướng hồ sơ">
     <div class="container tab-nav" role="tablist">
-      <button class="tab-btn tab-quick active" role="tab" aria-selected="true" data-tab="tab-tomtat">0. Tóm Tắt Nhanh Mobile</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-tongquan">1. Tổng Quan &amp; Hiệu Đính</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-suckhoe">2. Sức Khỏe, Giúp Việc &amp; Chi Phí</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-chuyenmo">3. Chuyến 28–30/11 &amp; Chuyển Mộ</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-giapha">4. Gia Phả Cột &amp; Hàng Xóm</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-caynhanh">5. Cây Nhánh &amp; Sơ Đồ</button>
+      <button class="tab-btn tab-quick active" role="tab" aria-selected="true" data-tab="tab-tomtat">0. Tóm Tắt Mobile</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-suckhoe">1. Sức Khỏe, Giúp Việc &amp; Chi Phí</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-chuyenmo">2. Cải Táng (Đã Xong) &amp; Ghi Nhận</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-giapha">3. Gia Phả Cột &amp; Hàng Xóm</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-caynhanh">4. Cây Nhánh &amp; Sơ Đồ</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-ghichuvo">5. Giải Mã Ghi Chú Nhanh Của Vợ</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-duongdi">6. Đường Đi &amp; Lì Xì</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-vanhoa">7. Văn Hóa &amp; Lộ Trình Minh</button>
+      <button class="tab-btn tab-ai" role="tab" aria-selected="false" data-tab="tab-docx">8. Bản Đầy Đủ Dạng DOCX / Copy AI</button>
     </div>
   </nav>
 
   <main class="main-wrap container">
-    <!-- TAB 0: TÓM TẮT TỔNG THỂ XEM TRÊN 1-2 MÀN HÌNH MOBILE DỌC -->
+    <!-- TAB 0: TÓM TẮT NHANH TRÊN MOBILE -->
     <section id="tab-tomtat" class="tab-panel active" role="tabpanel">
       <div class="section-header">
         <h2>Tóm Tắt Nhanh Trên Mobile: Gia Phả Chuẩn • Hàng Xóm • Đường Đi • Tư Duy Ứng Xử</h2>
-        <p>Gom gọn toàn bộ thông tin cốt lõi để lướt nhanh trong 1–2 màn hình dọc trước khi chào hỏi, đi thăm nhà hoặc ngồi bàn tiệc.</p>
+        <p>Gom gọn toàn bộ thông tin mới nhất sau chuyến về quê cuối tháng 11/2026 để xem nhanh trong 1–2 màn hình dọc.</p>
       </div>
 
       <div class="quick-grid">
         <div class="quick-box">
-          <h3>1. Gia Phả Chuẩn — Họ Ngoại &amp; Ruột <span class="pill pill-green">Ưu tiên</span></h3>
+          <h3>1. Gia Phả Chuẩn — Họ Ngoại &amp; Ruột <span class="pill pill-green">Chuẩn hóa</span></h3>
           <ul>
             <li><strong>Bố Đức (1948) &amp; Mẹ Mai (1950):</strong> Mẹ đang nằm BV Hải Hậu; bố ngủ 19h, dậy 5h.</li>
-            <li><strong>Anh Dũng (1971–2013):</strong> Diệp 96 + Tiến (bé Dừa T7/2025) lo chuyển mộ; Duyên (2007, SV năm 2 Ngoại Thương, học vượt ~3,5 năm).</li>
-            <li><strong>Chị Liên &amp; Anh Thanh (1973):</strong> Duy 97 (Dev FPT HO – iViec) + bé Thư/Bún (28/9/2025); Khánh 2008 (SV năm 1). Nhà anh Thanh nhớ: <em>Thiện, Thân, Thành, bác Tư</em>.</li>
-            <li><strong>Bác Thành (mất):</strong> Anh Thực, chị Loan, <strong>anh Trường</strong> (út, trông nhà thờ chính — ghé đầu tiên).</li>
-            <li><strong>Bác Thận (≠ Thạnh):</strong> <strong>Anh Trọng</strong> + 1 chị gái.</li>
+            <li><strong>Anh Dũng (1971–2013, đã chuyển mộ về Lăng):</strong> Vợ góa <strong>chị Thúy</strong> (giáo viên, có <strong>anh Tư</strong> qua phụ cải táng). Con <strong>Diệp 96 + Tiến</strong> (bé Dừa T7/2025); <strong>Duyên 2007</strong> (SV năm 2 Ngoại Thương, học vượt ~3,5 năm).</li>
+            <li><strong>Chị Liên (giáo viên) &amp; Anh Thanh (1973):</strong> Duy 97 (Dev FPT HO – iViec) + bé Thư/Bún (28/9/2025); Khánh 2008 (SV năm 1). Nhà anh Thanh nhớ: <em>Thiện, Thân, Thành, bác Tư</em>.</li>
+            <li><strong>Bác Thành (mất, còn bác gái):</strong> Anh Thực, chị Loan, <strong>anh Trường</strong> (út, trông nhà thờ chính — ghé đầu tiên).</li>
+            <li><strong>Bác Thận:</strong> <strong>Anh Trọng</strong> + 1 chị gái.</li>
             <li><strong>Bác Vĩnh:</strong> <strong>Anh Thắng + chị Đào</strong> (giới thiệu cô giúp việc mới), chị Hà (HN), chị Hải (NĐ).</li>
           </ul>
         </div>
 
         <div class="quick-box accent">
-          <h3>2. Gia Phả Chuẩn — Họ Nội &amp; Từ Đường <span class="pill pill-accent">Nhớ tên</span></h3>
+          <h3>2. Gia Phả Chuẩn — Họ Nội, Họ Tộc &amp; Người Hỗ Trợ <span class="pill pill-accent">Cập nhật</span></h3>
           <ul>
             <li><strong>Bác Mùi (chị cả):</strong> Anh Dương + <strong>Thảo</strong> (2 con: Tuyến XKLĐ Đài Loan, Tuyên IT); anh Du + <strong>Huyền</strong>; anh Ký (6 con); chị An.</li>
-            <li><strong>Chú Tín:</strong> Chị Tuyết + <strong>Bằng</strong>, anh Nam (mất), <strong>anh Trung</strong>.</li>
-            <li><strong>Chú Hạ:</strong> Chị Xuân (Sơn), chị Thu + <strong>Tuấn</strong> (mập tròn, vui), Duyệt (Bộ đội/Hải Phòng + Trang → bé Bưởi 2022).</li>
-            <li><strong>Cô Lan:</strong> <strong>Hùng</strong> (con Hiệp lớp 11, Nhân lớp 9) &amp; <strong>Ca</strong> (3 con, bé út sinh 11/2025).</li>
+            <li><strong>Chú Tín:</strong> <strong>Chị Tuyết + Bằng</strong> (chị Tuyết rất tích cực hỗ trợ việc nhà), anh Nam (mất), <strong>anh Trung</strong>.</li>
+            <li><strong>Chú Hạ:</strong> Chị Xuân (chồng Sơn, quân đội), chị Thu + <strong>Tuấn</strong> (mập tròn, vui), Duyệt (Bộ đội/Hải Phòng + Trang → bé Bưởi 2022).</li>
+            <li><strong>Cô Lan:</strong> <strong>Hùng</strong> (con Hiệp lớp 12, Nhân lớp 10) &amp; <strong>Ca</strong> (3 con, bé út sinh 11/2025).</li>
             <li><strong>Chú Vịnh (mất) &amp; Thím Mận:</strong> Hằng + <strong>Hùng (CẢNH BÁO ép rượu)</strong>; Chi.</li>
-            <li><strong>Nhánh cụ Thiên / cụ Lý / Từ đường:</strong> Chú Minh (anh Đạo), anh Sỹ, chú Tuấn – thím Sáu (mất 2025; con Toàn, Toản, Duật), anh Toàn; nhà Kiên – Trang – Chính; nhà Trà; chú Điển (em cô Vui, nhà gần Bằng/Mùi/Du, con Thương – vợ Thảo). <strong>Từ đường Ngành:</strong> ông Hạnh (trưởng tộc thay ông Liêm); <strong>Từ đường Chi:</strong> nhánh cụ Phùng.</li>
+            <li><strong>Nhánh cụ Thiên / cụ Lý / Từ đường:</strong> Chú Minh (anh Đạo), anh Sỹ, chú Tuấn (mất) – thím Sáu (mất 2025; con Toàn, Toản, <strong>Duật</strong> — Duật qua phụ việc rất nhiệt tình), anh Toàn; <strong>bác Văn (bố Kiên – Trang – Chính) – Vũ – Hạnh</strong> (bà ngoại Kiên/Trang/Chính và bà ngoại Hiền là 2 chị em ruột; cụ nội 2 bên là 2 anh em ruột — thông gia/họ hàng hai mang, cứ gọi anh chị); nhà Trà; chú Điển (em cô Vui, con Thương – vợ Thảo). <strong>Từ đường Ngành:</strong> ông Hạnh (trưởng tộc thay ông Liêm); <strong>Từ đường Chi:</strong> nhánh cụ Phùng.</li>
           </ul>
         </div>
 
         <div class="quick-box gold">
-          <h3>3. Hàng Xóm Quanh Nhà &amp; Đường Đi Lại Gần <span class="pill pill-gold">Chỉ đường</span></h3>
+          <h3>3. Hàng Xóm, Bạn Bè Hỗ Trợ &amp; Đường Đi <span class="pill pill-gold">Thực tế</span></h3>
           <ul>
-            <li><strong>Hàng xóm gần nhà:</strong> <strong>Bác Tráng</strong> (nhánh bác Sửu — cụ trên cụ Lý, cụ Thiên), <strong>Bác Mơ</strong>, <strong>Bác 5 + Tuệ</strong>, <strong>Bác Oanh + Vĩnh</strong> (đi Hàn Quốc 13 năm), <strong>Ông Bảng</strong> hàng xóm.</li>
+            <li><strong>Hàng xóm &amp; người tích cực phụ việc:</strong> <strong>Bác Bính</strong> (gần nhà, qua hỗ trợ nhiều việc), <strong>bác Tráng</strong> (nhánh bác Sửu — cụ trên cụ Lý, cụ Thiên), <strong>bác Mơ</strong>, <strong>bác 5 + Tuệ</strong>, <strong>bác Oanh + Vĩnh</strong> (HQ 13 năm), <strong>ông Bảng</strong>; <strong>anh Lạc</strong> &amp; <strong>1 anh cùng tên Dũng</strong> (bạn anh Dũng); <strong>anh Mạnh (con là Kiên)</strong> làm cùng xưởng anh Dũng xưa; nhiều <strong>giáo viên</strong> (bạn chị Thúy, chị Liên) ghé thăm.</li>
             <li><strong>Nhà Chú Hạ:</strong> Ngõ kế nhà anh Dương, đi vào rẽ trái hết đường.</li>
             <li><strong>Nhà Bác Vĩnh:</strong> Ra đường 4, rẽ phải, qua cầu thứ 2, đi qua 4 nhà rồi rẽ trái.</li>
             <li><strong>Nhà Bác Thận, Anh Trọng:</strong> Vẫn đường trên, thấy cổng chào bên phải đi hết đường rồi nhìn bên trái.</li>
@@ -452,99 +486,19 @@
         <div class="quick-box danger">
           <h3>4. Tư Duy Nên Ứng Xử &amp; Bảo Mật <span class="pill pill-red">Cốt lõi</span></h3>
           <ul>
-            <li><strong>Vai trò của Minh:</strong> Không cần cố làm "người quán xuyến" hay đua rượu; giữ tâm thế <strong>điềm đạm, lễ phép, tôn trọng người ở gần</strong> (chị Liên – anh Thanh) và hỗ trợ tinh thần cho Hiền.</li>
-            <li><strong>Giao tiếp &amp; bàn nhậu:</strong> Chào đúng tên nhóm trọng tâm (<em>Du, Dương, Bằng, Trung, Hùng/Ca, Tuấn</em>); gặp <strong>Hùng (chồng Hằng)</strong> thì cười nhã nhặn, xin nhấp môi/uống nước vì sức khỏe &amp; đường bay xa.</li>
+            <li><strong>Vai trò của Minh:</strong> Làm "điểm tựa bình tĩnh, lễ phép và tinh tế" — trân trọng công sức của người ở gần (chị Liên – anh Thanh, cháu Diệp, chị Tuyết/Bằng, Duật, anh Mạnh, bạn bè anh Dũng) và hỗ trợ Hiền từ xa.</li>
+            <li><strong>Giao tiếp &amp; bàn nhậu:</strong> Chào đúng tên nhóm trọng tâm (<em>Du, Dương, Bằng, Trung, Hùng/Ca, Tuấn, Mạnh, Lạc, Dũng bạn anh Dũng</em>); gặp <strong>Hùng (chồng Hằng)</strong> thì cười nhã nhặn, xin nhấp môi/uống nước vì sức khỏe &amp; đường bay xa.</li>
             <li><strong>Tiền bạc &amp; ranh giới kín:</strong> Tách bạch 3 khoản cho cô giúp việc (lương 6tr: Hiền 4tr/Liên 2tr; trực đêm; quà biếu) và bàn với chị Liên trước. <strong>Tuyệt đối không nhắc nợ 240tr (chị Liên) &amp; 45tr (chị Thúy) trước mặt bố Đức.</strong></li>
-            <li><strong>Lì xì ưu tiên:</strong> Nhớ các suất trọng điểm (bác Vĩnh, bác Mùi, thím Mận, Từ đường, chú Tuấn, bác Tráng, chú Tín, cô Lan, bác Tư bên anh Thanh, anh Trường, Thực, Quản, Xuân và hàng xóm thân).</li>
+            <li><strong>Giai đoạn tới (12/2026 – Tết 2027):</strong> Duy trì thuốc bố Đức, theo dõi vết thương mẹ Mai ở BV Hải Hậu và chuẩn bị phương án gửi quà + chuyển khoản lì xì từ xa cho Tết 2027.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- TAB 1: TỔNG QUAN & HIỆU ĐÍNH -->
-    <section id="tab-tongquan" class="tab-panel" role="tabpanel">
-      <div class="section-header">
-        <h2>1. Tổng Quan Hạt Nhân &amp; Các Điểm Chuẩn Hóa Mới Nhất</h2>
-        <p>Toàn bộ thông tin đã được đối chiếu, hợp nhất phần cập nhật mới và lược bỏ phần tính toán tiền mặt/nguồn tiền nội bộ giữa Minh – Hiền.</p>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3 class="card-title">Gia Đình Nòng Cốt Minh – Hiền <span class="pill pill-green">TP.HCM</span></h3>
-          <ul class="clean-list">
-            <li><strong>Minh:</strong> Sinh sống tại TP.HCM (bố mẹ lấy nhau và định cư trong miền Nam), học chung với Hiền.</li>
-            <li><strong>Hiền (SN 1983):</strong> Con út, quê quán <strong>Xuân Trường, Nam Định (nay thuộc tỉnh Ninh Bình)</strong>.</li>
-            <li><strong>Tổ ấm riêng:</strong> Kết hôn năm 2009 tại TP.HCM; con trai là <strong>Tom</strong> (sinh năm 2011).</li>
-          </ul>
-        </div>
-
-        <div class="card card-warm">
-          <h3 class="card-title">Trọng Tâm Hiện Trạng Cuối 11/2026 &amp; Tết 2027 <span class="pill pill-red">Quan trọng</span></h3>
-          <ul class="clean-list">
-            <li><strong>Chăm mẹ vợ (Bà Mai, 1950):</strong> Nằm viện dài ngày tại <strong>Bệnh viện Hải Hậu</strong> do zona thần kinh, mụn áp xe sau lưng trên nền tiểu đường và suy giảm trí nhớ nặng.</li>
-            <li><strong>Lễ chuyển mộ Anh Dũng (1971/72–2013):</strong> Tổ chức cuối tuần <strong>28–29/11/2026</strong>, cháu Diệp đứng ra lo chính.</li>
-            <li><strong>Tết 2027:</strong> Do bố của Minh vừa mất trong năm 2026, khả năng cao vợ chồng Minh – Hiền không về quê vợ ăn Tết mà gửi quà/thuốc và chuyển khoản lì xì qua chị Liên.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 class="card-title">Bảng Chuẩn Hóa Dữ Liệu &amp; Cập Nhật Bổ Sung Mới <span class="pill pill-accent">Đầy đủ</span></h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th style="width: 24%;">Hạng mục / Nhân vật</th>
-                <th style="width: 32%;">Điểm cần tránh nhầm</th>
-                <th style="width: 44%;">Thông tin chuẩn hóa mới nhất</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Địa giới quê vợ &amp; Bệnh viện</strong></td>
-                <td>Ghi cũ Nam Định; từng đi BV Xuân Trường.</td>
-                <td>Quê <strong>Xuân Trường, Nam Định (nay thuộc tỉnh Ninh Bình)</strong>. Đợt này nằm điều trị dài ngày tại <strong>Bệnh viện Hải Hậu</strong> (qua cổng chào Hải Hậu đi xuống sâu hơn, đường xa và đông đúc; đánh giá ổn hơn BV Xuân Trường).</td>
-              </tr>
-              <tr>
-                <td><strong>Bác họ ngoại (mẹ anh Trọng)</strong></td>
-                <td>Từng gọi nhầm là "Bác Thạnh".</td>
-                <td><strong>Bác Thận</strong> (anh thứ bên ngoại, gọi theo tên bác trai).</td>
-              </tr>
-              <tr>
-                <td><strong>Anh cả: Anh Dũng</strong></td>
-                <td>Từng ghi năm sinh 1972.</td>
-                <td>Sinh năm <strong>1971/1972</strong> (lớn hơn Hiền 1983 một con giáp; mất năm <strong>2013</strong> do tai nạn).</td>
-              </tr>
-              <tr>
-                <td><strong>Cháu Diệp (1996) &amp; Duyên (2007)</strong></td>
-                <td>Từng nhầm năm sinh bé Dừa.</td>
-                <td><strong>Diệp</strong> + chồng <strong>Tiến</strong> (miền Trung) có con trai <strong>Bé Dừa sinh T7/2025</strong> (~1 tuổi 4 tháng); Diệp nghỉ làm chăm con, ở trọ cùng Duyên tại HN và về ở với ông Đức hơn 1 tháng lo chuyển mộ bố. <strong>Duyên (2007)</strong> là <strong>SV năm 2 ĐH Ngoại Thương</strong> (hệ tiếng Anh), đang học vượt tín chỉ để ra trường sớm trong ~<strong>3,5 năm</strong>.</td>
-              </tr>
-              <tr>
-                <td><strong>Cháu Duy (1997) &amp; Khánh (2008)</strong></td>
-                <td>Thiếu nơi làm việc của Duy, năm học của Khánh.</td>
-                <td><strong>Duy (1997):</strong> Dev Fullstack tại <strong>FPT HO</strong> (Phạm Văn Bạch, HN), bộ phận FHO (FIV Hà Nội), dự án <strong>FPT iViec</strong> (sếp trực tiếp <strong>Nguyễn Duy Vinh / VinhND2</strong>; sếp trên <strong>Lê Bích Ngọc / NgocLB3</strong>); cưới 2025, con gái tên thật <strong>Thư</strong> (tên ở nhà <strong>Bún</strong>, sinh <strong>28/09/2025</strong>). <strong>Khánh (2008):</strong> Đã xong lớp 12, hiện là <strong>SV đại học năm nhất</strong>.</td>
-              </tr>
-              <tr>
-                <td><strong>Lương cô giúp việc mới</strong></td>
-                <td>Có lúc nói nhầm "vợ 4tr, chị Liên 4tr".</td>
-                <td><strong>Tổng lương 6 triệu/tháng</strong> (làm từ mùng 4 âm lịch): Minh – Hiền góp <strong>4 triệu</strong>, chị Liên góp <strong>2 triệu</strong>.</td>
-              </tr>
-              <tr>
-                <td><strong>Khoản vay cũ nhà chị Liên</strong></td>
-                <td>Có lúc đọc lướt thành "24 triệu".</td>
-                <td><strong>Tổng cộng 240 triệu đồng</strong> (100tr xây nhà + 50tr mua ô tô + 90tr hỗ trợ riêng sự cố của chị Liên). <strong>Giữ kín tuyệt đối với bố Đức.</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: SỨC KHỎE, GIÚP VIỆC & CHI PHÍ -->
+    <!-- TAB 1: SỨC KHỎE, GIÚP VIỆC & CHI PHÍ -->
     <section id="tab-suckhoe" class="tab-panel" role="tabpanel">
       <div class="section-header">
-        <h2>2. Sức Khỏe Bố Mẹ Vợ, Thuốc Men, Giúp Việc &amp; Chi Phí</h2>
+        <h2>1. Sức Khỏe Bố Mẹ Vợ, Thuốc Men, Giúp Việc &amp; Chi Phí</h2>
         <p>Tình trạng ông Đức – bà Mai, danh mục thuốc gửi định kỳ từ TP.HCM, nhân sự chăm sóc và cơ chế chi trả 3 khoản minh bạch.</p>
       </div>
 
@@ -562,9 +516,9 @@
           <h3 class="card-title">Mẹ Vợ: Bà Mai (SN 1950) <span class="pill pill-red">BV Hải Hậu</span></h3>
           <ul class="clean-list">
             <li><strong>Trí nhớ &amp; giao tiếp:</strong> Có lương hưu; bị tiểu đường và lẫn/mất trí nhớ nặng hơn nhiều so với Tết 2026. Qua camera, bà gần như ngồi im, ban ngày lúc tỉnh lúc ngủ gật, nói ít và nhỏ (ông Đức thăm thì nhắm mắt im lặng; chị Liên hoặc con gái xuống thì trò chuyện đôi chút).</li>
-            <li><strong>Bệnh án (11/2026):</strong> Bị <strong>zona thần kinh</strong>, sưng một <strong>mụn áp xe to ở sau lưng</strong> (do nằm lâu), đã chích lấy mủ. Vì nền tiểu đường nên vết thương hở rất khó lành, điều trị dài ngày tại <strong>Bệnh viện Hải Hậu</strong>.</li>
-            <li><strong>Điều trị &amp; lịch khám:</strong> Tiêm kháng sinh, thay băng hàng ngày (bà đau khi tiêm/thay băng) và nhờ y tá tiêm tiểu đường 2 lần/ngày trước bữa ăn. <strong>Thứ Hai 30/11/2026</strong> khám tiểu đường định kỳ (sang khoa khác trong viện khám và lấy thuốc).</li>
-            <li><strong>Phòng bệnh:</strong> Phòng 4 giường (<strong>200.000đ/người/ngày</strong>; hiện chỉ có 2–3 bệnh nhân nên thoáng, sạch, người nhà có giường nằm và nhờ giường bên trông hộ lúc đi mua đồ; phòng riêng 350k–400k đã hết). Nhược điểm: dùng chung nhà vệ sinh và ban đêm hơi ồn.</li>
+            <li><strong>Bệnh án &amp; điều trị:</strong> Bị <strong>zona thần kinh</strong>, sưng một <strong>mụn áp xe to ở sau lưng</strong> (do nằm lâu), đã chích lấy mủ. Vì nền tiểu đường nên vết thương hở rất khó lành, điều trị dài ngày tại <strong>Bệnh viện Hải Hậu</strong> (qua cổng chào Hải Hậu đi xuống sâu hơn, đường xa và đông đúc).</li>
+            <li><strong>Chăm sóc hàng ngày:</strong> Tiêm kháng sinh, thay băng hàng ngày và nhờ y tá tiêm tiểu đường 2 lần/ngày trước bữa ăn (khám tiểu đường định kỳ ngày 30/11/2026).</li>
+            <li><strong>Phòng bệnh:</strong> Phòng 4 giường (<strong>200.000đ/người/ngày</strong>; thoáng, sạch, người nhà có giường nằm và nhờ giường bên trông hộ lúc đi mua đồ; phòng riêng 350k–400k đã hết). Nhược điểm: dùng chung nhà vệ sinh và ban đêm hơi ồn.</li>
           </ul>
         </div>
       </div>
@@ -622,85 +576,73 @@
         <ul class="clean-list">
           <li><strong>Bà giúp việc cũ (đã nghỉ):</strong> Lương 4 triệu/tháng (trả mùng 10 âm), làm hết <strong>mùng 3 âm lịch</strong> thì nghỉ và đã được ông Đức thanh toán sòng phẳng (mời cả bà từng phụ lúc bà cũ gãy tay đến cùng chốt). Hay than vãn, kể lể công lao và chê ông khó tính. (Trước đó từng hỏi thím Mận nhưng thím từ chối vì ngại va chạm ông Đức).</li>
           <li><strong>Cô giúp việc mới (từ mùng 4 âm lịch):</strong> Lương <strong>6 triệu/tháng</strong>. Do <strong>chị Đào</strong> (vợ anh Thắng, nhà bác Vĩnh) giới thiệu; nhà gần cửa hàng anh Thắng, lớn hơn chị Liên vài tuổi, có con trai 30 tuổi chưa vợ; từng định đi Hải Phòng lương 12 triệu nhưng nể chị Đào nên ở lại giúp. Ông Đức khen cô chăm bà chu đáo, ban đêm bà ngủ ngoan, ban ngày cô còn dọn dẹp, cấy rau vườn tược; cô chỉ phàn nàn nhẹ vụ ông cất chổi, giữ dép rách và vứt cái ngáng xe lăn không dùng để ông khỏi cất lại.</li>
-          <li><strong>Lịch trực viện:</strong> Đường xuống BV Hải Hậu xa và đông xe nên cô ở lại viện cả ngày lẫn đêm đến khi ra viện. Riêng <strong>chiều thứ Bảy 28/11</strong> cô xin về chuẩn bị giỗ nhà cô vào Chủ Nhật; <strong>chị Liên xuống trực thay</strong>. Ông Đức tuyệt đối không xuống ngủ viện.</li>
-          <li><strong>Tách bạch 3 khoản chi phí:</strong> (1) <strong>Lương tháng 6 triệu:</strong> Minh – Hiền góp 4 triệu, chị Liên góp 2 triệu; (2) <strong>Tiền trực đêm tại viện:</strong> ước tính ít nhất 10 đêm × 200.000đ = 2 triệu (Hiền dự định tự trả để đỡ cho chị Liên, cần thống nhất mức giá với chị Liên); (3) <strong>Tiền ăn uống, đồ lặt vặt trong viện:</strong> chị Liên đã ứng trước 2 triệu (2 đợt × 1 triệu), thừa thiếu hai chị em chia nhau. Dịp về quê dự kiến biếu thêm cô <strong>1 hộp bánh pía + 500.000đ đến 1.000.000đ</strong> (phải thống nhất với chị Liên để tránh tạo tiền lệ khó xử).</li>
+          <li><strong>Lịch trực viện:</strong> Đường xuống BV Hải Hậu xa và đông xe nên cô ở lại viện cả ngày lẫn đêm đến khi ra viện. Ông Đức tuyệt đối không xuống ngủ viện để giữ sức khỏe.</li>
+          <li><strong>Tách bạch 3 khoản chi phí:</strong> (1) <strong>Lương tháng 6 triệu:</strong> Minh – Hiền góp 4 triệu, chị Liên góp 2 triệu; (2) <strong>Tiền trực đêm tại viện:</strong> ước tính ít nhất 10 đêm × 200.000đ = 2 triệu (Hiền dự định tự trả để đỡ cho chị Liên, thống nhất mức giá với chị Liên); (3) <strong>Tiền ăn uống, đồ lặt vặt trong viện:</strong> chị Liên đã ứng trước 2 triệu (2 đợt × 1 triệu), thừa thiếu hai chị em chia nhau. Phần biếu thêm cô giúp việc (1 hộp bánh pía + 500.000đ đến 1.000.000đ) luôn bàn bạc thống nhất với chị Liên trước khi trao để tránh tạo tiền lệ khó xử.</li>
         </ul>
 
         <div class="callout callout-danger" style="margin-top: 12px; margin-bottom: 0;">
           <strong class="title">BẢO MẬT TUYỆT ĐỐI VỚI BỐ ĐỨC: CÁC KHOẢN VAY MƯỢN CŨ</strong>
           <ul class="clean-list">
             <li><strong>Nhà chị Liên – anh Thanh:</strong> Tổng cộng <strong>240 triệu đồng</strong> (100tr xây nhà + 50tr mua ô tô + 90tr Hiền hỗ trợ riêng sự cố của chị Liên).</li>
-            <li><strong>Nhà chị Thúy (vợ cũ anh Dũng):</strong> Thời anh Dũng còn sống từng mượn <strong>45 triệu đồng</strong> (đã lâu, coi như bỏ qua).</li>
+            <li><strong>Nhà chị Thúy (vợ góa anh Dũng):</strong> Thời anh Dũng còn sống từng mượn <strong>45 triệu đồng</strong> (đã lâu, coi như bỏ qua).</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: CHUYẾN 28-30/11 & CHUYỂN MỘ -->
+    <!-- TAB 2: CẢI TÁNG (ĐÃ HOÀN TẤT) & GHI NHẬN -->
     <section id="tab-chuyenmo" class="tab-panel" role="tabpanel">
       <div class="section-header">
-        <h2>3. Chuyến Về Quê 28–30/11/2026 &amp; Lễ Chuyển Mộ Anh Dũng</h2>
-        <p>Anh Dũng mất năm 2013; việc chuyển mộ từng hoãn nhiều lần do không hợp năm và kiêng tang (bà nội mất 2020, sau đó chú Vịnh mất). Năm nay cháu Diệp đứng ra lo chính.</p>
+        <h2>2. Tổng Kết Lễ Cải Táng – Chuyển Mộ Anh Dũng Về Lăng (Đã Hoàn Tất 28–30/11/2026)</h2>
+        <p>Sự kiện trọng đại nhất của gia đình trong năm 2026 đã hoàn thành viên mãn; vợ chồng Minh – Hiền đã bay về lại TP.HCM.</p>
       </div>
 
-      <div class="table-wrap" style="margin-bottom: 14px;">
-        <table>
-          <thead>
-            <tr>
-              <th style="width: 18%;">Thời gian</th>
-              <th style="width: 46%;">Hoạt động chính tại Quê &amp; Bệnh viện</th>
-              <th style="width: 36%;">Phân công &amp; Hậu cần</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Thứ Bảy 28/11/2026</strong></td>
-              <td>• Sáng: Minh – Hiền bay ra Hà Nội (8h tới Nội Bài), trưa về đến nhà; ở nhà làm lễ cúng buổi sáng.<br>• Trưa: Làm mâm cơm mời người thân đến phụ.<br>• Chiều: Cả nhà ra thăm mộ anh Dũng.<br>• Tối: Làm mấy mâm cơm tiếp gia đình/khách.</td>
-              <td>• Chiều thứ Bảy, chị Liên xuống bệnh viện trực thay để cô giúp việc về chuẩn bị giỗ nhà cô vào Chủ Nhật.</td>
-            </tr>
-            <tr>
-              <td><strong>Chủ Nhật 29/11/2026</strong></td>
-              <td>• <strong>5h00 sáng:</strong> Nghi lễ ngoài mộ (đã thuê thầy và thợ). Kiểm tra nếu sạch sẽ thì bốc đưa về lăng mộ tổ tiên; nếu chưa sạch thì chuyển phương án đi thiêu rồi mới đưa về lăng.<br>• Trưa: Làm tiệc mời đông đủ họ hàng, hàng xóm (tối Chủ Nhật không làm tiệc).</td>
-              <td>• Cháu Diệp lo chính (tham khảo làm mộ nhà chị gái anh Thanh trước đây hết ~50–70 triệu).<br>• Chiều Chủ Nhật anh Thanh đón chị Liên về và quay lại đi làm.<br>• Nhận hàng Shopee (10 hộp bánh pía + cà phê Highlands gửi nhà anh Thanh).</td>
-            </tr>
-            <tr>
-              <td><strong>Thứ Hai 30/11/2026</strong></td>
-              <td>• Khám định kỳ tiểu đường cho bà Mai tại Bệnh viện Hải Hậu.<br>• Trưa: Minh – Hiền bay từ Nội Bài về lại TP.HCM.</td>
-              <td>• Chốt thống nhất với chị Liên về thù lao trực đêm cho cô giúp việc và phương án chăm bà dài hạn.</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="callout callout-success">
+        <strong class="title">TRẠNG THÁI: ĐÃ HOÀN TẤT VIỆC CẢI TÁNG &amp; CHUYỂN ANH DŨNG VỀ LĂNG</strong>
+        Anh Dũng (1971–2013) đã được thực hiện nghi lễ cải táng / chuyển mộ về Lăng tổ tiên trong đợt <strong>28–29/11/2026</strong> (sau nhiều năm hoãn vì không hợp tuổi và kiêng tang bà nội 2020, chú Vịnh). Cháu Diệp (1996) đứng ra lo chính cùng sự chung tay của đại gia đình, hàng xóm và bạn bè. Minh – Hiền đã hoàn thành chuyến đi 3 ngày (28–30/11/2026) và trở về TP.HCM an toàn.
+      </div>
+
+      <div class="card card-done">
+        <h3 class="card-title">Ghi Nhận Các Nhân Sự Tích Cực Hỗ Trợ Gia Đình Đợt Cải Táng <span class="pill pill-green">Cần trân trọng</span></h3>
+        <ul class="clean-list">
+          <li><strong>Cháu Diệp (1996) &amp; chồng Tiến (bé Dừa T7/2025):</strong> Nghỉ làm về ở cùng ông Đức hơn 1 tháng để phụ việc nhà và đứng ra chủ trì lo liệu trọn vẹn lễ chuyển mộ bố.</li>
+          <li><strong>Vợ chồng Chị Liên – Anh Thanh (1973):</strong> Chị Liên trực thay bà Mai ở BV Hải Hậu để cô giúp việc về lo giỗ nhà cô; anh Thanh đưa đón, chạy việc hậu cần và đồng nghiệp <strong>giáo viên</strong> của chị Liên ghé thăm hỏi, phụ giúp đông đủ.</li>
+          <li><strong>Chị Thúy (vợ góa anh Dũng) &amp; Anh Tư:</strong> Chị Thúy là <strong>giáo viên</strong> nên có nhiều đồng nghiệp giáo viên ghé qua; phía chị Thúy có <strong>anh Tư</strong> sang phụ việc cải táng rất nhiệt tình.</li>
+          <li><strong>Chị Tuyết (vợ anh Bằng — rể chú Vịnh):</strong> Rất tích cực xắn tay hỗ trợ việc nhà trong suốt những ngày bận rộn.</li>
+          <li><strong>Bạn bè &amp; đồng nghiệp cũ của Anh Dũng:</strong> <strong>Anh Lạc</strong> và <strong>1 anh cùng tên Dũng</strong> (bạn thân anh Dũng) tích cực hỗ trợ việc nhà; <strong>anh Mạnh</strong> (làm cùng xưởng anh Dũng ngày xưa, có con là <strong>Kiên</strong>) cũng qua hỗ trợ nhà rất nhiều.</li>
+          <li><strong>Họ hàng &amp; hàng xóm gần nhà:</strong> <strong>Duật</strong> (con trai chú Tuấn đã mất – thím Sáu phía nhà cụ Lý) qua phụ việc nhiệt tình; <strong>Bác Bính</strong> (gần nhà) qua hỗ trợ nhiều việc.</li>
+        </ul>
       </div>
 
       <div class="card">
-        <h3 class="card-title">Đóng Góp &amp; Quà Biếu Chuyến Đi 28–30/11/2026</h3>
+        <h3 class="card-title">Tổng Kết Đóng Góp &amp; Quà Cáp Đợt Chuyến Về 28–30/11/2026 <span class="pill pill-gray">Đã thực hiện</span></h3>
         <ul class="clean-list">
-          <li><strong>Tiền mặt đóng góp:</strong> Gửi cháu Diệp <strong>5 triệu đồng</strong> phụ lo lễ chuyển mộ (anh Thanh – chị Liên cũng góp vài triệu); cho cháu Duyên <strong>1 triệu đồng</strong>; cho cháu Khánh <strong>1 triệu đồng</strong>; biếu bác Vĩnh / cô giúp việc <strong>1 triệu đồng</strong>.</li>
-          <li><strong>Quà hiện vật:</strong> Đặt Shopee <strong>10 hộp bánh pía + cà phê Highlands</strong> gửi nhà anh Thanh (giao Chủ Nhật 29/11); chuẩn bị phần biếu thêm cô giúp việc (1 hộp bánh pía + 500k–1tr sau khi thống nhất với chị Liên).</li>
+          <li><strong>Đóng góp tài chính (8 triệu đồng):</strong> Gửi cháu Diệp <strong>5 triệu đồng</strong> phụ lo lễ chuyển mộ (anh Thanh – chị Liên cũng góp thêm); cho cháu Duyên <strong>1 triệu đồng</strong>; cho cháu Khánh <strong>1 triệu đồng</strong>; biếu bác Vĩnh / cô giúp việc <strong>1 triệu đồng</strong>.</li>
+          <li><strong>Quà hiện vật từ miền Nam:</strong> <strong>10 hộp bánh pía + cà phê Highlands</strong> gửi về nhà anh Thanh; quà biếu riêng cô giúp việc (bánh pía + tiền biếu sau khi thống nhất với chị Liên).</li>
         </ul>
       </div>
     </section>
 
-    <!-- TAB 4: GIA PHẢ CỘT & HÀNG XÓM -->
+    <!-- TAB 3: GIA PHẢ CỘT & HÀNG XÓM -->
     <section id="tab-giapha" class="tab-panel" role="tabpanel">
       <div class="section-header">
-        <h2>4. Gia Phả Đầy Đủ (Họ Ngoại • Họ Nội • Hạt Nhân • Nhánh Cụ Thiên/Lý • Hàng Xóm)</h2>
-        <p>Đã tích hợp toàn bộ phần cập nhật bổ sung mới. Nhấn vào từng thẻ để xem chi tiết, lọc nhóm trọng tâm/cảnh báo hoặc tìm nhanh theo tên.</p>
+        <h2>3. Gia Phả Chuẩn Đầy Đủ (Họ Ngoại • Họ Nội • Hạt Nhân • Cụ Thiên/Lý • Hàng Xóm)</h2>
+        <p>Đã hợp nhất toàn bộ thông tin mới sau chuyến về quê cuối tháng 11/2026. Nhấn vào từng thẻ để mở chi tiết, lọc nhóm hoặc tìm nhanh theo tên.</p>
       </div>
 
       <div class="filter-bar">
         <button class="filter-btn active" data-filter="all">Tất cả</button>
-        <button class="filter-btn" data-filter="focus">Trọng tâm / Dễ gặp / Cần nhớ</button>
+        <button class="filter-btn" data-filter="focus">Trọng tâm / Tích cực hỗ trợ</button>
         <button class="filter-btn" data-filter="alert">Cảnh báo / Lưu ý</button>
         <button class="action-btn" id="expandAllBtn" type="button">Mở / Thu gọn tất cả</button>
-        <input type="search" id="treeSearch" class="search-input" placeholder="Tìm nhanh: Thảo, Huyền, Tuấn, Đào, Tráng, Mơ, Oanh, Điển, Hạnh..." />
+        <input type="search" id="treeSearch" class="search-input" placeholder="Tìm nhanh: Tuyết, Lạc, Bính, Mạnh, Duật, Văn, Vũ, Hạnh, Thảo..." />
       </div>
 
       <div class="tree-columns">
         <!-- CỘT 1: HỌ NGOẠI -->
         <div class="tree-col col-ngoai">
           <div class="tree-col-header">
-            <span>4.1. Họ Ngoại (Mẹ Mai)</span>
+            <span>3.1. Họ Ngoại (Mẹ Mai)</span>
             <span>Mẹ Mai là út</span>
           </div>
           <div class="tree-col-body">
@@ -717,10 +659,10 @@
               </div>
             </div>
 
-            <div class="person-node focus-person" data-tags="focus" data-search="Bác Thận Thạnh anh Trọng 1 chị khác">
+            <div class="person-node focus-person" data-tags="focus" data-search="Bác Thận anh Trọng 1 chị khác">
               <div class="person-summary">
                 <div>
-                  <div class="person-name">Bác Thận (Anh thứ — ≠ Bác Thạnh)</div>
+                  <div class="person-name">Bác Thận (Anh thứ)</div>
                   <div class="person-role">Anh Trọng (lo việc họ &amp; mộ truyền thống) • 1 chị gái</div>
                 </div>
                 <span class="person-toggle">Chi tiết</span>
@@ -748,7 +690,7 @@
         <!-- CỘT 2: HỌ NỘI -->
         <div class="tree-col col-noi">
           <div class="tree-col-header">
-            <span>4.2. Họ Nội (Bố Đức)</span>
+            <span>3.2. Họ Nội (Bố Đức)</span>
             <span>Bố Đức thứ 2</span>
           </div>
           <div class="tree-col-body">
@@ -765,16 +707,16 @@
               </div>
             </div>
 
-            <div class="person-node focus-person" data-tags="focus" data-search="Chú Tín em bố chị Tuyết Bằng Nam mất Trung">
+            <div class="person-node focus-person" data-tags="focus" data-search="Chú Tín em bố chị Tuyết Bằng tích cực hỗ trợ việc nhà Nam mất Trung">
               <div class="person-summary">
                 <div>
                   <div class="person-name">Chú Tín (Em bố)</div>
-                  <div class="person-role">Chị Tuyết + Bằng • Nam (đã mất) • Anh Trung</div>
+                  <div class="person-role">Chị Tuyết + Bằng (tích cực hỗ trợ việc nhà) • Nam (mất) • Trung</div>
                 </div>
                 <span class="person-toggle">Chi tiết</span>
               </div>
               <div class="person-detail">
-                Con gồm: <strong>Chị Tuyết + chồng Bằng</strong> (hay gặp/nhậu); <strong>Nam (đã mất)</strong>; <strong>Anh Trung</strong> (nhà mặt đường, hay có mặt trong các cuộc gặp mặt/nhậu).
+                Con gồm: <strong>Chị Tuyết + chồng Bằng</strong> (<strong>chị Tuyết rất tích cực hỗ trợ việc nhà</strong>, anh Bằng hay gặp/nhậu); <strong>Nam (đã mất)</strong>; <strong>Anh Trung</strong> (nhà mặt đường, hay gặp mặt/nhậu).
               </div>
             </div>
 
@@ -791,16 +733,16 @@
               </div>
             </div>
 
-            <div class="person-node focus-person" data-tags="focus" data-search="Cô Lan em gái bố Hùng Hiệp lớp 11 Nhân lớp 9 Ca 3 con 11/2025">
+            <div class="person-node focus-person" data-tags="focus" data-search="Cô Lan em gái bố Hùng Hiệp lớp 12 Nhân lớp 10 Ca 3 con 11/2025">
               <div class="person-summary">
                 <div>
                   <div class="person-name">Cô Lan (Em gái bố)</div>
-                  <div class="person-role">Hùng (con Hiệp lớp 11, Nhân lớp 9) • Ca (3 con, bé sinh 11/2025)</div>
+                  <div class="person-role">Hùng (Hiệp lớp 12, Nhân lớp 10) • Ca (3 con, bé sinh 11/2025)</div>
                 </div>
                 <span class="person-toggle">Chi tiết</span>
               </div>
               <div class="person-detail">
-                Con gồm: <strong>Hùng</strong> (năm 2026 có 2 con là <strong>Hiệp lớp 11</strong> và <strong>Nhân lớp 9</strong>) và <strong>Ca</strong> (có <strong>3 con</strong>, vừa thêm 1 bé sinh tháng <strong>11/2025</strong>). Hai anh em Hùng và Ca nhìn rất giống nhau (tránh nhầm với Hùng rể chú Vịnh).
+                Con gồm: <strong>Hùng</strong> (2 con là <strong>Hiệp lớp 12</strong> và <strong>Nhân lớp 10</strong>) và <strong>Ca</strong> (có <strong>3 con</strong>, vừa thêm 1 bé sinh tháng <strong>11/2025</strong>). Hai anh em Hùng và Ca nhìn rất giống nhau (tránh nhầm với Hùng rể chú Vịnh).
               </div>
             </div>
 
@@ -822,95 +764,97 @@
         <!-- CỘT 3: HẠT NHÂN & NHÁNH CỤ THIÊN / CỤ LÝ -->
         <div class="tree-col col-hatnhan">
           <div class="tree-col-header">
-            <span>4.3. Hạt Nhân &amp; Nhánh Cụ Thiên/Lý</span>
+            <span>3.3. Hạt Nhân &amp; Nhánh Cụ Thiên/Lý</span>
             <span>Họ gần</span>
           </div>
           <div class="tree-col-body">
-            <div class="person-node focus-person" data-tags="focus alert" data-search="Anh Dũng chị Thúy Diệp 96 Tiến bé Dừa T7/2025 Duyên SV năm 2 Ngoại Thương 3,5 năm">
+            <div class="person-node focus-person" data-tags="focus alert" data-search="Anh Dũng chị Thúy giáo viên anh Tư Diệp 96 Tiến bé Dừa T7/2025 Duyên SV năm 2 Ngoại Thương 3,5 năm">
               <div class="person-summary">
                 <div>
-                  <div class="person-name">Anh Dũng (mất 2013) &amp; Chị Thúy</div>
-                  <div class="person-role">Diệp 96 + Tiến (bé Dừa T7/2025) • Duyên (năm 2 Ngoại Thương)</div>
+                  <div class="person-name">Anh Dũng (mất 2013) &amp; Chị Thúy (giáo viên)</div>
+                  <div class="person-role">Anh Tư phụ cải táng • Diệp 96 + Tiến (bé Dừa) • Duyên (năm 2 NT)</div>
                 </div>
                 <span class="person-toggle">Chi tiết</span>
               </div>
               <div class="person-detail">
-                Chị Thúy đã tái hôn, bán nhà cũ và đang có trục trặc nên ở nhà ngoại hoặc thuê nhà khác. <strong>Diệp (96) + Tiến</strong> (miền Trung) có <strong>bé Dừa (T7/2025)</strong>, về ở với ông Đức hơn 1 tháng lo chuyển mộ bố. <strong>Duyên (2007)</strong> là SV năm 2 ĐH Ngoại Thương, dự định học vượt ~3,5 năm, ở trọ cùng vợ chồng Diệp.
+                <strong>Chị Thúy</strong> (vợ góa anh Dũng) là <strong>giáo viên</strong> (nên có nhiều đồng nghiệp giáo viên ghé thăm); phía chị Thúy có <strong>anh Tư</strong> qua phụ việc cải táng rất nhiệt tình. Chị Thúy đã tái hôn, bán nhà cũ và đang có trục trặc nên ở nhà ngoại hoặc thuê nhà khác. <strong>Diệp (96) + Tiến</strong> (miền Trung) có <strong>bé Dừa (T7/2025)</strong>, về ở với ông Đức hơn 1 tháng lo trọn lễ chuyển mộ bố. <strong>Duyên (2007)</strong> là SV năm 2 ĐH Ngoại Thương, dự định học vượt ~3,5 năm, ở trọ cùng vợ chồng Diệp.
               </div>
             </div>
 
-            <div class="person-node focus-person" data-tags="focus" data-search="Chị Liên anh Thanh Duy 97 FPT HO iViec VinhND2 NgocLB3 Thư Bún 28/09/2025 Khánh 2008 Thiện Thân Thành bác Tư">
+            <div class="person-node focus-person" data-tags="focus" data-search="Chị Liên giáo viên anh Thanh Duy 97 FPT HO iViec VinhND2 NgocLB3 Thư Bún 28/09/2025 Khánh 2008 Thiện Thân Thành bác Tư">
               <div class="person-summary">
                 <div>
-                  <div class="person-name">Chị Liên &amp; Anh Thanh (1973)</div>
+                  <div class="person-name">Chị Liên (giáo viên) &amp; Anh Thanh (1973)</div>
                   <div class="person-role">Duy 97 (FPT HO) + Bún/Thư (28/9/25) • Khánh 2008 • Bên anh Thanh</div>
                 </div>
                 <span class="person-toggle">Chi tiết</span>
               </div>
               <div class="person-detail">
-                Anh Thanh hay đưa đón ông bà khám bệnh và chở cô giúp việc. <strong>Duy (97)</strong> làm Dev Fullstack tại FPT HO (Phạm Văn Bạch, HN), FHO (FIV Hà Nội), dự án FPT iViec (sếp Nguyễn Duy Vinh VinhND2; sếp trên Lê Bích Ngọc NgocLB3); cưới 2025, con gái <strong>Thư (Bún, 28/09/2025)</strong>. <strong>Khánh (2008)</strong> SV năm nhất. Bên nhà anh Thanh nhớ: <strong>Thiện, Thân, Thành, bác Tư</strong>.
+                <strong>Chị Liên</strong> cũng là <strong>giáo viên</strong> nên đồng nghiệp giáo viên ghé thăm nhiều; anh Thanh đưa đón ông bà khám bệnh và chở cô giúp việc. <strong>Duy (97)</strong> làm Dev Fullstack tại FPT HO (Phạm Văn Bạch, HN), FHO (FIV Hà Nội), dự án FPT iViec (sếp Nguyễn Duy Vinh VinhND2; sếp trên Lê Bích Ngọc NgocLB3); cưới 2025, con gái <strong>Thư (Bún, 28/09/2025)</strong>. <strong>Khánh (2008)</strong> SV năm nhất. Bên nhà anh Thanh nhớ: <strong>Thiện, Thân, Thành, bác Tư</strong>.
               </div>
             </div>
 
-            <div class="person-node focus-person" data-tags="focus" data-search="cụ Thiên cụ Lý chú Minh anh Đạo anh Sỹ chú Tuấn thím Sáu mất 2025 Toàn Toản Duật lớp 6 lớp lá anh Toàn">
+            <div class="person-node focus-person" data-tags="focus" data-search="cụ Thiên cụ Lý chú Minh anh Đạo anh Sỹ chú Tuấn đã mất thím Sáu mất 2025 Toàn Toản Duật qua phụ việc lớp 6 lớp lá anh Toàn">
               <div class="person-summary">
                 <div>
                   <div class="person-name">Nhánh Cụ Thiên &amp; Cụ Lý (Phía Bố)</div>
-                  <div class="person-role">Chú Minh (Đạo), Sỹ, Chú Tuấn – Thím Sáu (Toàn, Toản, Duật), Toàn</div>
+                  <div class="person-role">Chú Tuấn (mất) – Thím Sáu (mất 2025) → Duật (qua phụ việc) • Minh, Sỹ, Toàn</div>
                 </div>
                 <span class="person-toggle">Chi tiết</span>
               </div>
               <div class="person-detail">
-                Phía bố thuộc nhánh <strong>cụ Thiên</strong> (anh của <strong>cụ Lý</strong>) gồm các con cháu: <strong>chú Minh</strong> (con là <strong>anh Đạo</strong>), <strong>anh Sỹ</strong>, <strong>chú Tuấn</strong> (và <strong>thím Sáu</strong> — phía cụ Lý, <strong>mất năm 2025</strong>; có các con là <strong>Toàn, Toản, Duật</strong> — nhà anh Duật có con gái lớp 6, con trai lớp lá), và <strong>anh Toàn</strong>.
+                Phía bố thuộc nhánh <strong>cụ Thiên</strong> (anh của <strong>cụ Lý</strong>) gồm các con cháu:<br>
+                • <strong>Chú Tuấn (đã mất) &amp; Thím Sáu (mất 2025 — phía cụ Lý):</strong> Có các con là <strong>Toàn, Toản, Duật</strong> (nhà anh Duật có con gái lớp 6, con trai lớp lá). <strong>Anh Duật đã qua phụ việc cải táng rất tích cực.</strong><br>
+                • <strong>Chú Minh</strong> (con là <strong>anh Đạo</strong>), <strong>anh Sỹ</strong>, <strong>anh Toàn</strong>.
               </div>
             </div>
 
-            <div class="person-node focus-person" data-tags="focus" data-search="Chú Điển em cô Vui có gà Bằng bác Mùi anh Du Thương vợ Thảo">
+            <div class="person-node focus-person" data-tags="focus" data-search="bác Văn Vũ Hạnh Kiên Trang Chính bà ngoại chị em ruột cụ nội anh em ruột thông gia hai mang">
               <div class="person-summary">
                 <div>
-                  <div class="person-name">Chú Điển (Em cô Vui, nhà có gà)</div>
-                  <div class="person-role">Gần nhà Bằng, bác Mùi, anh Du • Con là Thương (vợ Thảo)</div>
+                  <div class="person-name">Nhà Bác Văn (Bố Kiên – Trang – Chính) – Vũ – Hạnh</div>
+                  <div class="person-role">Họ hàng/thông gia hai mang phía cụ Lý — cứ gọi anh chị</div>
                 </div>
                 <span class="person-toggle">Chi tiết</span>
               </div>
               <div class="person-detail">
-                Em cô Vui, nhà có gà; nhà gần anh Bằng, bác Mùi, anh Du (ở cùng bác Mùi). Có con trai là <strong>Thương</strong>, vợ tên <strong>Thảo</strong>.
+                Gần nhà có nhà cụ Lý còn có các <strong>bác Văn (bố của Kiên – Trang – Chính) – Vũ – Hạnh</strong>. Trong đó: <strong>bà ngoại của Kiên/Trang/Chính và bà ngoại của Hiền là hai chị em ruột; đồng thời cụ nội hai bên là hai anh em ruột</strong> (quan hệ thông gia / họ hàng hai mang, cứ gọi anh chị).
               </div>
             </div>
           </div>
         </div>
 
-        <!-- CỘT 4: TỪ ĐƯỜNG, HÀNG XÓM & BẠN BÈ -->
+        <!-- CỘT 4: TỪ ĐƯỜNG, HÀNG XÓM & BẠN BÈ HỖ TRỢ -->
         <div class="tree-col col-hoxa">
           <div class="tree-col-header">
-            <span>4.4. Từ Đường, Hàng Xóm &amp; Họ Xa</span>
+            <span>3.4. Hàng Xóm, Bạn Bè &amp; Từ Đường</span>
             <span>Xung quanh</span>
           </div>
           <div class="tree-col-body">
-            <div class="person-node focus-person" data-tags="focus" data-search="Từ đường Ngành ông Hạnh trưởng tộc ông Liêm Từ đường Chi cụ Phùng ông Văn">
+            <div class="person-node focus-person" data-tags="focus" data-search="Anh Lạc anh Dũng bạn anh Dũng anh Mạnh con Kiên xưởng anh Dũng">
               <div class="person-summary">
                 <div>
-                  <div class="person-name">Từ Đường Ngành &amp; Từ Đường Chi</div>
-                  <div class="person-role">Từ đường Ngành: Ông Hạnh (thay ông Liêm) • Chi: nhánh cụ Phùng</div>
+                  <div class="person-name">Bạn Bè &amp; Xưởng Cũ Anh Dũng Hỗ Trợ Việc Nhà</div>
+                  <div class="person-role">Anh Lạc • Anh Dũng (bạn anh Dũng) • Anh Mạnh (con là Kiên)</div>
                 </div>
                 <span class="person-toggle">Chi tiết</span>
               </div>
               <div class="person-detail">
-                <strong>Từ đường Ngành:</strong> <strong>Ông Hạnh</strong> (đang làm trưởng tộc thay <strong>ông Liêm</strong>).<br>
-                <strong>Từ đường Chi:</strong> Nhánh tranh chấp gia đình <strong>cụ Phùng</strong> (các ông Liêm, ông Văn, ông Hạnh không vấn đề về chủ Từ).
+                • <strong>Anh Lạc</strong> và <strong>1 anh cùng tên Dũng</strong> (bạn anh Dũng): tích cực hỗ trợ việc nhà.<br>
+                • <strong>Anh Mạnh (con là Kiên):</strong> Làm cùng xưởng anh Dũng ngày xưa, cũng qua hỗ trợ gia đình rất nhiều.
               </div>
             </div>
 
-            <div class="person-node focus-person" data-tags="focus" data-search="Bác Tráng bác Sửu Bác Mơ bác 5 Tuệ bác Oanh Vĩnh HQ 13 năm Ông Bảng hàng xóm">
+            <div class="person-node focus-person" data-tags="focus" data-search="Bác Bính Bác Tráng bác Sửu Bác Mơ bác 5 Tuệ bác Oanh Vĩnh HQ 13 năm Ông Bảng hàng xóm">
               <div class="person-summary">
                 <div>
                   <div class="person-name">Hàng Xóm Gần Nhà Bố Mẹ Vợ</div>
-                  <div class="person-role">Bác Tráng • Bác Mơ • Bác 5 + Tuệ • Bác Oanh + Vĩnh • Ông Bảng</div>
+                  <div class="person-role">Bác Bính (hỗ trợ nhiều) • Tráng • Mơ • 5+Tuệ • Oanh+Vĩnh • Ông Bảng</div>
                 </div>
                 <span class="person-toggle">Chi tiết</span>
               </div>
               <div class="person-detail">
-                Gồm các nhà sát vách/gần nhà:<br>
+                • <strong>Bác Bính:</strong> Gần nhà (chưa rõ nhánh cụ thể), qua hỗ trợ nhiều việc.<br>
                 • <strong>Bác Tráng:</strong> Phía bác Sửu (cụ trên cụ Lý, cụ Thiên).<br>
                 • <strong>Bác Mơ</strong>.<br>
                 • <strong>Bác 5 + Tuệ</strong>.<br>
@@ -919,16 +863,18 @@
               </div>
             </div>
 
-            <div class="person-node" data-tags="" data-search="Nhà Kiên Trang Chính nhà ông Lý nhà Trà con chị Tấn">
+            <div class="person-node focus-person" data-tags="focus" data-search="Từ đường Ngành ông Hạnh trưởng tộc ông Liêm Từ đường Chi cụ Phùng ông Văn Chú Điển cô Vui Thương Thảo">
               <div class="person-summary">
                 <div>
-                  <div class="person-name">Họ Xa: Kiên – Trang – Chính &amp; Nhà Trà</div>
-                  <div class="person-role">Thuộc nhà ông Lý (em ông nội) • Nhà Trà (con chị Tấn)</div>
+                  <div class="person-name">Từ Đường Họ Tộc &amp; Chú Điển</div>
+                  <div class="person-role">Từ đường Ngành: Ông Hạnh • Chi: cụ Phùng • Chú Điển (Thương–Thảo)</div>
                 </div>
                 <span class="person-toggle">Chi tiết</span>
               </div>
               <div class="person-detail">
-                <strong>Nhà Kiên, Trang, Chính</strong> (bà ngoại Kiên và bà ngoại vợ là chị em ruột; cụ nội hai bên là anh em ruột — thuộc nhà ông Lý, em ông nội); <strong>nhà Trà</strong> (con chị Tấn).
+                • <strong>Từ đường Ngành:</strong> <strong>Ông Hạnh</strong> (đang làm trưởng tộc thay <strong>ông Liêm</strong>).<br>
+                • <strong>Từ đường Chi:</strong> Nhánh tranh chấp gia đình <strong>cụ Phùng</strong> (các ông Liêm, ông Văn, ông Hạnh không vấn đề về chủ Từ).<br>
+                • <strong>Chú Điển (em cô Vui, nhà có gà):</strong> Gần nhà anh Bằng, bác Mùi, anh Du (ở cùng bác Mùi); con là <strong>Thương</strong>, vợ tên <strong>Thảo</strong>; <strong>nhà Trà</strong> (con chị Tấn).
               </div>
             </div>
 
@@ -950,17 +896,17 @@
       </div>
     </section>
 
-    <!-- TAB 5: CÂY NHÁNH & SƠ ĐỒ HÌNH ẢNH -->
+    <!-- TAB 4: CÂY NHÁNH & SƠ ĐỒ HÌNH ẢNH -->
     <section id="tab-caynhanh" class="tab-panel" role="tabpanel">
       <div class="section-header">
-        <h2>5. Cây Nhánh Gia Phả Phân Tầng &amp; Sơ Đồ Hình Ảnh Dễ Hiểu</h2>
-        <p>Sơ đồ trực quan từ trên xuống giúp nắm nhanh quan hệ huyết thống, nhánh họ hàng, từ đường và hàng xóm.</p>
+        <h2>4. Cây Nhánh Gia Phả Phân Tầng &amp; Sơ Đồ Hình Ảnh Trực Quan</h2>
+        <p>Hiển thị cấu trúc từ trên xuống giúp dễ hình dung toàn bộ quan hệ huyết thống, nhánh họ hàng và đội ngũ hỗ trợ gia đình.</p>
       </div>
 
       <div class="card">
         <h3 class="card-title">Sơ Đồ Hình Ảnh Tổng Quan <span class="pill pill-green">Nhìn Nhanh</span></h3>
         <div class="svg-box">
-          <svg viewBox="0 0 980 295" width="100%" height="auto" role="img" aria-label="Sơ đồ hình ảnh gia phả bên vợ">
+          <svg viewBox="0 0 980 305" width="100%" height="auto" role="img" aria-label="Sơ đồ hình ảnh gia phả bên vợ">
             <!-- Gốc -->
             <rect x="315" y="8" width="350" height="50" rx="10" fill="#164232"/>
             <text x="490" y="29" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">GIA ĐÌNH HẠT NHÂN BÊN VỢ</text>
@@ -974,31 +920,32 @@
             <line x1="815" y1="80" x2="815" y2="96" stroke="#6b7280" stroke-width="2"/>
 
             <!-- 3 Nhánh con -->
-            <rect x="18" y="96" width="294" height="72" rx="9" fill="#fffdf7" stroke="#b45309" stroke-width="1.8"/>
-            <text x="165" y="116" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">1. Anh Dũng (1971/72 – mất 2013)</text>
-            <text x="165" y="133" text-anchor="middle" font-size="10.5" fill="#1f2937">• Diệp (96) + Tiến → Bé Dừa (T7/2025)</text>
-            <text x="165" y="148" text-anchor="middle" font-size="10.5" fill="#1f2937">• Duyên (2007) — SV năm 2 Ngoại Thương</text>
-            <text x="165" y="162" text-anchor="middle" font-size="9.5" fill="#991b1b">Lễ chuyển mộ: 5h00 CN 29/11/2026 (Diệp lo chính)</text>
+            <rect x="18" y="96" width="294" height="74" rx="9" fill="#fffdf7" stroke="#b45309" stroke-width="1.8"/>
+            <text x="165" y="115" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">1. Anh Dũng (1971–2013) &amp; Chị Thúy (GV)</text>
+            <text x="165" y="132" text-anchor="middle" font-size="10.3" fill="#1f2937">• Diệp (96) + Tiến → Bé Dừa (T7/2025)</text>
+            <text x="165" y="147" text-anchor="middle" font-size="10.3" fill="#1f2937">• Duyên (2007) — SV năm 2 Ngoại Thương</text>
+            <text x="165" y="162" text-anchor="middle" font-size="9.5" fill="#164232">Đã chuyển mộ về Lăng • Anh Tư, Lạc, Dũng, Mạnh hỗ trợ</text>
 
-            <rect x="332" y="96" width="316" height="72" rx="9" fill="#e6f0ec" stroke="#164232" stroke-width="1.8"/>
-            <text x="490" y="116" text-anchor="middle" font-size="12" font-weight="bold" fill="#164232">2. Chị Liên &amp; Anh Thanh (1973)</text>
-            <text x="490" y="133" text-anchor="middle" font-size="10.5" fill="#1f2937">• Duy (97, Dev FPT iViec) + Bún/Thư (28/9/25)</text>
-            <text x="490" y="148" text-anchor="middle" font-size="10.5" fill="#1f2937">• Khánh (2008) — SV năm 1</text>
+            <rect x="332" y="96" width="316" height="74" rx="9" fill="#e6f0ec" stroke="#164232" stroke-width="1.8"/>
+            <text x="490" y="115" text-anchor="middle" font-size="12" font-weight="bold" fill="#164232">2. Chị Liên (GV) &amp; Anh Thanh (1973)</text>
+            <text x="490" y="132" text-anchor="middle" font-size="10.3" fill="#1f2937">• Duy (97, Dev FPT iViec) + Bún/Thư (28/9/25)</text>
+            <text x="490" y="147" text-anchor="middle" font-size="10.3" fill="#1f2937">• Khánh (2008) — SV năm 1</text>
             <text x="490" y="162" text-anchor="middle" font-size="9.5" fill="#164232">Bên anh Thanh: Thiện, Thân, Thành, bác Tư</text>
 
-            <rect x="668" y="96" width="294" height="72" rx="9" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
-            <text x="815" y="116" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">3. Minh &amp; Hiền (1983 — Con út)</text>
-            <text x="815" y="133" text-anchor="middle" font-size="10.5" fill="#1f2937">• Cưới 2009 tại TP.HCM • Con Tom (2011)</text>
-            <text x="815" y="148" text-anchor="middle" font-size="10.5" fill="#1f2937">• Hỗ trợ tài chính, thuốc men &amp; chuyến đi</text>
+            <rect x="668" y="96" width="294" height="74" rx="9" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="815" y="115" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">3. Minh &amp; Hiền (1983 — Con út)</text>
+            <text x="815" y="132" text-anchor="middle" font-size="10.3" fill="#1f2937">• Cưới 2009 tại TP.HCM • Con Tom (2011)</text>
+            <text x="815" y="147" text-anchor="middle" font-size="10.3" fill="#1f2937">• Đã về lại TP.HCM sau lễ chuyển mộ</text>
             <text x="815" y="162" text-anchor="middle" font-size="9.5" fill="#991b1b">Tết 2027: Khả năng không về do tang bố Minh</text>
 
             <!-- Tầng mở rộng -->
-            <rect x="18" y="184" width="944" height="98" rx="10" fill="#fdf4dc" stroke="#855a0e" stroke-width="1.5"/>
-            <text x="490" y="204" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#855a0e">MẠNG LƯỚI HỌ HÀNG, TỪ ĐƯỜNG &amp; HÀNG XÓM</text>
-            <text x="490" y="222" text-anchor="middle" font-size="10.3" fill="#1f2937">• Họ Ngoại: B.Thành → Thực, Loan, Trường (út chăm) | B.Thận → Trọng | B.Vĩnh → Thắng (Đào - gt giúp việc), Hà (HN), Hải (NĐ)</text>
-            <text x="490" y="239" text-anchor="middle" font-size="10.3" fill="#1f2937">• Họ Nội: B.Mùi → Dương (Thảo: Tuyến, Tuyên), Du (Huyền), Ký (6 con), An | C.Tín → Tuyết (Bằng), Nam (mất), Trung | C.Hạ → Xuân (Sơn), Thu (Tuấn), Duyệt (Trang→Bưởi 22)</text>
-            <text x="490" y="256" text-anchor="middle" font-size="10.3" fill="#1f2937">• Cô Lan → Hùng (Hiệp 11, Nhân 9), Ca (3 con, út 11/25) | C.Vịnh (Thím Mận) → Hằng (Hùng ép rượu), Chi | C.Điển (em cô Vui, con Thương–Thảo)</text>
-            <text x="490" y="273" text-anchor="middle" font-size="10.3" fill="#991b1b">• Nhánh cụ Thiên/Lý: C.Minh (Đạo), A.Sỹ, C.Tuấn–Thím Sáu (Toàn, Toản, Duật), A.Toàn | Từ đường: Ông Hạnh (Ngành) | Hàng xóm: Tráng, Mơ, 5+Tuệ, Oanh+Vĩnh, Ông Bảng</text>
+            <rect x="18" y="184" width="944" height="108" rx="10" fill="#fdf4dc" stroke="#855a0e" stroke-width="1.5"/>
+            <text x="490" y="203" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#855a0e">MẠNG LƯỚI HỌ HÀNG, TỪ ĐƯỜNG &amp; NGƯỜI HỖ TRỢ</text>
+            <text x="490" y="220" text-anchor="middle" font-size="10.2" fill="#1f2937">• Họ Ngoại: B.Thành (b.gái) → Thực, Loan, Trường (út chăm) | B.Thận → Trọng | B.Vĩnh → Thắng (Đào - gt giúp việc), Hà (HN), Hải (NĐ)</text>
+            <text x="490" y="237" text-anchor="middle" font-size="10.2" fill="#1f2937">• Họ Nội: B.Mùi → Dương (Thảo: Tuyến, Tuyên), Du (Huyền), Ký (6 con), An | C.Tín → Tuyết (Bằng - rất tích cực), Nam (mất), Trung</text>
+            <text x="490" y="254" text-anchor="middle" font-size="10.2" fill="#1f2937">• C.Hạ → Xuân (Sơn), Thu (Tuấn), Duyệt (Trang→Bưởi 22) | Cô Lan → Hùng (Hiệp 12, Nhân 10), Ca (3 con, út 11/25) | C.Vịnh (Mận) → Hằng (Hùng ép rượu), Chi</text>
+            <text x="490" y="271" text-anchor="middle" font-size="10.2" fill="#991b1b">• Cụ Thiên/Lý: C.Tuấn (mất)–Thím Sáu (mất) → Duật (phụ việc), Toàn, Toản | Bác Văn (Kiên-Trang-Chính)–Vũ–Hạnh | Từ đường: Ông Hạnh (Ngành), cụ Phùng (Chi)</text>
+            <text x="490" y="286" text-anchor="middle" font-size="10.2" fill="#164232">• Hàng xóm &amp; Bạn bè hỗ trợ: Bác Bính, Tráng, Mơ, 5+Tuệ, Oanh+Vĩnh, Ông Bảng | Anh Tư (nhà c.Thúy), Anh Lạc, Anh Dũng, Anh Mạnh (con Kiên)</text>
           </svg>
         </div>
       </div>
@@ -1016,8 +963,8 @@
               <div class="branch-box">
                 <div class="branch-box-title"><span>1. Nhánh Con Ruột Của Ông Bà</span></div>
                 <div class="branch-children">
-                  <div class="branch-leaf highlight"><strong>Anh Dũng (1971/72–2013) &amp; Chị Thúy:</strong> Diệp 96 + Tiến → Bé Dừa (T7/2025); Duyên (SV năm 2 Ngoại Thương, học vượt ~3,5 năm).</div>
-                  <div class="branch-leaf highlight"><strong>Chị Liên &amp; Anh Thanh (1973):</strong> Duy 97 (Dev FPT HO – iViec) + Bún/Thư (28/9/2025); Khánh 2008 (SV năm 1). Nhà anh Thanh nhớ: Thiện, Thân, Thành, bác Tư.</div>
+                  <div class="branch-leaf highlight"><strong>Anh Dũng (1971–2013, đã chuyển mộ về Lăng) &amp; Chị Thúy (giáo viên):</strong> Phía chị Thúy có <strong>anh Tư</strong> phụ cải táng; đồng nghiệp giáo viên ghé nhiều. Con: Diệp 96 + Tiến → Bé Dừa (T7/2025); Duyên (SV năm 2 Ngoại Thương, học vượt ~3,5 năm).</div>
+                  <div class="branch-leaf highlight"><strong>Chị Liên (giáo viên) &amp; Anh Thanh (1973):</strong> Duy 97 (Dev FPT HO – iViec) + Bún/Thư (28/9/2025); Khánh 2008 (SV năm 1). Nhà anh Thanh nhớ: Thiện, Thân, Thành, bác Tư.</div>
                   <div class="branch-leaf"><strong>Hiền (1983) &amp; Minh (TP.HCM):</strong> Cưới 2009, con Tom (2011).</div>
                 </div>
               </div>
@@ -1026,15 +973,16 @@
                 <div class="branch-box-title"><span>2. Họ Ngoại (Anh trai Mẹ Mai)</span></div>
                 <div class="branch-children">
                   <div class="branch-leaf highlight"><strong>Bác Thành (mất, còn bác gái):</strong> Anh Thực, Chị Loan, <strong>Anh Trường</strong> (út chăm, nhà thờ chính — ghé đầu tiên).</div>
-                  <div class="branch-leaf"><strong>Bác Thận (≠ Thạnh):</strong> Anh Trọng + 1 chị khác.</div>
+                  <div class="branch-leaf"><strong>Bác Thận:</strong> Anh Trọng + 1 chị khác.</div>
                   <div class="branch-leaf highlight"><strong>Bác Vĩnh:</strong> Anh Thắng (vợ <strong>Đào</strong> — giới thiệu cô giúp việc), Chị Hà (HN), Chị Hải (NĐ).</div>
                 </div>
               </div>
 
               <div class="branch-box">
-                <div class="branch-box-title"><span>3. Hàng Xóm Quanh Nhà</span></div>
+                <div class="branch-box-title"><span>3. Hàng Xóm &amp; Bạn Bè Tích Cực Hỗ Trợ</span></div>
                 <div class="branch-children">
-                  <div class="branch-leaf highlight"><strong>Bác Tráng</strong> (phía bác Sửu — cụ trên cụ Lý, cụ Thiên), <strong>Bác Mơ</strong>, <strong>Bác 5 + Tuệ</strong>, <strong>Bác Oanh + Vĩnh</strong> (đi Hàn Quốc 13 năm), <strong>Ông Bảng</strong> hàng xóm.</div>
+                  <div class="branch-leaf highlight"><strong>Hàng xóm:</strong> <strong>Bác Bính</strong> (qua hỗ trợ nhiều việc), <strong>bác Tráng</strong> (phía bác Sửu — cụ trên cụ Lý, cụ Thiên), <strong>bác Mơ</strong>, <strong>bác 5 + Tuệ</strong>, <strong>bác Oanh + Vĩnh</strong> (đi Hàn Quốc 13 năm), <strong>ông Bảng</strong> hàng xóm.</div>
+                  <div class="branch-leaf highlight"><strong>Bạn &amp; xưởng cũ anh Dũng:</strong> <strong>Anh Lạc</strong>, <strong>1 anh cùng tên Dũng</strong> (bạn anh Dũng), <strong>anh Mạnh (con là Kiên)</strong> làm cùng xưởng anh Dũng ngày xưa — đều qua hỗ trợ nhà nhiều.</div>
                 </div>
               </div>
             </div>
@@ -1043,7 +991,7 @@
 
         <!-- CÂY NHÁNH B -->
         <div class="card">
-          <h3 class="card-title">Cây Nhánh B: Họ Nội, Nhánh Cụ Thiên/Lý &amp; Từ Đường <span class="pill pill-accent">Phân tầng</span></h3>
+          <h3 class="card-title">Cây Nhánh B: Họ Nội, Cụ Thiên/Lý &amp; Từ Đường <span class="pill pill-accent">Phân tầng</span></h3>
           <div class="branch-tree">
             <div class="branch-root" style="background: linear-gradient(135deg, #7c2d12, #9a3f1d);">
               GỐC HỌ NỘI: ANH CHỊ EM BỐ ĐỨC &amp; HỌ TỘC
@@ -1054,9 +1002,9 @@
                 <div class="branch-box-title"><span>1. Anh Chị Em Ruột Bố Đức</span></div>
                 <div class="branch-children">
                   <div class="branch-leaf highlight"><strong>Bác Mùi (chị cả):</strong> Anh Dương + <strong>Thảo</strong> (2 con: Tuyến XKLĐ Đài Loan, Tuyên IT); anh Du + <strong>Huyền</strong>; anh Ký (6 con); chị An.</div>
-                  <div class="branch-leaf"><strong>Chú Tín:</strong> Chị Tuyết + Bằng; Nam (mất); Trung.</div>
+                  <div class="branch-leaf highlight"><strong>Chú Tín:</strong> <strong>Chị Tuyết + Bằng</strong> (chị Tuyết rất tích cực hỗ trợ việc nhà); Nam (mất); Trung.</div>
                   <div class="branch-leaf highlight"><strong>Chú Hạ:</strong> Chị Xuân (Sơn); Chị Thu + <strong>Tuấn</strong> (mập tròn vui); Duyệt (Bộ đội/Hải Phòng + Trang → Bưởi 2022).</div>
-                  <div class="branch-leaf"><strong>Cô Lan:</strong> Hùng (con Hiệp lớp 11, Nhân lớp 9) &amp; Ca (3 con, vừa 1 bé sinh 11/2025).</div>
+                  <div class="branch-leaf"><strong>Cô Lan:</strong> Hùng (con Hiệp lớp 12, Nhân lớp 10) &amp; Ca (3 con, vừa 1 bé sinh 11/2025).</div>
                   <div class="branch-leaf danger"><strong>Chú Vịnh (mất) &amp; Thím Mận:</strong> Hằng + <strong>Hùng (hay ép rượu)</strong>; Chi.</div>
                 </div>
               </div>
@@ -1064,9 +1012,9 @@
               <div class="branch-box">
                 <div class="branch-box-title"><span>2. Nhánh Cụ Thiên, Cụ Lý &amp; Chú Điển</span></div>
                 <div class="branch-children">
-                  <div class="branch-leaf highlight"><strong>Nhánh cụ Thiên (anh cụ Lý):</strong> Chú Minh (con anh Đạo), anh Sỹ, chú Tuấn – thím Sáu (mất 2025; con Toàn, Toản, Duật: con gái lớp 6, con trai lớp lá), anh Toàn.</div>
-                  <div class="branch-leaf"><strong>Nhà Kiên – Trang – Chính &amp; Nhà Trà:</strong> Thuộc nhà ông Lý (em ông nội); nhà Trà (con chị Tấn).</div>
-                  <div class="branch-leaf"><strong>Chú Điển (em cô Vui, nhà có gà):</strong> Gần nhà Bằng, bác Mùi, anh Du; con là Thương, vợ là Thảo.</div>
+                  <div class="branch-leaf highlight"><strong>Nhánh cụ Thiên &amp; cụ Lý:</strong> Chú Minh (con anh Đạo), anh Sỹ, <strong>chú Tuấn (đã mất) – thím Sáu (mất 2025)</strong> có con trai <strong>Duật</strong> (qua phụ việc rất nhiệt tình; nhà Duật có con gái lớp 6, con trai lớp lá), Toàn, Toản, anh Toàn.</div>
+                  <div class="branch-leaf highlight"><strong>Nhà bác Văn (bố Kiên – Trang – Chính) – Vũ – Hạnh:</strong> Gần nhà cụ Lý; bà ngoại Kiên/Trang/Chính và bà ngoại Hiền là 2 chị em ruột, cụ nội 2 bên là 2 anh em ruột (thông gia/họ hàng hai mang, cứ gọi anh chị).</div>
+                  <div class="branch-leaf"><strong>Chú Điển (em cô Vui, nhà có gà):</strong> Gần nhà Bằng, bác Mùi, anh Du; con là Thương, vợ là Thảo; nhà Trà (con chị Tấn).</div>
                 </div>
               </div>
 
@@ -1078,6 +1026,85 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: GIẢI MÃ GHI CHÚ NHANH CỦA VỢ -->
+    <section id="tab-ghichuvo" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <h2>5. Giải Mã Chi Tiết Bản Ghi Chú Nhanh Của Vợ (Hiền)</h2>
+        <p>Đoạn ghi chú ngắn bạn copy từ vợ thực chất là <strong>bảng tóm tắt viết tắt cực cô đọng</strong> theo từng nhánh họ ngoại → họ nội → người hỗ trợ chính. Dưới đây là bản đối chiếu từng dòng để bạn đọc phát hiểu ngay.</p>
+      </div>
+
+      <div class="card card-warm">
+        <h3 class="card-title">Bản Gốc Ghi Chú Viết Tắt Của Vợ</h3>
+        <pre style="margin: 0; font-family: var(--font-mono); font-size: 0.84rem; white-space: pre-wrap; color: #3b2608;">Thành - Thực, Loan, Trường
+Thận - Trọng
+Vĩnh - Thắng (Đào)
+
+Mùi - Dương Thảo (Tuyên Tuyến) Du Huyền, Ký 6 con
+Tính - Tuyết Bằng, Nam, Trung
+Hạ - Xuân (quân đội) Sơn, Thu Tuấn, Duyệt Trang Bưởi 2022
+Lan - Hùng Hiệp 12 Nhân 10, Ca 3
+Vịnh Mận - Hằng (Hùng) Chi
+Duật
+Anh Mạnh - Kiên</pre>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Giải Nghĩa Từng Dòng Sang Ngôn Ngữ Rõ Ràng <span class="pill pill-blue">Dễ hiểu 100%</span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">Dòng viết tắt của vợ</th>
+                <th style="width: 66%;">Ý nghĩa đầy đủ &amp; Vai trò thực tế</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Thành - Thực, Loan, Trường</code></td>
+                <td><strong>Nhánh Bác Thành (anh cả bên ngoại, đã mất):</strong> Có 3 người con là <strong>anh Thực</strong>, <strong>chị Loan</strong> và <strong>anh Trường</strong> (con út đang ở chăm và giữ nhà thờ cúng chính của họ ngoại).</td>
+              </tr>
+              <tr>
+                <td><code>Thận - Trọng</code></td>
+                <td><strong>Nhánh Bác Thận (anh thứ bên ngoại):</strong> Con trai chính lo việc họ là <strong>anh Trọng</strong> (ngoài ra còn 1 chị gái ít gặp).</td>
+              </tr>
+              <tr>
+                <td><code>Vĩnh - Thắng (Đào)</code></td>
+                <td><strong>Nhánh Bác Vĩnh (anh thứ bên ngoại):</strong> Trọng tâm là <strong>anh Thắng</strong> và vợ là <strong>chị Đào</strong> (chị Đào là người giới thiệu cô giúp việc mới chăm bà Mai).</td>
+              </tr>
+              <tr>
+                <td><code>Mùi - Dương Thảo (Tuyên Tuyến) Du Huyền, Ký 6 con</code></td>
+                <td><strong>Nhánh Bác Mùi (chị cả bên nội):</strong><br>• <strong>Anh Dương</strong> + vợ <strong>Thảo</strong>, có 2 con trai là <strong>Tuyên</strong> (làm IT) và <strong>Tuyến</strong> (đi XKLĐ Đài Loan về).<br>• <strong>Anh Du</strong> + vợ <strong>Huyền</strong>.<br>• <strong>Anh Ký</strong> có <strong>6 con</strong> (ít gặp).</td>
+              </tr>
+              <tr>
+                <td><code>Tính - Tuyết Bằng, Nam, Trung</code></td>
+                <td><strong>Nhánh Chú Tín / Tính (em trai bố Đức):</strong> Có 3 con là <strong>chị Tuyết</strong> + chồng <strong>Bằng</strong> (chị Tuyết rất tích cực hỗ trợ việc nhà), <strong>anh Nam</strong> (đã mất), và <strong>anh Trung</strong> (nhà mặt đường).</td>
+              </tr>
+              <tr>
+                <td><code>Hạ - Xuân (quân đội) Sơn, Thu Tuấn, Duyệt Trang Bưởi 2022</code></td>
+                <td><strong>Nhánh Chú Hạ (em trai bố Đức):</strong><br>• <strong>Chị Xuân</strong> lấy chồng <strong>quân đội</strong> tên <strong>Sơn</strong> (quê Hải Phòng).<br>• <strong>Chị Thu</strong> + chồng <strong>Tuấn</strong> (anh Tuấn dáng tròn mập, vui tính, hay sửa chung cư).<br>• <strong>Duyệt</strong> (bộ đội ở Hải Phòng) + vợ <strong>Trang</strong>, có con là <strong>bé Bưởi sinh năm 2022</strong>.</td>
+              </tr>
+              <tr>
+                <td><code>Lan - Hùng Hiệp 12 Nhân 10, Ca 3</code></td>
+                <td><strong>Nhánh Cô Lan (em gái bố Đức):</strong><br>• <strong>Anh Hùng</strong> có 2 con là <strong>Hiệp (lớp 12)</strong> và <strong>Nhân (lớp 10)</strong>.<br>• <strong>Anh Ca</strong> có <strong>3 con</strong> (vừa sinh thêm bé thứ 3 tháng 11/2025).</td>
+              </tr>
+              <tr>
+                <td><code>Vịnh Mận - Hằng (Hùng) Chi</code></td>
+                <td><strong>Nhánh Chú Vịnh (em út bố Đức, đã mất) &amp; Thím Mận:</strong> Có 2 con gái là <strong>Hằng</strong> (chồng là <strong>Hùng</strong> — người hay ép rượu cần tránh) và <strong>Chi</strong>.</td>
+              </tr>
+              <tr>
+                <td><code>Duật</code></td>
+                <td><strong>Anh Duật:</strong> Con trai của <strong>chú Tuấn (đã mất) – thím Sáu (mất 2025)</strong> thuộc nhánh cụ Lý gần nhà; anh Duật đã sang phụ việc cải táng cho gia đình rất nhiệt tình.</td>
+              </tr>
+              <tr>
+                <td><code>Anh Mạnh - Kiên</code></td>
+                <td><strong>Anh Mạnh (con trai là Kiên):</strong> Bạn làm cùng xưởng với anh Dũng ngày xưa, đã sang hỗ trợ gia đình rất nhiều trong đợt cải táng vừa rồi.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -1150,8 +1177,8 @@
     <!-- TAB 7: VĂN HÓA & LỘ TRÌNH MINH -->
     <section id="tab-vanhoa" class="tab-panel" role="tabpanel">
       <div class="section-header">
-        <h2>7. Tâm Lý, Văn Hóa Vùng Miền &amp; Việc Cần Làm Theo Ngày Tháng</h2>
-        <p>Chuẩn hóa vai trò con rể miền Nam tại quê Bắc và checklist hành động từ 26/11/2026 đến Tết 2027.</p>
+        <h2>7. Tâm Lý, Văn Hóa Vùng Miền &amp; Việc Cần Làm Sắp Tới Của Minh</h2>
+        <p>Đóng các đầu việc cải táng đã hoàn tất trong chuyến 28–30/11/2026, tập trung vào giai đoạn chăm mẹ Mai hậu phẫu/tiểu đường và chuẩn bị Tết 2027.</p>
       </div>
 
       <div class="grid-2">
@@ -1159,8 +1186,8 @@
           <h3 class="card-title">Phân Tích Tâm Lý &amp; Văn Hóa Vùng Miền</h3>
           <ul class="clean-list">
             <li><strong>Tâm lý Minh – Hiền:</strong> Minh trí nhớ tên họ hàng hạn chế, ngại cảnh "rể khách" và áp lực bàn nhậu, nhưng rất chu đáo và tinh tế khi nhắc vợ bàn bạc kỹ với chị Liên chuyện tiền nong. Hiền thực tế, muốn chồng tập trung nhớ người trọng tâm ("focus"), nặng lòng bù đắp tài chính từ xa cho bố mẹ và muốn giữ thể diện cho chị Liên.</li>
-            <li><strong>Mâm cỗ 6 &amp; ép rượu quê Bắc:</strong> Tiệc cải táng/giỗ chạp mời đông họ hàng, hàng xóm; áp lực mời rượu lớn (đặc biệt lưu ý <strong>Hùng – chồng Hằng</strong>). Minh giữ thái độ vui vẻ, lễ phép, dùng lý do sức khỏe/đường bay xa/đang có tang bố để từ chối khéo và có Hiền đỡ lời.</li>
-            <li><strong>Nghi lễ cải táng &amp; kiêng tang:</strong> Bốc mộ sau 5–10 năm phải xem tuổi, kiêng khi họ có tang mới (nên hoãn từ 2020–2026); nếu hài cốt chưa sạch thì hỏa táng rồi đưa vào lăng. Khi dự lễ cần đúng giờ, trang nghiêm, để cháu Diệp và các bác/chú điều phối.</li>
+            <li><strong>Văn hóa mâm cỗ 6 &amp; ép rượu quê Bắc:</strong> Tiệc giỗ chạp/hiếu hỉ ở quê mời đông họ hàng, hàng xóm; áp lực mời rượu lớn (đặc biệt lưu ý <strong>Hùng – chồng Hằng</strong>). Minh giữ thái độ vui vẻ, lễ phép, dùng lý do sức khỏe/đang có tang bố để từ chối khéo và có Hiền đỡ lời.</li>
+            <li><strong>Văn hóa tình nghĩa làng xóm &amp; đồng nghiệp:</strong> Quê coi trọng tình làng nghĩa xóm (bác Bính, chị Tuyết/Bằng, Duật) và nghĩa bạn bè/đồng nghiệp (anh Tư bên chị Thúy, anh Lạc, anh Dũng, anh Mạnh xưởng cũ, đồng nghiệp giáo viên của chị Thúy &amp; chị Liên). Sự ghi nhận chân thành và lời cảm ơn đúng mực giúp gắn kết bền chặt.</li>
             <li><strong>Cán cân "gần góp công – xa góp của" &amp; giúp việc quê:</strong> Người ở gần (chị Liên – anh Thanh) chịu áp lực va chạm tính kỹ của bố Đức mỗi ngày; mọi hỗ trợ tài chính từ xa phải qua bàn bạc thống nhất giữa hai chị em. Người giúp việc quê coi trọng chữ tình/chữ nể (cô mới nể chị Đào nên nhận 6tr thay vì 12tr ở Hải Phòng), cần trả sòng phẳng từng khoản và ứng xử ân cần.</li>
           </ul>
         </div>
@@ -1172,56 +1199,41 @@
             <li><strong>Bảo mật tuyệt đối:</strong> Không bao giờ nhắc khoản nợ 240 triệu (nhà chị Liên) và 45 triệu (nhà chị Thúy) trước mặt bố Đức.</li>
           </ul>
           <div class="script-box">
-            <span class="label">Mẫu câu từ chối rượu khéo léo trên bàn tiệc</span>
-            "Dạ anh/chú thông cảm, em ít uống và mấy bữa nay bay xa, ngủ nghỉ ít nên em xin phép nhấp một chút/dùng nước để giữ sức khỏe. Em rất trân trọng tình cảm của anh/chú ạ!"
+            <span class="label">Mẫu câu từ chối rượu khéo léo khi giao lưu</span>
+            "Dạ anh/chú thông cảm, em ít uống và gia đình cũng đang có việc tang bố nên em xin phép nhấp một chút/dùng nước để giữ sức khỏe. Em rất trân trọng tình cảm của anh/chú ạ!"
           </div>
         </div>
       </div>
 
       <div class="card">
-        <h3 class="card-title">Checklist Việc Cần Làm Theo Ngày Tháng <span id="progressText" class="pill pill-green">0 / 6 mục</span></h3>
+        <h3 class="card-title">Lộ Trình Việc Cần Làm (Đóng Mốc 28–30/11 &amp; Triển Khai Giai Đoạn Mới) <span id="progressText" class="pill pill-green">1 / 4 mục</span></h3>
         <div class="progress-bar-wrap"><div id="progressFill" class="progress-bar-fill"></div></div>
 
-        <div class="date-card">
-          <span class="date-badge gold">26–27/11/2026 — Trước Chuyến Đi</span>
-          <div class="check-item">
-            <input type="checkbox" class="task-cb" />
+        <div class="date-card card-done" style="border-left-color: #4b5563;">
+          <span class="date-badge gray">28–30/11/2026 — ĐÃ HOÀN TẤT (Đóng)</span>
+          <div class="check-item done">
+            <input type="checkbox" class="task-cb" checked />
             <div class="check-text">
-              <strong>Chuẩn bị 8 triệu đóng góp &amp; kiểm tra đơn Shopee</strong>
-              <span>5tr gửi Diệp lo chuyển mộ, 1tr Duyên, 1tr Khánh, 1tr biếu bác Vĩnh/cô giúp việc; theo dõi 10 hộp bánh pía + cà phê Highlands gửi nhà anh Thanh.</span>
+              <strong>Hoàn tất lễ cải táng / chuyển mộ anh Dũng về Lăng &amp; bay về lại TP.HCM</strong>
+              <span>Đã thăm mẹ Mai ở BV Hải Hậu, dự lễ chuyển mộ anh Dũng về Lăng ngày 29/11, trao đóng góp &amp; quà cáp, và bay về TP.HCM ngày 30/11/2026.</span>
             </div>
           </div>
         </div>
 
-        <div class="date-card">
-          <span class="date-badge">Thứ Bảy 28/11/2026 — Ra Quê, Lễ Cúng &amp; Thăm Mộ</span>
+        <div class="date-card" style="border-left-color: var(--primary);">
+          <span class="date-badge">Đầu Tháng 12/2026 — Hậu Chuyến Đi &amp; Chăm Sóc Mẹ Mai</span>
           <div class="check-item">
             <input type="checkbox" class="task-cb" />
             <div class="check-text">
-              <strong>8h00 tới Nội Bài → Trưa về nhà cúng → Chiều thăm mộ anh Dũng</strong>
-              <span>Chiều thứ Bảy chị Liên xuống BV Hải Hậu trực thay để cô giúp việc về lo giỗ nhà cô vào Chủ Nhật; giữ ông Đức nghỉ ngơi ở nhà (19h ngủ, 5h dậy).</span>
+              <strong>Theo dõi kết quả khám tiểu đường &amp; quá trình lành vết thương lưng của mẹ Mai</strong>
+              <span>Giữ liên lạc với chị Liên, anh Thanh và cô giúp việc để nắm tình hình điều trị tại BV Hải Hậu; thanh toán sòng phẳng tiền trực đêm và lương tháng (tính từ mùng 4 âm) theo thống nhất giữa Hiền và chị Liên.</span>
             </div>
           </div>
-        </div>
-
-        <div class="date-card" style="border-left-color: var(--accent);">
-          <span class="date-badge accent">Chủ Nhật 29/11/2026 — Lễ Chuyển Mộ (5h00 Sáng) &amp; Tiệc Trưa</span>
           <div class="check-item">
             <input type="checkbox" class="task-cb" />
             <div class="check-text">
-              <strong>5h00 sáng dự lễ ngoài mộ &amp; tiệc trưa mời họ hàng, hàng xóm</strong>
-              <span>Chào hỏi đúng tên người trọng tâm &amp; hàng xóm (Tráng, Mơ, 5+Tuệ, Oanh+Vĩnh, Ông Bảng); khéo léo tránh ép rượu từ Hùng (chồng Hằng). Chiều anh Thanh đón chị Liên về và quay lại đi làm; nhận hàng Shopee.</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="date-card" style="border-left-color: var(--info);">
-          <span class="date-badge blue">Thứ Hai 30/11/2026 — Khám Tiểu Đường Bà Mai &amp; Bay Về TP.HCM</span>
-          <div class="check-item">
-            <input type="checkbox" class="task-cb" />
-            <div class="check-text">
-              <strong>Theo dõi lịch khám tiểu đường tại BV Hải Hậu &amp; chốt 3 khoản với chị Liên</strong>
-              <span>Hiền bàn riêng với chị Liên chốt rõ 3 khoản cho cô giúp việc (lương 6tr: Hiền 4tr/Liên 2tr; tiền trực đêm; quà biếu 1 bánh pía + 500k–1tr). Trưa bay Nội Bài về TP.HCM.</span>
+              <strong>Gửi lời cảm ơn tới những người đã nhiệt tình phụ việc cải táng</strong>
+              <span>Qua Hiền/chị Liên gửi lời cảm ơn chu đáo tới cháu Diệp – Tiến, chị Tuyết – anh Bằng, Duật, anh Tư (nhà chị Thúy), anh Lạc, anh Dũng, anh Mạnh (con Kiên) và bác Bính.</span>
             </div>
           </div>
         </div>
@@ -1231,24 +1243,156 @@
           <div class="check-item">
             <input type="checkbox" class="task-cb" />
             <div class="check-text">
-              <strong>Gửi thuốc định kỳ (Jex, Plavix, Codiovan, OP.Can) &amp; theo dõi vết thương bà Mai</strong>
-              <span>Giữ chân cô giúp việc lâu dài bằng sự ghi nhận ân cần và thanh toán sòng phẳng.</span>
-            </div>
-          </div>
-          <div class="check-item">
-            <input type="checkbox" class="task-cb" />
-            <div class="check-text">
-              <strong>Triển khai Tết 2027 ở lại miền Nam (tang bố Minh)</strong>
-              <span>Báo sớm với ông Đức và chị Liên; gửi quà/thuốc trước Tết và chuyển khoản lì xì qua chị Liên theo danh sách ưu tiên.</span>
+              <strong>Duy trì gửi thuốc định kỳ (Jex, Plavix, Codiovan, OP.Can) &amp; triển khai Tết 2027 ở miền Nam</strong>
+              <span>Báo sớm, khéo léo với ông Đức và chị Liên về việc Tết 2027 không về quê do tang bố Minh; gửi quà/thuốc trước Tết và chuyển khoản nhờ chị Liên mừng tuổi các nhà ưu tiên cùng các cháu ruột.</span>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- TAB 8: BẢN ĐẦY ĐỦ DẠNG DOCX / COPY SANG AI KHÁC -->
+    <section id="tab-docx" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <h2>8. Bản Văn Bản Đầy Đủ Dạng DOCX (Sẵn Sàng Copy Sang Các AI Khác)</h2>
+        <p>Toàn bộ hồ sơ đã được biên tập thành văn bản mạch lạc, chuẩn xác, đầy đủ mọi chi tiết (không cắt xén) để bạn bấm <strong>Copy toàn bộ</strong> dán sang bất kỳ AI nào hoặc xuất ra file Word (.docx).</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Văn Bản Hồ Sơ Tổng Hợp Đầy Đủ (Cập Nhật 01/12/2026)</span>
+          <div>
+            <button type="button" class="action-btn blue" id="copyDocxBtn">Copy toàn bộ nội dung</button>
+            <span id="copyStatus" class="copy-status"></span>
+          </div>
+        </div>
+        <textarea id="docxPlainText" class="copy-area" readonly>HỒ SƠ TỔNG HỢP GIA ĐÌNH BÊN VỢ & KẾ HOẠCH SẮP XẾP (CẬP NHẬT 01/12/2026)
+Quê quán: Huyện Xuân Trường, tỉnh Nam Định (nay thuộc tỉnh Ninh Bình) — Điều trị y tế tại Bệnh viện Hải Hậu.
+
+====================================================================
+1. BỐI CẢNH GIA ĐÌNH NÒNG CỐT & TRẠNG THÁI HIỆN TẠI (01/12/2026)
+====================================================================
+- Vợ chồng Minh – Hiền: Minh (bố gốc Bắc, mẹ gốc Nam, sinh sống tại TP.HCM) và Hiền (sinh năm 1983, con út quê Xuân Trường – Nam Định/Ninh Bình, giáo viên/cựu học sinh địa phương) kết hôn năm 2009, định cư tại TP.HCM, có một con trai là Tom (sinh năm 2011).
+- Trạng thái lễ cải táng anh Dũng (ĐÃ HOÀN TẤT): Chuyến về quê ngắn ngày 28–30/11/2026 đã hoàn thành viên mãn nghi lễ cải táng (bốc mộ) và chuyển anh cả Dũng (1971–2013) về Lăng tổ tiên vào ngày 29/11/2026. Vợ chồng Minh – Hiền đã bay về lại TP.HCM ngày 30/11/2026.
+- Trọng tâm hiện nay:
+  (1) Chăm sóc mẹ vợ (bà Mai, SN 1950) đang nằm điều trị dài ngày tại Bệnh viện Hải Hậu do zona thần kinh/áp xe sau lưng trên nền tiểu đường và sa sút trí tuệ nặng.
+  (2) Chuẩn bị phương án Tết 2027: Do bố của Minh mới mất trong năm 2026, khả năng cao Tết 2027 vợ chồng Minh – Hiền sẽ ở lại miền Nam và không về quê vợ ăn Tết (chuyển sang gửi quà/thuốc trước Tết và chuyển khoản lì xì qua chị Liên).
+
+====================================================================
+2. SỨC KHỎE BỐ MẸ VỢ, THUỐC MEN, GIÚP VIỆC & CHI PHÍ CHĂM SÓC
+====================================================================
+2.1. Bố vợ & Mẹ vợ:
+- Bố Đức (SN 1948): Có lương hưu. Thói quen ngủ sớm (19h) và dậy sớm (5h). Vốn thoải mái, vui vẻ nhưng gần đây chịu nhiều áp lực khi bà bệnh nặng nên ít thoải mái hơn, thỉnh thoảng tranh cãi nhỏ với chị Liên ở gần nhà. Ông rất kỹ tính và tiết kiệm (tự cất chổi chỗ khác, giữ lại dép rách không cho vứt, cất ngáng xe, từng tự thay bỉm khi không vừa ý bà giúp việc cũ).
+- Mẹ Mai (SN 1950): Có lương hưu. Bị tiểu đường và tình trạng lẫn, suy giảm trí nhớ nặng hơn nhiều so với dịp Tết 2026. Qua camera quan sát, bà gần như chỉ ngồi im, ít giao tiếp; ban ngày lúc tỉnh lúc ngủ gật, nói ít và nhỏ (ông Đức xuống thăm thì bà nhắm mắt im lặng; chị Liên hoặc con gái xuống thì trò chuyện đôi chút).
+- Bệnh án & Điều trị tại Bệnh viện Hải Hậu: Bà bị zona thần kinh, sưng một mụn áp xe to ở sau lưng (do nằm lâu), đã được chích lấy mủ. Vì nền tiểu đường nên vết thương hở cực kỳ khó lành, phải nằm viện dài ngày (BV Hải Hậu nằm qua cổng chào Hải Hậu đi xuống sâu hơn, đường xa và đông đúc; đánh giá ổn hơn BV Xuân Trường). Hàng ngày y tá tiêm kháng sinh, thay băng (bà đau khi tiêm/thay băng) và tiêm tiểu đường 2 lần/ngày trước bữa ăn (có lịch khám tiểu đường định kỳ ngày 30/11/2026).
+- Phòng bệnh: Phòng 4 giường (200.000đ/người/ngày; thoáng, sạch sẽ, người nhà có giường nằm và có thể nhờ người cùng phòng trông hộ lúc đi mua đồ; các phòng riêng 350.000đ và 400.000đ đều hết). Nhược điểm: dùng chung nhà vệ sinh và ban đêm hơi ồn.
+
+2.2. Thuốc men & Dinh dưỡng định kỳ Minh – Hiền gửi từ TP.HCM về:
+- Jex (hỗ trợ xương khớp cho bố Đức): ~4,5 tháng / khoảng 1,3 triệu đồng — đang duy trì đều đặn.
+- Plavix (chống đột quỵ cho bố Đức): 3 tháng / hơn 1 triệu đồng — đang duy trì đều đặn.
+- Codiovan (hỗ trợ huyết áp/tim mạch cho bố Đức): 3 tháng / gần 900.000 đồng — đang duy trì đều đặn.
+- OP.Can (tăng cường sức khỏe não bộ): ~4 tháng / khoảng 1 triệu đồng — bố Đức đang dùng; mẹ Mai tạm ngưng do nằm viện.
+- Ngũ cốc bánh Quasure (dinh dưỡng tiểu đường vị dâu, cốm cho mẹ Mai): trước đây 2 tháng / ~500.000 đồng — đã ngưng ăn do bà yếu và nằm viện.
+
+2.3. Nhân sự giúp việc & Cơ chế chia chi phí (Tách bạch 3 khoản):
+- Bà giúp việc cũ (đã nghỉ): Lương 4 triệu/tháng (trả mùng 10 âm lịch), làm hết mùng 3 âm lịch thì nghỉ và đã được ông Đức thanh toán sòng phẳng. Hay than vãn, kể lể công lao và chê ông khó tính. (Trước đó từng hỏi thím Mận nhưng thím từ chối vì ngại va chạm tính khí ông Đức).
+- Cô giúp việc mới (làm từ mùng 4 âm lịch): Lương 6 triệu/tháng. Do chị Đào (vợ anh Thắng, nhà bác Vĩnh) giới thiệu; nhà gần cửa hàng nhà anh Thắng, lớn hơn chị Liên vài tuổi, có con trai 30 tuổi chưa lấy vợ; trước đó định đi Hải Phòng làm lương 12 triệu nhưng nể chị Đào nên ở lại giúp. Ông Đức rất khen cô chăm bà chu đáo, ban đêm bà ngủ ngoan, ban ngày cô còn làm thêm việc nhà, dọn dẹp, cấy rau vườn tược; cô chỉ phàn nàn nhẹ vụ ông cất chổi, giữ dép rách và vứt cái ngáng xe lăn không dùng để ông khỏi cất lại.
+- Trực bệnh viện: Đường xuống BV Hải Hậu xa và đông xe nên cô ở lại viện trông bà cả ngày lẫn đêm đến khi ra viện. Ông Đức tuyệt đối không xuống ngủ viện để giữ sức khỏe.
+- Phân chia 3 khoản chi phí rõ ràng:
+  (1) Lương tháng 6 triệu: Minh – Hiền góp 4 triệu, chị Liên góp 2 triệu.
+  (2) Tiền công trực đêm tại viện: Ước tính ít nhất 10 đêm × 200.000đ = 2 triệu (Hiền dự định tự trả để đỡ cho chị Liên, thống nhất mức giá với chị Liên).
+  (3) Tiền ăn uống, mua đồ lặt vặt trong viện: Chị Liên đã ứng trước 2 triệu (2 đợt × 1 triệu), thừa thiếu hai chị em chia nhau. Phần quà biếu thêm cho cô giúp việc (1 hộp bánh pía + 500.000đ đến 1.000.000đ) phải thống nhất với chị Liên trước khi trao để tránh tạo tiền lệ khó xử.
+
+2.4. Bảo mật tuyệt đối với bố Đức (Các khoản vay mượn cũ):
+- Nhà chị Liên – anh Thanh: Tổng cộng 240 triệu đồng (100 triệu xây nhà + 50 triệu mua ô tô + 90 triệu Hiền hỗ trợ riêng sự cố cá nhân của chị Liên).
+- Nhà chị Thúy (vợ góa anh Dũng): Thời anh Dũng còn sống từng mượn 45 triệu đồng (đã lâu, coi như bỏ qua).
+- Nguyên tắc: Tuyệt đối không nhắc các khoản tiền này trước mặt bố Đức để giữ thể diện và tình cảm gia đình.
+
+====================================================================
+3. GIA PHẢ ĐẦY ĐỦ, HÀNG XÓM & NGƯỜI HỖ TRỢ ĐỢT CẢI TÁNG (11/2026)
+====================================================================
+3.1. Gia đình hạt nhân Bố Mẹ Vợ (Ông Đức 1948 – Bà Mai 1950):
+- Anh cả: Anh Dũng (1971/1972 – mất 2013 do tai nạn; đã hoàn tất cải táng đưa về Lăng ngày 29/11/2026):
+  + Vợ góa: Chị Thúy (giáo viên — có nhiều đồng nghiệp giáo viên ghé thăm; phía chị Thúy có anh Tư qua phụ việc cải táng rất tích cực). Chị Thúy đã tái hôn, bán nhà cũ và đang có trục trặc nên ở nhà ngoại hoặc thuê nhà khác.
+  + Con lớn: Diệp (1996) + chồng Tiến (quê miền Trung) -> con trai Bé Dừa (sinh T7/2025, ~1 tuổi 4 tháng). Diệp nghỉ làm chăm con, ở trọ cùng Duyên tại Hà Nội; đợt này về ở với ông Đức hơn 1 tháng lo trọn việc chuyển mộ bố.
+  + Con út: Duyên (2007), SV năm 2 ĐH Ngoại Thương (hệ tiếng Anh), đang học vượt tín chỉ để ra trường sớm trong ~3,5 năm, ở trọ cùng vợ chồng Diệp.
+- Chị thứ hai: Chị Liên (giáo viên — đồng nghiệp giáo viên ghé thăm nhiều) & Anh Thanh (1973, rể thảo hay đưa đón ông bà đi khám và chở cô giúp việc):
+  + Con lớn: Duy (1997) – Dev Fullstack tại FPT HO (Phạm Văn Bạch, HN), bộ phận FHO (FIV Hà Nội), dự án FPT iViec (sếp trực tiếp: Nguyễn Duy Vinh / VinhND2; sếp trên: Lê Bích Ngọc / NgocLB3). Cưới năm 2025, con gái tên thật Thư (tên ở nhà Bún, sinh 28/09/2025).
+  + Con út: Khánh (2008) – Đã xong lớp 12, hiện là SV đại học năm nhất.
+  + Họ bên anh Thanh: Nhớ tên anh Thiện, Thân, Thành, bác Tư; có em trai giàu kinh doanh nhưng không cần quan tâm sâu.
+- Con út: Hiền (1983) & Minh (TP.HCM), cưới 2009, con trai Tom (2011).
+
+3.2. Họ Ngoại (Anh chị em ruột Mẹ Mai — Mẹ Mai là con út):
+- Bác Thành (anh cả — đã mất, còn bác gái): Các con gồm anh Thực, chị Loan và anh Trường (con út ở chăm và trông nhà thờ cúng chính bên ngoại; giỗ Tết luôn ghé đầu tiên).
+- Bác Thận (anh thứ): Con gồm anh Trọng (lo việc họ và đã làm mộ truyền thống cho bác) và 1 chị gái (chục năm ít gặp).
+- Bác Vĩnh (anh thứ): Con gồm anh Thắng (vợ là chị Đào — người giới thiệu cô giúp việc mới; anh Thắng năm nào cũng về và chắc chắn gặp), chị Hà (làm ở HN, con lớn đã đi làm), chị Hải (lấy chồng gần TP. Nam Định, khu Chống Hoa).
+
+3.3. Họ Nội (Anh chị em ruột Bố Đức — Bố Đức là con thứ 2):
+- Bác Mùi (chị cả):
+  + Anh Dương + vợ Thảo (2 con trai: Tuyến đi XKLĐ Đài Loan về, Tuyên làm IT thu nhập tốt — cần nhớ tên vợ Thảo).
+  + Anh Du + vợ Huyền (tiếp xúc nhiều — cần nhớ tên vợ Huyền).
+  + Anh Ký (có 6 con, lâu không gặp do từng cãi nhau).
+  + Chị An (lấy chồng miền núi phía Bắc, hay về Tết muộn).
+- Chú Tín / Tính (em trai bố Đức):
+  + Chị Tuyết + chồng Bằng (chị Tuyết rất tích cực hỗ trợ việc nhà; anh Bằng hay gặp/nhậu).
+  + Anh Nam (đã mất).
+  + Anh Trung (nhà mặt đường, hay có mặt trong các cuộc gặp mặt/nhậu).
+- Chú Hạ (em trai bố Đức):
+  + Chị Xuân (chồng quân đội tên Sơn, quê Hải Phòng, ít về Tết).
+  + Chị Thu + chồng Tuấn (anh Tuấn dáng mập tròn, vui tính, vô tư, hay làm/sửa nhà chung cư, rất dễ gặp).
+  + Duyệt (bộ đội ở Hải Phòng) + vợ Trang -> con là bé Bưởi (sinh 2022).
+- Cô Lan (em gái bố Đức):
+  + Anh Hùng (có 2 con là Hiệp lớp 12 và Nhân lớp 10).
+  + Anh Ca (có 3 con, vừa sinh thêm 1 bé tháng 11/2025).
+  (Lưu ý: Hùng và Ca nhìn rất giống nhau, tránh nhầm với Hùng rể chú Vịnh).
+- Chú Vịnh (em út — đã mất) & Thím Mận:
+  + Thím Mận ở một mình tại nhà bà nội/nhà thờ tổ (từng từ chối giúp việc cho ông Đức vì ngại va chạm).
+  + Con gái Hằng + chồng Hùng (CẢNH BÁO: Hùng hay ép rượu rất ghê; Hiền không thích Minh uống với người này).
+  + Con gái Chi (nhà chồng mới xây nhà ở quê chồng).
+
+3.4. Nhánh Cụ Thiên, Cụ Lý, Từ Đường & Họ Xa:
+- Phía bố thuộc nhánh cụ Thiên (anh của cụ Lý) gồm các con cháu:
+  + Chú Tuấn (đã mất) & thím Sáu (mất năm 2025 — phía cụ Lý) có các con là Toàn, Toản, Duật (nhà anh Duật có con gái lớp 6, con trai lớp lá). Anh Duật đã qua phụ việc cải táng rất tích cực.
+  + Chú Minh (con là anh Đạo), anh Sỹ, anh Toàn.
+- Nhà bác Văn (bố của Kiên – Trang – Chính) – Vũ – Hạnh (gần nhà cụ Lý): Bà ngoại của Kiên/Trang/Chính và bà ngoại của Hiền là hai chị em ruột; đồng thời cụ nội hai bên là hai anh em ruột (quan hệ thông gia / họ hàng hai mang, cứ gọi anh chị).
+- Chú Điển (em cô Vui, nhà có gà): Nhà gần anh Bằng, bác Mùi, anh Du (ở cùng bác Mùi), có con là Thương, vợ tên Thảo; nhà Trà (con chị Tấn).
+- Từ đường Ngành: Ông Hạnh (đang làm trưởng tộc thay ông Liêm).
+- Từ đường Chi: Nhánh tranh chấp gia đình cụ Phùng (các ông Liêm, ông Văn, ông Hạnh không vấn đề về chủ Từ).
+
+3.5. Hàng Xóm & Bạn Bè Tích Cực Hỗ Trợ Gia Đình:
+- Hàng xóm gần nhà: Bác Bính (qua hỗ trợ nhiều việc), bác Tráng (phía bác Sửu — cụ trên cụ Lý, cụ Thiên), bác Mơ, bác 5 + Tuệ, bác Oanh + Vĩnh (đi Hàn Quốc 13 năm), ông Bảng hàng xóm.
+- Bạn bè & xưởng cũ anh Dũng: Anh Lạc và 1 anh cùng tên Dũng (bạn anh Dũng tích cực hỗ trợ việc nhà); anh Mạnh (làm cùng xưởng anh Dũng ngày xưa, có con là Kiên) cũng qua hỗ trợ nhà nhiều.
+- Nhóm đàn ông nên ngồi chung: Anh Du, anh Dương, anh Bằng, anh Trung, Hùng/Ca, Tuấn (chồng Thu).
+- Bạn cũ của Hiền (MN, cấp 1, 2): Thức, Phương, Dũng Yên, Ngọc Ngát, Hà Hồi, Linh Đối, Doanh cấp 2, Hòa cấp 2, Lành, Vĩnh.
+
+====================================================================
+4. ĐƯỜNG XÁ ĐI LẠI Ở QUÊ & KẾ HOẠCH LÌ XÌ HÀNG NĂM
+====================================================================
+4.1. Chỉ dẫn đường đi lại gần:
+- Nhà Chú Hạ: Ngõ kế nhà anh Dương, đi vào rẽ trái hết đường.
+- Nhà Bác Vĩnh: Ra đường 4, rẽ phải, qua cầu thứ 2, đi qua 4 nhà rồi rẽ trái.
+- Nhà Bác Thận, Anh Trọng: Vẫn đường trên, thấy cổng chào bên phải đi hết đường rồi nhìn bên trái.
+- Nhà Bác Mùi & Họ Nội: Nhà bác Mùi ở trong ngõ, gần nhà chị Tuyết – anh Bằng và gần nhà chú Tín; nhà em Trung ở ngay mặt đường.
+
+4.2. Kế hoạch Lì xì hàng năm & Điều chỉnh Tết 2027:
+- Bố mẹ vợ & Gia đình Chị Liên – Anh Thanh: 500.000đ/suất (tiền mới/đẹp).
+- Các cháu ruột (Diệp + bé Dừa, Duyên, Duy + bé Bún, Khánh) và Tom: 500.000đ/cháu (lì xì riêng cả cháu lớn và con của cháu).
+- Người lớn & Danh sách lì xì ưu tiên: Chiều 29 Tết đi cùng chị Liên biếu quà & mừng tuổi (trước Tết 200.000đ/người + bánh kẹo; trong Tết 100.000đ). Danh sách ưu tiên: 3 bao bác Vĩnh, bác Mùi, thím Mận, Từ đường, chú Tuấn, bác Tráng, chú Tín, cô Lan, bác Tư (bên anh Thanh), anh Trường, Thực, Quản, Xuân và hàng xóm (bác Mơ, bác 5 + Tuệ, bác Oanh + Vĩnh, ông Bảng).
+- Trẻ nhỏ họ hàng (~21 cháu): Chuẩn bị 50% tờ 100.000đ và 50% tờ 50.000đ (~10–11 tờ mỗi loại), dư mang về.
+- Phương án Tết 2027: Do bố Minh mới mất năm 2026 nên khả năng cao Tết 2027 không về quê vợ; cần báo sớm với ông Đức và chị Liên, gửi quà/thuốc trước Tết và chuyển khoản nhờ chị Liên đại diện mừng tuổi các nhà ưu tiên cùng các cháu ruột.
+
+====================================================================
+5. TÂM LÝ, VĂN HÓA VÙNG MIỀN & VAI TRÒ CHUẨN CỦA MINH
+====================================================================
+- Vai trò của Minh: Giữ tâm thế "điểm tựa bình tĩnh, lễ phép và tinh tế" — không cần cố quán xuyến lễ nghi hay đua rượu; trân trọng công sức trực tiếp của những người ở gần (chị Liên – anh Thanh, cháu Diệp, chị Tuyết/Bằng, Duật, anh Mạnh, bạn bè anh Dũng) và hỗ trợ tài chính/tinh thần cho Hiền từ xa.
+- Ứng xử bàn tiệc & rượu bia: Chào đúng tên nhóm trọng tâm; gặp Hùng (chồng Hằng) thì từ chối khéo với lý do ít uống/sức khỏe/gia đình đang có tang bố và có Hiền đỡ lời.
+- Cân bằng "gần góp công – xa góp của": Mọi khoản chi cho mẹ Mai và cô giúp việc đều bàn bạc thống nhất giữa Hiền và chị Liên trước khi thực hiện; tuyệt đối giữ kín các khoản vay mượn cũ trước mặt bố Đức.</textarea>
+      </div>
+    </section>
   </main>
 
   <footer class="footer-note">
-    Hồ Sơ Gia Đình Bên Vợ (Xuân Trường / Hải Hậu – Ninh Bình) &amp; Kế Hoạch 2026–2027
+    Hồ Sơ Gia Đình Bên Vợ (Xuân Trường / Hải Hậu – Ninh Bình) • Cập Nhật 01/12/2026
   </footer>
 
   <script>
@@ -1349,6 +1493,24 @@
       });
 
       updateProgress();
+
+      // Copy full text for AI / DOCX
+      const copyBtn = document.getElementById('copyDocxBtn');
+      const docxArea = document.getElementById('docxPlainText');
+      const copyStatus = document.getElementById('copyStatus');
+      if (copyBtn && docxArea) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(docxArea.value);
+            if (copyStatus) copyStatus.textContent = 'Đã copy toàn bộ vào bộ nhớ tạm!';
+          } catch (e) {
+            docxArea.select();
+            document.execCommand('copy');
+            if (copyStatus) copyStatus.textContent = 'Đã copy toàn bộ nội dung!';
+          }
+          setTimeout(() => { if (copyStatus) copyStatus.textContent = ''; }, 3500);
+        });
+      }
     })();
   </script>
 </body>
