@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HCMC FIRE Planner Pro 2026 — Hoạch định Nghỉ hưu Sớm & Tài chính Gia đình Đa thế hệ</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #1a73e8;
+    --primary-dark: #1557b0;
+    --primary-soft: #e8f0fe;
+    --teal: #0d9488;
+    --teal-soft: #ccfbf1;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --success: #16a34a;
+    --success-soft: #dcfce7;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 60px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+    color: #fff;
+    padding: 28px 20px 24px;
+    border-bottom: 4px solid #38bdf8;
+  }
+  .hero-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    align-items: center;
+  }
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    margin-bottom: 10px;
+  }
+  .hero h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+  .hero p { font-size: 14px; color: rgba(255,255,255,0.88); max-width: 720px; }
+  .hero-art { width: 170px; height: 110px; flex-shrink: 0; }
+
+  .live-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(15,23,42,0.05);
+  }
+  .live-bar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .live-metrics { display: flex; flex-wrap: wrap; gap: 18px; }
+  .lm-item { display: flex; flex-direction: column; }
+  .lm-label { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .lm-val { font-size: 15px; font-weight: 800; color: var(--primary); }
+  .lm-val.ok { color: var(--success); }
+  .lm-val.warn { color: var(--amber); }
+  .lm-val.bad { color: var(--danger); }
+  .live-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .container { max-width: 1180px; margin: 22px auto 0; padding: 0 18px; }
+  .tabs-wrap {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+    scrollbar-width: thin;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.18s ease;
+  }
+  .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(26,115,232,0.28);
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    font-size: 11px;
+    background: rgba(15,23,42,0.08);
+  }
+  .tab-btn.active .step-num { background: rgba(255,255,255,0.25); color: #fff; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-title { font-size: 16px; font-weight: 700; color: var(--text); }
+  .card-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .form-group { margin-bottom: 13px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  label { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+  .hint { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  input[type="number"], input[type="text"], input[type="url"], select, textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.15s;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .check-row input { width: 17px; height: 17px; accent-color: var(--primary); }
+
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
+  .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-teal:hover { background: #0f766e; }
+  .btn-sm { padding: 6px 10px; font-size: 12px; }
+  .preset-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-card.teal { border-top-color: var(--teal); }
+  .kpi-card.amber { border-top-color: var(--amber); }
+  .kpi-card.danger { border-top-color: var(--danger); }
+  .kpi-card.success { border-top-color: var(--success); }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi-value { font-size: 24px; font-weight: 800; margin: 6px 0 4px; color: var(--text); }
+  .kpi-note { font-size: 12px; color: var(--muted); }
+
+  .alert {
+    padding: 13px 15px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    margin-bottom: 14px;
+    border-left: 4px solid var(--primary);
+    background: var(--primary-soft);
+    color: #1e3a8a;
+  }
+  .alert.warn { background: var(--amber-soft); border-left-color: var(--amber); color: #78350f; }
+  .alert.danger { background: var(--danger-soft); border-left-color: var(--danger); color: #7f1d1d; }
+  .alert.success { background: var(--success-soft); border-left-color: var(--success); color: #14532d; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+  th { background: #f1f5f9; color: #334155; font-weight: 700; text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 9px 12px; border-bottom: 1px solid #f1f5f9; }
+  tr:hover td { background: #f8fafc; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .badge-ok { background: var(--success-soft); color: var(--success); }
+  .badge-warn { background: var(--amber-soft); color: var(--amber); }
+  .badge-bad { background: var(--danger-soft); color: var(--danger); }
+
+  .chart-box {
+    width: 100%;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    overflow-x: auto;
+  }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 5px; }
+
+  .step-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+
+  #infoModeBanner {
+    display: none;
+    background: linear-gradient(90deg, #0f766e, #1a73e8);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 13.5px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 900px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-art { display: none; }
+  }
+  @media (max-width: 560px) {
+    .form-row { grid-template-columns: 1fr; }
+    .live-metrics { gap: 10px; }
+    .lm-val { font-size: 13.5px; }
+  }
+  @media print {
+    .live-bar, .tabs-wrap, .step-nav, .no-print { display: none !important; }
+    .tab-panel { display: block !important; page-break-inside: avoid; }
+    body { background: #fff; }
+    .card { box-shadow: none; border: 1px solid #cbd5e1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="brand-badge">
+        <span>TP.HCM FIRE PLANNER PRO</span>
+        <span>•</span>
+        <span id="badgeDataVintage">Dữ liệu cập nhật: 01/12/2026</span>
+      </div>
+      <h1 id="appMainTitle">Công cụ Hoạch định Nghỉ hưu Sớm & Tài chính Gia đình TP.HCM</h1>
+      <p>Hệ thống mô phỏng vòng đời đến tuổi 90 tích hợp Luật Thuế TNCN 109/2025 (5 bậc), Luật BHXH 2024, Biểu điện 5 bậc QĐ 2892, Chi phí con học – phụng dưỡng 3 cụ, Rủi ro thừa kế nhà 65%/35% và Viện Dưỡng Lão.</p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Minh họa hoạch định tài chính">
+      <rect x="8" y="10" width="204" height="120" rx="14" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+      <path d="M26 105 L66 84 L104 92 L148 52 L192 32" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 105 L66 84 L104 92 L148 52 L192 32 L192 114 L26 114 Z" fill="url(#g1)" opacity="0.35"/>
+      <circle cx="66" cy="84" r="4.5" fill="#FDE047"/>
+      <circle cx="104" cy="92" r="4.5" fill="#FB923C"/>
+      <circle cx="148" cy="52" r="5" fill="#4ADE80"/>
+      <circle cx="192" cy="32" r="5.5" fill="#FFFFFF"/>
+      <rect x="26" y="24" width="64" height="10" rx="5" fill="rgba(255,255,255,0.28)"/>
+      <rect x="26" y="40" width="42" height="7" rx="3.5" fill="rgba(255,255,255,0.18)"/>
+      <defs>
+        <linearGradient id="g1" x1="109" y1="32" x2="109" y2="114" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#38BDF8"/>
+          <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+</header>
+
+<div class="live-bar">
+  <div class="live-bar-inner">
+    <div class="live-metrics">
+      <div class="lm-item">
+        <span class="lm-label">Lương Net 2 VC/tháng</span>
+        <span class="lm-val" id="topNetIncome">40,0 tr</span>
+      </div>
+      <div class="lm-item">
+        <span class="lm-label">Chi tiêu chuẩn/tháng</span>
+        <span class="lm-val" id="topMonthlyExp">13,5 tr</span>
+      </div>
+      <div class="lm-item">
+        <span class="lm-label">Nghỉ hưu sớm nhất</span>
+        <span class="lm-val ok" id="topRetireYr">Năm 2035</span>
+      </div>
+      <div class="lm-item">
+        <span class="lm-label">Quỹ thực 2026 lúc nghỉ</span>
+        <span class="lm-val" id="topRealNest">3,45 tỷ</span>
+      </div>
+      <div class="lm-item">
+        <span class="lm-label">Lương hưu dự kiến (2 VC)</span>
+        <span class="lm-val" id="topPension">13,4 tr/th</span>
+      </div>
+    </div>
+    <div class="live-actions no-print">
+      <button class="btn btn-outline btn-sm" onclick="exportJSON()">Xuất JSON</button>
+      <label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;">
+        Nhập JSON <input type="file" accept=".json" style="display:none" onchange="importJSON(event)">
+      </label>
+      <button class="btn btn-primary btn-sm" onclick="window.print()">In / Lưu PDF</button>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <div id="infoModeBanner">
+    <div>
+      <strong>Chế độ Tham chiếu & Thông tin (&amp;info=1 đã kích hoạt):</strong> Bạn đang xem hồ sơ nguồn gốc, liên kết tham chiếu và quy trình cập nhật dữ liệu mới nhất của tệp HTML này.
+    </div>
+    <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" onclick="switchTab('tab-result')">Xem Mô phỏng ngay</button>
+  </div>
+
+  <nav class="tabs-wrap" role="tablist">
+    <button class="tab-btn active" data-tab="tab-income" onclick="switchTab('tab-income')"><span class="step-num">1</span> Hồ sơ & Thu nhập Net</button>
+    <button class="tab-btn" data-tab="tab-living" onclick="switchTab('tab-living')"><span class="step-num">2</span> Chi tiêu TP.HCM & Nhà ở</button>
+    <button class="tab-btn" data-tab="tab-family" onclick="switchTab('tab-family')"><span class="step-num">3</span> Con học & 3 Cụ</button>
+    <button class="tab-btn" data-tab="tab-assets" onclick="switchTab('tab-assets')"><span class="step-num">4</span> Vốn 1,5 Tỷ & Viện Dưỡng Lão</button>
+    <button class="tab-btn" data-tab="tab-result" onclick="switchTab('tab-result')"><span class="step-num">5</span> Kết quả & Mô phỏng 90t</button>
+    <button class="tab-btn" data-tab="tab-guide" onclick="switchTab('tab-guide')"><span class="step-num">6</span> Bảng Tra cứu 12/2026</button>
+    <button class="tab-btn" data-tab="tab-about" onclick="switchTab('tab-about')"><span class="step-num">i</span> About & Cập nhật</button>
+  </nav>
+
+  <!-- TAB 1: INCOME & TAX -->
+  <section id="tab-income" class="tab-panel active">
+    <div class="alert">
+      <strong>Cập nhật pháp lý 2026:</strong> Bộ tính áp dụng <strong>Luật Thuế TNCN 109/2025/QH15</strong> (giảm trừ bản thân 15,5 tr, người phụ thuộc 6,2 tr, biểu thuế 5 bậc: 5%–10%–20%–30%–35%), mức tham chiếu BHXH 2,53 tr (trần 50,6 tr) và lương tối thiểu vùng I TP.HCM 5,70 tr từ năm 2027 (NĐ 399/2026).
+    </div>
+
+    <div class="preset-bar">
+      <button class="btn btn-outline btn-sm" onclick="applyBHXHPreset('prior15')">Mẫu A: Đã có 15 năm BHXH (Làm liên tục từ 2027)</button>
+      <button class="btn btn-outline btn-sm" onclick="applyBHXHPreset('start2028')">Mẫu B: Bắt đầu đóng BHXH mới từ 2028 (0 năm cũ)</button>
+      <button class="btn btn-teal btn-sm" onclick="applyBHXHPreset('start2028topup')">Mẫu C: Đóng mới từ 2028 + Đóng bù tự nguyện đủ 15 năm</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Thông tin Chồng (Nam — Tuổi hưu luật định: 62)</div>
+            <div class="card-sub">Tính tự động lương Net và tỷ lệ lương hưu Luật BHXH 2024</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tuổi hiện tại (năm 2026)</label>
+            <input type="number" id="ageH" value="42" min="22" max="60" oninput="recalcAll()">
+          </div>
+          <div class="form-group">
+            <label>Số năm BHXH đã đóng trước 2027</label>
+            <input type="number" id="bhxhPriorH" value="15" min="0" max="35" oninput="recalcAll()">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Lương Gross/tháng (triệu VNĐ)</label>
+            <input type="number" id="grossH" value="23.5" step="0.5" min="0" oninput="recalcAll()">
+          </div>
+          <div class="form-group">
+            <label>Lương làm căn cứ đóng BHXH (triệu)</label>
+            <input type="number" id="bhxhSalH" value="12" step="0.5" min="0" oninput="recalcAll()">
+            <div class="hint">Tối thiểu vùng I TP.HCM 2027: 5,70 tr; Trần: 50,6 tr</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Số người phụ thuộc đăng ký (NPT)</label>
+            <input type="number" id="depH" value="2" min="0" max="6" oninput="recalcAll()">
+            <div class="hint">Con + cha mẹ thu nhập ≤ 3 tr/tháng (TT 87/2026)</div>
+          </div>
+          <div class="form-group">
+            <label>Thu nhập phụ/thưởng chia tháng (Net, tr)</label>
+            <input type="number" id="extraIncH" value="0" step="0.5" min="0" oninput="recalcAll()">
+          </div>
+        </div>
+        <div class="alert success" id="netBoxH" style="margin-bottom:0"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Thông tin Vợ (Nữ — Tuổi hưu luật định: 60 từ 2035)</div>
+            <div class="card-sub">Nữ 15 năm BHXH đạt ngay 45%, tối đa 75% ở 30 năm</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tuổi hiện tại (năm 2026)</label>
+            <input type="number" id="ageW" value="40" min="22" max="58" oninput="recalcAll()">
+          </div>
+          <div class="form-group">
+            <label>Số năm BHXH đã đóng trước 2027</label>
+            <input type="number" id="bhxhPriorW" value="15" min="0" max="30" oninput="recalcAll()">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Lương Gross/tháng (triệu VNĐ)</label>
+            <input type="number" id="grossW" value="19" step="0.5" min="0" oninput="recalcAll()">
+          </div>
+          <div class="form-group">
+            <label>Lương làm căn cứ đóng BHXH (triệu)</label>
+            <input type="number" id="bhxhSalW" value="12" step="0.5" min="0" oninput="recalcAll()">
+            <div class="hint">Nhập đúng mức ghi trên hợp đồng đóng BHXH</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Số người phụ thuộc đăng ký (NPT)</label>
+            <input type="number" id="depW" value="1" min="0" max="6" oninput="recalcAll()">
+            <div class="hint">Mỗi NPT chỉ được đăng ký ở 1 người (Chồng hoặc Vợ)</div>
+          </div>
+          <div class="form-group">
+            <label>Thu nhập phụ/thưởng chia tháng (Net, tr)</label>
+            <input type="number" id="extraIncW" value="0" step="0.5" min="0" oninput="recalcAll()">
+          </div>
+        </div>
+        <div class="alert success" id="netBoxW" style="margin-bottom:0"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Tham số Lộ trình Làm việc & Tăng trưởng Thu nhập</div>
+          <div class="card-sub">Điều chỉnh năm bắt đầu làm việc mới (2027 hoặc 2028) và chế độ đóng bù BHXH tự nguyện</div>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="form-group">
+          <label>Năm bắt đầu dòng thu nhập mới</label>
+          <select id="workStartYear" onchange="recalcAll()">
+            <option value="2027" selected>2027 (Đang làm việc liên tục)</option>
+            <option value="2028">2028 (Đúng mốc bắt đầu làm từ 2028)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tốc độ tăng lương danh nghĩa (%/năm)</label>
+          <input type="number" id="salGrowth" value="5.0" step="0.5" min="0" max="15" oninput="recalcAll()">
+        </div>
+        <div class="form-group">
+          <label>Năm dự kiến nghỉ hưu (Để 0 = Tự tìm năm sớm nhất)</label>
+          <input type="number" id="manualRetireYr" value="0" min="0" max="2050" oninput="recalcAll()">
+          <div class="hint">Nhập 0 để tự quét năm nghỉ hưu sớm nhất không cạn tiền đến 90t</div>
+        </div>
+      </div>
+      <label class="check-row">
+        <input type="checkbox" id="voluntaryTopup" onchange="recalcAll()">
+        <span>Tự động đóng bù 1 lần BHXH tự nguyện cho đủ 15 năm (nếu lúc nghỉ hưu sớm đã đóng từ 5–14 năm)</span>
+      </label>
+      <div class="step-nav">
+        <span></span>
+        <button class="btn btn-primary" onclick="switchTab('tab-living')">Tiếp tục Bước 2: Chi tiêu TP.HCM →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: HCMC LIVING & HOUSING -->
+  <section id="tab-living" class="tab-panel">
+    <div class="preset-bar">
+      <button class="btn btn-primary btn-sm" onclick="applyLivingPreset('modest')">Chuẩn nhỏ TP.HCM (13,5 tr/tháng)</button>
+      <button class="btn btn-outline btn-sm" onclick="applyLivingPreset('comfort')">Chuẩn thoải mái TP.HCM (22,0 tr/tháng)</button>
+      <button class="btn btn-outline btn-sm" onclick="applyLivingPreset('ultra')">Tối giản cực hạn (10,5 tr/tháng)</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Chi tiêu Sinh hoạt 2 Vợ chồng (Con 0 đồng/tháng)</div>
+            <div class="card-sub">Đơn vị: triệu VNĐ/tháng theo mặt bằng giá TP.HCM 12/2026</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ăn uống (tự nấu, chợ, siêu thị)</label>
+            <input type="number" id="expFood" value="6.0" step="0.1" min="0" oninput="recalcAll()">
+          </div>
+          <div class="form-group">
+            <label>Hiếu hỉ, Lễ Tết, thăm hỏi (chia 12 tháng)</label>
+            <input type="number" id="expSocial" value="1.7" step="0.1" min="0" oninput="recalcAll()">
+            <div class="hint">1,7 tr/th = 20,4 tr/năm (cưới hỏi, giỗ, Tết)</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Đi lại (2 xe máy: xăng, gửi xe, bảo trì)</label>
+            <input type="number" id="expTransport" value="1.1" step="0.1" min="0" oninput="recalcAll()">
+          </div>
+          <div class="form-group">
+            <label>Vệ sinh, gia dụng, quần áo cơ bản</label>
+            <input type="number" id="expGoods" value="0.85" step="0.05" min="0" oninput="recalcAll()">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Y tế cá nhân & BHYT 2 VC (phân bổ/tháng)</label>
+            <input type="number" id="expOwnMed" value="0.8" step="0.1" min="0" oninput="recalcAll()">
+          </div>
+          <div class="form-group">
+            <label>Bảo trì nhà & sửa chữa thiết bị</label>
+            <input type="number" id="expHomeMaint" value="0.5" step="0.1" min="0" oninput="recalcAll()">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Internet, 2 sim ĐT, truyền hình</label>
+            <input type="number" id="expTelecom" value="0.45" step="0.05" min="0" oninput="recalcAll()">
+          </div>
+          <div class="form-group">
+            <label>Cà phê, giải trí nhẹ, dự phòng đột xuất</label>
+            <input type="number" id="expMisc" value="1.0" step="0.1" min="0" oninput="recalcAll()">
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Máy tính Điện 5 Bậc (QĐ 2892) & Nước Sawaco 2026</div>
+              <div class="card-sub">Tự động cộng vào tổng ngân sách hàng tháng</div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Sản lượng điện tiêu thụ (kWh/tháng)</label>
+              <input type="number" id="elecKwh" value="320" step="10" min="0" oninput="recalcAll()">
+            </div>
+            <div class="form-group">
+              <label>Nước sạch (m³/tháng) + Gas nấu (tr)</label>
+              <div class="form-row" style="gap:6px">
+                <input type="number" id="waterM3" value="12" min="0" oninput="recalcAll()" title="Số m3 nước">
+                <input type="number" id="gasCost" value="0.15" step="0.05" min="0" oninput="recalcAll()" title="Tiền gas triệu/tháng">
+              </div>
+            </div>
+          </div>
+          <div class="alert" id="utilitySummary" style="margin-bottom:0"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Rủi ro Thừa kế Nhà Mẹ (65% Sở hữu / 35% Thuê)</div>
+              <div class="card-sub">Bật công tắc để kiểm tra kịch bản 35% phải ra thuê nhà riêng</div>
+            </div>
+          </div>
+          <label class="check-row" style="margin-bottom:12px;">
+            <input type="checkbox" id="needRent" onchange="recalcAll()">
+            <span>Kích hoạt kịch bản rủi ro 35%: KHÔNG có nhà thừa kế (Phải thuê nhà)</span>
+          </label>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Tiền thuê căn hộ 1–2PN vùng ven (tr/tháng)</label>
+              <input type="number" id="rentCost" value="7.0" step="0.5" min="0" oninput="recalcAll()">
+              <div class="hint">Mặt bằng Thủ Đức/Q.12/Nhà Bè/Bình Tân 2026: 5,5–8 tr</div>
+            </div>
+            <div class="form-group">
+              <label>Ước tính giá trị nhà mẹ (tỷ VNĐ)</label>
+              <input type="number" id="houseValue" value="4.5" step="0.5" min="0" oninput="recalcAll()">
+              <div class="hint">Dùng để tính phí công chứng thừa kế & phương án nuôi VDL</div>
+            </div>
+          </div>
+          <div class="alert warn" id="housingNote" style="margin-bottom:0"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 20px;">
+      <div class="step-nav" style="margin-top:0;padding-top:0;border:none;">
+        <button class="btn btn-outline" onclick="switchTab('tab-income')">← Quay lại Bước 1</button>
+        <button class="btn btn-primary" onclick="switchTab('tab-family')">Tiếp tục Bước 3: Con học & 3 Cụ →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CHILD & PARENTS -->
+  <section id="tab-family" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Chi phí Con học (Lớp 10 → Tốt nghiệp Đại học)</div>
+            <div class="card-sub">THPT công lập TP.HCM miễn 100% học phí (NĐ 238/2025). Sau 2033 về 0 đồng/tháng.</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phân khúc Đại học dự kiến (2029–2033)</label>
+          <select id="uniType" onchange="onUniTypeChange()">
+            <option value="public_std">ĐH Công lập chưa tự chủ / Sư phạm (~22 tr/năm)</option>
+            <option value="public_auto" selected>ĐH Công lập tự chủ (ĐHQG TP.HCM, UEH, UEL ~38 tr/năm)</option>
+            <option value="private">ĐH Tư thục (HUTECH, Văn Lang, FPT ~72 tr/năm)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Học phí ĐH dự kiến (tr/năm, giá 2026)</label>
+            <input type="number" id="uniTuition" value="38" step="2" min="0" oninput="recalcAll()">
+          </div>
+          <div class="form-group">
+            <label>Sinh hoạt/ăn học thêm khi học ĐH (tr/tháng)</label>
+            <input type="number" id="uniLiving" value="4.0" step="0.5" min="0" oninput="recalcAll()">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Học thêm, IELTS, ăn học lớp 10–11 (tr/tháng)</label>
+            <input type="number" id="hsCost1" value="3.5" step="0.5" min="0" oninput="recalcAll()">
+          </div>
+          <div class="form-group">
+            <label>Luyện thi ĐGNL/Tốt nghiệp lớp 12 (tr/tháng)</label>
+            <input type="number" id="hsCost2" value="4.5" step="0.5" min="0" oninput="recalcAll()">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Mua Laptop & Chi phí nhập học năm 2029 (triệu VNĐ)</label>
+          <input type="number" id="uniLaptop" value="18" step="1" min="0" oninput="recalcAll()">
+        </div>
+        <div class="alert" id="childSummaryBox" style="margin-bottom:0"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Phụng dưỡng 3 Cụ & Dự phòng Hậu sự (2027–2040)</div>
+            <div class="card-sub">Tận dụng NQ 56 TP.HCM (miễn BHYT ≥65t) & NĐ 335/2026 (trợ cấp 540k/th ≥75t)</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Mẹ ruột (72t): Thuốc & dinh dưỡng (tr/tháng)</label>
+            <input type="number" id="momCost" value="2.0" step="0.5" min="0" oninput="recalcAll()">
+            <div class="hint">Dự phòng suy yếu 3 năm cuối: tự nhân 2,5 lần</div>
+          </div>
+          <div class="form-group">
+            <label>Tuổi dự phòng thọ của Mẹ ruột</label>
+            <input type="number" id="momEndAge" value="86" min="75" max="100" oninput="recalcAll()">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Bố vợ (79t): Thuốc & chăm sóc (tr/tháng)</label>
+            <input type="number" id="filCost" value="2.0" step="0.5" min="0" oninput="recalcAll()">
+          </div>
+          <div class="form-group">
+            <label>Mẹ vợ (77t, yếu): Thuốc & chăm sóc (tr/tháng)</label>
+            <input type="number" id="milCost" value="3.5" step="0.5" min="0" oninput="recalcAll()">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tỷ lệ gia đình bạn gánh bên ngoại (%)</label>
+            <input type="number" id="inlawShare" value="50" step="10" min="0" max="100" oninput="recalcAll()">
+            <div class="hint">50% nếu chia cùng anh/chị vợ; 100% nếu con một</div>
+          </div>
+          <div class="form-group">
+            <label>Dự phòng hỏa táng trọn gói/cụ (tr, giá 2026)</label>
+            <input type="number" id="funeralCost" value="60" step="5" min="0" oninput="recalcAll()">
+            <div class="hint">Gói tiêu chuẩn TP.HCM 2026: 47–65 triệu</div>
+          </div>
+        </div>
+        <label class="check-row" style="margin-bottom:12px;">
+          <input type="checkbox" id="applySocialPension" checked onchange="recalcAll()">
+          <span>Khấu trừ trợ cấp hưu trí xã hội 540.000đ/tháng (NĐ 335/2026) cho cụ ≥75t không có lương hưu</span>
+        </label>
+        <div class="alert warn" id="parentSummaryBox" style="margin-bottom:0"></div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 20px;">
+      <div class="step-nav" style="margin-top:0;padding-top:0;border:none;">
+        <button class="btn btn-outline" onclick="switchTab('tab-living')">← Quay lại Bước 2</button>
+        <button class="btn btn-primary" onclick="switchTab('tab-assets')">Tiếp tục Bước 4: Vốn 1,5 Tỷ & Viện Dưỡng Lão →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ASSETS & NURSING HOME -->
+  <section id="tab-assets" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Danh mục Tài sản Khởi đầu & Tham số Vĩ mô</div>
+            <div class="card-sub">Cập nhật lãi suất cuối 11/2026 (5,4%–7,1%) và vàng SJC (~135,5 tr/lượng)</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tiền gửi Ngân hàng hiện có (triệu VNĐ)</label>
+            <input type="number" id="assetBank" value="900" step="50" min="0" oninput="recalcAll()">
+          </div>
+          <div class="form-group">
+            <label>Lãi suất tiền gửi kỳ vọng (%/năm)</label>
+            <input type="number" id="rateBank" value="6.0" step="0.2" min="1" max="12" oninput="recalcAll()">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Giá trị Vàng SJC/Nhẫn hiện có (triệu VNĐ)</label>
+            <input type="number" id="assetGold" value="600" step="50" min="0" oninput="recalcAll()">
+            <div class="hint">Nên nhập theo giá mua vào thực tế (~131,2 tr/lượng)</div>
+          </div>
+          <div class="form-group">
+            <label>Tăng trưởng Vàng dài hạn bảo thủ (%/năm)</label>
+            <input type="number" id="rateGold" value="7.5" step="0.5" min="0" max="15" oninput="recalcAll()">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Quỹ đầu tư / Cổ phiếu khác (triệu VNĐ)</label>
+            <input type="number" id="assetOther" value="0" step="50" min="0" oninput="recalcAll()">
+          </div>
+          <div class="form-group">
+            <label>Lợi suất kênh đầu tư khác (%/năm)</label>
+            <input type="number" id="rateOther" value="9.0" step="0.5" min="0" max="20" oninput="recalcAll()">
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label>Lạm phát chung (%/năm)</label>
+            <input type="number" id="cpiGen" value="4.0" step="0.2" min="1" max="10" oninput="recalcAll()">
+          </div>
+          <div class="form-group">
+            <label>Lạm phát y tế (%/năm)</label>
+            <input type="number" id="cpiMed" value="6.5" step="0.5" min="2" max="12" oninput="recalcAll()">
+          </div>
+          <div class="form-group">
+            <label>Lạm phát giáo dục (%/năm)</label>
+            <input type="number" id="cpiEdu" value="7.0" step="0.5" min="2" max="12" oninput="recalcAll()">
+          </div>
+        </div>
+        <div class="alert" id="portfolioSummaryBox" style="margin-bottom:0"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Hoạch định Viện Dưỡng Lão TP.HCM (Tuổi già)</div>
+            <div class="card-sub">Tuổi thọ khỏe mạnh TP.HCM: 67t; Tuổi thọ trung bình: 76,6t (mô phỏng đến 90t)</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Chọn phương án an dưỡng tuổi già cho 2 vợ chồng</label>
+          <select id="nhMode" onchange="onNHModeChange()">
+            <option value="home" selected>Ở tại nhà + Dự phòng y tế thêm 3 tr/tháng từ tuổi 67</option>
+            <option value="thinghe">Viện công lập Thị Nghè diện tự nguyện (~4 tr/người = 8 tr/tháng)</option>
+            <option value="mid">Viện tư nhân bình dân/tầm trung (Damoca, Bình Mỹ, Vườn Lài ~12 tr/người = 24 tr/tháng)</option>
+            <option value="high">Viện tư nhân phòng đôi/chăm sóc chuyên sâu (Tâm An, Hạnh Phúc Viên ~18 tr/người = 36 tr/tháng)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tuổi Chồng bắt đầu vào Viện Dưỡng Lão</label>
+            <input type="number" id="nhStartAge" value="78" min="65" max="88" oninput="recalcAll()">
+          </div>
+          <div class="form-group">
+            <label>Tổng phí Viện Dưỡng Lão 2 người (tr/tháng, giá 2026)</label>
+            <input type="number" id="nhMonthlyCost" value="24" step="1" min="0" oninput="recalcAll()">
+          </div>
+        </div>
+        <label class="check-row" style="margin-bottom:12px;">
+          <input type="checkbox" id="houseFundsNH" onchange="recalcAll()">
+          <span>Chiến lược "Lấy nhà nuôi viện": Cho thuê/chuyển đổi nhà thừa kế từ tuổi vào VDL để tài trợ chi phí VDL</span>
+        </label>
+        <div class="alert success" id="nhSummaryBox" style="margin-bottom:0"></div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 20px;">
+      <div class="step-nav" style="margin-top:0;padding-top:0;border:none;">
+        <button class="btn btn-outline" onclick="switchTab('tab-family')">← Quay lại Bước 3</button>
+        <button class="btn btn-primary" onclick="switchTab('tab-result')">Xem Kết quả & Biểu đồ Mô phỏng →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: RESULTS & SIMULATION -->
+  <section id="tab-result" class="tab-panel">
+    <div class="grid-4" style="margin-bottom:18px;">
+      <div class="kpi-card success" id="kpiCardRetire">
+        <div class="kpi-label">Thời điểm Nghỉ hưu Sớm nhất</div>
+        <div class="kpi-value" id="resRetireYr">2035</div>
+        <div class="kpi-note" id="resRetireSub">Chồng 51t • Làm thêm 8 năm</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Quỹ cần có lúc nghỉ (Quy đổi 2026)</div>
+        <div class="kpi-value" id="resRealNest">3,45 tỷ</div>
+        <div class="kpi-note" id="resNomNest">Danh nghĩa tại năm nghỉ: 4,91 tỷ</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-label">Tổng Lương hưu BHXH (Giá 2026)</div>
+        <div class="kpi-value" id="resPension">13,4 tr/th</div>
+        <div class="kpi-note" id="resPensionSub">Nam 51% (62t) • Nữ 61% (60t)</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Quỹ SWR độc lập (Không lương hưu)</div>
+        <div class="kpi-value" id="resSWR">4,63 tỷ</div>
+        <div class="kpi-note" id="resSWRSub">Rút cạn 35 năm: 3,75 tỷ (Giá 2026)</div>
+      </div>
+    </div>
+
+    <div id="verdictBanner" class="alert success"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Quỹ đạo Tài sản Tích lũy đến Tuổi 90 (Quy đổi sức mua 2026)</div>
+            <div class="card-sub">Đường xanh: Tài sản thực theo sức mua 2026 (tỷ VNĐ) • Đường nét đứt: Mốc nghỉ hưu</div>
+          </div>
+        </div>
+        <div class="chart-box" id="chartAssets"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Dòng tiền Chi tiêu "Cơn bão kép" (2027–2040, triệu VNĐ/năm)</div>
+            <div class="card-sub">Hiển thị rõ áp lực chồng lấn giữa Sinh hoạt, Con học ĐH và Phụng dưỡng 3 cụ</div>
+          </div>
+        </div>
+        <div class="chart-box" id="chartCashflow"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Kiểm thử Ứng suất (Stress-Test) Tự động Theo Hồ sơ Bạn Đang Nhập</div>
+          <div class="card-sub">So sánh ngay lập tức tác động của Rủi ro nhà ở 35%, Viện dưỡng lão và Sốc lạm phát 5,5%</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kịch bản Kiểm thử</th>
+              <th class="num">Năm nghỉ sớm nhất</th>
+              <th class="num">Làm thêm</th>
+              <th class="num">Quỹ thực 2026</th>
+              <th class="num">Quỹ danh nghĩa</th>
+              <th>Trạng thái đến 90t</th>
+            </tr>
+          </thead>
+          <tbody id="stressTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Bảng Dòng tiền Chi tiết Từng năm (2027 → Tuổi 90 của Chồng)</div>
+          <div class="card-sub">Đơn vị: triệu VNĐ (giá trị danh nghĩa từng năm) • Cột cuối quy đổi về sức mua thực năm 2026</div>
+        </div>
+      </div>
+      <div class="table-wrap" style="max-height: 400px; overflow-y: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Năm</th>
+              <th>Tuổi (C/V)</th>
+              <th class="num">Lương Net</th>
+              <th class="num">Lương hưu/TC</th>
+              <th class="num">Sinh hoạt/VDL</th>
+              <th class="num">Con học</th>
+              <th class="num">3 Cụ & Hậu sự</th>
+              <th class="num">Tài sản cuối năm</th>
+              <th class="num">Quy đổi 2026</th>
+            </tr>
+          </thead>
+          <tbody id="yearTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: REFERENCE DATA 12/2026 -->
+  <section id="tab-guide" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">1. Biểu Thuế TNCN 5 Bậc (Luật 109/2025/QH15)</div>
+            <div class="card-sub">Giảm trừ bản thân 15,5 tr • Người phụ thuộc 6,2 tr (Thu nhập NPT ≤ 3 tr/tháng)</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Bậc</th><th>Thu nhập tính thuế / tháng</th><th class="num">Thuế suất</th></tr></thead>
+            <tbody>
+              <tr><td>Bậc 1</td><td>Đến 10 triệu đồng</td><td class="num">5%</td></tr>
+              <tr><td>Bậc 2</td><td>Trên 10 đến 30 triệu đồng</td><td class="num">10%</td></tr>
+              <tr><td>Bậc 3</td><td>Trên 30 đến 60 triệu đồng</td><td class="num">20%</td></tr>
+              <tr><td>Bậc 4</td><td>Trên 60 đến 100 triệu đồng</td><td class="num">30%</td></tr>
+              <tr><td>Bậc 5</td><td>Trên 100 triệu đồng</td><td class="num">35%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">2. Biểu Giá Điện 5 Bậc (QĐ 2892/QĐ-BCT từ 01/11/2026)</div>
+            <div class="card-sub">Chưa gồm 8% VAT • Nước Sawaco: 9.206đ (≤4m³), 17.725đ (4–6m³), 19.786đ (&gt;6m³)</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Bậc điện</th><th>Sản lượng / tháng</th><th class="num">Đơn giá chưa VAT</th><th class="num">Sau VAT 8%</th></tr></thead>
+            <tbody>
+              <tr><td>Bậc 1</td><td>0 – 100 kWh</td><td class="num">1.901 đ</td><td class="num">2.053 đ</td></tr>
+              <tr><td>Bậc 2</td><td>101 – 200 kWh</td><td class="num">2.289 đ</td><td class="num">2.472 đ</td></tr>
+              <tr><td>Bậc 3</td><td>201 – 400 kWh</td><td class="num">2.894 đ</td><td class="num">3.126 đ</td></tr>
+              <tr><td>Bậc 4</td><td>401 – 700 kWh</td><td class="num">3.456 đ</td><td class="num">3.732 đ</td></tr>
+              <tr><td>Bậc 5</td><td>Từ 701 kWh trở lên</td><td class="num">3.844 đ</td><td class="num">4.152 đ</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">3. Bảng giá Viện Dưỡng Lão TP.HCM & Vùng ven (Cập nhật 2026)</div>
+          <div class="card-sub">Ký quỹ thường 10–30 tr • Phát sinh tã bỉm, thuốc, sữa riêng 3–5 tr/người/tháng</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Cơ sở tiêu biểu</th><th>Khu vực</th><th class="num">Mức phí/người/tháng</th><th>Ghi chú quan trọng</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>TT Dưỡng lão Thị Nghè</strong> (Công lập)</td><td>Bình Thạnh</td><td class="num">3,0 – 5,0 tr</td><td>Diện tự nguyện phải ≥60t, tự sinh hoạt được; suất chờ rất ít.</td></tr>
+            <tr><td><strong>Viện Dưỡng Lão Damoca</strong></td><td>Nhà Bè</td><td class="num">6,0 – 15,0 tr</td><td>Phòng 4–6 người từ 6–8 tr/tháng; phòng ít giường thương lượng.</td></tr>
+            <tr><td><strong>Hệ thống Dưỡng lão Bình Mỹ</strong></td><td>Củ Chi</td><td class="num">7,0 – 23,0 tr</td><td>Cơ bản 7–15 tr; bán phụ thuộc/phụ thuộc 15–20 tr; cuối đời đến 23 tr.</td></tr>
+            <tr><td><strong>Viện Dưỡng Lão Vườn Lài</strong></td><td>Quận 12</td><td class="num">11,0 – 16,0 tr</td><td>Phòng 4 giường 11–12 tr; 2 giường 15–16 tr; gói trọn đời 500 tr – 1,5 tỷ.</td></tr>
+            <tr><td><strong>Viện Dưỡng Lão Tâm An</strong></td><td>TP. Thủ Đức</td><td class="num">11,0 – 20,0 tr</td><td>Hỗ trợ 11–14 tr; chăm sóc đặc biệt 12,5–20 tr.</td></tr>
+            <tr><td><strong>Dưỡng lão Vinh Sơn / Chùa Lâm Quang</strong></td><td>Bình Thạnh / Q.8</td><td class="num">Miễn phí</td><td>Từ thiện, chỉ nhận cụ bà neo đơn không người thân, không nhà cửa.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">4. Chính sách An sinh 2025–2027 Không được Bỏ sót</div>
+          </div>
+        </div>
+        <ul style="padding-left:18px;font-size:13.5px;color:#334155;">
+          <li style="margin-bottom:6px;"><strong>Mẹ ruột 72 tuổi (TP.HCM):</strong> Miễn 100% phí mua thẻ BHYT theo Nghị quyết 56 HĐND TP.HCM (nhóm 65 đến dưới 75 tuổi).</li>
+          <li style="margin-bottom:6px;"><strong>Bố mẹ vợ 79 & 77 tuổi:</strong> Hưởng trợ cấp hưu trí xã hội <strong>540.000đ/tháng</strong> (NĐ 335/2026 từ 05/10/2026) + thẻ BHYT miễn phí + hỗ trợ mai táng nếu không có lương hưu.</li>
+          <li style="margin-bottom:6px;"><strong>Thuốc bệnh mạn tính:</strong> Kê đơn BHYT tối đa 90 ngày (TT 26/2025/TT-BYT); khám đúng tuyến ≤379.500đ được trả 100%.</li>
+          <li><strong>BHXH Tự nguyện từ 01/01/2027:</strong> Mức đóng tối thiểu tăng theo chuẩn nghèo mới 2,2 tr/tháng (484.000đ/tháng; tự đóng 387.200đ sau hỗ trợ 20% của Nhà nước).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">5. Pháp lý Thừa kế Nhà Mẹ & Chi phí Sang tên</div>
+          </div>
+        </div>
+        <ul style="padding-left:18px;font-size:13.5px;color:#334155;">
+          <li style="margin-bottom:6px;"><strong>Điều 651 BLDS 2015:</strong> Nếu nhà là tài sản chung của bố mẹ và bố mất không di chúc, 50% phần của bố chia đều cho hàng thừa kế thứ nhất (mẹ + các con).</li>
+          <li style="margin-bottom:6px;"><strong>Thuế & Lệ phí trước bạ:</strong> <strong>Miễn 100%</strong> thuế TNCN và lệ phí trước bạ khi thừa kế/tặng cho giữa cha mẹ–con, vợ–chồng, anh chị em ruột.</li>
+          <li><strong>Phí công chứng khai nhận di sản (TT 257/2016):</strong> Nhà 3 tỷ = 2,2 tr; 5 tỷ = 3,2 tr; 10 tỷ = 5,2 tr (tính theo bảng giá đất nhà nước).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 7: ABOUT & UPDATE MANAGER (&info=1) -->
+  <section id="tab-about" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Thông tin Phiên bản & Liên kết Tham chiếu Gốc (&amp;info=1)</div>
+            <div class="card-sub">Bản thương mại độc lập (Offline-First Single-File HTML)</div>
+          </div>
+        </div>
+        <table style="margin-bottom:14px;">
+          <tbody>
+            <tr><td style="width:42%;color:var(--muted);">Tên sản phẩm</td><td><strong id="metaProdName">HCMC FIRE Planner Pro</strong></td></tr>
+            <tr><td style="color:var(--muted);">Phiên bản</td><td><strong>v2.6.12 (Bản Thương mại White-Label)</strong></td></tr>
+            <tr><td style="color:var(--muted);">Ngày dữ liệu gốc</td><td><strong id="metaDataDate">01/12/2026</strong></td></tr>
+            <tr><td style="color:var(--muted);">Chuẩn pháp lý lõi</td><td>Luật Thuế TNCN 109/2025 • Luật BHXH 41/2024 • QĐ 2892/QĐ-BCT • NĐ 399/2026 • NĐ 335/2026</td></tr>
+            <tr><td style="color:var(--muted);">Trạng thái <code>&amp;info=1</code></td><td id="infoParamStatus"><span class="badge badge-ok">Hỗ trợ tự động (?info=1 hoặc &amp;info=1)</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="form-group">
+          <label>Đường dẫn cuộc hội thoại Gemini tham chiếu gốc</label>
+          <input type="url" id="geminiRefUrl" value="https://gemini.google.com/app" placeholder="Dán đúng URL phiên chat Gemini này vào đây...">
+          <div class="hint">Khi người dùng mở file này kèm <code>?info=1</code> hoặc <code>&amp;info=1</code>, hệ thống tự mở tab này và hiển thị nút truy cập lại đúng liên kết Gemini bạn đã lưu.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tên thương hiệu / Tác giả bán file</label>
+            <input type="text" id="brandAuthor" value="Tài chính Gia đình TP.HCM Pro" oninput="syncBrandUI()">
+          </div>
+          <div class="form-group">
+            <label>Ngày cập nhật hiển thị</label>
+            <input type="text" id="customVintage" value="01/12/2026" oninput="syncBrandUI()">
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+          <a id="openGeminiBtn" href="https://gemini.google.com/app" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Mở Link Gemini Tham khảo ↗</a>
+          <button class="btn btn-outline btn-sm" onclick="copyInfoLink()">Sao chép Link kèm &amp;info=1</button>
+          <button class="btn btn-teal btn-sm" onclick="exportBrandedHTML()">Lưu &amp; Xuất File HTML Đóng gói Mới</button>
+        </div>
+        <div id="aboutActionMsg" class="hint" style="margin-top:8px;color:var(--teal);font-weight:600;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Hướng dẫn Chi tiết Cập nhật Thông tin Ngày Mới (2027, 2028+)</div>
+            <div class="card-sub">Quy trình 6 bước chuẩn để giữ file luôn chính xác trước khi bán hoặc tái sử dụng</div>
+          </div>
+        </div>
+        <ol style="padding-left:18px;font-size:13.5px;color:#334155;line-height:1.65;">
+          <li style="margin-bottom:8px;"><strong>Bước 1 — Cập nhật Lạm phát CPI (Hàng quý/năm):</strong> Tra cứu <em>Cục Thống kê (nso.gov.vn)</em> mục CPI bình quân năm. Điều chỉnh ô <code>Lạm phát chung</code> ở Tab 4 (nên cộng thêm 0,5%–0,8% biên an toàn cho khu vực TP.HCM).</li>
+          <li style="margin-bottom:8px;"><strong>Bước 2 — Cập nhật Lãi suất & Giá Vàng (Hàng tháng):</strong> Lấy lãi suất kỳ hạn 12 tháng nhóm ngân hàng bạn gửi và quy đổi lượng vàng đang giữ theo <strong>giá mua vào</strong> (không lấy giá bán ra vì chênh lệch spread 4–6 triệu/lượng), cập nhật vào Tab 4.</li>
+          <li style="margin-bottom:8px;"><strong>Bước 3 — Cập nhật Lương tối thiểu vùng & Mức tham chiếu BHXH:</strong> Từ 01/01/2027, lương tối thiểu vùng I TP.HCM đã tự tích hợp mức 5,70 tr (NĐ 399/2026). Khi Chính phủ tăng mức tham chiếu (sau mốc 2,53 tr), mở mã nguồn tìm hằng số <code>REF_LEVEL_BHXH</code> để cập nhật.</li>
+          <li style="margin-bottom:8px;"><strong>Bước 4 — Cập nhật Điện, Nước & Học phí ĐH:</strong> Khi Bộ Công Thương ra quyết định giá điện mới (thay QĐ 2892), tìm mảng <code>ELEC_TIERS</code> trong mã nguồn để sửa 5 mức đơn giá; cập nhật học phí mới nhất của trường mục tiêu vào Tab 3.</li>
+          <li style="margin-bottom:8px;"><strong>Bước 5 — Kiểm tra chính sách Người cao tuổi & BHYT:</strong> Đối chiếu mức trợ cấp hưu trí xã hội (hiện 540.000đ/tháng theo NĐ 335/2026) định kỳ 3 năm/lần và cập nhật vào hằng số <code>SOCIAL_PENSION_MO</code>.</li>
+          <li><strong>Bước 6 — Đóng gói & Xuất bản bản mới:</strong> Điền ngày cập nhật mới (ví dụ <code>01/06/2027</code>) và dán link tham chiếu gốc vào cột bên trái, sau đó bấm <strong>"Lưu &amp; Xuất File HTML Đóng gói Mới"</strong>. Trình duyệt sẽ tải xuống tệp <code>.html</code> hoàn chỉnh đã nhúng sẵn thương hiệu, link gốc và mọi số liệu mới nhất.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Bản quyền & Quyền sử dụng Thương mại</div>
+        </div>
+      </div>
+      <p style="font-size:13.5px;color:#334155;">
+        Tệp ứng dụng HTML này được xây dựng hoàn toàn độc lập không kèm mã theo dõi hay thư viện trả phí bên thứ ba. Người sở hữu có toàn quyền tùy biến tên thương hiệu, chỉnh sửa thông số mặc định và phân phối/thương mại hóa như một bộ công cụ lập kế hoạch tài chính cá nhân. Mọi kết quả mô phỏng mang tính chất hoạch định tài chính dựa trên giả định người dùng nhập và văn bản pháp luật hiệu lực tại thời điểm cập nhật; người dùng nên đối chiếu thêm với cơ quan thuế/BHXH khi thực hiện thủ tục pháp lý thực tế.
+      </p>
+    </div>
+  </section>
+</main>
+
+<script>
+const CONFIG_VINTAGE = {
+  REF_LEVEL_BHXH: 2.53,
+  MIN_WAGE_R1_2027: 5.70,
+  PERSONAL_DED: 15.5,
+  DEP_DED: 6.2,
+  SOCIAL_PENSION_MO: 0.54,
+  ELEC_TIERS: [
+    [100, 1901], [100, 2289], [200, 2894], [300, 3456], [Infinity, 3844]
+  ],
+  ELEC_VAT: 0.08,
+  WATER_SAWACO: [9206, 17725, 19786]
+};
+
+const fmt = (n, d=2) => Number(n).toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt0 = (n) => Math.round(n).toLocaleString('vi-VN');
+const val = (id) => parseFloat(document.getElementById(id).value) || 0;
+const checked = (id) => document.getElementById(id).checked;
+
+function calcGrossToNet(gross, bhxhSal, deps) {
+  const capBH = 20 * CONFIG_VINTAGE.REF_LEVEL_BHXH;
+  const capBHTN = 20 * CONFIG_VINTAGE.MIN_WAGE_R1_2027;
+  const base = Math.min(gross, bhxhSal > 0 ? bhxhSal : gross);
+  const ins = Math.min(base, capBH) * 0.095 + Math.min(base, capBHTN) * 0.01;
+  const taxable = Math.max(0, gross - ins - CONFIG_VINTAGE.PERSONAL_DED - deps * CONFIG_VINTAGE.DEP_DED);
+  const brackets = [[10, 0.05], [20, 0.10], [30, 0.20], [40, 0.30], [Infinity, 0.35]];
+  let tax = 0, rem = taxable;
+  for (const [w, r] of brackets) {
+    const chunk = Math.min(rem, w);
+    tax += chunk * r;
+    rem -= chunk;
+    if (rem <= 0) break;
+  }
+  return { ins, taxable, tax, net: Math.max(0, gross - ins - tax) };
+}
+
+function calcUtilityMonthly() {
+  let rem = val('elecKwh'), eCost = 0;
+  for (const [w, p] of CONFIG_VINTAGE.ELEC_TIERS) {
+    const c = Math.min(rem, w);
+    eCost += c * p;
+    rem -= c;
+    if (rem <= 0) break;
+  }
+  eCost = eCost * (1 + CONFIG_VINTAGE.ELEC_VAT) / 1e6;
+
+  let wRem = val('waterM3'), wCost = 0;
+  const w1 = Math.min(wRem, 8); wCost += w1 * CONFIG_VINTAGE.WATER_SAWACO[0]; wRem -= w1;
+  const w2 = Math.min(wRem, 4); wCost += w2 * CONFIG_VINTAGE.WATER_SAWACO[1]; wRem -= w2;
+  if (wRem > 0) wCost += wRem * CONFIG_VINTAGE.WATER_SAWACO[2];
+  wCost = wCost / 1e6;
+
+  const gas = val('gasCost');
+  return { elec: eCost, water: wCost, gas, total: eCost + wCost + gas };
+}
+
+function calcPensionRate(years, gender) {
+  if (years < 15) return 0;
+  if (gender === 'F') return Math.min(0.75, 0.45 + (years - 15) * 0.02);
+  if (years < 20) return 0.40 + (years - 15) * 0.01;
+  return Math.min(0.75, 0.45 + (years - 20) * 0.02);
+}
+
+function calcNotaryFee(billions) {
+  if (billions <= 0.05) return 0.05;
+  if (billions <= 0.1) return 0.1;
+  if (billions <= 1) return billions * 1.0;
+  if (billions <= 3) return 1.0 + (billions - 1) * 0.6;
+  if (billions <= 5) return 2.2 + (billions - 3) * 0.5;
+  if (billions <= 10) return 3.2 + (billions - 5) * 0.4;
+  return Math.min(70, 5.2 + (billions - 10) * 0.3);
+}
+
+function getConfig() {
+  const netH = calcGrossToNet(val('grossH'), val('bhxhSalH'), val('depH'));
+  const netW = calcGrossToNet(val('grossW'), val('bhxhSalW'), val('depW'));
+  const util = calcUtilityMonthly();
+  const baseLiving = val('expFood') + val('expSocial') + val('expTransport') + val('expGoods') +
+                     val('expOwnMed') + val('expHomeMaint') + val('expTelecom') + val('expMisc') + util.total;
+  const bank = val('assetBank'), gold = val('assetGold'), other = val('assetOther');
+  const totalAssets = bank + gold + other;
+  const blendedRet = totalAssets > 0
+    ? (bank * val('rateBank') + gold * val('rateGold') + other * val('rateOther')) / (totalAssets * 100)
+    : 0.06;
+
+  return {
+    ageH: val('ageH'), ageW: val('ageW'),
+    bhxhPriorH: val('bhxhPriorH'), bhxhPriorW: val('bhxhPriorW'),
+    bhxhSalH: val('bhxhSalH'), bhxhSalW: val('bhxhSalW'),
+    netH, netW,
+    householdNet: netH.net + val('extraIncH') + netW.net + val('extraIncW'),
+    workStartYear: parseInt(document.getElementById('workStartYear').value, 10),
+    salGrowth: val('salGrowth') / 100,
+    manualRetireYr: parseInt(document.getElementById('manualRetireYr').value, 10) || 0,
+    voluntaryTopup: checked('voluntaryTopup'),
+    util, baseLiving,
+    needRent: checked('needRent'),
+    rentCost: val('rentCost'),
+    houseValue: val('houseValue'),
+    uniTuition: val('uniTuition'),
+    uniLiving: val('uniLiving'),
+    hsCost1: val('hsCost1'),
+    hsCost2: val('hsCost2'),
+    uniLaptop: val('uniLaptop'),
+    momCost: val('momCost'),
+    momEndAge: val('momEndAge'),
+    filCost: val('filCost'),
+    milCost: val('milCost'),
+    inlawShare: val('inlawShare') / 100,
+    funeralCost: val('funeralCost'),
+    applySocialPension: checked('applySocialPension'),
+    totalAssets, blendedRet,
+    cpiGen: val('cpiGen') / 100,
+    cpiMed: val('cpiMed') / 100,
+    cpiEdu: val('cpiEdu') / 100,
+    nhMode: document.getElementById('nhMode').value,
+    nhStartAge: val('nhStartAge'),
+    nhMonthlyCost: val('nhMonthlyCost'),
+    houseFundsNH: checked('houseFundsNH')
+  };
+}
+
+function buildFamilyCashflows(cfg) {
+  const child = {};
+  const g = cfg.cpiGen, e = cfg.cpiEdu, m = cfg.cpiMed;
+  child[2027] = cfg.hsCost1 * 12 * Math.pow(1 + g, 1);
+  child[2028] = cfg.hsCost2 * 12 * Math.pow(1 + g, 2);
+  child[2029] = (cfg.hsCost2 * 6) * Math.pow(1 + g, 3) + cfg.uniLaptop + (cfg.uniTuition * 0.5) * Math.pow(1 + e, 3) + (cfg.uniLiving * 6) * Math.pow(1 + g, 3);
+  for (let i = 4, yr = 2030; yr <= 2032; yr++, i++) {
+    child[yr] = cfg.uniTuition * Math.pow(1 + e, i) + (cfg.uniLiving * 12) * Math.pow(1 + g, i);
+  }
+  child[2033] = (cfg.uniTuition * 0.5) * Math.pow(1 + e, 7) + (cfg.uniLiving * 6) * Math.pow(1 + g, 7);
+
+  const parents = {};
+  const momEndYr = 2026 + Math.max(3, cfg.momEndAge - 72);
+  const inlawEndYr = 2033;
+  const socCredit = cfg.applySocialPension ? CONFIG_VINTAGE.SOCIAL_PENSION_MO : 0;
+
+  for (let yr = 2027; yr <= Math.max(momEndYr, inlawEndYr) + 1; yr++) {
+    const t = yr - 2026;
+    let c = 0;
+    const momAge = 72 + t;
+    if (yr <= momEndYr) {
+      const mult = (yr >= momEndYr - 2) ? 2.5 : 1.0;
+      const momSoc = (momAge >= 75) ? socCredit : 0;
+      c += Math.max(0, cfg.momCost * mult - momSoc) * 12 * Math.pow(1 + m, t);
+    }
+    if (yr === momEndYr) c += cfg.funeralCost * Math.pow(1 + g, t);
+
+    if (yr <= inlawEndYr) {
+      const mult = (yr >= inlawEndYr - 1) ? 2.5 : 1.0;
+      c += cfg.inlawShare * Math.max(0, cfg.filCost * mult - socCredit) * 12 * Math.pow(1 + m, t);
+    }
+    if (yr === inlawEndYr) c += cfg.inlawShare * cfg.funeralCost * Math.pow(1 + g, t);
+
+    if (yr <= inlawEndYr) {
+      const mult = (yr >= inlawEndYr - 2) ? 1.7 : 1.0;
+      c += cfg.inlawShare * Math.max(0, cfg.milCost * mult - socCredit) * 12 * Math.pow(1 + m, t);
+    }
+    if (yr === inlawEndYr) c += cfg.inlawShare * cfg.funeralCost * Math.pow(1 + g, t);
+
+    if (c > 0) parents[yr] = c;
+  }
+  return { child, parents };
+}
+
+function simulateLifecycle(cfg, retireYear) {
+  const { child, parents } = buildFamilyCashflows(cfg);
+  const workYrsFuture = Math.max(0, retireYear - cfg.workStartYear);
+  let totH = cfg.bhxhPriorH + workYrsFuture;
+  let totW = cfg.bhxhPriorW + workYrsFuture;
+
+  let topupH = 0, topupW = 0;
+  if (cfg.voluntaryTopup && totH >= 5 && totH < 15) {
+    topupH = 0.22 * 4.0 * 12 * (15 - totH) * 1.15;
+    totH = 15;
+  }
+  if (cfg.voluntaryTopup && totW >= 5 && totW < 15) {
+    topupW = 0.22 * 4.0 * 12 * (15 - totW) * 1.15;
+    totW = 15;
+  }
+
+  const rateH = calcPensionRate(totH, 'M');
+  const rateW = calcPensionRate(totW, 'F');
+  const endYear = 2026 + Math.max(48, 90 - cfg.ageH);
+
+  let assets = cfg.totalAssets;
+  let bankruptAge = null;
+  let assetsAtRetireNom = cfg.totalAssets;
+  let assetsAtRetireReal = cfg.totalAssets;
+  const rows = [];
+
+  for (let yr = 2027; yr <= endYear; yr++) {
+    const t = yr - 2026;
+    const ah = cfg.ageH + t;
+    const aw = cfg.ageW + t;
+    const cpiIdx = Math.pow(1 + cfg.cpiGen, t);
+    const penIdx = Math.pow(1 + Math.max(0.02, cfg.cpiGen - 0.005), t);
+
+    const incWork = (yr >= cfg.workStartYear && yr < retireYear)
+      ? cfg.householdNet * 12 * Math.pow(1 + cfg.salGrowth, t)
+      : 0;
+
+    let incPen = 0;
+    if (ah >= 62) {
+      incPen += (rateH > 0) ? (cfg.bhxhSalH * rateH * 12 * penIdx) : (ah >= 75 ? CONFIG_VINTAGE.SOCIAL_PENSION_MO * 12 * penIdx : 0);
+    }
+    if (aw >= 60) {
+      incPen += (rateW > 0) ? (cfg.bhxhSalW * rateW * 12 * penIdx) : (aw >= 75 ? CONFIG_VINTAGE.SOCIAL_PENSION_MO * 12 * penIdx : 0);
+    }
+
+    let oneOff = 0;
+    if (ah === 62 && topupH > 0) oneOff += topupH * cpiIdx;
+    if (aw === 60 && topupW > 0) oneOff += topupW * cpiIdx;
+
+    let expLiving = 0;
+    const useNH = (cfg.nhMode !== 'home' && ah >= cfg.nhStartAge);
+    if (useNH) {
+      const nhNet = (cfg.houseFundsNH && !cfg.needRent) ? Math.max(0, cfg.nhMonthlyCost - (cfg.houseValue * 1000 * 0.0045)) : cfg.nhMonthlyCost;
+      expLiving = nhNet * 12 * Math.pow(1 + cfg.cpiGen + 0.015, t);
+    } else {
+      const rent = cfg.needRent ? cfg.rentCost : 0;
+      expLiving = (cfg.baseLiving + rent) * 12 * cpiIdx;
+      if (ah >= 67) expLiving += 3.0 * 12 * Math.pow(1 + cfg.cpiMed, t);
+    }
+
+    const expChild = child[yr] || 0;
+    const expParent = parents[yr] || 0;
+    const netCF = incWork + incPen - expLiving - expChild - expParent - oneOff;
+    assets = assets * (1 + cfg.blendedRet) + netCF;
+
+    if (yr === retireYear) {
+      assetsAtRetireNom = assets;
+      assetsAtRetireReal = assets / cpiIdx;
+    }
+    if (assets < 0 && bankruptAge === null) bankruptAge = ah;
+
+    rows.push({
+      yr, ah, aw, incWork, incPen, expLiving, expChild, expParent,
+      assetsNom: assets,
+      assetsReal: assets / cpiIdx
+    });
+  }
+
+  return {
+    retireYear,
+    retireAgeH: cfg.ageH + (retireYear - 2026),
+    yrsMore: Math.max(0, retireYear - 2027),
+    totH, totW, rateH, rateW,
+    pensionMonthly2026: cfg.bhxhSalH * rateH + cfg.bhxhSalW * rateW,
+    assetsAtRetireNom,
+    assetsAtRetireReal,
+    bankruptAge,
+    endReal: rows[rows.length - 1].assetsReal,
+    rows
+  };
+}
+
+function findEarliestRetire(cfg) {
+  const maxRetireYr = 2026 + Math.max(1, 62 - cfg.ageH);
+  for (let ry = 2028; ry <= maxRetireYr; ry++) {
+    const sim = simulateLifecycle(cfg, ry);
+    if (sim.bankruptAge === null) return sim;
+  }
+  return simulateLifecycle(cfg, maxRetireYr);
+}
+
+function renderAssetChart(sim) {
+  const W = 540, H = 260, pad = { t: 20, r: 22, b: 34, l: 52 };
+  const rows = sim.rows;
+  const maxVal = Math.max(1, ...rows.map(r => r.assetsReal / 1000)) * 1.12;
+  const minVal = Math.min(0, ...rows.map(r => r.assetsReal / 1000));
+  const range = Math.max(1, maxVal - minVal);
+  const xScale = i => pad.l + (i / (rows.length - 1)) * (W - pad.l - pad.r);
+  const yScale = v => pad.t + ((maxVal - v) / range) * (H - pad.t - pad.b);
+
+  let pts = rows.map((r, i) => `${xScale(i).toFixed(1)},${yScale(r.assetsReal / 1000).toFixed(1)}`).join(' ');
+  const zeroY = yScale(0);
+  const areaPts = `${xScale(0).toFixed(1)},${zeroY.toFixed(1)} ${pts} ${xScale(rows.length-1).toFixed(1)},${zeroY.toFixed(1)}`;
+  const retIdx = Math.max(0, rows.findIndex(r => r.yr === sim.retireYear));
+  const retX = xScale(retIdx);
+
+  let yTicks = '';
+  for (let k = 0; k <= 4; k++) {
+    const v = minVal + (range * k / 4);
+    const y = yScale(v);
+    yTicks += `<line x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>
+               <text x="${pad.l-6}" y="${y+4}" text-anchor="end" font-size="10.5" fill="#64748b">${v.toFixed(1)} tỷ</text>`;
+  }
+  let xTicks = '';
+  for (let i = 0; i < rows.length; i += Math.ceil(rows.length / 6)) {
+    xTicks += `<text x="${xScale(i)}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="#64748b">${rows[i].yr} (${rows[i].ah}t)</text>`;
+  }
+
+  document.getElementById('chartAssets').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img" aria-label="Biểu đồ quỹ tài sản">
+      ${yTicks}
+      <line x1="${pad.l}" y1="${zeroY}" x2="${W-pad.r}" y2="${zeroY}" stroke="#94a3b8" stroke-width="1.2"/>
+      <polygon points="${areaPts}" fill="#1a73e8" opacity="0.12"/>
+      <polyline points="${pts}" fill="none" stroke="#1a73e8" stroke-width="2.6" stroke-linejoin="round"/>
+      <line x1="${retX}" y1="${pad.t}" x2="${retX}" y2="${H-pad.b}" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4 4"/>
+      <rect x="${Math.min(retX+4, W-112)}" y="${pad.t+2}" width="104" height="20" rx="4" fill="#dcfce7"/>
+      <text x="${Math.min(retX+56, W-60)}" y="${pad.t+15}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">Nghỉ hưu ${sim.retireYear}</text>
+      ${xTicks}
+    </svg>`;
+}
+
+function renderCashflowChart(sim) {
+  const W = 540, H = 260, pad = { t: 16, r: 16, b: 32, l: 48 };
+  const slice = sim.rows.filter(r => r.yr <= 2040);
+  const maxTot = Math.max(100, ...slice.map(r => r.expLiving + r.expChild + r.expParent)) * 1.1;
+  const barW = (W - pad.l - pad.r) / slice.length;
+  const yScale = v => pad.t + ((maxTot - v) / maxTot) * (H - pad.t - pad.b);
+
+  let yTicks = '';
+  for (let k = 0; k <= 4; k++) {
+    const v = maxTot * k / 4;
+    const y = yScale(v);
+    yTicks += `<line x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>
+               <text x="${pad.l-6}" y="${y+4}" text-anchor="end" font-size="10.5" fill="#64748b">${Math.round(v)}tr</text>`;
+  }
+
+  let bars = '';
+  slice.forEach((r, i) => {
+    const x = pad.l + i * barW + 4;
+    const bw = Math.max(8, barW - 8);
+    const y1 = yScale(r.expLiving);
+    const h1 = (H - pad.b) - y1;
+    const y2 = yScale(r.expLiving + r.expChild);
+    const h2 = y1 - y2;
+    const y3 = yScale(r.expLiving + r.expChild + r.expParent);
+    const h3 = y2 - y3;
+
+    bars += `<rect x="${x}" y="${y1}" width="${bw}" height="${Math.max(0,h1)}" fill="#94a3b8"><title>${r.yr}: Sinh hoạt ${Math.round(r.expLiving)} tr</title></rect>`;
+    if (h2 > 0.5) bars += `<rect x="${x}" y="${y2}" width="${bw}" height="${h2}" fill="#1a73e8"><title>${r.yr}: Con học ${Math.round(r.expChild)} tr</title></rect>`;
+    if (h3 > 0.5) bars += `<rect x="${x}" y="${y3}" width="${bw}" height="${h3}" fill="#f97316"><title>${r.yr}: Phụng dưỡng 3 cụ ${Math.round(r.expParent)} tr</title></rect>`;
+    if (i % 2 === 0) {
+      bars += `<text x="${x + bw/2}" y="${H-10}" text-anchor="middle" font-size="10" fill="#64748b">${String(r.yr).slice(2)}</text>`;
+    }
+  });
+
+  document.getElementById('chartCashflow').innerHTML = `
+    <div class="chart-legend">
+      <span><i class="legend-dot" style="background:#94a3b8"></i>Sinh hoạt 2 VC</span>
+      <span><i class="legend-dot" style="background:#1a73e8"></i>Con học (L10–ĐH)</span>
+      <span><i class="legend-dot" style="background:#f97316"></i>3 Cụ &amp; Hậu sự</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img" aria-label="Biểu đồ chi tiêu 2027-2040">
+      ${yTicks}
+      ${bars}
+    </svg>`;
+}
+
+function recalcAll() {
+  const cfg = getConfig();
+
+  document.getElementById('netBoxH').innerHTML =
+    `<strong>Lương thực nhận Chồng: ${fmt(cfg.netH.net + val('extraIncH'), 2)} tr/tháng</strong><br>
+     BH 10,5%: -${fmt(cfg.netH.ins, 2)} tr • Thu nhập tính thuế: ${fmt(cfg.netH.taxable, 2)} tr • Thuế TNCN 5 bậc: -${fmt(cfg.netH.tax, 2)} tr`;
+  document.getElementById('netBoxW').innerHTML =
+    `<strong>Lương thực nhận Vợ: ${fmt(cfg.netW.net + val('extraIncW'), 2)} tr/tháng</strong><br>
+     BH 10,5%: -${fmt(cfg.netW.ins, 2)} tr • Thu nhập tính thuế: ${fmt(cfg.netW.taxable, 2)} tr • Thuế TNCN 5 bậc: -${fmt(cfg.netW.tax, 2)} tr`;
+
+  const monthlyTotal = cfg.baseLiving + (cfg.needRent ? cfg.rentCost : 0);
+  document.getElementById('utilitySummary').innerHTML =
+    `Điện 5 bậc (+8% VAT): <strong>${fmt(cfg.util.elec, 2)} tr</strong> • Nước Sawaco: <strong>${fmt(cfg.util.water, 2)} tr</strong> • Gas: <strong>${fmt(cfg.util.gas, 2)} tr</strong> → Tổng điện nước gas: <strong>${fmt(cfg.util.total, 2)} tr/tháng</strong>`;
+  const notary = calcNotaryFee(cfg.houseValue);
+  document.getElementById('housingNote').innerHTML = cfg.needRent
+    ? `<strong>Đang bật kịch bản 35% KHÔNG CÓ NHÀ:</strong> Ngân sách hàng tháng tăng từ ${fmt(cfg.baseLiving,2)} tr lên <strong>${fmt(monthlyTotal,2)} tr/tháng</strong> (+${fmt(cfg.rentCost*12,1)} tr/năm).`
+    : `<strong>Đang ở kịch bản 65% CÓ NHÀ MẸ:</strong> Tiết kiệm ${fmt(cfg.rentCost*12,1)} tr/năm. Thuế TNCN & trước bạ thừa kế = <strong>0 đồng</strong>; phí công chứng ước tính cho nhà ${fmt(cfg.houseValue,1)} tỷ ≈ <strong>${fmt(notary,2)} triệu đồng</strong> (TT 257/2016).`;
+
+  const { child, parents } = buildFamilyCashflows(cfg);
+  const totChild = Object.values(child).reduce((a,b) => a+b, 0);
+  const totParents = Object.values(parents).reduce((a,b) => a+b, 0);
+  document.getElementById('childSummaryBox').innerHTML =
+    `<strong>Tổng chi phí con học 2027–2033 (đã tính lạm phát GD ${fmt(cfg.cpiEdu*100,1)}%): ${fmt0(totChild)} triệu đồng</strong><br>
+     Giai đoạn cao điểm đại học (2030–2032): ~${fmt0(child[2031])} triệu/năm. Từ 2034 trở đi: 0 đồng/tháng.`;
+  document.getElementById('parentSummaryBox').innerHTML =
+    `<strong>Tổng chi phí phụng dưỡng & hậu sự 3 cụ (lạm phát y tế ${fmt(cfg.cpiMed*100,1)}%): ${fmt(totParents/1000,2)} tỷ đồng</strong><br>
+     Năm 2027: ~${fmt0(parents[2027]||0)} tr • Đỉnh áp lực năm 2033: ~${fmt0(parents[2033]||0)} tr.`;
+
+  const rReal = (1 + cfg.blendedRet) / (1 + cfg.cpiGen) - 1;
+  document.getElementById('portfolioSummaryBox').innerHTML =
+    `Tổng vốn khởi đầu: <strong>${fmt(cfg.totalAssets/1000, 2)} tỷ đồng</strong> • Lãi danh nghĩa pha trộn: <strong>${fmt(cfg.blendedRet*100, 2)}%/năm</strong> • Lãi suất thực sau lạm phát: <strong>${fmt(rReal*100, 2)}%/năm</strong>`;
+  document.getElementById('nhSummaryBox').innerHTML = cfg.nhMode === 'home'
+    ? `<strong>Đang chọn ở tại nhà:</strong> Mô hình tự cộng thêm 3,0 tr/tháng (giá 2026, trượt giá y tế ${fmt(cfg.cpiMed*100,1)}%) từ năm Chồng 67 tuổi (ngưỡng tuổi thọ khỏe mạnh TP.HCM).`
+    : `<strong>Đã bật Viện Dưỡng Lão từ năm Chồng ${cfg.nhStartAge} tuổi:</strong> Chi phí chuẩn ${fmt(cfg.nhMonthlyCost,1)} tr/tháng (2 người, giá 2026). ${cfg.houseFundsNH && !cfg.needRent ? 'Chiến lược <em>Lấy nhà nuôi viện</em> đang kích hoạt, bù đắp mạnh dòng tiền cuối đời!' : 'Chưa bật cho thuê/chuyển đổi nhà tài trợ VDL.'}`;
+
+  const sim = cfg.manualRetireYr >= 2028 ? simulateLifecycle(cfg, cfg.manualRetireYr) : findEarliestRetire(cfg);
+  const annExp2026 = monthlyTotal * 12;
+  const swr35 = (annExp2026 / 0.035) / 1000;
+  const pv35 = (rReal > 0.001) ? (annExp2026 * (1 - Math.pow(1 + rReal, -35)) / rReal) / 1000 : (annExp2026 * 35) / 1000;
+
+  document.getElementById('topNetIncome').textContent = `${fmt(cfg.householdNet, 1)} tr`;
+  document.getElementById('topMonthlyExp').textContent = `${fmt(monthlyTotal, 1)} tr`;
+  const topRetEl = document.getElementById('topRetireYr');
+  topRetEl.textContent = sim.bankruptAge === null ? `Năm ${sim.retireYear} (${sim.retireAgeH}t)` : `Thiếu ở ${sim.bankruptAge}t`;
+  topRetEl.className = 'lm-val ' + (sim.bankruptAge === null ? 'ok' : 'bad');
+  document.getElementById('topRealNest').textContent = `${fmt(sim.assetsAtRetireReal/1000, 2)} tỷ`;
+  document.getElementById('topPension').textContent = `${fmt(sim.pensionMonthly2026, 1)} tr/th`;
+
+  document.getElementById('resRetireYr').textContent = sim.bankruptAge === null ? `Năm ${sim.retireYear}` : `Cạn vốn (${sim.bankruptAge}t)`;
+  document.getElementById('resRetireSub').textContent = `Chồng ${sim.retireAgeH}t • Làm thêm ${sim.yrsMore} năm (từ 2027)`;
+  document.getElementById('kpiCardRetire').className = 'kpi-card ' + (sim.bankruptAge === null ? 'success' : 'danger');
+  document.getElementById('resRealNest').textContent = `${fmt(sim.assetsAtRetireReal/1000, 2)} tỷ`;
+  document.getElementById('resNomNest').textContent = `Danh nghĩa tại ${sim.retireYear}: ${fmt(sim.assetsAtRetireNom/1000, 2)} tỷ`;
+  document.getElementById('resPension').textContent = `${fmt(sim.pensionMonthly2026, 1)} tr/th`;
+  document.getElementById('resPensionSub').textContent = `Nam ${Math.round(sim.rateH*100)}% (${sim.totH}n) • Nữ ${Math.round(sim.rateW*100)}% (${sim.totW}n)`;
+  document.getElementById('resSWR').textContent = `${fmt(swr35, 2)} tỷ`;
+  document.getElementById('resSWRSub').textContent = `Rút cạn 35 năm: ${fmt(pv35, 2)} tỷ (Sức mua 2026)`;
+
+  const vb = document.getElementById('verdictBanner');
+  if (sim.bankruptAge === null) {
+    vb.className = 'alert success';
+    vb.innerHTML = `<strong>KẾ HOẠCH KHẢ THI ĐẾN 90 TUỔI:</strong> Với thu nhập Net ${fmt(cfg.householdNet,1)} tr/tháng và vốn ban đầu ${fmt(cfg.totalAssets/1000,2)} tỷ, vợ chồng bạn có thể nghỉ hưu vào năm <strong>${sim.retireYear}</strong> (Chồng ${sim.retireAgeH} tuổi, Vợ ${cfg.ageW + (sim.retireYear-2026)} tuổi), vượt qua trọn vẹn chi phí con học (${fmt0(totChild)} tr) và 3 cụ (${fmt(totParents/1000,2)} tỷ), cuối năm 90 tuổi vẫn dư <strong>${fmt(sim.endReal/1000,2)} tỷ</strong> (sức mua 2026).`;
+  } else {
+    vb.className = 'alert danger';
+    vb.innerHTML = `<strong>CẢNH BÁO THIẾU HỤT TÀI CHÍNH Ở TUỔI ${sim.bankruptAge}:</strong> Với cấu hình hiện tại (kể cả làm đến năm ${sim.retireYear}), quỹ bị âm ở tuổi ${sim.bankruptAge}. Bạn nên tăng thu nhập Net, giảm học phí/chi tiêu, kích hoạt đóng bù BHXH tự nguyện đủ 15 năm hoặc giữ chắc quyền sở hữu nhà thừa kế.`;
+  }
+
+  renderAssetChart(sim);
+  renderCashflowChart(sim);
+
+  const sCases = [
+    { name: '1. Hồ sơ Hiện tại của bạn', mod: {} },
+    { name: '2. Rủi ro 35% KHÔNG CÓ NHÀ (Phải thuê ' + fmt(cfg.rentCost,1) + ' tr/th)', mod: { needRent: true } },
+    { name: '3. Vào Viện Dưỡng Lão tầm trung (24 tr/th từ 78t, ko dùng nhà)', mod: { nhMode: 'mid', nhMonthlyCost: 24, nhStartAge: 78, houseFundsNH: false } },
+    { name: '4. Sốc Lạm phát 5,5%/năm + Gánh 100% bên ngoại', mod: { cpiGen: 0.055, cpiMed: 0.08, inlawShare: 1.0 } }
+  ];
+  document.getElementById('stressTableBody').innerHTML = sCases.map(sc => {
+    const c2 = Object.assign({}, cfg, sc.mod);
+    const r2 = findEarliestRetire(c2);
+    const badge = r2.bankruptAge === null
+      ? `<span class="badge badge-ok">An toàn đến 90t</span>`
+      : `<span class="badge badge-bad">Thiếu ở ${r2.bankruptAge}t</span>`;
+    return `<tr>
+      <td><strong>${sc.name}</strong></td>
+      <td class="num">${r2.bankruptAge === null ? r2.retireYear + ' (' + r2.retireAgeH + 't)' : '>62t'}</td>
+      <td class="num">${r2.yrsMore} năm</td>
+      <td class="num">${fmt(r2.assetsAtRetireReal/1000, 2)} tỷ</td>
+      <td class="num">${fmt(r2.assetsAtRetireNom/1000, 2)} tỷ</td>
+      <td>${badge}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('yearTableBody').innerHTML = sim.rows.map(r => `
+    <tr style="${r.yr === sim.retireYear ? 'background:#dcfce7;font-weight:700;' : (r.assetsNom < 0 ? 'background:#fee2e2;' : '')}">
+      <td>${r.yr}${r.yr === sim.retireYear ? ' ★' : ''}</td>
+      <td>${r.ah} / ${r.aw}</td>
+      <td class="num">${fmt0(r.incWork)}</td>
+      <td class="num">${fmt0(r.incPen)}</td>
+      <td class="num">${fmt0(r.expLiving)}</td>
+      <td class="num">${fmt0(r.expChild)}</td>
+      <td class="num">${fmt0(r.expParent)}</td>
+      <td class="num" style="color:${r.assetsNom<0?'#dc2626':'#0f172a'}">${fmt0(r.assetsNom)}</td>
+      <td class="num" style="color:${r.assetsReal<0?'#dc2626':'#1a73e8'}">${fmt(r.assetsReal/1000, 2)} tỷ</td>
+    </tr>`).join('');
+}
+
+function switchTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btn = document.querySelector(`.tab-btn[data-tab="${id}"]`);
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function applyBHXHPreset(mode) {
+  if (mode === 'prior15') {
+    document.getElementById('bhxhPriorH').value = 15;
+    document.getElementById('bhxhPriorW').value = 15;
+    document.getElementById('workStartYear').value = '2027';
+    document.getElementById('voluntaryTopup').checked = false;
+  } else if (mode === 'start2028') {
+    document.getElementById('bhxhPriorH').value = 0;
+    document.getElementById('bhxhPriorW').value = 0;
+    document.getElementById('workStartYear').value = '2028';
+    document.getElementById('voluntaryTopup').checked = false;
+  } else {
+    document.getElementById('bhxhPriorH').value = 0;
+    document.getElementById('bhxhPriorW').value = 0;
+    document.getElementById('workStartYear').value = '2028';
+    document.getElementById('voluntaryTopup').checked = true;
+  }
+  recalcAll();
+}
+
+function applyLivingPreset(p) {
+  const map = {
+    modest:  { expFood:6.0, expSocial:1.7, expTransport:1.1, expGoods:0.85, expOwnMed:0.8, expHomeMaint:0.5, expTelecom:0.45, expMisc:1.0, elecKwh:320, waterM3:12, gasCost:0.15 },
+    comfort: { expFood:8.5, expSocial:2.7, expTransport:2.0, expGoods:1.6,  expOwnMed:1.5, expHomeMaint:1.0, expTelecom:0.6,  expMisc:2.3, elecKwh:520, waterM3:16, gasCost:0.20 },
+    ultra:   { expFood:4.5, expSocial:1.2, expTransport:0.8, expGoods:0.6,  expOwnMed:0.6, expHomeMaint:0.4, expTelecom:0.35, expMisc:0.6, elecKwh:220, waterM3:10, gasCost:0.15 }
+  }[p];
+  Object.keys(map).forEach(k => document.getElementById(k).value = map[k]);
+  recalcAll();
+}
+
+function onUniTypeChange() {
+  const t = document.getElementById('uniType').value;
+  document.getElementById('uniTuition').value = t === 'public_std' ? 22 : (t === 'public_auto' ? 38 : 72);
+  recalcAll();
+}
+
+function onNHModeChange() {
+  const m = document.getElementById('nhMode').value;
+  if (m === 'thinghe') document.getElementById('nhMonthlyCost').value = 8;
+  if (m === 'mid') document.getElementById('nhMonthlyCost').value = 24;
+  if (m === 'high') document.getElementById('nhMonthlyCost').value = 36;
+  recalcAll();
+}
+
+function getAllInputs() {
+  const data = {};
+  document.querySelectorAll('input, select').forEach(el => {
+    if (!el.id) return;
+    data[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+  });
+  return data;
+}
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(getAllInputs(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ho-so-huu-tri-tphcm-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+function importJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const obj = JSON.parse(ev.target.result);
+      Object.keys(obj).forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.type === 'checkbox') el.checked = !!obj[id];
+        else el.value = obj[id];
+      });
+      syncBrandUI();
+      recalcAll();
+      alert('Đã nạp thành công hồ sơ tham số!');
+    } catch { alert('Tệp JSON không hợp lệ.'); }
+  };
+  reader.readAsText(file);
+}
+
+function syncBrandUI() {
+  const brand = document.getElementById('brandAuthor').value.trim() || 'HCMC FIRE Planner Pro';
+  const vDate = document.getElementById('customVintage').value.trim() || '01/12/2026';
+  const refUrl = document.getElementById('geminiRefUrl').value.trim() || 'https://gemini.google.com/app';
+  document.getElementById('metaProdName').textContent = brand;
+  document.getElementById('metaDataDate').textContent = vDate;
+  document.getElementById('badgeDataVintage').textContent = `Dữ liệu cập nhật: ${vDate}`;
+  document.getElementById('openGeminiBtn').href = refUrl;
+}
+
+function copyInfoLink() {
+  const refUrl = encodeURIComponent(document.getElementById('geminiRefUrl').value.trim());
+  const base = window.location.href.split('?')[0].split('#')[0];
+  const full = `${base}?src=${refUrl}&info=1`;
+  navigator.clipboard?.writeText(full).then(() => {
+    document.getElementById('aboutActionMsg').textContent = 'Đã sao chép đường dẫn kích hoạt &info=1: ' + full;
+  }).catch(() => {
+    prompt('Sao chép đường dẫn kèm &info=1:', full);
+  });
+}
+
+function exportBrandedHTML() {
+  syncBrandUI();
+  const banner = document.getElementById('infoModeBanner');
+  const prevBannerDisplay = banner.style.display;
+  banner.style.display = '';
+  document.querySelectorAll('input, select').forEach(el => {
+    if (el.type === 'checkbox') {
+      if (el.checked) el.setAttribute('checked', 'checked');
+      else el.removeAttribute('checked');
+    } else if (el.tagName === 'SELECT') {
+      Array.from(el.options).forEach(opt => {
+        if (opt.value === el.value) opt.setAttribute('selected', 'selected');
+        else opt.removeAttribute('selected');
+      });
+    } else {
+      el.setAttribute('value', el.value);
+    }
+  });
+  const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  banner.style.display = prevBannerDisplay;
+  const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `hoach-dinh-huu-tri-pro-${document.getElementById('customVintage').value.replace(/\//g,'-')}.html`;
+  a.click();
+  document.getElementById('aboutActionMsg').textContent = 'Đã xuất bản tệp HTML thương mại mới kèm toàn bộ thông số & link tham chiếu gốc!';
+}
+
+function initInfoParam() {
+  const params = new URLSearchParams(window.location.search);
+  const hashHasInfo = window.location.hash.includes('info=1');
+  if (params.get('src')) {
+    document.getElementById('geminiRefUrl').value = params.get('src');
+  }
+  syncBrandUI();
+  if (params.get('info') === '1' || hashHasInfo) {
+    document.getElementById('infoModeBanner').style.display = 'flex';
+    document.getElementById('infoParamStatus').innerHTML = '<span class="badge badge-ok">ĐANG KÍCH HOẠT (&amp;info=1)</span>';
+    switchTab('tab-about');
+  }
+}
+
+document.getElementById('geminiRefUrl').addEventListener('input', syncBrandUI);
+window.addEventListener('DOMContentLoaded', () => {
+  recalcAll();
+  initInfoParam();
+});
+</script>
+</body>
+</html>
+
+<!-- https://gemini.google.com/app/54fddd740a820ff3?canvas-id=im_2224c231a68821f7 -->
