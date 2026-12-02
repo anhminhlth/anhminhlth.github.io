@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HuuTriPro VN 2026 — Hệ thống Phân tích & Hoạch định Lương hưu Chuyên sâu (Luật BHXH 2024)</title>
+<style>
+  :root {
+    --bg: #F4F7FA;
+    --surface: #FFFFFF;
+    --surface-alt: #F8FAFC;
+    --navy: #0F172A;
+    --navy-soft: #1E293B;
+    --primary: #1D4ED8;
+    --primary-light: #EFF6FF;
+    --teal: #0F766E;
+    --teal-light: #F0FDFA;
+    --emerald: #059669;
+    --emerald-light: #ECFDF5;
+    --amber: #D97706;
+    --amber-light: #FFFBEB;
+    --danger: #DC2626;
+    --danger-light: #FEF2F2;
+    --text: #0F172A;
+    --text-muted: #475569;
+    --border: #E2E8F0;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 4px 12px rgba(15,23,42,0.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+  header {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #0F766E 100%);
+    color: #fff; padding: 18px 20px 0; box-shadow: 0 4px 20px rgba(15,23,42,0.18);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .header-inner { max-width: 1320px; margin: 0 auto; }
+  .header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-logo {
+    width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px; letter-spacing: -0.5px; color: #38BDF8;
+  }
+  .brand h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
+  .brand p { font-size: 12px; color: #CBD5E1; }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .badge-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 600; background: rgba(255,255,255,0.14); color: #E2E8F0;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .btn-hdr {
+    background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-hdr:hover { background: rgba(255,255,255,0.22); }
+  .tabs-nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-top: 2px; }
+  .tabs-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: transparent; color: #CBD5E1; border: none; padding: 11px 16px;
+    font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    border-bottom: 3px solid transparent; border-radius: 8px 8px 0 0; transition: all 0.15s;
+  }
+  .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.07); }
+  .tab-btn.active { color: #fff; background: rgba(255,255,255,0.14); border-bottom-color: #38BDF8; }
+  main { max-width: 1320px; margin: 20px auto 50px; padding: 0 16px; }
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  .card-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .card-title { font-size: 15px; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+  .card-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .grid-2, .grid-4 { grid-template-columns: 1fr; } }
+  .kpi-card {
+    background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; position: relative;
+  }
+  .kpi-card.blue { background: var(--primary-light); border-color: #BFDBFE; }
+  .kpi-card.teal { background: var(--teal-light); border-color: #99F6E4; }
+  .kpi-card.emerald { background: var(--emerald-light); border-color: #A7F3D0; }
+  .kpi-card.amber { background: var(--amber-light); border-color: #FDE68A; }
+  .kpi-card.danger { background: var(--danger-light); border-color: #FECACA; }
+  .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); }
+  .kpi-val { font-size: 22px; font-weight: 800; color: var(--navy); margin: 4px 0 2px; }
+  .kpi-card.blue .kpi-val { color: var(--primary); }
+  .kpi-card.teal .kpi-val { color: var(--teal); }
+  .kpi-card.emerald .kpi-val { color: var(--emerald); }
+  .kpi-card.danger .kpi-val { color: var(--danger); }
+  .kpi-meta { font-size: 12px; color: var(--text-muted); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    cursor: pointer; border: 1px solid var(--border); background: #fff; color: var(--navy);
+    transition: all 0.15s;
+  }
+  .btn:hover { background: #F1F5F9; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover { background: #1E40AF; }
+  .btn-emerald { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+  .btn-emerald:hover { background: #047857; }
+  .btn-danger { background: var(--danger-light); color: var(--danger); border-color: #FECACA; }
+  .btn-danger:hover { background: #FEE2E2; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .segmented {
+    display: inline-flex; background: #E2E8F0; padding: 3px; border-radius: 9px; gap: 3px; flex-wrap: wrap;
+  }
+  .seg-btn {
+    border: none; background: transparent; padding: 6px 12px; border-radius: 7px;
+    font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.15s;
+  }
+  .seg-btn.active { background: #fff; color: var(--navy); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--navy-soft); margin-bottom: 5px; }
+  input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 8px;
+    font-size: 13px; color: var(--navy); background: #fff; transition: border-color 0.15s;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29,78,216,0.1); }
+  input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+  .alert {
+    padding: 12px 15px; border-radius: 10px; font-size: 13px; margin-bottom: 12px;
+    border-left: 4px solid var(--primary); background: var(--primary-light); color: #1E3A8A;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .alert.warn { background: var(--amber-light); border-left-color: var(--amber); color: #92400E; }
+  .alert.danger { background: var(--danger-light); border-left-color: var(--danger); color: #991B1B; }
+  .alert.success { background: var(--emerald-light); border-left-color: var(--emerald); color: #065F46; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; }
+  th {
+    background: #F1F5F9; color: var(--navy-soft); font-weight: 700; text-align: left;
+    padding: 9px 10px; border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  td { padding: 8px 10px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+  tr:hover td { background: #F8FAFC; }
+  tr.row-warn td { background: #FEF2F2; }
+  .text-right { text-align: right; }
+  .text-center { text-align: center; }
+  .tag { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+  .tag-blue { background: #DBEAFE; color: #1E40AF; }
+  .tag-teal { background: #CCFBF1; color: #115E59; }
+  .tag-green { background: #D1FAE5; color: #065F46; }
+  .tag-red { background: #FEE2E2; color: #991B1B; }
+  .tag-amber { background: #FEF3C7; color: #92400E; }
+  .chart-box { width: 100%; overflow-x: auto; padding: 6px 0; }
+  .chart-box svg { width: 100%; height: auto; display: block; }
+  #info1Banner {
+    display: none; border: 2px solid #0284C7; background: linear-gradient(135deg, #F0F9FF 0%, #EFF6FF 100%);
+    border-radius: 12px; padding: 18px 20px; margin-bottom: 18px;
+  }
+  #info1Banner.visible { display: block; }
+  footer {
+    text-align: center; padding: 22px 16px; color: var(--text-muted); font-size: 12px;
+    border-top: 1px solid var(--border); background: #fff;
+  }
+  @media print {
+    header, .no-print { display: none !important; }
+    .tab-panel { display: block !important; page-break-after: always; }
+    body { background: #fff; font-size: 12px; }
+    .card { box-shadow: none; break-inside: avoid; border: 1px solid #CBD5E1; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-logo">HTP</div>
+        <div>
+          <h1>HuuTriPro VN 2026 — Hệ thống Phân tích & Hoạch định Lương hưu</h1>
+          <p>Chuẩn Luật BHXH 41/2024/QH15 • NĐ 158 & 159/2025 • NĐ 161, 162, 85 & 399/2026 • Không quảng cáo • 100% Offline</p>
+        </div>
+      </div>
+      <div class="header-actions no-print">
+        <span class="badge-pill">📅 Dữ liệu pháp lý: 12/2026</span>
+        <button class="btn-hdr" onclick="exportJSON()">⬇ Xuất JSON</button>
+        <button class="btn-hdr" onclick="document.getElementById('importFile').click()">⬆ Nhập JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+        <button class="btn-hdr" onclick="window.print()">🖨 In Báo cáo</button>
+      </div>
+    </div>
+    <nav class="tabs-nav no-print" id="mainTabs">
+      <button class="tab-btn active" data-tab="tab-dashboard">1. Tổng quan & Kiểm toán</button>
+      <button class="tab-btn" data-tab="tab-input">2. Hồ sơ & Nhập liệu</button>
+      <button class="tab-btn" data-tab="tab-legal">3. Trượt giá & Pháp lý 2026–27</button>
+      <button class="tab-btn" data-tab="tab-sim">4. Mô phỏng Đóng tiếp & IRR</button>
+      <button class="tab-btn" data-tab="tab-benefits">5. Ngắn/Dài hạn & Đầu tư Song song</button>
+      <button class="tab-btn" data-tab="tab-about">6. About & Cập nhật Mới</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== TAB 1: DASHBOARD ==================== -->
+  <section id="tab-dashboard" class="tab-panel active">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">📊 Bảng điều khiển Hưu trí Hộ gia đình (Mặc định: Chồng Nam 1984 & Vợ Nữ 1983)</div>
+          <div class="card-sub">Chuyển đổi chế độ hiển thị để đối chiếu giữa Sức mua thực 2026, Dự phóng CPI minh bạch và Kết quả mẫu muabhyt.vn</div>
+        </div>
+        <div class="segmented no-print" id="viewModeGroup">
+          <button class="seg-btn active" data-mode="real">Sức mua thực 2026 (CV 340)</button>
+          <button class="seg-btn" data-mode="nominal">Danh nghĩa (CPI <span id="lblCpiMode">3.5</span>%)</button>
+          <button class="seg-btn" data-mode="muabhyt">Đối chiếu muabhyt.vn (x1.98 / x1.66)</button>
+        </div>
+      </div>
+
+      <div id="auditAlertsBox"></div>
+      <div class="grid grid-2" id="dashboardCards"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🏠 Tổng hợp Hộ gia đình & So sánh 4 Chiến lược Chủ đạo (Quy đổi Sức mua thực 2026)</div>
+          <div class="card-sub">Phản ánh tổng thu nhập hưu trí hằng tháng của cả hai vợ chồng sau khi tính toán hiệu ứng pha loãng MBQL và kênh đầu tư song song</div>
+        </div>
+      </div>
+      <div class="grid grid-4" id="householdHeroKpis" style="margin-bottom:16px"></div>
+      <div class="chart-box" id="chartHouseholdMaster"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🔍 Hồ sơ Đối chiếu Số liệu Gốc từ Công cụ Mẫu (muabhyt.vn) & Lưu ý Kiểm toán</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hạng mục</th>
+              <th>Chồng (Nam, 26/10/1984)</th>
+              <th>Vợ (Nữ, 09/09/1983)</th>
+              <th>Giải mã & Kết luận Kiểm toán</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Kết quả mẫu muabhyt.vn</strong></td>
+              <td class="num">Lương hưu: <strong>6.389.555 ₫</strong><br>MBQL: 14.688.632 ₫ • Tỷ lệ: 43,5% (18,5 năm)</td>
+              <td class="num">Lương hưu: <strong>15.909.505 ₫</strong><br>MBQL: 31.195.109 ₫ • Tỷ lệ: 51,0% (18 năm)</td>
+              <td>Khớp 100% đến từng đồng khi nhân bảng trượt giá 2026 (CV 340) với hệ số dự phóng ngầm: Chồng <code>×1,97806819</code> (~3,47%/năm), Vợ <code>×1,65557119</code> (~3,01%/năm).</td>
+            </tr>
+            <tr>
+              <td><strong>Sức mua thực năm 2026 (CV 340)</strong></td>
+              <td class="num">Lương hưu thực: <strong>3.230.199 ₫/tháng</strong><br>MBQL thực: 7.425.746 ₫</td>
+              <td class="num">Thô: <strong>9.609.678 ₫</strong> (MBQL 18.842.505 ₫)<br>Sửa thai sản: <strong>9.659.003 ₫</strong> (MBQL 18.939.221 ₫)</td>
+              <td>Con số danh nghĩa 2043/2046 tạo cảm giác cao gấp ~1,7–2 lần; luôn dùng sức mua thực 2026 để đo lường mức sống tương lai.</td>
+            </tr>
+            <tr>
+              <td><strong>Mốc đóng & Sai lệch cần rà soát</strong></td>
+              <td>25 mốc: 11/2008–12/2026 = <strong>218 tháng</strong> (18n2t). Thiếu 08–10/2008 so với trí nhớ (có thể là thử việc).</td>
+              <td>28 mốc: 04/2008–12/2026 = <strong>211 tháng</strong> (17n7t). Có <strong>4 tháng lương 1 ₫</strong> (10/2011–01/2012) & 14 tháng gián đoạn.</td>
+              <td>4 tháng lương <code>1 ₫</code> nhiều khả năng là nghỉ thai sản: theo Luật BHXH 2024 & TT 12/2025 phải ghi mức 3.159.000 ₫ (tăng +49.325 ₫/tháng thực).</td>
+            </tr>
+            <tr>
+              <td><strong>Mốc đóng tối ưu chạm trần 75%</strong></td>
+              <td>Cần thêm <strong>197 tháng</strong> (16n5t → 34n7t tròn 35 năm). Tối đa còn 238 tháng tới 10/2046.</td>
+              <td>Cần thêm <strong>144 tháng</strong> (12n0t → 29n7t tròn 30 năm). Tối đa còn 201 tháng tới 09/2043.</td>
+              <td>Áp dụng quy tắc làm tròn 7–11 tháng = 1 năm (Khoản 6 Điều 5 Luật BHXH 2024) giúp tiết kiệm 5 tháng đóng cho mỗi người.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: PROFILE & STEP-BY-STEP INPUT ==================== -->
+  <section id="tab-input" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">📝 Quản lý Hồ sơ & Nhập liệu Quá trình Đóng BHXH Từng bước</div>
+          <div class="card-sub">Chọn hồ sơ để chỉnh sửa trực tiếp, thêm hồ sơ khách hàng mới, hoặc dán nhanh từ ứng dụng VssID</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <div class="segmented" id="profileSelector"></div>
+          <button class="btn btn-sm btn-emerald" onclick="addNewProfile()">+ Thêm hồ sơ mới</button>
+          <button class="btn btn-sm btn-danger" onclick="resetDefaults()">↺ Khôi phục mặc định 1984/1983</button>
+        </div>
+      </div>
+
+      <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px">
+        <div style="font-weight:700;margin-bottom:10px;color:var(--primary)">BƯỚC 1: Thông tin Cá nhân & Điều kiện Nghỉ hưu</div>
+        <div class="grid grid-4">
+          <div class="form-group">
+            <label>Tên hồ sơ / Họ tên</label>
+            <input type="text" id="inpName" oninput="updateActiveProfileMeta()">
+          </div>
+          <div class="form-group">
+            <label>Giới tính</label>
+            <select id="inpGender" onchange="updateActiveProfileMeta()">
+              <option value="M">Nam (Tuổi hưu chuẩn: 62 tuổi)</option>
+              <option value="F">Nữ (Tuổi hưu chuẩn: 60 tuổi)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Ngày tháng năm sinh</label>
+            <input type="date" id="inpDob" onchange="updateActiveProfileMeta()">
+          </div>
+          <div class="form-group">
+            <label>Khu vực & Điều kiện nghỉ hưu</label>
+            <select id="inpEarlyYears" onchange="updateActiveProfileMeta()">
+              <option value="0">Nghỉ đúng tuổi chuẩn (không giảm trừ)</option>
+              <option value="1">Nghỉ sớm 1 năm (suy giảm KNLĐ: -2%)</option>
+              <option value="2">Nghỉ sớm 2 năm (suy giảm KNLĐ: -4%)</option>
+              <option value="3">Nghỉ sớm 3 năm (suy giảm KNLĐ: -6%)</option>
+              <option value="5">Nghỉ sớm 5 năm (suy giảm KNLĐ: -10%)</option>
+            </select>
+          </div>
+        </div>
+        <div id="profileMetaPreview" class="alert success" style="margin-bottom:0;margin-top:6px"></div>
+      </div>
+
+      <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <div style="font-weight:700;color:var(--teal)">BƯỚC 2 (Tùy chọn): Dán dữ liệu nhanh (Quick Paste từ VssID / Excel)</div>
+          <button class="btn btn-sm" onclick="toggleQuickPaste()">⚡ Mở / Đóng khung dán nhanh</button>
+        </div>
+        <div id="quickPasteArea" style="display:none;margin-top:8px">
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:6px">
+            Nhập mỗi dòng một giai đoạn theo định dạng: <code>MM/YYYY  MM/YYYY  Mức_lương</code> (phân tách bằng Tab, dấu phẩy hoặc khoảng trắng). Ví dụ: <code>01/2025 12/2025 15200000</code>
+          </p>
+          <textarea id="txtQuickPaste" rows="5" placeholder="01/2025 12/2025 15200000&#10;01/2026 12/2026 17480000"></textarea>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <button class="btn btn-sm btn-primary" onclick="applyQuickPaste(false)">+ Nối thêm vào bảng hiện tại</button>
+            <button class="btn btn-sm btn-danger" onclick="applyQuickPaste(true)">Thay thế toàn bộ bảng</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <div style="font-weight:700;color:var(--navy)">BƯỚC 3: Chi tiết Quá trình Đóng BHXH (Chỉnh sửa trực tiếp trên từng dòng)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-sm btn-primary" onclick="addPeriodRow()">+ Thêm giai đoạn</button>
+          <button class="btn btn-sm btn-emerald" id="btnFixWife1Vnd" style="display:none" onclick="fixWifeMaternity()">✨ Sửa nhanh 4 tháng 1₫ → 3.159.000₫ (Thai sản)</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:42px">#</th>
+              <th>Từ tháng (MM/YYYY)</th>
+              <th>Đến tháng (MM/YYYY)</th>
+              <th class="text-center">Số tháng</th>
+              <th>Mức lương đóng (VNĐ)</th>
+              <th>Cảnh báo kiểm toán</th>
+              <th class="text-center" style="width:60px">Xóa</th>
+            </tr>
+          </thead>
+          <tbody id="periodsTbody"></tbody>
+        </table>
+      </div>
+      <div id="inputSummaryFooter" style="margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-weight:700;color:var(--navy)"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: TRUOT GIA & LEGAL ==================== -->
+  <section id="tab-legal" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">📋 Chi tiết Bảng Quy đổi Trượt giá Từng Năm (Tự động tách theo năm dương lịch)</div>
+          <div class="card-sub">Chọn hồ sơ để xem diễn giải chi tiết giống mẫu muabhyt.vn kèm đối chiếu sức mua thực 2026</div>
+        </div>
+        <div class="segmented" id="legalProfileToggle"></div>
+      </div>
+      <div class="table-wrap" style="max-height:460px;overflow-y:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Năm</th>
+              <th class="text-center">Số tháng</th>
+              <th class="text-right">Lương đóng gốc</th>
+              <th class="text-center">Hệ số CV 340 (2026)</th>
+              <th class="text-right">Lương thực 2026</th>
+              <th class="text-center">Hệ số dự phóng (CPI)</th>
+              <th class="text-right">Lương danh nghĩa hưu</th>
+              <th>Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody id="detailedAdjTbody"></tbody>
+        </table>
+      </div>
+      <div id="detailedAdjSummary" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">⚙️ Thông số Pháp lý 2026–2027 (Có thể chỉnh sửa trực tiếp khi Nhà nước ban hành Nghị định mới)</div>
+          <div class="card-sub">Mọi thay đổi ở đây sẽ lập tức cập nhật lại toàn bộ công cụ tính toán và được lưu trong trình duyệt</div>
+        </div>
+        <button class="btn btn-sm" onclick="resetLegalConfig()">↺ Khôi phục chuẩn 12/2026</button>
+      </div>
+      <div class="grid grid-4">
+        <div class="form-group">
+          <label>Mức tham chiếu (NĐ 161/2026, từ 01/7/26)</label>
+          <input type="number" id="cfgRefLevel" step="10000" onchange="saveLegalInputs()">
+        </div>
+        <div class="form-group">
+          <label>Chuẩn nghèo nông thôn 2027 (NĐ 351/2025)</label>
+          <input type="number" id="cfgPovertyLine" step="100000" onchange="saveLegalInputs()">
+        </div>
+        <div class="form-group">
+          <label>Lương tối thiểu Vùng I 2027 (NĐ 399/2026)</label>
+          <input type="number" id="cfgMinWage1" step="10000" onchange="saveLegalInputs()">
+        </div>
+        <div class="form-group">
+          <label>Lãi suất đầu tư quỹ BHXH/tháng (CV 151, %)</label>
+          <input type="number" id="cfgFundMonthlyRate" step="0.01" onchange="saveLegalInputs()">
+        </div>
+        <div class="form-group">
+          <label>CPI dự phóng mặc định (%/năm)</label>
+          <input type="number" id="cfgDefaultCpi" step="0.1" onchange="saveLegalInputs()">
+        </div>
+        <div class="form-group">
+          <label>Tỷ lệ NSNN hỗ trợ BHXH tự nguyện (%)</label>
+          <select id="cfgVolSubsidyPct" onchange="saveLegalInputs()">
+            <option value="0.20">20% — Đối tượng khác (mặc định)</option>
+            <option value="0.30">30% — Người dân tộc thiểu số</option>
+            <option value="0.40">40% — Hộ cận nghèo</option>
+            <option value="0.50">50% — Hộ nghèo / Xã đảo / Đặc khu</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Hệ số muabhyt.vn Chồng (2046)</label>
+          <input type="number" id="cfgMbScaleH" step="0.0001" onchange="saveLegalInputs()">
+        </div>
+        <div class="form-group">
+          <label>Hệ số muabhyt.vn Vợ (2043)</label>
+          <input type="number" id="cfgMbScaleW" step="0.0001" onchange="saveLegalInputs()">
+        </div>
+      </div>
+
+      <div style="margin-top:10px">
+        <div style="font-weight:700;margin-bottom:8px;font-size:13px">Bảng Hệ số Trượt giá Chính thức 2026 (Công văn 340/BHXH-CSXH) & Lịch sử Văn bản</div>
+        <div class="grid grid-2">
+          <div class="table-wrap" style="max-height:280px;overflow-y:auto">
+            <table>
+              <thead><tr><th>Năm đóng</th><th class="text-right">Hệ số 2026</th><th>Năm đóng</th><th class="text-right">Hệ số 2026</th></tr></thead>
+              <tbody id="tgTableReference"></tbody>
+            </table>
+          </div>
+          <div class="table-wrap" style="max-height:280px;overflow-y:auto">
+            <table>
+              <thead><tr><th>Văn bản pháp lý</th><th>Nội dung áp dụng 2026–2027</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Luật BHXH 41/2024/QH15</strong></td><td>Tối thiểu 15 năm hưởng hưu; Nam 15–19n = 40%+1%/n, ≥20n = 45%+2%/n (trần 75% ở 35n); Nữ = 45%+2%/n (trần 75% ở 30n); vượt 75% sau tuổi hưu thưởng 2 tháng MBQL/năm.</td></tr>
+                <tr><td><strong>NĐ 158 & 159/2025/NĐ-CP</strong></td><td>Hướng dẫn BHXH bắt buộc & tự nguyện; hỗ trợ NSNN 20%–50% tối đa 10 năm; đóng gộp 5 năm chiết khấu; đóng bù tối đa 5 năm khi đủ tuổi.</td></tr>
+                <tr><td><strong>NĐ 161/2026/NĐ-CP (01/7/26)</strong></td><td>Lương cơ sở = Mức tham chiếu = <strong>2.530.000 ₫</strong>; Trần đóng BHXH = <strong>50.600.000 ₫</strong>; Mai táng phí = 25,3 triệu ₫; BHYT HGĐ người 1 = 113.850 ₫/tháng.</td></tr>
+                <tr><td><strong>NĐ 162/2026/NĐ-CP (01/7/26)</strong></td><td>Tăng lương hưu +8% (đợt tăng thứ 8 trong 10 năm; 2016–2025 tăng tích lũy +71,09% so với CPI +34,85%).</td></tr>
+                <tr><td><strong>NĐ 293/2025 & 399/2026</strong></td><td>Lương tối thiểu vùng 2026: 5,31 / 4,73 / 4,14 / 3,70 tr → Từ 01/01/2027: <strong>5,70 / 5,08 / 4,45 / 4,04 tr</strong>.</td></tr>
+                <tr><td><strong>NĐ 351/2025/NĐ-CP</strong></td><td>Chuẩn nghèo nông thôn 2027–2030 tăng từ 1,5 tr lên <strong>2,2 triệu ₫/tháng</strong> → sàn tự nguyện 484.000 ₫ (thực đóng 387.200 ₫ sau hỗ trợ 20%).</td></tr>
+                <tr><td><strong>NĐ 85/2026/NĐ-CP</strong></td><td>Quỹ hưu trí bổ sung tự nguyện: giảm trừ thuế TNCN nâng lên <strong>3 triệu ₫/tháng</strong>, TNDN 5 triệu ₫/tháng; tối đa 30% cổ phiếu niêm yết.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: SIMULATOR & IRR ==================== -->
+  <section id="tab-sim" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🚀 Bộ Mô phỏng Chiến lược Đóng tiếp từ 01/2027 (IRR • NPV • Hoàn vốn • Pha loãng MBQL)</div>
+          <div class="card-sub">Điều chỉnh mức lương, số tháng đóng và giả định vĩ mô để tối ưu dòng tiền hưu trí cho từng người</div>
+        </div>
+        <div class="segmented" id="simProfileToggle"></div>
+      </div>
+
+      <div class="grid grid-3">
+        <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:14px">
+          <div style="font-weight:700;margin-bottom:10px;color:var(--primary)">Tham số Kịch bản Đóng tiếp</div>
+          <div class="form-group">
+            <label>Hình thức đóng từ 01/2027</label>
+            <select id="simType" onchange="runSimulation()">
+              <option value="comp8">BHXH Bắt buộc — Người lao động tự chi 8% (DN đóng 14%)</option>
+              <option value="vol22">BHXH Tự nguyện — Tự đóng 22% (trừ hỗ trợ NSNN)</option>
+              <option value="owner22">Chủ DN / Tự gánh trọn gói 22% Quỹ Hưu trí</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mức lương / thu nhập đóng tiếp (VNĐ thực 2026): <strong id="lblSimSal" class="num" style="color:var(--primary)"></strong></label>
+            <input type="range" id="simSalary" min="2200000" max="50600000" step="100000" value="17480000" oninput="runSimulation()">
+            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">
+              <button class="btn btn-sm" onclick="setSimSal(2200000)">Sàn 2,2tr</button>
+              <button class="btn btn-sm" onclick="setSimSal(5700000)">Vùng I 5,7tr</button>
+              <button class="btn btn-sm" onclick="setSimSal('mbql')">Bằng MBQL</button>
+              <button class="btn btn-sm" onclick="setSimSal('curr')">Lương 2026</button>
+              <button class="btn btn-sm" onclick="setSimSal(50600000)">Trần 50,6tr</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Số tháng đóng tiếp: <strong id="lblSimMonths" class="num" style="color:var(--teal)"></strong></label>
+            <input type="range" id="simMonths" min="0" max="240" step="1" value="197" oninput="runSimulation()">
+            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">
+              <button class="btn btn-sm" onclick="setSimMonths(0)">Dừng (0t)</button>
+              <button class="btn btn-sm btn-primary" onclick="setSimMonths('cap75')">Đúng trần 75%</button>
+              <button class="btn btn-sm" onclick="setSimMonths('full')">Trọn đến tuổi hưu</button>
+            </div>
+          </div>
+          <div class="grid grid-2" style="gap:10px">
+            <div class="form-group">
+              <label>Tuổi thọ dự kiến: <strong id="lblSimLife">85</strong>t</label>
+              <input type="range" id="simLifeAge" min="70" max="95" step="1" value="85" oninput="runSimulation()">
+            </div>
+            <div class="form-group">
+              <label>CPI (%/năm): <strong id="lblSimCpi">3.5</strong>%</label>
+              <input type="range" id="simCpi" min="2.0" max="6.5" step="0.5" value="3.5" oninput="runSimulation()">
+            </div>
+          </div>
+          <div class="grid grid-2" style="gap:10px">
+            <div class="form-group">
+              <label>Lương hưu tăng vượt CPI: <strong id="lblSimRealG">0.0</strong>%</label>
+              <input type="range" id="simRealGrowth" min="0" max="3.0" step="0.5" value="0" oninput="runSimulation()">
+            </div>
+            <div class="form-group">
+              <label>Chiết khấu cơ hội: <strong id="lblSimDisc">6.0</strong>%</label>
+              <input type="range" id="simDiscRate" min="4.0" max="12.0" step="0.5" value="6.0" oninput="runSimulation()">
+            </div>
+          </div>
+        </div>
+
+        <div style="grid-column: span 2">
+          <div id="simDilutionAlert"></div>
+          <div class="grid grid-4" id="simKpiGrid" style="margin-bottom:14px"></div>
+          <div class="grid grid-2">
+            <div style="border:1px solid var(--border);border-radius:10px;padding:12px;background:#fff">
+              <div style="font-size:12.5px;font-weight:700;margin-bottom:6px">📉 Đường cong Pha loãng MBQL (Lương hưu thực theo mức đóng)</div>
+              <div class="chart-box" id="chartDilutionCurve"></div>
+            </div>
+            <div style="border:1px solid var(--border);border-radius:10px;padding:12px;background:#fff">
+              <div style="font-size:12.5px;font-weight:700;margin-bottom:6px">📈 Dòng tiền Thực Tích lũy & Điểm Hoàn vốn (42 → 90 tuổi)</div>
+              <div class="chart-box" id="chartBreakeven"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">⚖️ Ma trận So sánh Nhanh các Kịch bản Đóng tiếp</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kịch bản</th>
+                <th class="text-right">Chi phí thực</th>
+                <th class="text-right">Hưu thực</th>
+                <th class="text-center">BE</th>
+                <th class="text-right">IRR DN</th>
+                <th class="text-right">NPV</th>
+              </tr>
+            </thead>
+            <tbody id="simMatrixTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">💰 Công cụ Tính Đóng gộp 1 lần BHXH Tự nguyện (2–5 năm về sau)</div>
+            <div class="card-sub">Theo Điều 6 NĐ 159/2025 & CV 151/BHXH-ĐTQ (chiết khấu r = 0,31%/tháng)</div>
+          </div>
+        </div>
+        <div class="grid grid-2" style="margin-bottom:12px">
+          <div class="form-group">
+            <label>Thu nhập chọn đóng (VNĐ/tháng)</label>
+            <input type="number" id="lump5Sal" value="10000000" step="500000" oninput="calcLump5Years()">
+          </div>
+          <div class="form-group">
+            <label>Số năm đóng gộp về sau (2–5 năm)</label>
+            <select id="lump5Years" onchange="calcLump5Years()">
+              <option value="2">2 năm (24 tháng)</option>
+              <option value="3">3 năm (36 tháng)</option>
+              <option value="4">4 năm (48 tháng)</option>
+              <option value="5" selected>5 năm (60 tháng — chiết khấu tối đa)</option>
+            </select>
+          </div>
+        </div>
+        <div id="lump5Output"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: SHORT/LONG TERM BENEFITS & INVEST ==================== -->
+  <section id="tab-benefits" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🔄 So sánh Rút BHXH 1 lần (Điều 70 Luật BHXH 2024) vs Bảo lưu Hưởng hưu</div>
+          <div class="card-sub">Cả 2 vợ chồng tham gia trước 01/7/2025 và chưa đủ 20 năm nên vẫn thuộc diện được phép rút sau 12 tháng nghỉ việc — nhưng có nên rút?</div>
+        </div>
+      </div>
+      <div class="grid grid-2" id="lumpVsKeepGrid"></div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🏥 Quyền lợi Thẻ BHYT 95% Miễn phí & Chi phí BHYT Hộ gia đình (từ 01/7/2026)</div>
+        </div>
+        <div id="bhytAnalysisBox"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🛡️ Chế độ Tử tuất & Hoàn trả khi Không may Mất sớm (Điều 85–89 Luật BHXH 2024)</div>
+        </div>
+        <div id="survivorAnalysisBox"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">📈 Mô phỏng Đầu tư Song song & Quỹ Hưu trí Bổ sung (Nghị định 85/2026/NĐ-CP)</div>
+          <div class="card-sub">Tính toán quy mô tài sản thực & lợi ích giảm trừ thuế TNCN (tối đa 3 triệu đ/tháng) khi kết hợp đầu tư ngoài BHXH</div>
+        </div>
+      </div>
+      <div class="grid grid-4" style="margin-bottom:14px">
+        <div class="form-group">
+          <label>Số tiền đầu tư hằng tháng (VNĐ thực 2026)</label>
+          <input type="number" id="invMonthly" value="3000000" step="500000" oninput="calcParallelInvest()">
+        </div>
+        <div class="form-group">
+          <label>Thời gian đóng góp đều (năm)</label>
+          <input type="number" id="invContribYrs" value="12" min="1" max="30" oninput="calcParallelInvest()">
+        </div>
+        <div class="form-group">
+          <label>Số năm chờ tích lũy thêm đến tuổi hưu</label>
+          <input type="number" id="invWaitYrs" value="5" min="0" max="25" oninput="calcParallelInvest()">
+        </div>
+        <div class="form-group">
+          <label>Bậc thuế suất TNCN biên (để tính hoàn thuế NĐ 85)</label>
+          <select id="invPitRate" onchange="calcParallelInvest()">
+            <option value="0.05">5% (Thu nhập tính thuế ≤ 5 tr)</option>
+            <option value="0.10">10% (5–10 tr)</option>
+            <option value="0.15">15% (10–18 tr)</option>
+            <option value="0.20" selected>20% (18–32 tr — phổ biến lương 25–40tr)</option>
+            <option value="0.25">25% (32–52 tr)</option>
+            <option value="0.30">30% (52–80 tr)</option>
+            <option value="0.35">35% (&gt; 80 tr)</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kênh đầu tư / Tầng an sinh</th>
+              <th class="text-right">Lợi suất kỳ vọng (DN)</th>
+              <th class="text-right">Lợi suất thực (sau CPI)</th>
+              <th class="text-right">Tổng vốn góp thực</th>
+              <th class="text-right">Thuế TNCN tiết kiệm</th>
+              <th class="text-right">Tài sản thực @ Tuổi hưu</th>
+              <th class="text-right">Rút bền vững 5%/năm</th>
+              <th class="text-right">Niên kim 25 năm/tháng</th>
+            </tr>
+          </thead>
+          <tbody id="parallelInvestTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: ABOUT & UPDATE SOP ==================== -->
+  <section id="tab-about" class="tab-panel">
+    <div id="info1Banner">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
+        <div>
+          <span class="tag tag-blue" style="margin-bottom:6px">CHẾ ĐỘ TRUY XUẤT NGUỒN GỐC (&info=1 ĐANG BẬT)</span>
+          <h3 style="font-size:16px;color:#0C4A6E;margin-bottom:4px">Liên kết Nghiên cứu Gốc Gemini & Dấu vết Kiểm toán Bản gốc</h3>
+          <p style="font-size:12.5px;color:#334155">Thông tin này tự động mở khi URL chứa tham số <code>?info=1</code> hoặc <code>&info=1</code> (ví dụ: <code>HuuTriPro_VN2026.html?src=report&info=1</code>).</p>
+        </div>
+        <button class="btn btn-sm" onclick="copyInfoUrl()">📋 Sao chép URL kèm &info=1</button>
+      </div>
+      <div style="margin-top:12px;background:#fff;border:1px solid #BAE6FD;border-radius:8px;padding:12px">
+        <div class="grid grid-2" style="align-items:end">
+          <div class="form-group" style="margin-bottom:0">
+            <label>Đường link tham khảo phiên nghiên cứu Gemini gốc (Dán đúng URL phiên chat Gemini của bạn vào đây rồi bấm Lưu)</label>
+            <input type="text" id="inpGeminiLink" value="https://gemini.google.com/app">
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-sm btn-primary" onclick="saveGeminiLink()">💾 Lưu Link Gemini</button>
+            <a id="anchorGeminiLink" href="https://gemini.google.com/app" target="_blank" rel="noopener" class="btn btn-sm btn-emerald" style="text-decoration:none">↗ Mở Link Nghiên cứu Gốc</a>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:12px;color:#475569">
+          <strong>Ngày chốt kiểm toán & pháp lý:</strong> 02/12/2026 • <strong>Cơ sở đối chiếu:</strong> Luật BHXH 41/2024/QH15, NĐ 158/2025/NĐ-CP, NĐ 159/2025/NĐ-CP, NĐ 161/2026/NĐ-CP, NĐ 162/2026/NĐ-CP, NĐ 85/2026/NĐ-CP, NĐ 293/2025/NĐ-CP, NĐ 399/2026/NĐ-CP, NĐ 351/2025/NĐ-CP, CV 340/BHXH-CSXH, CV 151/BHXH-ĐTQ.
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">ℹ️ Giới thiệu Sản phẩm & Bản quyền Thương mại (HuuTriPro VN)</div>
+        </div>
+        <p style="margin-bottom:10px"><strong>HuuTriPro VN 2026</strong> là ứng dụng web đơn tệp (Single-File HTML5/JS) chuyên sâu phục vụ phân tích tài chính hưu trí tại Việt Nam, xây dựng theo 4 tiêu chuẩn thương mại:</p>
+        <ul style="padding-left:18px;margin-bottom:12px;color:var(--navy-soft)">
+          <li style="margin-bottom:6px"><strong>100% Quyền riêng tư & Offline:</strong> Không gửi dữ liệu thu nhập hay quá trình VssID lên bất kỳ máy chủ nào; hoạt động hoàn toàn trên trình duyệt, không quảng cáo, không pop-up chèo kéo.</li>
+          <li style="margin-bottom:6px"><strong>Chuẩn kiểm toán tài chính:</strong> Tách bạch Sức mua thực vs Danh nghĩa, tính IRR bằng thuật toán chia đôi theo từng tháng, tự động phát hiện lỗi dữ liệu <code>1 ₫</code> thai sản và cảnh báo Bẫy pha loãng MBQL.</li>
+          <li style="margin-bottom:6px"><strong>Sẵn sàng thương mại hóa (White-label):</strong> Chủ sở hữu có thể đổi tên thương hiệu ở thẻ <code>&lt;header&gt;</code>, tạo và xuất hồ sơ JSON riêng cho từng khách hàng tư vấn tài chính cá nhân (CFP / HR / Bảo hiểm).</li>
+          <li><strong>Chế độ truy xuất nguồn ẩn (<code>&info=1</code>):</strong> Bình thường giao diện giữ sạch thương hiệu riêng; khi cần đối chiếu nguồn nghiên cứu Gemini gốc, chỉ cần thêm <code>?info=1</code> hoặc <code>&info=1</code> vào cuối URL. <button class="btn btn-sm" style="margin-left:6px" onclick="toggleInfoBannerManual()">👁 Xem thử chế độ &info=1</button></li>
+        </ul>
+        <div class="alert warn" style="margin-bottom:0">
+          <span><strong>Miễn trừ trách nhiệm:</strong> Các phép tính mang tính mô phỏng kế hoạch tài chính dựa trên hệ thống văn bản pháp luật có hiệu lực đến tháng 12/2026. Mức hưởng chính thức khi nghỉ hưu do cơ quan Bảo hiểm xã hội Việt Nam quyết định theo hồ sơ gốc và hệ số trượt giá tại thời điểm giải quyết chế độ.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🛠️ Hướng dẫn Chi tiết Cập nhật Thông số Hằng năm (SOP 2027 → 2046)</div>
+        </div>
+        <p style="margin-bottom:10px;font-size:13px">Để tệp HTML này luôn giữ độ chính xác cao qua từng năm mà không cần viết lại ứng dụng, hãy thực hiện định kỳ <strong>2 đợt kiểm tra/năm</strong> theo quy trình sau:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Thời điểm</th><th>Văn bản cần tra cứu</th><th>Cách cập nhật trong tệp HTML</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tháng 01 – 02 hằng năm</strong></td>
+                <td>1. Công văn BHXH VN về <strong>Hệ số trượt giá năm mới</strong> (thay CV 340/2026)<br>2. Công văn <strong>Lãi suất đầu tư quỹ BHXH</strong> năm trước (thay CV 151)<br>3. Nghị định <strong>Lương tối thiểu vùng</strong> & Chuẩn nghèo nông thôn mới.</td>
+                <td><strong>Cách 1 (Nhanh trên giao diện):</strong> Vào <em>Tab 3</em>, sửa trực tiếp ô <code>Lương tối thiểu Vùng I</code>, <code>Chuẩn nghèo</code>, <code>Lãi suất quỹ</code>.<br><strong>Cách 2 (Cập nhật gốc trong mã nguồn để đóng gói bán mới):</strong> Mở tệp bằng VS Code/Notepad, tìm biến <code>DEFAULT_LEGAL</code> và bảng <code>TRUOT_GIA_BASE</code> ở đầu thẻ <code>&lt;script&gt;</code>, cập nhật hệ số mới từng năm và thêm dòng năm mới (VD: <code>2027: 1.00</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Tháng 07 hằng năm</strong></td>
+                <td>1. Nghị định Chính phủ về <strong>Mức tham chiếu / Lương cơ sở mới</strong> (thay NĐ 161/2026)<br>2. Nghị định <strong>Điều chỉnh tăng lương hưu</strong> hằng năm (thay NĐ 162/2026).</td>
+                <td>Cập nhật <code>refLevel</code> (Mức tham chiếu) tại <em>Tab 3</em> hoặc trong <code>DEFAULT_LEGAL.refLevel</code>. Hệ thống tự động tính lại: <strong>Trần đóng 20×MTC</strong>, <strong>Trợ cấp mai táng 10×MTC</strong>, <strong>Tuất tháng 50%–70% MTC</strong> và <strong>BHYT hộ gia đình 4,5% MTC</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Đóng gói bản mới để bán</strong></td>
+                <td>Cập nhật phiên bản & Link tài liệu tham khảo gốc.</td>
+                <td>Sửa dòng <code>APP_VERSION</code> và <code>GEMINI_REF_DEFAULT</code> ở đầu thẻ <code>&lt;script&gt;</code>, sau đó bấm <strong>Xuất JSON</strong> để kiểm thử tương thích ngược với hồ sơ cũ của khách hàng.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>HuuTriPro VN 2026</strong> • Bản phân tích định lượng chuẩn Luật BHXH 41/2024/QH15 & Hệ thống Nghị định hướng dẫn đến tháng 12/2026 • Hoạt động 100% Offline trên trình duyệt.
+</footer>
+
+<script>
+// ============================================================================
+// 1. MASTER LEGAL CONFIGURATION & BASE DATA (EASY ANNUAL UPDATE BLOCK)
+// ============================================================================
+const APP_VERSION = "2.6.12 (12/2026)";
+const GEMINI_REF_DEFAULT = "https://gemini.google.com/app"; // <-- Dán đúng URL phiên chat Gemini của bạn vào đây trước khi phát hành
+
+const DEFAULT_LEGAL = {
+  refLevel: 2530000,         // Mức tham chiếu từ 01/7/2026 (NĐ 161/2026/NĐ-CP)
+  povertyLine: 2200000,      // Chuẩn nghèo nông thôn từ 01/01/2027 (NĐ 351/2025/NĐ-CP)
+  minWage1: 5700000,         // Lương tối thiểu Vùng I từ 01/01/2027 (NĐ 399/2026/NĐ-CP)
+  fundMonthlyRate: 0.31,     // Lãi suất đầu tư quỹ BHXH bình quân tháng (%) theo CV 151/BHXH-ĐTQ
+  defaultCpi: 3.5,           // CPI dự phóng dài hạn mặc định (%/năm)
+  volSubsidyPct: 0.20,       // Tỷ lệ NSNN hỗ trợ BHXH tự nguyện đối tượng khác (NĐ 159/2025)
+  mbScaleH: 1.97806819,      // Hệ số quy đổi danh nghĩa ngầm của muabhyt.vn cho Chồng (2046)
+  mbScaleW: 1.65557119       // Hệ số quy đổi danh nghĩa ngầm của muabhyt.vn cho Vợ (2043)
+};
+
+// Hệ số trượt giá tiền lương & thu nhập đóng BHXH áp dụng năm 2026 (Công văn 340/BHXH-CSXH)
+const TRUOT_GIA_BASE = {
+  1994: 5.81, 1995: 4.91, 1996: 4.65, 1997: 4.50, 1998: 4.18, 1999: 4.01,
+  2000: 4.07, 2001: 4.09, 2002: 3.94, 2003: 3.81, 2004: 3.54, 2005: 3.27,
+  2006: 3.05, 2007: 2.81, 2008: 2.29, 2009: 2.14, 2010: 1.96, 2011: 1.65,
+  2012: 1.51, 2013: 1.42, 2014: 1.36, 2015: 1.36, 2016: 1.32, 2017: 1.28,
+  2018: 1.23, 2019: 1.20, 2020: 1.16, 2021: 1.14, 2022: 1.11, 2023: 1.07,
+  2024: 1.03, 2025: 1.00, 2026: 1.00
+};
+
+const DEFAULT_PROFILES = [
+  {
+    id: "husband",
+    name: "Chồng (Nam 1984)",
+    gender: "M",
+    dob: "1984-10-26",
+    earlyYears: 0,
+    periods: [
+      { from: "11/2008", to: "04/2009", salary: 1263000 },
+      { from: "05/2009", to: "09/2011", salary: 1600000 },
+      { from: "10/2011", to: "12/2011", salary: 2140000 },
+      { from: "01/2012", to: "12/2012", salary: 2300000 },
+      { from: "01/2013", to: "06/2013", salary: 2641000 },
+      { from: "07/2013", to: "12/2014", salary: 3059000 },
+      { from: "01/2015", to: "12/2015", salary: 3566000 },
+      { from: "01/2016", to: "12/2016", salary: 3900000 },
+      { from: "01/2017", to: "12/2017", salary: 4173000 },
+      { from: "01/2018", to: "12/2019", salary: 4600000 },
+      { from: "01/2020", to: "06/2022", salary: 6500000 },
+      { from: "07/2022", to: "07/2024", salary: 15100000 },
+      { from: "08/2024", to: "02/2025", salary: 7930000 },
+      { from: "03/2025", to: "12/2025", salary: 15200000 },
+      { from: "01/2026", to: "12/2026", salary: 17480000 }
+    ]
+  },
+  {
+    id: "wife",
+    name: "Vợ (Nữ 1983)",
+    gender: "F",
+    dob: "1983-09-09",
+    earlyYears: 0,
+    periods: [
+      { from: "04/2008", to: "10/2008", salary: 1263600 },
+      { from: "02/2009", to: "04/2009", salary: 1263600 },
+      { from: "05/2009", to: "07/2009", salary: 1521000 },
+      { from: "04/2010", to: "12/2010", salary: 2293200 },
+      { from: "01/2011", to: "09/2011", salary: 3159000 },
+      { from: "10/2011", to: "12/2011", salary: 1 },
+      { from: "01/2012", to: "01/2012", salary: 1 },
+      { from: "02/2012", to: "12/2012", salary: 3160000 },
+      { from: "01/2013", to: "03/2013", salary: 3196000 },
+      { from: "04/2013", to: "04/2013", salary: 3666000 },
+      { from: "07/2013", to: "07/2013", salary: 2700000 },
+      { from: "08/2013", to: "12/2013", salary: 2660000 },
+      { from: "01/2014", to: "01/2014", salary: 2889000 },
+      { from: "03/2014", to: "12/2014", salary: 12621600 },
+      { from: "01/2015", to: "12/2015", salary: 14725200 },
+      { from: "01/2016", to: "12/2016", salary: 16320000 },
+      { from: "01/2017", to: "05/2017", salary: 18730000 },
+      { from: "06/2017", to: "07/2017", salary: 18730000 },
+      { from: "08/2017", to: "12/2017", salary: 18730000 },
+      { from: "01/2018", to: "12/2018", salary: 19550000 },
+      { from: "01/2019", to: "12/2019", salary: 20705000 },
+      { from: "01/2020", to: "12/2020", salary: 21680000 },
+      { from: "01/2021", to: "12/2021", salary: 22510000 },
+      { from: "01/2022", to: "12/2022", salary: 23170000 },
+      { from: "01/2023", to: "12/2023", salary: 25500000 },
+      { from: "01/2024", to: "12/2024", salary: 26300000 },
+      { from: "01/2025", to: "12/2025", salary: 26500000 },
+      { from: "01/2026", to: "12/2026", salary: 26550000 }
+    ]
+  }
+];
+
+// ============================================================================
+// 2. APPLICATION STATE & STORAGE
+// ============================================================================
+let state = {
+  legal: { ...DEFAULT_LEGAL },
+  profiles: JSON.parse(JSON.stringify(DEFAULT_PROFILES)),
+  activeProfileIdx: 0,
+  simProfileIdx: 0,
+  legalProfileIdx: 0,
+  viewMode: "real",
+  geminiLink: GEMINI_REF_DEFAULT
+};
+
+const STORAGE_KEY = "huutripro_vn2026_state_v1";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed.profiles && parsed.profiles.length >= 1) {
+        state.profiles = parsed.profiles;
+        state.legal = { ...DEFAULT_LEGAL, ...(parsed.legal || {}) };
+        state.geminiLink = parsed.geminiLink || GEMINI_REF_DEFAULT;
+      }
+    }
+  } catch (e) { console.warn("LocalStorage read skipped", e); }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      legal: state.legal,
+      profiles: state.profiles,
+      geminiLink: state.geminiLink
+    }));
+  } catch (e) {}
+}
+
+// ============================================================================
+// 3. CORE CALCULATION ENGINE (EXACT LUAT BHXH 41/2024/QH15)
+// ============================================================================
+const fmtVND = (n) => Math.round(n || 0).toLocaleString("vi-VN") + " ₫";
+const fmtTr = (n, d=2) => ((n || 0) / 1e6).toLocaleString("vi-VN", { minimumFractionDigits: d, maximumFractionDigits: d }) + " tr";
+const fmtPct = (n, d=1) => (n * 100).toLocaleString("vi-VN", { minimumFractionDigits: d, maximumFractionDigits: d }) + "%";
+
+function parseMY(str) {
+  if (!str) return null;
+  const m = String(str).trim().match(/^(\d{1,2})[\/\-](\d{4})$/);
+  if (!m) return null;
+  const mo = parseInt(m[1], 10), yr = parseInt(m[2], 10);
+  if (mo < 1 || mo > 12 || yr < 1970 || yr > 2099) return null;
+  return { mo, yr, idx: yr * 12 + (mo - 1) };
+}
+
+function getTruotGia(year) {
+  if (year <= 1994) return TRUOT_GIA_BASE[1994];
+  if (TRUOT_GIA_BASE[year] !== undefined) return TRUOT_GIA_BASE[year];
+  return 1.00;
+}
+
+function getRetirementInfo(dobStr, gender) {
+  const d = new Date(dobStr || "1984-01-01");
+  const birthYear = d.getFullYear();
+  const birthMonth = d.getMonth() + 1;
+  const retAge = gender === "M" ? 62 : 60;
+  const retYear = birthYear + retAge;
+  const retMonth = birthMonth;
+  const start2027 = 2027 * 12;
+  const retIdx = retYear * 12 + (retMonth - 1);
+  const monthsFrom2027 = Math.max(0, retIdx - start2027 + 1);
+  const yearsFrom2026 = Math.max(0, (retIdx - (2026 * 12 + 11)) / 12.0);
+  return {
+    retAge, retYear, retMonth,
+    retLabel: `${String(retMonth).padStart(2, "0")}/${retYear}`,
+    monthsFrom2027,
+    yearsFrom2026
+  };
+}
+
+function calcRate(gender, totalMonths, earlyYears = 0) {
+  const yrs = Math.floor(totalMonths / 12);
+  const rem = totalMonths % 12;
+  const effYrs = yrs + (rem === 0 ? 0 : (rem <= 6 ? 0.5 : 1.0));
+  if (totalMonths < 180) {
+    return { eligible: false, rate: 0, effYrs, excessYrs: 0 };
+  }
+  let baseRate = 0, capYrs = gender === "M" ? 35 : 30;
+  if (gender === "M") {
+    baseRate = effYrs < 20 ? (0.40 + (effYrs - 15) * 0.01) : Math.min(0.75, 0.45 + (effYrs - 20) * 0.02);
+  } else {
+    baseRate = Math.min(0.75, 0.45 + (effYrs - 15) * 0.02);
+  }
+  const finalRate = Math.max(0, baseRate - earlyYears * 0.02);
+  const excessYrs = Math.max(0, effYrs - capYrs);
+  return { eligible: true, rate: finalRate, effYrs, excessYrs, capYrs };
+}
+
+function analyzeProfile(profile) {
+  const retInfo = getRetirementInfo(profile.dob, profile.gender);
+  const splitRows = [];
+  let totalMonths = 0, sumReal = 0, pre2014Months = 0, post2014Months = 0;
+  let has1Vnd = false, lowSalaryCount = 0, gapMonths = 0;
+  const sorted = [...profile.periods].map((p, idx) => ({ ...p, _origIdx: idx, _s: parseMY(p.from), _e: parseMY(p.to) }))
+    .filter(p => p._s && p._e && p._e.idx >= p._s.idx)
+    .sort((a, b) => a._s.idx - b._s.idx);
+
+  let prevEnd = null;
+  for (const p of sorted) {
+    if (prevEnd !== null && p._s.idx > prevEnd + 1) gapMonths += (p._s.idx - prevEnd - 1);
+    prevEnd = Math.max(prevEnd || 0, p._e.idx);
+    if (p.salary <= 10) has1Vnd = true;
+    else if (p.salary < 1000000) lowSalaryCount++;
+
+    let curYr = p._s.yr, curMo = p._s.mo;
+    while (curYr < p._e.yr || (curYr === p._e.yr && curMo <= p._e.mo)) {
+      const endMo = (curYr === p._e.yr) ? p._e.mo : 12;
+      const mCount = endMo - curMo + 1;
+      const k2026 = getTruotGia(curYr);
+      const salReal = p.salary * k2026;
+      splitRows.push({
+        year: curYr, months: mCount, salary: p.salary, k2026, salReal,
+        isAnomaly: p.salary <= 10
+      });
+      totalMonths += mCount;
+      sumReal += mCount * salReal;
+      if (curYr < 2014) pre2014Months += mCount; else post2014Months += mCount;
+      curYr++; curMo = 1;
+    }
+  }
+
+  const mbqlReal = totalMonths > 0 ? sumReal / totalMonths : 0;
+  const rateInfo = calcRate(profile.gender, totalMonths, profile.earlyYears || 0);
+  const penReal = mbqlReal * rateInfo.rate;
+
+  const cpi = (state.legal.defaultCpi || 3.5) / 100;
+  const nomFactorCpi = Math.pow(1 + cpi, retInfo.yearsFrom2026);
+  const nomFactorMb = profile.id === "husband" ? state.legal.mbScaleH
+    : (profile.id === "wife" ? state.legal.mbScaleW : nomFactorCpi);
+
+  const targetMonths75 = profile.gender === "M" ? 415 : 355;
+  const monthsTo75 = Math.max(0, targetMonths75 - totalMonths);
+
+  const preYrs = Math.floor(pre2014Months / 12);
+  const remPre = pre2014Months % 12;
+  const postAdjMonths = post2014Months + remPre;
+  const postRem = postAdjMonths % 12;
+  const postYrsEff = Math.floor(postAdjMonths / 12) + (postRem === 0 ? 0 : (postRem <= 6 ? 0.5 : 1.0));
+  const lumpMonthsMult = preYrs * 1.5 + postYrsEff * 2.0;
+  const bhxh1LanReal = lumpMonthsMult * mbqlReal;
+
+  const lastSalary = sorted.length > 0 ? sorted[sorted.length - 1].salary : state.legal.minWage1;
+
+  let critSal75 = 0;
+  if (monthsTo75 > 0 && rateInfo.eligible) {
+    critSal75 = (penReal * (totalMonths + monthsTo75) / 0.75 - sumReal) / monthsTo75;
+  }
+
+  return {
+    profile, retInfo, splitRows, totalMonths, sumReal, mbqlReal, rateInfo, penReal,
+    nomFactorCpi, nomFactorMb,
+    mbqlNomCpi: mbqlReal * nomFactorCpi, penNomCpi: penReal * nomFactorCpi,
+    mbqlNomMb: mbqlReal * nomFactorMb, penNomMb: penReal * nomFactorMb,
+    monthsTo75, lastSalary, has1Vnd, lowSalaryCount, gapMonths,
+    pre2014Months, post2014Months, lumpMonthsMult, bhxh1LanReal, critSal75
+  };
+}
+
+function solveMonthlyIRR(cfs) {
+  const npv = (rAnn) => {
+    const rm = Math.pow(1 + rAnn, 1/12) - 1;
+    let acc = 0, disc = 1;
+    for (let t = 0; t < cfs.length; t++) {
+      if (cfs[t] !== 0) acc += cfs[t] / disc;
+      disc *= (1 + rm);
+    }
+    return acc;
+  };
+  let lo = -0.35, hi = 0.80;
+  let fLo = npv(lo), fHi = npv(hi);
+  if (isNaN(fLo) || isNaN(fHi) || fLo * fHi > 0) return NaN;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    const fMid = npv(mid);
+    if (Math.abs(fMid) < 1e-3) return mid;
+    if (fLo * fMid <= 0) { hi = mid; fHi = fMid; } else { lo = mid; fLo = fMid; }
+  }
+  return (lo + hi) / 2;
+}
+
+function evaluateScenario(ana, { addMonths, salary2026, simType, lifeAge, cpiPct, realGrowthPct, discRatePct }) {
+  const cpi = cpiPct / 100;
+  const rg = realGrowthPct / 100;
+  const discNom = discRatePct / 100;
+  const discReal = (1 + discNom) / (1 + cpi) - 1;
+
+  const outRate = simType === "comp8" ? 0.08 : 0.22;
+  const isVol = simType === "vol22";
+  const subMonthly = isVol ? (state.legal.povertyLine * 0.22 * state.legal.volSubsidyPct) : 0;
+
+  const newTotalM = ana.totalMonths + addMonths;
+  const newRateInfo = calcRate(ana.profile.gender, newTotalM, ana.profile.earlyYears || 0);
+  const newMbqlReal = newTotalM > 0 ? (ana.sumReal + addMonths * salary2026) / newTotalM : 0;
+  const newPenReal = newMbqlReal * newRateInfo.rate;
+  const deltaPenReal = newPenReal - ana.penReal;
+  const lumpExcessReal = newRateInfo.excessYrs * 0.5 * newMbqlReal;
+
+  const mToRet = ana.retInfo.monthsFrom2027;
+  const retSpanM = Math.max(12, Math.round((lifeAge - ana.retInfo.retAge) * 12));
+  const horizonM = mToRet + retSpanM;
+  const cfs = new Float64Array(horizonM + 1);
+
+  let totalCostReal = 0;
+  for (let t = 0; t < addMonths && t < horizonM; t++) {
+    const sub = (isVol && t < 120) ? subMonthly : 0;
+    const c = Math.max(0, salary2026 * outRate - sub);
+    cfs[t] -= c;
+    totalCostReal += c;
+  }
+  if (mToRet <= horizonM) cfs[mToRet] += lumpExcessReal;
+  for (let k = 0; k < retSpanM; k++) {
+    const t = mToRet + k;
+    if (t <= horizonM) cfs[t] += deltaPenReal * Math.pow(1 + rg, k / 12);
+  }
+
+  const rmDisc = Math.pow(1 + discReal, 1/12) - 1;
+  let npvReal = 0, d = 1;
+  for (let t = 0; t < cfs.length; t++) {
+    if (cfs[t] !== 0) npvReal += cfs[t] / d;
+    d *= (1 + rmDisc);
+  }
+
+  let beAge = Infinity;
+  if (totalCostReal === 0) beAge = ana.retInfo.retAge;
+  else if (deltaPenReal > 0) {
+    const need = Math.max(0, totalCostReal - lumpExcessReal);
+    beAge = ana.retInfo.retAge + (need / deltaPenReal) / 12;
+  }
+
+  const irrReal = (totalCostReal > 0 && deltaPenReal > 0) ? solveMonthlyIRR(cfs) : NaN;
+  const irrNom = !isNaN(irrReal) ? ((1 + irrReal) * (1 + cpi) - 1) : NaN;
+  const nomFactor = Math.pow(1 + cpi, ana.retInfo.yearsFrom2026);
+
+  let critSalDynamic = 0;
+  if (addMonths > 0 && newRateInfo.rate > 0) {
+    critSalDynamic = (ana.penReal * newTotalM / newRateInfo.rate - ana.sumReal) / addMonths;
+  }
+
+  return {
+    addMonths, salary2026, newTotalM, newRateInfo, newMbqlReal, newPenReal,
+    newPenNom: newPenReal * nomFactor, deltaPenReal, lumpExcessReal,
+    totalCostReal, beAge, irrReal, irrNom, npvReal, cfs, critSalDynamic
+  };
+}
+
+// ============================================================================
+// 4. RENDERING: TAB 1 DASHBOARD
+// ============================================================================
+function renderDashboard() {
+  document.getElementById("lblCpiMode").textContent = state.legal.defaultCpi.toFixed(1);
+  const analyses = state.profiles.map(analyzeProfile);
+  const alertsBox = document.getElementById("auditAlertsBox");
+  let alertsHtml = "";
+
+  analyses.forEach((a, idx) => {
+    if (a.has1Vnd) {
+      alertsHtml += `<div class="alert danger">
+        <div><strong>⚠️ Phát hiện bất thường dữ liệu tại [${a.profile.name}]:</strong> Có giai đoạn ghi nhận mức lương <strong>1 ₫/tháng</strong> (10/2011–01/2012, 4 tháng). Nếu đây là thời gian nghỉ thai sản, theo Luật BHXH 2024 & TT 12/2025 phải tính bằng mức lương liền kề trước sinh (3.159.000 ₫/tháng), giúp tăng thêm <strong>+49.325 ₫/tháng thực</strong> (~+81.662 ₫ danh nghĩa 2043).</div>
+        <button class="btn btn-sm btn-emerald no-print" onclick="fixWifeMaternity(${idx})">✨ Hiệu chỉnh 4 tháng thai sản</button>
+      </div>`;
+    }
+    if (a.profile.id === "husband" && a.totalMonths === 218) {
+      alertsHtml += `<div class="alert warn">
+        <div><strong>ℹ️ Ghi chú đối chiếu [${a.profile.name}]:</strong> Hồ sơ VssID bắt đầu từ <strong>11/2008</strong> (218 tháng). Nếu thực tế đi làm từ 08/2008, hãy kiểm tra 3 tháng 08–10/2008 là hợp đồng thử việc (không đóng BHXH) hay bị thiếu sổ.</div>
+        <button class="btn btn-sm no-print" onclick="switchTab('tab-input', ${idx})">Kiểm tra hồ sơ →</button>
+      </div>`;
+    }
+  });
+  alertsBox.innerHTML = alertsHtml;
+
+  const cardsEl = document.getElementById("dashboardCards");
+  cardsEl.innerHTML = analyses.slice(0, 2).map((a) => {
+    const isH = a.profile.gender === "M";
+    const theme = isH ? "blue" : "teal";
+    let dispPen = a.penReal, dispMbql = a.mbqlReal, modeLbl = "Sức mua thực 2026 (CV 340)";
+    if (state.viewMode === "nominal") {
+      dispPen = a.penNomCpi; dispMbql = a.mbqlNomCpi; modeLbl = `Danh nghĩa tại ${a.retInfo.retLabel} (CPI ${state.legal.defaultCpi}%)`;
+    } else if (state.viewMode === "muabhyt") {
+      dispPen = a.penNomMb; dispMbql = a.mbqlNomMb; modeLbl = `Đối chiếu muabhyt.vn (×${a.nomFactorMb.toFixed(2)})`;
+    }
+    const yrs = Math.floor(a.totalMonths / 12), mos = a.totalMonths % 12;
+    return `<div class="kpi-card ${theme}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span class="kpi-label">${a.profile.name} • Nghỉ hưu ${a.retInfo.retLabel} (${a.retInfo.retAge} tuổi)</span>
+        <span class="tag ${isH ? 'tag-blue' : 'tag-teal'}">Tỷ lệ: ${fmtPct(a.rateInfo.rate)}</span>
+      </div>
+      <div class="kpi-val num">${fmtVND(dispPen)} <span style="font-size:13px;font-weight:600;color:var(--text-muted)">/ tháng</span></div>
+      <div class="kpi-meta" style="margin-bottom:10px">${modeLbl}</div>
+      <div class="grid grid-2" style="gap:8px;font-size:12px;border-top:1px solid rgba(0,0,0,0.08);padding-top:10px">
+        <div><strong>MBQL tính hưởng:</strong><br><span class="num">${fmtVND(dispMbql)}</span></div>
+        <div><strong>Thời gian đóng hiện tại:</strong><br><span class="num">${yrs} năm ${mos} tháng (${a.totalMonths}t → ${a.rateInfo.effYrs}n)</span></div>
+        <div><strong>Cần thêm để chạm 75%:</strong><br><span class="num">${a.monthsTo75} tháng (${Math.floor(a.monthsTo75/12)}n${a.monthsTo75%12}t)</span></div>
+        <div><strong>Ngưỡng lương tránh pha loãng:</strong><br><span class="num" style="color:${a.critSal75 > state.legal.povertyLine ? 'var(--danger)' : 'var(--emerald)'};font-weight:700">${a.critSal75 > 0 ? fmtVND(a.critSal75) : "Không bị pha loãng"}</span></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  if (analyses.length >= 2) {
+    const h = analyses[0], w = analyses[1];
+    const baseTotal = h.penReal + w.penReal;
+    const hComp = evaluateScenario(h, { addMonths: h.monthsTo75, salary2026: h.lastSalary, simType: "comp8", lifeAge: 85, cpiPct: state.legal.defaultCpi, realGrowthPct: 0, discRatePct: 6 });
+    const wComp = evaluateScenario(w, { addMonths: w.monthsTo75, salary2026: w.lastSalary, simType: "comp8", lifeAge: 85, cpiPct: state.legal.defaultCpi, realGrowthPct: 0, discRatePct: 6 });
+    const hVolFloor = evaluateScenario(h, { addMonths: h.monthsTo75, salary2026: state.legal.povertyLine, simType: "vol22", lifeAge: 85, cpiPct: state.legal.defaultCpi, realGrowthPct: 0, discRatePct: 6 });
+    const wVolFloor = evaluateScenario(w, { addMonths: w.monthsTo75, salary2026: state.legal.povertyLine, simType: "vol22", lifeAge: 85, cpiPct: state.legal.defaultCpi, realGrowthPct: 0, discRatePct: 6 });
+    const hVol10 = evaluateScenario(h, { addMonths: h.monthsTo75, salary2026: 10000000, simType: "vol22", lifeAge: 85, cpiPct: state.legal.defaultCpi, realGrowthPct: 0, discRatePct: 6 });
+    const invW = simInvestmentMonthly(3000000, 144, 57, 0.105, state.legal.defaultCpi/100, 25);
+
+    document.getElementById("householdHeroKpis").innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-label">A. Cả 2 dừng đóng (Bảo lưu)</div>
+        <div class="kpi-val num">${fmtTr(baseTotal)}</div>
+        <div class="kpi-meta">Chi phí: 0 ₫ • BHYT 95% trọn đời</div>
+      </div>
+      <div class="kpi-card danger">
+        <div class="kpi-label">C1. Bẫy Tự nguyện Sàn 2,2tr</div>
+        <div class="kpi-val num">${fmtTr(hVolFloor.newPenReal + wVolFloor.newPenReal)}</div>
+        <div class="kpi-meta">Chi ${fmtTr(hVolFloor.totalCostReal + wVolFloor.totalCostReal, 0)} nhưng THẤP hơn dừng đóng!</div>
+      </div>
+      <div class="kpi-card emerald">
+        <div class="kpi-label">C2. Bất đối xứng (Tự do/FIRE)</div>
+        <div class="kpi-val num">${fmtTr(hVol10.newPenReal + w.penReal + invW.annuityMo)}</div>
+        <div class="kpi-meta">Chồng TN 10tr + Vợ bảo lưu & ETF (+${fmtTr(invW.bal, 0)} vốn)</div>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-label">B. Cả 2 Bắt buộc 8% (đến 75%)</div>
+        <div class="kpi-val num">${fmtTr(hComp.newPenReal + wComp.newPenReal)}</div>
+        <div class="kpi-meta">Chi 8%: ${fmtTr((h.lastSalary+w.lastSalary)*0.08)}/th • IRR 12–13%</div>
+      </div>
+    `;
+
+    renderHouseholdSVG([
+      { label: "A. Cả 2 dừng đóng (Bảo lưu)", h: h.penReal/1e6, w: w.penReal/1e6, inv: 0, warn: false },
+      { label: "C1. Bẫy Tự nguyện Sàn 2,2 tr (LỖ)", h: hVolFloor.newPenReal/1e6, w: wVolFloor.newPenReal/1e6, inv: 0, warn: true },
+      { label: "C2. Bất đối xứng (Chồng TN 10tr + Vợ ETF 3tr)", h: hVol10.newPenReal/1e6, w: w.penReal/1e6, inv: invW.annuityMo/1e6, warn: false },
+      { label: "B. Cả 2 BHXH Bắt buộc 8% (lên trần 75%)", h: hComp.newPenReal/1e6, w: wComp.newPenReal/1e6, inv: 0, warn: false }
+    ]);
+  }
+}
+
+function renderHouseholdSVG(rows) {
+  const maxVal = Math.max(28, ...rows.map(r => r.h + r.w + r.inv)) * 1.12;
+  const W = 820, rowH = 44, topPad = 32, leftPad = 265, rightPad = 115;
+  const plotW = W - leftPad - rightPad;
+  const H = topPad + rows.length * rowH + 28;
+  const scaleX = (v) => (v / maxVal) * plotW;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit">`;
+  svg += `<g font-size="11.5" font-weight="600" fill="#334155">
+    <rect x="${leftPad}" y="6" width="12" height="12" rx="3" fill="#1D4ED8"/><text x="${leftPad+17}" y="16">Lương hưu Chồng</text>
+    <rect x="${leftPad+135}" y="6" width="12" height="12" rx="3" fill="#0D9488"/><text x="${leftPad+152}" y="16">Lương hưu Vợ</text>
+    <rect x="${leftPad+255}" y="6" width="12" height="12" rx="3" fill="#10B981"/><text x="${leftPad+272}" y="16">Đầu tư song song (niên kim 25n)</text>
+  </g>`;
+
+  for (let g = 0; g <= 25; g += 5) {
+    const x = leftPad + scaleX(g);
+    svg += `<line x1="${x}" y1="${topPad}" x2="${x}" y2="${H-22}" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+            <text x="${x}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="#64748B">${g} tr</text>`;
+  }
+
+  rows.forEach((r, i) => {
+    const y = topPad + i * rowH + 8;
+    const hW = scaleX(r.h), wW = scaleX(r.w), iW = scaleX(r.inv);
+    const tot = r.h + r.w + r.inv;
+    svg += `<text x="${leftPad - 10}" y="${y + 17}" text-anchor="end" font-size="12" font-weight="${r.warn ? '700' : '600'}" fill="${r.warn ? '#DC2626' : '#0F172A'}">${r.label}</text>`;
+    svg += `<rect x="${leftPad}" y="${y}" width="${hW}" height="24" rx="3" fill="${r.warn ? '#EF4444' : '#1D4ED8'}"/>`;
+    svg += `<rect x="${leftPad + hW}" y="${y}" width="${wW}" height="24" rx="3" fill="${r.warn ? '#FCA5A5' : '#0D9488'}"/>`;
+    if (iW > 0) svg += `<rect x="${leftPad + hW + wW}" y="${y}" width="${iW}" height="24" rx="3" fill="#10B981"/>`;
+
+    if (hW > 34) svg += `<text x="${leftPad + hW/2}" y="${y+16}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${r.h.toFixed(2)}</text>`;
+    if (wW > 34) svg += `<text x="${leftPad + hW + wW/2}" y="${y+16}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${r.warn ? '#7F1D1D' : '#fff'}">${r.w.toFixed(2)}</text>`;
+    if (iW > 34) svg += `<text x="${leftPad + hW + wW + iW/2}" y="${y+16}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${r.inv.toFixed(2)}</text>`;
+
+    svg += `<text x="${leftPad + hW + wW + iW + 8}" y="${y+16}" font-size="12" font-weight="800" fill="${r.warn ? '#DC2626' : '#0F172A'}">${tot.toFixed(2)} tr/th</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById("chartHouseholdMaster").innerHTML = svg;
+}
+
+// ============================================================================
+// 5. RENDERING: TAB 2 INPUT FORM
+// ============================================================================
+function renderInputTab() {
+  const sel = document.getElementById("profileSelector");
+  sel.innerHTML = state.profiles.map((p, i) =>
+    `<button class="seg-btn ${i === state.activeProfileIdx ? 'active' : ''}" onclick="selectActiveProfile(${i})">${p.name}</button>`
+  ).join("");
+
+  const p = state.profiles[state.activeProfileIdx];
+  document.getElementById("inpName").value = p.name;
+  document.getElementById("inpGender").value = p.gender;
+  document.getElementById("inpDob").value = p.dob;
+  document.getElementById("inpEarlyYears").value = p.earlyYears || 0;
+
+  const ana = analyzeProfile(p);
+  document.getElementById("profileMetaPreview").innerHTML = `
+    <span>📅 Dự kiến đủ tuổi nghỉ hưu: <strong>Tháng ${ana.retInfo.retLabel}</strong> (${ana.retInfo.retAge} tuổi theo Luật BHXH 2024 & NĐ 158/2025) • Còn tối đa <strong>${ana.retInfo.monthsFrom2027} tháng</strong> đóng tiếp từ 01/2027.</span>
+    <span><strong>Lương hưu thực 2026:</strong> ${fmtVND(ana.penReal)}/tháng (${fmtPct(ana.rateInfo.rate)})</span>
+  `;
+
+  document.getElementById("btnFixWife1Vnd").style.display = ana.has1Vnd ? "inline-flex" : "none";
+
+  const ceiling = state.legal.refLevel * 20;
+  let prevEnd = null;
+  document.getElementById("periodsTbody").innerHTML = p.periods.map((row, idx) => {
+    const s = parseMY(row.from), e = parseMY(row.to);
+    const months = (s && e && e.idx >= s.idx) ? (e.idx - s.idx + 1) : 0;
+    let warn = `<span class="tag tag-green">Hợp lệ</span>`;
+    let rowClass = "";
+    if (!months) { warn = `<span class="tag tag-red">Sai định dạng</span>`; rowClass = "row-warn"; }
+    else if (row.salary <= 10) { warn = `<span class="tag tag-red">⚠️ Lương = ${row.salary}₫ (Kiểm tra thai sản!)</span>`; rowClass = "row-warn"; }
+    else if (row.salary > ceiling) { warn = `<span class="tag tag-amber">⚠️ Vượt trần 20×MTC</span>`; }
+    else if (prevEnd !== null && s && s.idx > prevEnd + 1) {
+      warn = `<span class="tag tag-amber">Gián đoạn ${s.idx - prevEnd - 1} tháng trước mốc này</span>`;
+    }
+    if (e) prevEnd = e.idx;
+    return `<tr class="${rowClass}">
+      <td class="num">${idx + 1}</td>
+      <td><input type="text" value="${row.from}" onchange="editPeriod(${idx}, 'from', this.value)" style="width:110px"></td>
+      <td><input type="text" value="${row.to}" onchange="editPeriod(${idx}, 'to', this.value)" style="width:110px"></td>
+      <td class="text-center num"><strong>${months}</strong></td>
+      <td><input type="number" value="${row.salary}" step="10000" onchange="editPeriod(${idx}, 'salary', this.value)" style="width:150px"></td>
+      <td>${warn}</td>
+      <td class="text-center"><button class="btn btn-sm btn-danger" onclick="deletePeriod(${idx})">✕</button></td>
+    </tr>`;
+  }).join("");
+
+  const y = Math.floor(ana.totalMonths / 12), m = ana.totalMonths % 12;
+  document.getElementById("inputSummaryFooter").innerHTML = `
+    <span>Tổng thời gian đóng: ${y} năm ${m} tháng (${ana.totalMonths} tháng → tính hưởng ${ana.rateInfo.effYrs} năm) • Gián đoạn: ${ana.gapMonths} tháng</span>
+    <span>MBQL thực 2026: ${fmtVND(ana.mbqlReal)} • Tỷ lệ hưởng: ${fmtPct(ana.rateInfo.rate)}</span>
+  `;
+}
+
+function selectActiveProfile(idx) { state.activeProfileIdx = idx; renderInputTab(); }
+function updateActiveProfileMeta() {
+  const p = state.profiles[state.activeProfileIdx];
+  p.name = document.getElementById("inpName").value.trim() || "Hồ sơ không tên";
+  p.gender = document.getElementById("inpGender").value;
+  p.dob = document.getElementById("inpDob").value;
+  p.earlyYears = parseInt(document.getElementById("inpEarlyYears").value, 10) || 0;
+  saveState(); renderAll();
+}
+function editPeriod(idx, field, val) {
+  const p = state.profiles[state.activeProfileIdx];
+  p.periods[idx][field] = field === "salary" ? Math.max(0, parseFloat(val) || 0) : val.trim();
+  saveState(); renderAll();
+}
+function addPeriodRow() {
+  const p = state.profiles[state.activeProfileIdx];
+  p.periods.push({ from: "01/2027", to: "12/2027", salary: state.legal.minWage1 });
+  saveState(); renderAll();
+}
+function deletePeriod(idx) {
+  state.profiles[state.activeProfileIdx].periods.splice(idx, 1);
+  saveState(); renderAll();
+}
+function addNewProfile() {
+  const n = state.profiles.length + 1;
+  state.profiles.push({
+    id: "custom_" + Date.now(),
+    name: `Khách hàng #${n}`,
+    gender: "M",
+    dob: "1990-01-01",
+    earlyYears: 0,
+    periods: [{ from: "01/2015", to: "12/2026", salary: 12000000 }]
+  });
+  state.activeProfileIdx = state.profiles.length - 1;
+  saveState(); renderAll();
+}
+function fixWifeMaternity(targetIdx) {
+  const idx = (targetIdx !== undefined) ? targetIdx : state.activeProfileIdx;
+  const p = state.profiles[idx];
+  p.periods.forEach(row => { if (row.salary <= 10) row.salary = 3159000; });
+  saveState(); renderAll();
+}
+function toggleQuickPaste() {
+  const el = document.getElementById("quickPasteArea");
+  el.style.display = el.style.display === "none" ? "block" : "none";
+}
+function applyQuickPaste(replace) {
+  const lines = document.getElementById("txtQuickPaste").value.split(/\r?\n/);
+  const parsed = [];
+  for (const line of lines) {
+    const clean = line.trim();
+    if (!clean) continue;
+    const parts = clean.split(/[\t,; ]+/).filter(Boolean);
+    if (parts.length >= 3 && parseMY(parts[0]) && parseMY(parts[1])) {
+      const sal = parseFloat(parts[2].replace(/\./g, "").replace(/,/g, ""));
+      if (!isNaN(sal)) parsed.push({ from: parts[0], to: parts[1], salary: sal });
+    }
+  }
+  if (parsed.length === 0) { alert("Không nhận diện được dòng hợp lệ! Định dạng chuẩn: MM/YYYY MM/YYYY Lương"); return; }
+  const p = state.profiles[state.activeProfileIdx];
+  p.periods = replace ? parsed : p.periods.concat(parsed);
+  document.getElementById("txtQuickPaste").value = "";
+  saveState(); renderAll();
+  alert(`Đã nhập thành công ${parsed.length} giai đoạn!`);
+}
+function resetDefaults() {
+  if (!confirm("Khôi phục toàn bộ dữ liệu mặc định của Chồng 1984 và Vợ 1983?")) return;
+  state.profiles = JSON.parse(JSON.stringify(DEFAULT_PROFILES));
+  state.activeProfileIdx = 0; state.simProfileIdx = 0; state.legalProfileIdx = 0;
+  saveState(); renderAll();
+}
+
+// ============================================================================
+// 6. RENDERING: TAB 3 TRUOT GIA & LEGAL
+// ============================================================================
+function renderLegalTab() {
+  document.getElementById("legalProfileToggle").innerHTML = state.profiles.map((p, i) =>
+    `<button class="seg-btn ${i === state.legalProfileIdx ? 'active' : ''}" onclick="state.legalProfileIdx=${i};renderLegalTab()">${p.name}</button>`
+  ).join("");
+
+  const ana = analyzeProfile(state.profiles[state.legalProfileIdx] || state.profiles[0]);
+  const scaleNom = state.viewMode === "muabhyt" ? ana.nomFactorMb : ana.nomFactorCpi;
+
+  document.getElementById("detailedAdjTbody").innerHTML = ana.splitRows.map(r => `
+    <tr class="${r.isAnomaly ? 'row-warn' : ''}">
+      <td class="num"><strong>${r.year}</strong></td>
+      <td class="text-center num">${r.months} tháng</td>
+      <td class="text-right num">${fmtVND(r.salary)}</td>
+      <td class="text-center num">×${r.k2026.toFixed(2)}</td>
+      <td class="text-right num"><strong>${fmtVND(r.salReal)}</strong></td>
+      <td class="text-center num">×${(r.k2026 * scaleNom).toFixed(2)}</td>
+      <td class="text-right num">${fmtVND(r.salReal * scaleNom)}</td>
+      <td>${r.isAnomaly ? '<span class="tag tag-red">Cần kiểm tra thai sản</span>' : 'Trượt giá CV 340/BHXH-CSXH'}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("detailedAdjSummary").innerHTML = `
+    <div class="alert success" style="margin-bottom:0">
+      <span><strong>Tổng cộng (${ana.splitRows.length} mốc):</strong> ${ana.totalMonths} tháng • MBQL thực 2026: <strong>${fmtVND(ana.mbqlReal)}</strong></span>
+      <span>MBQL danh nghĩa (${state.viewMode === 'muabhyt' ? 'muabhyt.vn' : 'CPI ' + state.legal.defaultCpi + '%'}): <strong>${fmtVND(ana.mbqlReal * scaleNom)}</strong></span>
+    </div>
+  `;
+
+  document.getElementById("cfgRefLevel").value = state.legal.refLevel;
+  document.getElementById("cfgPovertyLine").value = state.legal.povertyLine;
+  document.getElementById("cfgMinWage1").value = state.legal.minWage1;
+  document.getElementById("cfgFundMonthlyRate").value = state.legal.fundMonthlyRate;
+  document.getElementById("cfgDefaultCpi").value = state.legal.defaultCpi;
+  document.getElementById("cfgVolSubsidyPct").value = state.legal.volSubsidyPct.toFixed(2);
+  document.getElementById("cfgMbScaleH").value = state.legal.mbScaleH;
+  document.getElementById("cfgMbScaleW").value = state.legal.mbScaleW;
+
+  const yrs = Object.keys(TRUOT_GIA_BASE).map(Number).sort((a,b) => a - b);
+  const half = Math.ceil(yrs.length / 2);
+  let tgHtml = "";
+  for (let i = 0; i < half; i++) {
+    const y1 = yrs[i], y2 = yrs[i + half];
+    tgHtml += `<tr>
+      <td class="num">${y1 === 1994 ? "Trước 1995" : y1}</td><td class="text-right num"><strong>${TRUOT_GIA_BASE[y1].toFixed(2)}</strong></td>
+      <td class="num">${y2 ? y2 : ""}</td><td class="text-right num"><strong>${y2 ? TRUOT_GIA_BASE[y2].toFixed(2) : ""}</strong></td>
+    </tr>`;
+  }
+  document.getElementById("tgTableReference").innerHTML = tgHtml;
+}
+
+function saveLegalInputs() {
+  state.legal.refLevel = parseFloat(document.getElementById("cfgRefLevel").value) || 2530000;
+  state.legal.povertyLine = parseFloat(document.getElementById("cfgPovertyLine").value) || 2200000;
+  state.legal.minWage1 = parseFloat(document.getElementById("cfgMinWage1").value) || 5700000;
+  state.legal.fundMonthlyRate = parseFloat(document.getElementById("cfgFundMonthlyRate").value) || 0.31;
+  state.legal.defaultCpi = parseFloat(document.getElementById("cfgDefaultCpi").value) || 3.5;
+  state.legal.volSubsidyPct = parseFloat(document.getElementById("cfgVolSubsidyPct").value) || 0.20;
+  state.legal.mbScaleH = parseFloat(document.getElementById("cfgMbScaleH").value) || 1.97806819;
+  state.legal.mbScaleW = parseFloat(document.getElementById("cfgMbScaleW").value) || 1.65557119;
+  document.getElementById("simCpi").value = state.legal.defaultCpi;
+  saveState(); renderAll();
+}
+function resetLegalConfig() {
+  state.legal = { ...DEFAULT_LEGAL };
+  document.getElementById("simCpi").value = state.legal.defaultCpi;
+  saveState(); renderAll();
+}
+
+// ============================================================================
+// 7. RENDERING: TAB 4 SIMULATOR & INTERACTIVE SVG CHARTS
+// ============================================================================
+function selectSimProfile(idx) {
+  state.simProfileIdx = idx;
+  const ana = analyzeProfile(state.profiles[idx]);
+  const slSal = document.getElementById("simSalary");
+  const slM = document.getElementById("simMonths");
+  slSal.max = state.legal.refLevel * 20;
+  slSal.value = Math.min(slSal.max, Math.round(ana.lastSalary / 100000) * 100000);
+  slM.max = ana.retInfo.monthsFrom2027;
+  slM.value = Math.min(ana.retInfo.monthsFrom2027, ana.monthsTo75);
+  runSimulation();
+}
+function setSimSal(val) {
+  const ana = analyzeProfile(state.profiles[state.simProfileIdx]);
+  const v = val === "mbql" ? ana.mbqlReal : (val === "curr" ? ana.lastSalary : val);
+  document.getElementById("simSalary").value = Math.min(state.legal.refLevel * 20, Math.max(2200000, Math.round(v / 100000) * 100000));
+  runSimulation();
+}
+function setSimMonths(val) {
+  const ana = analyzeProfile(state.profiles[state.simProfileIdx]);
+  const v = val === "cap75" ? ana.monthsTo75 : (val === "full" ? ana.retInfo.monthsFrom2027 : val);
+  document.getElementById("simMonths").value = Math.min(ana.retInfo.monthsFrom2027, Math.max(0, v));
+  runSimulation();
+}
+
+function runSimulation() {
+  document.getElementById("simProfileToggle").innerHTML = state.profiles.map((p, i) =>
+    `<button class="seg-btn ${i === state.simProfileIdx ? 'active' : ''}" onclick="selectSimProfile(${i})">${p.name}</button>`
+  ).join("");
+
+  const ana = analyzeProfile(state.profiles[state.simProfileIdx] || state.profiles[0]);
+  const simType = document.getElementById("simType").value;
+  const salary2026 = parseFloat(document.getElementById("simSalary").value);
+  const addMonths = parseInt(document.getElementById("simMonths").value, 10);
+  const lifeAge = parseInt(document.getElementById("simLifeAge").value, 10);
+  const cpiPct = parseFloat(document.getElementById("simCpi").value);
+  const realGrowthPct = parseFloat(document.getElementById("simRealGrowth").value);
+  const discRatePct = parseFloat(document.getElementById("simDiscRate").value);
+
+  document.getElementById("lblSimSal").textContent = fmtVND(salary2026);
+  document.getElementById("lblSimMonths").textContent = `${addMonths} tháng (${Math.floor(addMonths/12)}n${addMonths%12}t)`;
+  document.getElementById("lblSimLife").textContent = lifeAge;
+  document.getElementById("lblSimCpi").textContent = cpiPct.toFixed(1);
+  document.getElementById("lblSimRealG").textContent = realGrowthPct.toFixed(1);
+  document.getElementById("lblSimDisc").textContent = discRatePct.toFixed(1);
+
+  const res = evaluateScenario(ana, { addMonths, salary2026, simType, lifeAge, cpiPct, realGrowthPct, discRatePct });
+
+  const alertEl = document.getElementById("simDilutionAlert");
+  if (addMonths > 0 && res.deltaPenReal <= 0) {
+    alertEl.innerHTML = `<div class="alert danger"><span><strong>🚨 CẢNH BÁO BẪY PHA LOÃNG MBQL:</strong> Kịch bản này khiến bạn tốn thêm <strong>${fmtTr(res.totalCostReal)}</strong> nhưng lương hưu thực lại <strong>GIẢM ${fmtVND(res.deltaPenReal)}/tháng</strong> so với dừng đóng bảo lưu! Với ${addMonths} tháng đóng tiếp, mức lương hòa vốn pha loãng là <strong>${fmtVND(res.critSalDynamic)}/tháng</strong>; hãy tăng mức đóng vượt ngưỡng này hoặc chọn Dừng đóng + Đầu tư song song.</span></div>`;
+  } else if (addMonths > 0 && res.npvReal < 0) {
+    alertEl.innerHTML = `<div class="alert warn"><span><strong>⚠️ Lưu ý Chi phí Cơ hội:</strong> Lương hưu tăng thêm +${fmtVND(res.deltaPenReal)}/tháng nhưng IRR danh nghĩa (${isNaN(res.irrNom) ? 'N/A' : fmtPct(res.irrNom, 2)}) thấp hơn lãi suất cơ hội ${discRatePct.toFixed(1)}%/năm (NPV âm ${fmtTr(res.npvReal)}). Cân nhắc kết hợp Quỹ Hưu trí bổ sung NĐ 85 hoặc ETF.</span></div>`;
+  } else if (addMonths > 0) {
+    alertEl.innerHTML = `<div class="alert success"><span><strong>✅ Kịch bản Tối ưu Dương NPV:</strong> Đóng thêm ${addMonths} tháng nâng tỷ lệ hưởng lên <strong>${fmtPct(res.newRateInfo.rate)}</strong>, đạt IRR danh nghĩa <strong>${fmtPct(res.irrNom, 2)}/năm</strong> và hoàn vốn ở <strong>${res.beAge.toFixed(1)} tuổi</strong>.</span></div>`;
+  } else {
+    alertEl.innerHTML = `<div class="alert"><span><strong>ℹ️ Chế độ Bảo lưu (0 tháng đóng tiếp):</strong> Bạn không tốn thêm chi phí, hưởng chắc chắn <strong>${fmtVND(ana.penReal)}/tháng</strong> thực và thẻ BHYT 95% trọn đời từ tháng ${ana.retInfo.retLabel}.</span></div>`;
+  }
+
+  document.getElementById("simKpiGrid").innerHTML = `
+    <div class="kpi-card blue">
+      <div class="kpi-label">Lương hưu mới (Thực 2026)</div>
+      <div class="kpi-val num">${fmtTr(res.newPenReal)}</div>
+      <div class="kpi-meta">${res.deltaPenReal >= 0 ? '+' : ''}${fmtTr(res.deltaPenReal)} so dừng • Tỷ lệ ${fmtPct(res.newRateInfo.rate)}</div>
+    </div>
+    <div class="kpi-card teal">
+      <div class="kpi-label">Lương hưu Danh nghĩa (${ana.retInfo.retLabel})</div>
+      <div class="kpi-val num">${fmtTr(res.newPenNom)}</div>
+      <div class="kpi-meta">CPI ${cpiPct.toFixed(1)}%/n • Trợ cấp vượt 75%: ${fmtTr(res.lumpExcessReal, 1)}</div>
+    </div>
+    <div class="kpi-card ${res.irrNom >= discRatePct/100 ? 'emerald' : 'amber'}">
+      <div class="kpi-label">IRR Danh nghĩa / Thực</div>
+      <div class="kpi-val num">${isNaN(res.irrNom) ? '—' : fmtPct(res.irrNom, 2)}</div>
+      <div class="kpi-meta">IRR thực: ${isNaN(res.irrReal) ? '—' : fmtPct(res.irrReal, 2)} • BE: ${isFinite(res.beAge) ? res.beAge.toFixed(1)+'t' : 'Không hòa'}</div>
+    </div>
+    <div class="kpi-card ${res.npvReal >= 0 ? 'emerald' : 'danger'}">
+      <div class="kpi-label">NPV Thực (@ ${discRatePct.toFixed(1)}% DN)</div>
+      <div class="kpi-val num">${res.npvReal >= 0 ? '+' : ''}${fmtTr(res.npvReal, 1)}</div>
+      <div class="kpi-meta">Tổng chi phí đóng thêm: ${fmtTr(res.totalCostReal, 1)}</div>
+    </div>
+  `;
+
+  renderDilutionSVG(ana, addMonths, salary2026);
+  renderBreakevenSVG(ana, res);
+  renderSimMatrix(ana, { lifeAge, cpiPct, realGrowthPct, discRatePct });
+  calcLump5Years();
+}
+
+function renderDilutionSVG(ana, addMonths, activeSal) {
+  const m = addMonths > 0 ? addMonths : ana.monthsTo75;
+  const tiers = [2.2, 5.7, 10, 15, 20, 26.55, 35, 50.6];
+  const pts = tiers.map(t => {
+    const sal = t * 1e6;
+    const r = calcRate(ana.profile.gender, ana.totalMonths + m, ana.profile.earlyYears || 0);
+    const mb = (ana.sumReal + m * sal) / (ana.totalMonths + m);
+    return { t, pen: (mb * r.rate) / 1e6 };
+  });
+  const basePen = ana.penReal / 1e6;
+  const maxY = Math.max(basePen * 1.2, ...pts.map(p => p.pen)) * 1.08;
+  const W = 400, H = 220, padL = 42, padR = 16, padT = 18, padB = 34;
+  const pW = W - padL - padR, pH = H - padT - padB;
+  const sx = (v) => padL + ((v - 2.2) / (50.6 - 2.2)) * pW;
+  const sy = (v) => padT + pH - (v / maxY) * pH;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit">`;
+  for (let i = 0; i <= 4; i++) {
+    const val = (maxY / 4) * i, y = sy(val);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="2,2"/>
+            <text x="${padL-6}" y="${y+3}" text-anchor="end" font-size="9.5" fill="#64748B">${val.toFixed(0)}tr</text>`;
+  }
+  const yBase = sy(basePen);
+  svg += `<line x1="${padL}" y1="${yBase}" x2="${W-padR}" y2="${yBase}" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="${W-padR-2}" y="${yBase-4}" text-anchor="end" font-size="9.5" font-weight="700" fill="#DC2626">Dừng đóng: ${basePen.toFixed(2)}tr</text>`;
+
+  const dPath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p.t).toFixed(1)},${sy(p.pen).toFixed(1)}`).join(" ");
+  svg += `<path d="${dPath}" fill="none" stroke="#1D4ED8" stroke-width="2.5"/>`;
+  pts.forEach(p => {
+    const isLoss = p.pen < basePen;
+    svg += `<circle cx="${sx(p.t)}" cy="${sy(p.pen)}" r="3.5" fill="${isLoss ? '#DC2626' : '#1D4ED8'}"/>`;
+  });
+
+  const actT = activeSal / 1e6;
+  const actR = calcRate(ana.profile.gender, ana.totalMonths + m, ana.profile.earlyYears || 0);
+  const actPen = ((ana.sumReal + m * activeSal) / (ana.totalMonths + m) * actR.rate) / 1e6;
+  svg += `<circle cx="${sx(actT)}" cy="${sy(actPen)}" r="6" fill="#059669" stroke="#fff" stroke-width="2"/>`;
+  svg += `<text x="${Math.min(W-75, Math.max(padL+5, sx(actT)+8))}" y="${Math.max(padT+12, sy(actPen)-6)}" font-size="10" font-weight="800" fill="#059669">${actPen.toFixed(2)}tr</text>`;
+
+  [2.2, 10, 20, 35, 50.6].forEach(xVal => {
+    svg += `<text x="${sx(xVal)}" y="${H-10}" text-anchor="middle" font-size="9.5" fill="#64748B">${xVal}tr</text>`;
+  });
+  svg += `<text x="${padL + pW/2}" y="${H-1}" text-anchor="middle" font-size="9" fill="#94A3B8">Mức lương đóng tiếp (VNĐ/tháng)</text></svg>`;
+  document.getElementById("chartDilutionCurve").innerHTML = svg;
+}
+
+function renderBreakevenSVG(ana, res) {
+  const birthYr = new Date(ana.profile.dob || "1984-01-01").getFullYear();
+  const startAge = 2027 - birthYr;
+  const maxAge = 90;
+  const pts = [];
+  let cum = 0;
+  for (let age = startAge; age <= maxAge; age++) {
+    const mStart = (age - startAge) * 12;
+    const mEnd = mStart + 12;
+    for (let t = mStart; t < mEnd && t < res.cfs.length; t++) cum += res.cfs[t];
+    pts.push({ age, val: cum / 1e6 });
+  }
+  const minY = Math.min(-50, ...pts.map(p => p.val)) * 1.1;
+  const maxY = Math.max(100, ...pts.map(p => p.val)) * 1.1;
+  const W = 400, H = 220, padL = 46, padR = 16, padT = 18, padB = 34;
+  const pW = W - padL - padR, pH = H - padT - padB;
+  const sx = (a) => padL + ((a - startAge) / (maxAge - startAge)) * pW;
+  const sy = (v) => padT + pH - ((v - minY) / (maxY - minY)) * pH;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit">`;
+  const y0 = sy(0);
+  svg += `<line x1="${padL}" y1="${y0}" x2="${W-padR}" y2="${y0}" stroke="#475569" stroke-width="1.2"/>
+          <text x="${padL-5}" y="${y0+3}" text-anchor="end" font-size="9.5" font-weight="700" fill="#475569">0</text>`;
+  [minY, maxY].forEach(v => {
+    const y = sy(v);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="2,2"/>
+            <text x="${padL-5}" y="${y+3}" text-anchor="end" font-size="9" fill="#64748B">${Math.round(v)}tr</text>`;
+  });
+  const xRet = sx(ana.retInfo.retAge);
+  svg += `<line x1="${xRet}" y1="${padT}" x2="${xRet}" y2="${H-padB}" stroke="#0D9488" stroke-dasharray="3,3"/>
+          <text x="${xRet}" y="${padT+9}" text-anchor="middle" font-size="9" font-weight="700" fill="#0D9488">Hưu ${ana.retInfo.retAge}t</text>`;
+
+  const dPath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p.age).toFixed(1)},${sy(p.val).toFixed(1)}`).join(" ");
+  svg += `<path d="${dPath}" fill="none" stroke="${res.deltaPenReal >= 0 ? '#059669' : '#DC2626'}" stroke-width="2.5"/>`;
+
+  if (isFinite(res.beAge) && res.beAge >= startAge && res.beAge <= maxAge && res.totalCostReal > 0) {
+    const xBe = sx(res.beAge);
+    svg += `<circle cx="${xBe}" cy="${y0}" r="5" fill="#D97706" stroke="#fff" stroke-width="1.5"/>
+            <text x="${Math.min(W-55, xBe+6)}" y="${y0-8}" font-size="9.5" font-weight="800" fill="#D97706">BE ${res.beAge.toFixed(1)}t</text>`;
+  }
+
+  for (let a = Math.ceil(startAge/10)*10; a <= maxAge; a += 10) {
+    svg += `<text x="${sx(a)}" y="${H-10}" text-anchor="middle" font-size="9.5" fill="#64748B">${a}t</text>`;
+  }
+  svg += `<text x="${padL + pW/2}" y="${H-1}" text-anchor="middle" font-size="9" fill="#94A3B8">Dòng tiền ròng tăng thêm tích lũy theo tuổi (triệu ₫ thực)</text></svg>`;
+  document.getElementById("chartBreakeven").innerHTML = svg;
+}
+
+function renderSimMatrix(ana, opts) {
+  const presets = [
+    { name: "Dừng đóng (Bảo lưu)", addMonths: 0, salary2026: 0, simType: "comp8" },
+    { name: `Bắt buộc 8% (${fmtTr(ana.lastSalary,1)} → 75%)`, addMonths: ana.monthsTo75, salary2026: ana.lastSalary, simType: "comp8" },
+    { name: `Bắt buộc 8% (trọn tuổi hưu)`, addMonths: ana.retInfo.monthsFrom2027, salary2026: ana.lastSalary, simType: "comp8" },
+    { name: `Tự nguyện Sàn ${fmtTr(state.legal.povertyLine,1)} (→75%)`, addMonths: ana.monthsTo75, salary2026: state.legal.povertyLine, simType: "vol22" },
+    { name: `Tự nguyện Vùng I ${fmtTr(state.legal.minWage1,1)} (→75%)`, addMonths: ana.monthsTo75, salary2026: state.legal.minWage1, simType: "vol22" },
+    { name: `Tự nguyện 10,0 tr (→75%)`, addMonths: ana.monthsTo75, salary2026: 10000000, simType: "vol22" },
+    { name: `Tự nguyện Cân bằng MBQL (${fmtTr(ana.mbqlReal,1)})`, addMonths: ana.monthsTo75, salary2026: ana.mbqlReal, simType: "vol22" }
+  ];
+  document.getElementById("simMatrixTbody").innerHTML = presets.map(pr => {
+    const r = evaluateScenario(ana, { ...opts, ...pr });
+    const isLoss = pr.addMonths > 0 && r.deltaPenReal <= 0;
+    return `<tr class="${isLoss ? 'row-warn' : ''}">
+      <td><strong>${pr.name}</strong></td>
+      <td class="text-right num">${fmtTr(r.totalCostReal, 1)}</td>
+      <td class="text-right num"><strong>${fmtTr(r.newPenReal)}</strong></td>
+      <td class="text-center num">${isFinite(r.beAge) ? r.beAge.toFixed(1)+'t' : '<span class="tag tag-red">Lỗ</span>'}</td>
+      <td class="text-right num">${isNaN(r.irrNom) ? '—' : fmtPct(r.irrNom, 2)}</td>
+      <td class="text-right num" style="color:${r.npvReal >= 0 ? 'var(--emerald)' : 'var(--danger)'};font-weight:700">${r.npvReal >= 0 ? '+' : ''}${fmtTr(r.npvReal, 1)}</td>
+    </tr>`;
+  }).join("");
+}
+
+function calcLump5Years() {
+  const sal = Math.max(state.legal.povertyLine, parseFloat(document.getElementById("lump5Sal").value) || 10000000);
+  const yrs = parseInt(document.getElementById("lump5Years").value, 10) || 5;
+  const nM = yrs * 12;
+  const r = (state.legal.fundMonthlyRate || 0.31) / 100;
+  let discFactor = 0;
+  for (let i = 1; i <= nM; i++) discFactor += 1 / Math.pow(1 + r, i);
+  const grossNoDisc = sal * 0.22 * nM;
+  const sub = state.legal.povertyLine * 0.22 * state.legal.volSubsidyPct * nM;
+  const grossWithDisc = sal * 0.22 * discFactor;
+  const netPay = Math.max(0, grossWithDisc - sub);
+  const saved = grossNoDisc - grossWithDisc;
+  document.getElementById("lump5Output").innerHTML = `
+    <div class="grid grid-2" style="gap:10px;margin-bottom:10px">
+      <div class="kpi-card blue">
+        <div class="kpi-label">Thực nộp 1 lần (${nM} tháng)</div>
+        <div class="kpi-val num" style="font-size:19px">${fmtVND(netPay)}</div>
+        <div class="kpi-meta">Đã trừ NSNN hỗ trợ: -${fmtVND(sub)}</div>
+      </div>
+      <div class="kpi-card emerald">
+        <div class="kpi-label">Tiết kiệm chiết khấu (${(r*100).toFixed(2)}%/th)</div>
+        <div class="kpi-val num" style="font-size:19px">${fmtVND(saved)}</div>
+        <div class="kpi-meta">Giảm ${((1 - discFactor/nM)*100).toFixed(2)}% (hệ số ${discFactor.toFixed(2)} / ${nM} tháng)</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted)">💡 <em>So sánh:</em> Đóng từng tháng tốn <strong>${fmtVND(grossNoDisc - sub)}</strong> cho ${yrs} năm. Đóng gộp tiết kiệm ngay ${fmtTr(saved, 2)}, đồng thời khóa mức đóng trước khi chuẩn nghèo/sàn tăng.</p>
+  `;
+}
+
+// ============================================================================
+// 8. RENDERING: TAB 5 SHORT/LONG TERM BENEFITS & PARALLEL INVEST
+// ============================================================================
+function simInvestmentMonthly(monthlyReal, contribM, waitM, nomRate, cpi, annYrs) {
+  const rReal = (1 + nomRate) / (1 + cpi) - 1;
+  const rm = Math.pow(1 + rReal, 1/12) - 1;
+  let bal = 0;
+  for (let i = 0; i < contribM; i++) bal = bal * (1 + rm) + monthlyReal;
+  bal *= Math.pow(1 + rm, waitM);
+  const swr5Mo = bal * 0.05 / 12;
+  const nAnn = annYrs * 12;
+  const annuityMo = Math.abs(rm) < 1e-6 ? bal / nAnn : bal * rm / (1 - Math.pow(1 + rm, -nAnn));
+  return { rReal, bal, swr5Mo, annuityMo };
+}
+
+function renderBenefitsTab() {
+  const analyses = state.profiles.slice(0, 2).map(analyzeProfile);
+  const cpi = state.legal.defaultCpi / 100;
+  const bhyt1 = state.legal.refLevel * 0.045 * 12;
+  const burial = state.legal.refLevel * 10;
+
+  document.getElementById("lumpVsKeepGrid").innerHTML = analyses.map(a => {
+    const waitM = a.retInfo.monthsFrom2027;
+    const lifeYrs = 85 - a.retInfo.retAge;
+    const endM = waitM + lifeYrs * 12;
+    const cfs = new Float64Array(endM + 1);
+    cfs[12] -= a.bhxh1LanReal;
+    for (let t = waitM; t < endM; t++) cfs[t] += a.penReal + bhyt1 / 12;
+    cfs[endM] += burial + 3 * a.penReal;
+    const beReal = solveMonthlyIRR(cfs);
+    const beNom = !isNaN(beReal) ? (1 + beReal) * (1 + cpi) - 1 : NaN;
+    const totKeep = (a.penReal * 12 + bhyt1) * lifeYrs + burial + 3 * a.penReal;
+    const recovYrs = a.penReal > 0 ? a.bhxh1LanReal / (a.penReal * 12 + bhyt1) : Infinity;
+    return `<div class="kpi-card ${a.profile.gender === 'M' ? 'blue' : 'teal'}">
+      <div class="kpi-label">${a.profile.name} • Tổng ${a.totalMonths} tháng (Hệ số 1 lần: ${a.lumpMonthsMult} tháng)</div>
+      <div class="grid grid-2" style="gap:10px;margin:8px 0">
+        <div><span style="font-size:11.5px;color:var(--text-muted)">Rút BHXH 1 lần (2026)</span><div style="font-size:19px;font-weight:800;color:var(--danger)" class="num">${fmtTr(a.bhxh1LanReal, 1)}</div></div>
+        <div><span style="font-size:11.5px;color:var(--text-muted)">Bảo lưu hưởng đến 85t</span><div style="font-size:19px;font-weight:800;color:var(--emerald)" class="num">${fmtTr(totKeep, 1)} <small>(×${(totKeep/Math.max(1,a.bhxh1LanReal)).toFixed(2)})</small></div></div>
+      </div>
+      <div style="font-size:12.5px;border-top:1px solid rgba(0,0,0,0.08);padding-top:8px">
+        • Thời gian nghỉ hưu hoàn lại tiền rút 1 lần: <strong>${recovYrs.toFixed(1)} năm</strong> (tại tuổi ${(a.retInfo.retAge + recovYrs).toFixed(1)})<br>
+        • Lãi suất tự đầu tư tối thiểu cần đạt liên tục phi rủi ro để hòa vốn Bảo lưu: <strong style="color:var(--danger)">${isNaN(beNom) ? '—' : fmtPct(beNom, 2)}/năm danh nghĩa</strong> (${isNaN(beReal) ? '—' : fmtPct(beReal, 2)} thực).
+      </div>
+    </div>`;
+  }).join("");
+
+  const p1 = state.legal.refLevel * 0.045;
+  document.getElementById("bhytAnalysisBox").innerHTML = `
+    <p style="margin-bottom:10px;font-size:13px">Khi nhận lương hưu (chỉ cần ≥15 năm), Quỹ BHXH cấp <strong>thẻ BHYT miễn phí trọn đời mức hưởng 95%</strong> (vượt trội mức 80% của thẻ hộ gia đình tự mua).</p>
+    <div class="table-wrap" style="margin-bottom:10px">
+      <table>
+        <thead><tr><th>Thành viên BHYT HGĐ (NĐ 188/2025 + NĐ 161/2026)</th><th class="text-right">Tháng</th><th class="text-right">Năm</th></tr></thead>
+        <tbody>
+          <tr><td>Người thứ 1 (4,5% × MTC ${fmtTr(state.legal.refLevel,2)})</td><td class="text-right num">${fmtVND(p1)}</td><td class="text-right num"><strong>${fmtVND(p1*12)}</strong></td></tr>
+          <tr><td>Người thứ 2 (70% người thứ 1)</td><td class="text-right num">${fmtVND(p1*0.7)}</td><td class="text-right num">${fmtVND(p1*0.7*12)}</td></tr>
+          <tr><td><strong>Tổng Hộ 2 vợ chồng tự mua trong thời gian chờ hưu</strong></td><td class="text-right num"><strong>${fmtVND(p1*1.7)}</strong></td><td class="text-right num"><strong>${fmtVND(p1*1.7*12)}</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted)">⚠️ <strong>Lưu ý:</strong> Nếu dừng đóng BHXH bắt buộc, phải nối BHYT hộ gia đình trong vòng <strong>90 ngày</strong> để giữ mốc 5 năm liên tục (miễn đồng chi trả khi chi phí vượt 6 tháng lương cơ sở). Chi phí khám dưới 15% MTC (${fmtVND(state.legal.refLevel*0.15)}) được BHYT thanh toán 100%.</p>
+  `;
+
+  const h = analyses[0], w = analyses[1] || analyses[0];
+  document.getElementById("survivorAnalysisBox").innerHTML = `
+    <div class="table-wrap" style="margin-bottom:10px">
+      <table>
+        <thead><tr><th>Chế độ Tử tuất (MTC = ${fmtTr(state.legal.refLevel,2)})</th><th class="text-right">Chồng (dừng)</th><th class="text-right">Vợ (dừng)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Trợ cấp mai táng</strong> (10 × MTC)</td><td class="text-right num">${fmtTr(burial, 2)}</td><td class="text-right num">${fmtTr(burial, 2)}</td></tr>
+          <tr><td><strong>2. Tuất 1 lần nếu mất trước tuổi hưu</strong></td><td class="text-right num">${fmtTr(h.bhxh1LanReal, 1)}</td><td class="text-right num">${fmtTr(w.bhxh1LanReal, 1)}</td></tr>
+          <tr><td><strong>3. Tuất 1 lần mất trong 2 tháng đầu hưu</strong> (48×LH)</td><td class="text-right num">${fmtTr(h.penReal*48, 1)}</td><td class="text-right num">${fmtTr(w.penReal*48, 1)}</td></tr>
+          <tr><td><strong>4. Sàn tối thiểu tuất 1 lần khi đang hưởng</strong> (3×LH)</td><td class="text-right num">${fmtTr(h.penReal*3, 1)}</td><td class="text-right num">${fmtTr(w.penReal*3, 1)}</td></tr>
+          <tr><td><strong>5. Tuất hằng tháng</strong> (50% / 70% MTC, tối đa 4 người)</td><td class="text-right num" colspan="2">${fmtVND(state.legal.refLevel*0.5)} – ${fmtVND(state.legal.refLevel*0.7)}/người/tháng</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted)">Công thức tuất 1 lần khi đang hưởng lương hưu (Khoản 2 Điều 89): <code>48 × Lương hưu - 0,5 × (Số tháng đã hưởng - 2) × Lương hưu</code> (không thấp hơn 3 tháng lương hưu).</p>
+  `;
+
+  calcParallelInvest();
+}
+
+function calcParallelInvest() {
+  const mAmt = parseFloat(document.getElementById("invMonthly").value) || 3000000;
+  const cYrs = parseInt(document.getElementById("invContribYrs").value, 10) || 12;
+  const wYrs = parseInt(document.getElementById("invWaitYrs").value, 10) || 5;
+  const pit = parseFloat(document.getElementById("invPitRate").value) || 0.20;
+  const cpi = state.legal.defaultCpi / 100;
+  const totalIn = mAmt * cYrs * 12;
+  const taxSavedN85 = Math.min(mAmt, 3000000) * pit * cYrs * 12;
+
+  const channels = [
+    { name: "Tiết kiệm Ngân hàng Big4 (12–24 tháng, ổn định)", nom: 0.060, tax: 0 },
+    { name: "Quỹ Hưu trí Bổ sung Tự nguyện (Nghị định 85/2026)", nom: 0.080, tax: taxSavedN85 },
+    { name: "Quỹ ETF VN30 / Chứng chỉ quỹ Cổ phiếu dài hạn", nom: 0.105, tax: 0 }
+  ];
+
+  document.getElementById("parallelInvestTbody").innerHTML = channels.map(ch => {
+    const r = simInvestmentMonthly(mAmt, cYrs * 12, wYrs * 12, ch.nom, cpi, 25);
+    return `<tr>
+      <td><strong>${ch.name}</strong></td>
+      <td class="text-right num">${fmtPct(ch.nom, 1)}/năm</td>
+      <td class="text-right num">${fmtPct(r.rReal, 2)}/năm</td>
+      <td class="text-right num">${fmtTr(totalIn, 1)}</td>
+      <td class="text-right num" style="color:var(--emerald);font-weight:700">${ch.tax > 0 ? '+' + fmtTr(ch.tax, 1) : '—'}</td>
+      <td class="text-right num"><strong>${fmtTr(r.bal, 1)}</strong></td>
+      <td class="text-right num">${fmtTr(r.swr5Mo)}/th</td>
+      <td class="text-right num" style="color:var(--primary);font-weight:800">${fmtTr(r.annuityMo)}/th</td>
+    </tr>`;
+  }).join("");
+}
+
+// ============================================================================
+// 9. TAB 6: ABOUT, URL &info=1 LOGIC & JSON EXPORT/IMPORT
+// ============================================================================
+function checkInfoUrlParam() {
+  const params = new URLSearchParams(window.location.search);
+  const isInfo = params.get("info") === "1" || window.location.href.includes("info=1");
+  document.getElementById("inpGeminiLink").value = state.geminiLink;
+  document.getElementById("anchorGeminiLink").href = state.geminiLink.startsWith("http") ? state.geminiLink : "https://gemini.google.com/app";
+  if (isInfo) {
+    document.getElementById("info1Banner").classList.add("visible");
+  }
+}
+function toggleInfoBannerManual() {
+  document.getElementById("info1Banner").classList.toggle("visible");
+}
+function saveGeminiLink() {
+  const v = document.getElementById("inpGeminiLink").value.trim();
+  if (!v) return;
+  state.geminiLink = v;
+  document.getElementById("anchorGeminiLink").href = v.startsWith("http") ? v : "https://gemini.google.com/app";
+  saveState();
+  alert("Đã lưu đường link Gemini gốc vào hồ sơ trình duyệt!");
+}
+function copyInfoUrl() {
+  const base = window.location.href.split("?")[0].split("#")[0];
+  const url = base + "?ref=gemini&info=1#tab-about";
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => alert("Đã sao chép URL chế độ &info=1:\n" + url));
+  } else { prompt("Sao chép URL kèm &info=1:", url); }
+}
+
+function exportJSON() {
+  const payload = { app: "HuuTriPro_VN2026", version: APP_VERSION, exportedAt: new Date().toISOString(), legal: state.legal, profiles: state.profiles, geminiLink: state.geminiLink };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `HuuTriPro_HoSo_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+function importJSON(evt) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.profiles && Array.isArray(data.profiles)) {
+        state.profiles = data.profiles;
+        if (data.legal) state.legal = { ...DEFAULT_LEGAL, ...data.legal };
+        if (data.geminiLink) state.geminiLink = data.geminiLink;
+        state.activeProfileIdx = 0; state.simProfileIdx = 0; state.legalProfileIdx = 0;
+        saveState(); renderAll();
+        alert("Nhập hồ sơ JSON thành công!");
+      } else alert("Tệp JSON không đúng cấu trúc HuuTriPro.");
+    } catch (err) { alert("Lỗi đọc tệp JSON: " + err.message); }
+  };
+  reader.readAsText(file);
+  evt.target.value = "";
+}
+
+// ============================================================================
+// 10. NAVIGATION & BOOTSTRAP
+// ============================================================================
+function switchTab(tabId, profileIdx) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === tabId));
+  if (profileIdx !== undefined) {
+    state.activeProfileIdx = profileIdx;
+    renderInputTab();
+  }
+}
+
+document.querySelectorAll("#mainTabs .tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+document.querySelectorAll("#viewModeGroup .seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#viewModeGroup .seg-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.viewMode = btn.dataset.mode;
+    renderDashboard();
+    renderLegalTab();
+  });
+});
+
+function renderAll() {
+  renderDashboard();
+  renderInputTab();
+  renderLegalTab();
+  runSimulation();
+  renderBenefitsTab();
+  checkInfoUrlParam();
+}
+
+loadState();
+document.getElementById("simCpi").value = state.legal.defaultCpi;
+selectSimProfile(0);
+renderAll();
+if (window.location.hash === "#tab-about") {
+  switchTab("tab-about");
+}
+</script>
+</body>
+</html>
+
+<!-- https://gemini.google.com/app/c809efc603f1d7e1 -->
