@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive Restructuring &amp; Career Survival Studio v4.1 (2026–2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          colors: {
+            ink: { 950: '#0b1120', 900: '#111827', 800: '#1e293b', 700: '#334155', 500: '#64748b' },
+            canvas: { 50: '#f8f7f4', 100: '#f1efe9', 200: '#e5e2d9' },
+            cobalt: { 50: '#eff6ff', 100: '#dbeafe', 500: '#2563eb', 600: '#1d4ed8', 700: '#1e40af', 900: '#1e3a8a' },
+            jade: { 50: '#ecfdf5', 100: '#d1fae5', 600: '#059669', 700: '#047857', 900: '#064e3b' },
+            ochre: { 50: '#fffbeb', 100: '#fef3c7', 500: '#d97706', 600: '#b45309', 900: '#78350f' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { scroll-behavior: smooth; }
+    body { background-color: #f8f7f4; color: #111827; }
+    .nav-pill { transition: all 0.16s ease; white-space: nowrap; border-bottom: 3px solid transparent; }
+    .nav-pill:hover:not(.active) { background: rgba(255,255,255,0.09); color: #93c5fd; }
+    .nav-pill.active { background: #f8f7f4; color: #1e40af; font-weight: 800; border-top: 3px solid #f59e0b; border-top-left-radius: 0.55rem; border-top-right-radius: 0.55rem; }
+    .nav-pill.calm-tab.active { color: #047857; border-top-color: #10b981; }
+    .card { background: #fff; border: 1px solid #e5e2d9; border-radius: 0.95rem; box-shadow: 0 1px 3px rgba(15,23,42,0.04), 0 4px 12px rgba(15,23,42,0.02); }
+    .field { width: 100%; border: 1px solid #cbd5e1; border-radius: 0.65rem; padding: 0.5rem 0.75rem; font-size: 0.75rem; background: #fff; color: #0f172a; transition: border 0.15s; }
+    .field:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+    .chart-wrap { position: relative; width: 100%; height: 270px; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .breath-circle { transition: transform 1.2s ease-in-out; }
+    @media print {
+      header nav, .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .tab-section { display: block !important; page-break-after: always; }
+      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- TOP EXECUTIVE HEADER -->
+  <header class="bg-ink-950 text-white sticky top-0 z-50 shadow-xl border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5">
+      <div class="flex items-start sm:items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-400 via-sky-500 to-cobalt-600 text-ink-950 font-black text-sm flex flex-col items-center justify-center shrink-0 shadow-lg leading-tight">
+          <span>CS</span><span class="text-[9px] font-extrabold">v4.1</span>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
+            <span id="hdrBrandTag" class="text-emerald-400">CAREER SURVIVAL &amp; RESTRUCTURING STUDIO</span>
+            <span class="text-slate-600">|</span>
+            <span class="text-amber-300">Đàm Phán Tái Cấu Trúc • Canvas • Pháp Lý • Lộ Trình</span>
+            <span id="hdrAsOfBadge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">02/12/2026</span>
+          </div>
+          <h1 id="hdrMainTitle" class="text-sm sm:text-base md:text-lg font-extrabold text-white tracking-tight mt-0.5">
+            Bộ Công Cụ Ứng Phó Phân Rã Đội Ngũ, Đàm Phán Trực Tiếp &amp; Chuyển Tiếp An Toàn (2026–2027)
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 text-[11px] no-print">
+        <span id="hdrCountdownBadge" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 font-semibold mono">10 ngày → 12/12/2026</span>
+        <select id="presetModeSelect" onchange="switchPresetMode(this.value)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-amber-300 border border-slate-700 font-bold text-[11px]">
+          <option value="kd3">Hồ sơ mẫu: Tình huống KD3 / FTI</option>
+          <option value="blank">Chế độ Bán / White-Label (Sạch dữ liệu riêng)</option>
+        </select>
+        <button onclick="exportJsonBackup()" class="px-2.5 py-1 rounded-lg bg-cobalt-600 hover:bg-cobalt-500 text-white font-bold">Xuất JSON</button>
+        <label class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold cursor-pointer">
+          Nhập JSON<input type="file" accept=".json" onchange="importJsonBackup(event)" class="hidden" />
+        </label>
+        <button onclick="window.print()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">In / PDF</button>
+      </div>
+    </div>
+
+    <!-- 8-TAB NAVIGATION BAR -->
+    <nav class="bg-slate-900/95 border-t border-slate-800 px-3 sm:px-6 overflow-x-auto pt-1.5 no-print">
+      <div class="max-w-7xl mx-auto flex space-x-1 min-w-max">
+        <button onclick="openTab('tab1')" id="nav-tab1" class="nav-pill calm-tab active px-3 py-2.5 text-xs text-slate-300">1. Triage Tâm Lý &amp; Nguy Cơ</button>
+        <button onclick="openTab('tab2')" id="nav-tab2" class="nav-pill px-3 py-2.5 text-xs text-slate-300">2. 4 Canvas Chuẩn Bị Họp</button>
+        <button onclick="openTab('tab3')" id="nav-tab3" class="nav-pill px-3 py-2.5 text-xs text-slate-300">3. Keyword &amp; Kịch Bản Review</button>
+        <button onclick="openTab('tab4')" id="nav-tab4" class="nav-pill px-3 py-2.5 text-xs text-slate-300">4. Ma Trận Chuyển Nội Bộ</button>
+        <button onclick="openTab('tab5')" id="nav-tab5" class="nav-pill px-3 py-2.5 text-xs text-slate-300">5. Máy Tính Pháp Lý Layoff</button>
+        <button onclick="openTab('tab6')" id="nav-tab6" class="nav-pill calm-tab px-3 py-2.5 text-xs text-slate-300">6. Lộ Trình Phối Hợp Từng Bước</button>
+        <button onclick="openTab('tab7')" id="nav-tab7" class="nav-pill px-3 py-2.5 text-xs text-slate-300">7. Tài Sản &amp; Rủi Ro Nền</button>
+        <button onclick="openTab('tab8')" id="nav-tab8" class="nav-pill px-3 py-2.5 text-xs text-amber-300 font-semibold">8. About, &amp;info=1 &amp; Cập Nhật</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- =========================================================================
+         TAB 1: TRIAGE TÂM LÝ, BỘ ĐẾM NGÀY HỌP & FORM CHẨN ĐOÁN RỦI RO
+         ========================================================================= -->
+    <section id="tab1" class="tab-section space-y-6">
+      <div class="card p-5 sm:p-6 border-l-4 border-l-jade-600 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-canvas-200 pb-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-jade-700">Bước 1: Hạ Nhiệt Thần Kinh &amp; Chẩn Đoán Rủi Ro (Balban 2023 • ACT Career Adaptability)</span>
+            <h2 class="text-lg sm:text-xl font-black text-ink-900 mt-0.5">Kiểm Soát Trạng Thái Trước Khi Bước Vào Bàn Đàm Phán Tái Cấu Trúc</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="font-bold text-ink-700">Ngày họp Review:</label>
+            <input type="date" id="inpMeetingDate" onchange="saveProfileFields()" class="border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold mono bg-white" />
+            <select id="inpDateTrack" onchange="applyDateHypothesis(this.value)" class="border border-slate-300 rounded-lg px-2.5 py-1.5 font-semibold bg-amber-50 text-ochre-900">
+              <option value="2026-12-12">Mốc Gấp: 12/12/2026 (10 ngày)</option>
+              <option value="2027-12-12">Mốc Đánh giá Năm: 12/12/2027</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200 space-y-1.5">
+            <strong class="text-rose-900 text-sm block">1. Vì Sao Tâm Lý Đang Căng Thẳng Tột Độ?</strong>
+            <p class="text-ink-700 leading-relaxed">Áp lực thông tin bất định kết hợp nguy cơ mất việc kích hoạt vòng xoáy suy giảm nguồn lực nhận thức, dễ đẩy bạn vào hai sai lầm: đóng băng né tránh hoặc vội vàng tự nộp đơn xin nghỉ ngang.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-cobalt-50/70 border border-cobalt-200 space-y-1.5">
+            <strong class="text-cobalt-900 text-sm block">2. Ba Điểm Neo Trước Khi Vào Họp</strong>
+            <p class="text-ink-700 leading-relaxed">Chốt rõ: (a) Các nghĩa vụ rủi ro tồn đọng tổ chức vẫn cần bạn bàn giao an toàn; (b) Đơn vị tiếp nhận nội bộ phù hợp nhất; và (c) Sàn quyền lợi tài chính hợp pháp nếu xảy ra cắt giảm cơ cấu.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-jade-50 border border-jade-600/30 space-y-1.5">
+            <strong class="text-jade-900 text-sm block">3. Đồng Bộ Ngày Đếm Ngược Tự Động</strong>
+            <p class="text-ink-700 leading-relaxed">Hệ thống tự động tính khoảng cách ngày họp dựa trên mốc 02/12/2026 (hoặc ngày hiện tại bạn sửa trong ô Cấu hình Tab 8), giúp dùng chung cho cả họp gấp lẫn kế hoạch cả năm.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 card p-5 flex flex-col justify-between space-y-4">
+          <div class="border-b border-canvas-200 pb-2">
+            <span class="text-[10px] font-extrabold uppercase text-jade-700">Thử Nghiệm Lâm Sàng Stanford (Balban 2023)</span>
+            <h3 class="text-sm font-black text-ink-900">Máy Nhịp Thở Cyclic Sighing 5 Phút (Hạ Nhịp Thở Nghỉ)</h3>
+          </div>
+          <div class="flex flex-col items-center justify-center py-3 space-y-3 bg-canvas-50 rounded-xl border border-canvas-200">
+            <div id="breathOrb" class="breath-circle w-32 h-32 rounded-full bg-gradient-to-br from-emerald-500 to-cobalt-600 text-white flex flex-col items-center justify-center shadow-lg text-center px-2">
+              <span id="breathPhase" class="text-xs font-black uppercase tracking-wide">Sẵn sàng</span>
+              <span id="breathSec" class="text-2xl font-black mono mt-0.5">05:00</span>
+            </div>
+            <p class="text-[11px] text-ink-700 text-center px-4 font-medium">
+              Cách thở: Hít hai lần liên tiếp bằng mũi để làm đầy phổi rồi thở ra thật chậm kéo dài qua miệng (nhịp mô phỏng giao diện 14 giây/chu kỳ).
+            </p>
+            <div class="flex gap-2">
+              <button onclick="toggleBreathing()" id="btnBreathStart" class="px-4 py-1.5 rounded-lg bg-jade-600 hover:bg-jade-700 text-white text-xs font-bold shadow">Bắt đầu 5 phút</button>
+              <button onclick="resetBreathing()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-ink-700 text-xs font-semibold">Đặt lại</button>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-[11px] text-rose-950 leading-relaxed">
+            <strong>Ngưỡng cần hỗ trợ y tế:</strong> Nếu mất ngủ, kiệt sức rã rời hoặc lo âu hoảng loạn lan sang đời sống ngoài công việc từ 2 tuần trở lên, hãy chủ động gặp bác sĩ hoặc chuyên gia tâm lý lâm sàng.
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 card p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-canvas-200 pb-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-cobalt-700">Biểu Mẫu Nhập Bước 1 (Tự Động Lưu)</span>
+              <h3 class="text-sm font-black text-ink-900">Đánh Giá Mức Độ Rủi Ro Layoff &amp; Căng Thẳng Hiện Tại</h3>
+            </div>
+            <span id="triageBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800">Cảnh báo Đỏ</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div><label class="font-bold text-ink-700 block mb-1">Họ tên / Vai trò hiện tại:</label><input type="text" id="inpUserName" oninput="saveProfileFields()" class="field" /></div>
+            <div><label class="font-bold text-ink-700 block mb-1">Phòng ban / Công ty:</label><input type="text" id="inpOrgName" oninput="saveProfileFields()" class="field" /></div>
+          </div>
+
+          <div id="triageSlidersContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+          <div id="triageResultBox" class="p-4 rounded-xl bg-amber-50 border border-amber-300 text-xs leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 2: 4 CANVAS CHUẨN BỊ TRƯỚC BUỔI LÀM VIỆC TRỰC TIẾP
+         ========================================================================= -->
+    <section id="tab2" class="tab-section hidden space-y-6">
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-canvas-200 pb-3 gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase text-cobalt-700">Bước 2: Nhập Liệu 4 Canvas Chiến Lược Trước Họp</span>
+            <h2 class="text-base sm:text-lg font-black text-ink-900">Hệ Thống 4 Canvas Chuẩn Bị Cho Buổi Review Trực Tiếp (Chỉnh Sửa &amp; Lưu Tức Thì)</h2>
+          </div>
+          <button onclick="copyCanvasBrief()" id="btnCopyCanvas" class="px-3.5 py-2 rounded-lg bg-cobalt-600 hover:bg-cobalt-700 text-white text-xs font-bold shrink-0">Sao chép Tóm tắt 4 Canvas</button>
+        </div>
+
+        <div class="bg-canvas-50 rounded-xl p-4 border border-canvas-200 overflow-x-auto">
+          <svg viewBox="0 0 880 185" class="w-full min-w-[680px] h-auto" role="img" aria-label="Sơ đồ 3 đường ra chiến lược">
+            <rect x="8" y="42" width="195" height="98" rx="10" fill="#0b1120"/>
+            <text x="105" y="68" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="800">BỐI CẢNH ĐÁNH GIÁ</text>
+            <text x="105" y="88" text-anchor="middle" fill="#e2e8f0" font-size="10">Đội sắp phân rã • Hết PA chọn</text>
+            <text x="105" y="105" text-anchor="middle" fill="#93c5fd" font-size="10">Áp lực thay đổi &amp; Nguy cơ cắt</text>
+            <text x="105" y="122" text-anchor="middle" fill="#34d399" font-size="10">Cần bàn giao rủi ro tồn đọng</text>
+
+            <path d="M 203 91 L 248 36" stroke="#1d4ed8" stroke-width="2" fill="none"/>
+            <path d="M 203 91 L 248 91" stroke="#059669" stroke-width="2" fill="none"/>
+            <path d="M 203 91 L 248 146" stroke="#d97706" stroke-width="2" fill="none"/>
+
+            <rect x="248" y="8" width="380" height="48" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="262" y="28" fill="#1e3a8a" font-size="11" font-weight="800">ĐƯỜNG A: Tái Định Vị Vai Trò Giải Pháp / Chuyển Tiếp</text>
+            <text x="262" y="45" fill="#334155" font-size="10">Bỏ giữ cơ cấu cũ → Làm Đầu mối Khóa Rủi Ro &amp; Hỗ trợ Giải pháp</text>
+
+            <rect x="248" y="66" width="380" height="50" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+            <text x="262" y="87" fill="#064e3b" font-size="11" font-weight="800">ĐƯỜNG B: Chủ Động Xin Chuyển Nội Bộ (Internal Mobility)</text>
+            <text x="262" y="104" fill="#334155" font-size="10">Chuyển sang đơn vị có đầu việc thực chất trước khi chốt danh sách cắt</text>
+
+            <rect x="248" y="126" width="380" height="50" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+            <text x="262" y="147" fill="#78350f" font-size="11" font-weight="800">ĐƯỜNG C: Kích Hoạt Lá Chắn Điều 42/47 &amp; Tìm Việc Ngoài</text>
+            <text x="262" y="164" fill="#334155" font-size="10">Không tự nộp đơn nghỉ ngang → Giữ sàn ≥2 tháng lương + BHTN</text>
+
+            <rect x="652" y="34" width="218" height="114" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+            <text x="761" y="56" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">KỶ LUẬT TRONG HỌP</text>
+            <text x="666" y="77" fill="#334155" font-size="10">1. Nói bằng số liệu rủi ro thật</text>
+            <text x="666" y="95" fill="#334155" font-size="10">2. Kiểm toán cáo buộc trước</text>
+            <text x="666" y="113" fill="#334155" font-size="10">3. Đặt câu hỏi hiệu chỉnh</text>
+            <text x="666" y="131" fill="#047857" font-size="10" font-weight="700">4. Khóa biên bản trong 24 giờ</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-canvas-50 border border-canvas-200 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-canvas-200 pb-1.5"><strong class="text-sm font-black text-cobalt-900">Canvas A: Giá Trị Bàn Giao &amp; Rủi Ro Tồn Đọng</strong><span class="px-2 py-0.5 rounded bg-cobalt-100 text-cobalt-800 font-bold text-[10px]">Đòn bẩy cốt lõi</span></div>
+            <div><label class="font-bold text-ink-700 block mb-1">1. Nghĩa vụ/rủi ro lớn công ty vẫn cần người xử lý:</label><textarea id="cA_risks" rows="3" oninput="saveCanvasFields()" class="field"></textarea></div>
+            <div><label class="font-bold text-ink-700 block mb-1">2. Tài sản &amp; kết quả thực tế bạn nắm rõ nhất:</label><textarea id="cA_assets" rows="2" oninput="saveCanvasFields()" class="field"></textarea></div>
+            <div><label class="font-bold text-ink-700 block mb-1">3. Giá trị mới nếu tái định vị bạn sau phân rã:</label><textarea id="cA_value" rows="2" oninput="saveCanvasFields()" class="field"></textarea></div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-canvas-50 border border-canvas-200 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-canvas-200 pb-1.5"><strong class="text-sm font-black text-jade-900">Canvas B: Bản Đồ Bên Liên Quan &amp; Đồng Minh</strong><span class="px-2 py-0.5 rounded bg-jade-100 text-jade-800 font-bold text-[10px]">Managing Up</span></div>
+            <div><label class="font-bold text-ink-700 block mb-1">1. Quản lý trực tiếp (Cần điều gì để bảo vệ bạn?):</label><textarea id="cB_boss" rows="2" oninput="saveCanvasFields()" class="field"></textarea></div>
+            <div><label class="font-bold text-ink-700 block mb-1">2. Lãnh đạo ra quyết định / BGĐ cấp cao:</label><textarea id="cB_exec" rows="3" oninput="saveCanvasFields()" class="field"></textarea></div>
+            <div><label class="font-bold text-ink-700 block mb-1">3. Đơn vị phối hợp / Tiếp nhận &amp; HR:</label><textarea id="cB_peers" rows="2" oninput="saveCanvasFields()" class="field"></textarea></div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-ochre-50/60 border border-ochre-500/30 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-ochre-500/20 pb-1.5"><strong class="text-sm font-black text-ochre-900">Canvas C: Kiểm Toán Cáo Buộc &amp; Khung STATE</strong><span class="px-2 py-0.5 rounded bg-ochre-100 text-ochre-900 font-bold text-[10px]">Accusation Audit</span></div>
+            <div><label class="font-bold text-ink-700 block mb-1">1. Những chỉ trích nặng nề nhất sếp đang nghĩ về đội/bạn:</label><textarea id="cC_accusations" rows="3" oninput="saveCanvasFields()" class="field"></textarea></div>
+            <div><label class="font-bold text-ink-700 block mb-1">2. Sự thật khách quan &amp; trách nhiệm bạn nhận thẳng (2 câu):</label><textarea id="cC_facts" rows="2" oninput="saveCanvasFields()" class="field"></textarea></div>
+            <div><label class="font-bold text-ink-700 block mb-1">3. Câu hỏi hiệu chỉnh mở đường hợp tác ("Làm thế nào..."):</label><textarea id="cC_questions" rows="2" oninput="saveCanvasFields()" class="field"></textarea></div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-cobalt-50/50 border border-cobalt-200 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-cobalt-200 pb-1.5"><strong class="text-sm font-black text-ink-900">Canvas D: Giới Hạn Đỏ &amp; 3 Đường Lui (BATNA)</strong><span class="px-2 py-0.5 rounded bg-ink-900 text-amber-400 font-bold text-[10px]">An toàn cá nhân</span></div>
+            <div><label class="font-bold text-ink-700 block mb-1">1. Giới hạn không chấp nhận (Rủi ro vượt ngưỡng):</label><textarea id="cD_redlines" rows="2" oninput="saveCanvasFields()" class="field"></textarea></div>
+            <div><label class="font-bold text-ink-700 block mb-1">2. Phương án xin chuyển nội bộ (Phòng ban &amp; Vai trò đích):</label><textarea id="cD_transfer" rows="2" oninput="saveCanvasFields()" class="field"></textarea></div>
+            <div><label class="font-bold text-ink-700 block mb-1">3. Phương án bảo vệ khi Layoff / Chuyển ra ngoài:</label><textarea id="cD_exit" rows="3" oninput="saveCanvasFields()" class="field"></textarea></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 3: KEYWORD ĐÀM PHÁN, TẠO KỊCH BẢN & 10 Q&A ÁP LỰC CAO
+         ========================================================================= -->
+    <section id="tab3" class="tab-section hidden space-y-6">
+      <div class="card p-5 space-y-4">
+        <div class="border-b border-canvas-200 pb-2.5">
+          <span class="text-[11px] font-extrabold uppercase text-cobalt-700">Bước 3: Trình Tạo Kịch Bản Trao Đổi Chuyên Nghiệp (Tactical Empathy + STATE)</span>
+          <h2 class="text-base sm:text-lg font-black text-ink-900">Tạo Kịch Bản Mở Lời, Keyword &amp; Câu Hỏi Hiệu Chỉnh Theo Mục Tiêu Cuộc Họp</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div>
+            <label class="font-bold text-ink-700 block mb-1">1. Đối tượng làm việc trực tiếp:</label>
+            <select id="scrTarget" onchange="generateMeetingScript()" class="field font-semibold">
+              <option value="direct">Quản lý trực tiếp / Trưởng khối</option>
+              <option value="exec">Ban Điều Hành / Ban Giám Đốc</option>
+              <option value="hr">Nhân sự (HR) &amp; Pháp chế</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-bold text-ink-700 block mb-1">2. Mục tiêu ưu tiên bạn chọn cho buổi họp:</label>
+            <select id="scrGoal" onchange="generateMeetingScript()" class="field font-semibold">
+              <option value="reposition">Đề xuất tái định vị vai trò giải pháp / điều phối chuyển tiếp</option>
+              <option value="transfer">Mở đường xin chuyển nội bộ chuyên nghiệp, giữ quan hệ</option>
+              <option value="protect">Thăm dò rủi ro layoff &amp; khóa quyền lợi minh bạch</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-bold text-ink-700 block mb-1">3. Phong cách mở màn:</label>
+            <select id="scrTone" onchange="generateMeetingScript()" class="field font-semibold">
+              <option value="concise">Ngắn gọn sắc nét (60 giây đi thẳng số liệu)</option>
+              <option value="empathy">Đồng cảm chiến lược (Chris Voss Labels)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-ink-950 text-white space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-black uppercase text-amber-400">Kịch Bản Đề Xuất (Tự Động Ghép Từ Dữ Liệu Canvas Của Bạn)</span>
+            <button onclick="copyEl('generatedScriptBox','btnCopyScript')" id="btnCopyScript" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-ink-950 text-xs font-black">Sao chép kịch bản</button>
+          </div>
+          <pre id="generatedScriptBox" class="whitespace-pre-wrap font-sans text-xs sm:text-[13px] text-slate-100 leading-relaxed bg-slate-900/80 p-3.5 rounded-xl border border-slate-800"></pre>
+        </div>
+      </div>
+
+      <div class="card p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-canvas-200 pb-2">
+          <h3 class="text-sm font-black text-ink-900">Từ Điển Keyword Trao Đổi Tạo Tin Tưởng (Nên Dùng vs Tuyệt Đối Tránh)</h3>
+          <input type="text" id="kwFilter" oninput="renderKeywords()" placeholder="Tìm keyword (VD: layoff, chuyển, rủi ro)..." class="field sm:w-64" />
+        </div>
+        <div id="keywordsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+      </div>
+
+      <div class="card p-5 space-y-3">
+        <h3 class="text-sm font-black text-ink-900 border-b border-canvas-200 pb-2">Tình Huống Bị Chất Vấn Áp Lực Cao &amp; Kịch Bản Xử Lý Chuẩn</h3>
+        <div id="qaList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 4: MA TRẬN QUYẾT ĐỊNH (Ở LẠI / XIN CHUYỂN / LAYOFF) & CHUYỂN NỘI BỘ
+         ========================================================================= -->
+    <section id="tab4" class="tab-section hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 card p-5 space-y-4">
+          <div class="border-b border-canvas-200 pb-2">
+            <span class="text-[11px] font-extrabold uppercase text-cobalt-700">Bước 4: Mô Hình Chấm Điểm Đa Tiêu Chí (MCDA Decision Engine)</span>
+            <h2 class="text-sm sm:text-base font-black text-ink-900">So Sánh Định Lượng: Ở Lại Tái Định Vị vs Xin Chuyển Nội Bộ vs Layoff</h2>
+          </div>
+          <p class="text-xs text-ink-600">Chấm điểm trung thực từ 1 đến 10 theo hoàn cảnh thực tế của bạn để loại bỏ quyết định bốc đồng.</p>
+          <div id="mcdaSliders" class="space-y-3 text-xs"></div>
+          <div id="mcdaWinnerBox" class="p-3.5 rounded-xl bg-cobalt-50 border border-cobalt-300 text-xs font-semibold text-cobalt-950"></div>
+        </div>
+
+        <div class="lg:col-span-6 card p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <h3 class="text-sm font-black text-ink-900 border-b border-canvas-200 pb-2">Biểu Đồ Điểm Tổng Hợp 3 Lựa Chọn Chiến Lược</h3>
+            <p class="text-[11px] text-ink-500 mt-1">Điểm trung bình có trọng số dựa trên An toàn tài chính, Sức khỏe, Công bằng KPI và Khả năng duyệt</p>
+          </div>
+          <div class="chart-wrap"><canvas id="chartMcda"></canvas></div>
+          <div class="p-3 rounded-xl bg-canvas-50 border border-canvas-200 text-xs text-ink-700 leading-relaxed">
+            <strong>Ngưỡng kích hoạt Xin Chuyển Nội Bộ:</strong> Chủ động kích hoạt ngay nếu sau buổi review vẫn không có mô tả vai trò mới bằng văn bản, hoặc bị giao KPI bất khả thi mà thiếu nguồn lực hỗ trợ, hoặc điểm Xin chuyển cao hơn Ở lại từ 1,2 điểm trở lên.
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-5 space-y-4">
+        <div class="border-b border-canvas-200 pb-2">
+          <span class="text-[11px] font-extrabold uppercase text-jade-700">Công Cụ Soạn Thư Xin Chuyển Nội Bộ Mang Theo Giá Trị</span>
+          <h3 class="text-sm sm:text-base font-black text-ink-900">Tạo Đề Xuất Chuyển Đơn Vị Mới (Tự Động Khớp Theo Hồ Sơ Đang Chọn)</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div><label class="font-bold text-ink-700 block mb-1">Đơn vị / Lãnh đạo tiếp nhận:</label><input type="text" id="trTargetName" oninput="saveTransferFields()" class="field" /></div>
+          <div><label class="font-bold text-ink-700 block mb-1">Điểm mạnh đóng góp ngay:</label><input type="text" id="trStrength" oninput="saveTransferFields()" class="field" /></div>
+          <div><label class="font-bold text-ink-700 block mb-1">Cam kết bàn giao dứt điểm:</label><input type="text" id="trHandover" oninput="saveTransferFields()" class="field" /></div>
+        </div>
+        <div class="p-4 rounded-xl bg-jade-50/70 border border-jade-600/30 space-y-2">
+          <div class="flex justify-between items-center">
+            <strong class="text-xs font-black text-jade-900">Mẫu Đề Nghị Luân Chuyển Nội Bộ Chuyên Nghiệp:</strong>
+            <button onclick="copyEl('transferPitchBox','btnCopyTr')" id="btnCopyTr" class="px-3 py-1 rounded-lg bg-jade-600 text-white text-xs font-bold">Sao chép thư chuyển</button>
+          </div>
+          <pre id="transferPitchBox" class="whitespace-pre-wrap font-sans text-xs text-ink-900 bg-white p-3.5 rounded-xl border border-jade-200 leading-relaxed"></pre>
+        </div>
+      </div>
+
+      <div class="card overflow-hidden">
+        <div class="p-4 bg-ink-950 text-white"><h3 class="text-sm font-black text-amber-400">Kế Hoạch Sắp Xếp Từng Thành Viên Khi Phân Rã Đội (Giữ Uy Tín Người Dẫn Dắt)</h3></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-100 text-ink-800 uppercase font-bold border-b border-canvas-200">
+              <tr><th class="p-3">Nhân sự &amp; Đánh giá</th><th class="p-3">Năng lực lõi đã chứng minh</th><th class="p-3">Hướng điều chuyển tối ưu</th><th class="p-3">Cách trao đổi ổn định tâm lý</th></tr>
+            </thead>
+            <tbody id="hrTableBody" class="divide-y divide-canvas-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 5: MÁY TÍNH PHÁP LÝ LAO ĐỘNG & GÓI AN TOÀN LAYOFF (VN 2026–2027)
+         ========================================================================= -->
+    <section id="tab5" class="tab-section hidden space-y-6">
+      <div class="card p-5 space-y-4 border-l-4 border-l-ochre-500">
+        <div class="border-b border-canvas-200 pb-2.5">
+          <span class="text-[11px] font-extrabold uppercase text-ochre-600">Bước 5: BLLĐ 2019 (Đ35, 42, 46, 47) • Luật Việc Làm 74/2025 • NĐ 293/2025 &amp; NĐ 399/2026 • NĐ 253/2026</span>
+          <h2 class="text-base sm:text-lg font-black text-ink-900">Máy Tính Quyền Lợi Tài Chính: Bị Layoff Cơ Cấu vs Thỏa Thuận vs Tự Xin Nghỉ</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-6 space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="font-bold text-ink-700 block mb-1">Lương HĐLĐ BQ 6 tháng (Triệu):</label><input type="number" id="lawSalary" value="35" min="5" max="300" step="1" oninput="calcLawBenefits()" class="field font-bold mono" /></div>
+              <div><label class="font-bold text-ink-700 block mb-1">Lương đóng BHTN BQ 6 tháng (Triệu):</label><input type="number" id="lawBhtnSal" value="35" min="5" max="150" step="1" oninput="calcLawBenefits()" class="field font-bold mono" /></div>
+              <div><label class="font-bold text-ink-700 block mb-1">Tổng thâm niên tại công ty (Năm):</label><input type="number" id="lawTotalYrs" value="6" min="0" max="40" step="0.5" oninput="calcLawBenefits()" class="field font-bold mono" /></div>
+              <div><label class="font-bold text-ink-700 block mb-1">Số năm đã đóng BHTN (Năm):</label><input type="number" id="lawPaidYrs" value="6" min="0" max="40" step="0.5" oninput="calcLawBenefits()" class="field font-bold mono" /></div>
+              <div>
+                <label class="font-bold text-ink-700 block mb-1">Vùng lương tối thiểu nơi làm việc:</label>
+                <select id="lawRegion" onchange="calcLawBenefits()" class="field font-semibold">
+                  <option value="1">Vùng I (Trung tâm TP.HCM, Hà Nội...)</option>
+                  <option value="2">Vùng II</option>
+                  <option value="3">Vùng III</option>
+                  <option value="4">Vùng IV</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-ink-700 block mb-1">Năm chấm dứt hợp đồng:</label>
+                <select id="lawYear" onchange="calcLawBenefits()" class="field font-semibold">
+                  <option value="2026">Năm 2026 (Trần Vùng I = 26,55 Tr)</option>
+                  <option value="2027" selected>Từ 01/01/2027 (Trần Vùng I = 28,50 Tr)</option>
+                </select>
+              </div>
+              <div><label class="font-bold text-ink-700 block mb-1">Tổng tháng đóng BHTN chưa hưởng:</label><input type="number" id="lawBhtnMonths" value="72" min="0" max="300" step="6" oninput="calcLawBenefits()" class="field font-bold mono" /></div>
+              <div><label class="font-bold text-ink-700 block mb-1">Tháng hỗ trợ thêm (nếu thỏa thuận):</label><input type="number" id="lawExtraMo" value="0" min="0" max="12" step="0.5" oninput="calcLawBenefits()" class="field font-bold mono" /></div>
+            </div>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-canvas-50 border border-canvas-200 cursor-pointer">
+              <input type="checkbox" id="lawInPolicy" checked onchange="calcLawBenefits()" class="accent-jade-600" />
+              <span>Khoản hỗ trợ vượt mức có ghi rõ trong Quy chế tài chính / Thỏa ước LĐTT (miễn thuế TNCN theo NĐ 253/2026; nếu bỏ chọn, máy tính tạm ước tính khấu trừ 10% thuế TNCN)</span>
+            </label>
+            <div id="lawSummaryCards" class="grid grid-cols-3 gap-2.5 text-center pt-1"></div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col justify-between space-y-3">
+            <div class="chart-wrap"><canvas id="chartLawCompare"></canvas></div>
+            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-950 leading-relaxed">
+              <strong>3 Quy tắc bảo vệ quyền lợi:</strong> (1) Không vội tự ký đơn xin nghỉ khi công ty đang giải thể vị trí; (2) Kiểm tra thời hạn báo trước trên HĐLĐ (45 ngày, 30 ngày hay 120 ngày với chức danh quản lý doanh nghiệp theo Điều 7 NĐ 145/2020); (3) Nộp hồ sơ BHTN trong vòng 3 tháng kể từ ngày nghỉ để nhận từ ngày làm việc thứ 11.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 6: LỘ TRÌNH THỰC HIỆN TỪNG BƯỚC & EMAIL KHÓA PHẠM VI SAU HỌP
+         ========================================================================= -->
+    <section id="tab6" class="tab-section hidden space-y-6">
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-canvas-200 pb-3 gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase text-jade-700">Bước 6: Thực Thi Từng Bước Tạo Tin Tưởng &amp; Phối Hợp Các Bên</span>
+            <h2 class="text-base sm:text-lg font-black text-ink-900">Checklist Hành Động Song Hành: Nước Rút 10 Ngày &amp; Lộ Trình 12 Tháng</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button onclick="setRoadmapView('sprint10')" id="btnView10" class="px-3 py-1.5 rounded-lg font-bold bg-jade-600 text-white">Nước rút 10 ngày</button>
+            <button onclick="setRoadmapView('year2027')" id="btnView2027" class="px-3 py-1.5 rounded-lg font-semibold bg-slate-200 text-ink-700">Lộ trình cả năm 2027</button>
+          </div>
+        </div>
+
+        <!-- Inline SVG Timeline -->
+        <div class="bg-canvas-50 rounded-xl p-3.5 border border-canvas-200 overflow-x-auto">
+          <svg viewBox="0 0 860 95" class="w-full min-w-[640px] h-auto" role="img" aria-label="Bản đồ 5 chặng phối hợp chuyển tiếp">
+            <line x1="45" y1="34" x2="815" y2="34" stroke="#cbd5e1" stroke-width="3"/>
+            <circle cx="70" cy="34" r="10" fill="#059669"/><text x="70" y="60" text-anchor="middle" font-size="10" font-weight="800" fill="#064e3b">Ngày 1–2</text><text x="70" y="76" text-anchor="middle" font-size="9.5" fill="#334155">Khóa số &amp; Canvas</text>
+            <circle cx="245" cy="34" r="10" fill="#1d4ed8"/><text x="245" y="60" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">Ngày 3–6</text><text x="245" y="76" text-anchor="middle" font-size="9.5" fill="#334155">Gặp sếp gần &amp; Mở kênh</text>
+            <circle cx="430" cy="34" r="10" fill="#d97706"/><text x="430" y="60" text-anchor="middle" font-size="10" font-weight="800" fill="#78350f">Ngày Review</text><text x="430" y="76" text-anchor="middle" font-size="9.5" fill="#334155">Audit &amp; Chốt đường ra</text>
+            <circle cx="615" cy="34" r="10" fill="#0f766e"/><text x="615" y="60" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">Sau 24 giờ</text><text x="615" y="76" text-anchor="middle" font-size="9.5" fill="#334155">Email khóa phạm vi</text>
+            <circle cx="785" cy="34" r="10" fill="#0b1120"/><text x="785" y="60" text-anchor="middle" font-size="10" font-weight="800" fill="#0b1120">Q1–Q4/2027</text><text x="785" y="76" text-anchor="middle" font-size="9.5" fill="#334155">Gate 6T &amp; Tổng kết</text>
+          </svg>
+        </div>
+
+        <div class="flex items-center justify-between bg-canvas-50 p-3 rounded-xl border border-canvas-200 text-xs">
+          <span class="font-bold text-ink-800">Tiến độ thực hiện (tự động lưu):</span>
+          <div class="flex items-center gap-3">
+            <div class="w-36 h-2.5 bg-slate-200 rounded-full overflow-hidden"><div id="rmBar" class="h-full bg-jade-600 transition-all" style="width:0%"></div></div>
+            <span id="rmPct" class="mono font-bold text-jade-700">0%</span>
+            <button onclick="resetRoadmapChecks()" class="text-[10px] underline text-slate-500 hover:text-rose-600">Reset</button>
+          </div>
+        </div>
+
+        <div id="roadmapGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <div class="card p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-canvas-200 pb-2 gap-2">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase text-cobalt-700">Gửi Trong Vòng 24 Giờ Sau Buổi Review</span>
+            <h3 class="text-sm font-black text-ink-900">Biên Bản Khóa Phạm Vi &amp; Phối Hợp Các Bên (Disagree &amp; Commit Memo)</h3>
+          </div>
+          <button onclick="copyEl('followUpEmailBox','btnCopyMemo')" id="btnCopyMemo" class="px-3.5 py-1.5 rounded-lg bg-ink-900 text-white text-xs font-bold">Sao chép Email biên bản</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div>
+            <label class="font-bold text-ink-700 block mb-1">Kết quả chốt sau họp:</label>
+            <select id="fuOutcome" onchange="generateFollowUp()" class="field font-semibold">
+              <option value="transition">Chốt vai trò Điều phối Chuyển tiếp + Chuyển dần đội ngũ</option>
+              <option value="transfer">Thống nhất xúc tiến chuyển đơn vị nội bộ</option>
+              <option value="restructure">Chờ HR làm phương án sắp xếp/cơ cấu minh bạch</option>
+            </select>
+          </div>
+          <div><label class="font-bold text-ink-700 block mb-1">Đầu mối tiếp nhận chính:</label><input type="text" id="fuReceivers" oninput="saveFollowUpFields()" class="field" /></div>
+          <div><label class="font-bold text-ink-700 block mb-1">Mốc đánh giá tiếp theo:</label><input type="text" id="fuNextDate" oninput="saveFollowUpFields()" class="field" /></div>
+        </div>
+        <pre id="followUpEmailBox" class="whitespace-pre-wrap font-sans text-xs text-ink-900 bg-canvas-50 p-4 rounded-xl border border-canvas-200 leading-relaxed"></pre>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 7: TÀI SẢN & RỦI RO NỀN (TỰ ĐỘNG CHUYỂN WHITE-LABEL KHI BÁN FILE)
+         ========================================================================= -->
+    <section id="tab7" class="tab-section hidden space-y-6">
+      <div id="tab7Container" class="card p-5 space-y-4"></div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 8: ABOUT, &info=1, THƯƠNG MẠI HÓA & HƯỚNG DẪN CẬP NHẬT
+         ========================================================================= -->
+    <section id="tab8" class="tab-section hidden space-y-6">
+      <div id="infoParamBanner" class="hidden p-4 rounded-xl bg-ink-950 text-white border-2 border-amber-400 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-[10px] font-black uppercase text-amber-400">Đã kích hoạt chế độ xem thông tin tham chiếu (&amp;info=1 / ?info=1)</span>
+          <p class="text-xs text-slate-100 mt-0.5">Hệ thống tự động mở Tab About theo tham số <code class="mono text-emerald-300">info=1</code> trên đường dẫn để hiển thị phả hệ phiên bản, liên kết Gemini cũ và hướng dẫn cập nhật.</p>
+        </div>
+        <button onclick="openTab('tab1')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-ink-950 font-black text-xs shrink-0">Vào Công Cụ Chính →</button>
+      </div>
+
+      <div class="card p-5 sm:p-6 border-l-4 border-l-amber-500 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-canvas-200 pb-3 gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase text-ochre-600">Quản Trị Phiên Bản, Thương Mại Hóa &amp; Liên Kết Tham Chiếu</span>
+            <h2 class="text-base sm:text-lg font-black text-ink-900">About: Executive Restructuring &amp; Career Survival Studio — v4.1 (02/12/2026)</h2>
+          </div>
+          <span class="mono text-xs font-bold px-3 py-1 rounded-lg bg-ink-950 text-amber-400">Build: v4.1-20261202-WhiteLabel</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-canvas-50 border border-canvas-200"><strong class="block text-ink-500 uppercase text-[10px]">Mục đích sử dụng &amp; bán file</strong><span class="font-bold text-ink-900 mt-0.5 block">Template tư vấn tái cơ cấu (có chế độ White-Label xóa sạch dữ liệu nội bộ)</span></div>
+          <div class="p-3 rounded-lg bg-canvas-50 border border-canvas-200"><strong class="block text-ink-500 uppercase text-[10px]">Tính năng tương tác</strong><span class="font-bold text-ink-900 mt-0.5 block">8 Tabs • 5 Form nhập • Máy thở 5p • MCDA • Máy tính Luật 2026–27</span></div>
+          <div class="p-3 rounded-lg bg-canvas-50 border border-canvas-200"><strong class="block text-ink-500 uppercase text-[10px]">Bảo mật dữ liệu khách mua</strong><span class="font-bold text-ink-900 mt-0.5 block">100% LocalStorage + Xuất/Nhập JSON cục bộ không gửi máy chủ ngoài</span></div>
+          <div class="p-3 rounded-lg bg-canvas-50 border border-canvas-200"><strong class="block text-ink-500 uppercase text-[10px]">Hỗ trợ URL &amp;info=1</strong><span class="font-bold text-ink-900 mt-0.5 block">Tự mở Tab About khi đường dẫn chứa ?info=1, &amp;info=1 hoặc #info=1</span></div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-cobalt-50/70 border border-cobalt-200 space-y-3 text-xs">
+          <strong class="text-sm font-black text-cobalt-900 block">1. Liên Kết Tham Chiếu Phiên Bản Cũ &amp; Tạo Đường Dẫn <code class="mono">&amp;info=1</code></strong>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3 rounded-lg bg-white border border-cobalt-200 space-y-1.5">
+              <span class="font-bold text-ink-700 block">Link phiên bản Gemini trước (v3.0 — 26/11/2026):</span>
+              <a href="https://gemini.google.com/app/dcce990b3fd28a5e" target="_blank" rel="noopener noreferrer" class="mono text-[11px] text-cobalt-700 underline break-all block">https://gemini.google.com/app/dcce990b3fd28a5e</a>
+              <span class="font-bold text-ink-700 block pt-1">Link tham khảo nối tham số <code class="mono">&amp;info=1</code>:</span>
+              <code class="mono text-[11px] text-emerald-800 bg-jade-50 px-2 py-1 rounded block break-all">https://gemini.google.com/app/dcce990b3fd28a5e&amp;info=1</code>
+              <span class="text-[10.5px] text-ink-500 block">Mẹo mở file HTML cục bộ: Dùng <code class="mono">tenfile.html?info=1</code> hoặc <code class="mono">tenfile.html?&amp;info=1</code> để trình duyệt tự nhảy thẳng vào Tab About này.</span>
+            </div>
+            <div class="p-3 rounded-lg bg-white border border-cobalt-200 space-y-2">
+              <label class="font-bold text-ink-700 block">Dán link phiên bản Gemini của phiên trò chuyện này (để lưu kèm trước khi bán file):</label>
+              <input type="url" id="inpCurrentGeminiUrl" placeholder="https://gemini.google.com/app/..." oninput="updateInfoPermalink()" class="field mono" />
+              <div class="text-[11px] text-ink-700">Định dạng ghép <code class="mono">&amp;info=1</code>: <span id="outInfoPermalink" class="mono font-bold text-cobalt-800 break-all"></span></div>
+              <div class="text-[10.5px] text-rose-700">Ghi chú nguồn NotebookLM: Liên kết <code class="mono">notebook.google.com/notebook/c391dc05...</code> hiện không truy cập công khai được nên cần tự dán ghi chú bổ sung vào Canvas nếu cần dùng lại.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-5 space-y-4 text-xs">
+        <h3 class="text-sm sm:text-base font-black text-ink-900 border-b border-canvas-200 pb-2">2. Hướng Dẫn Cập Nhật Ngày Mới &amp; Đóng Gói Bán File Sạch (White-Label)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-canvas-50 border border-canvas-200 space-y-2">
+            <strong class="text-ink-900 text-sm block">Cách 1: Dành cho người mua lại tệp (Không cần mở mã nguồn)</strong>
+            <ol class="list-decimal pl-4 space-y-1.5 text-ink-700 leading-relaxed">
+              <li>Chọn <strong>"Chế độ Bán / White-Label (Sạch dữ liệu riêng)"</strong> ở góc phải Header — toàn bộ tên nội bộ cũ trên cả 8 Tab sẽ tự chuyển thành mẫu chung.</li>
+              <li>Đổi ngày họp mới tại Tab 1 và điền 4 Canvas, danh sách nhân sự, con số rủi ro vào Tab 2, 4, 7.</li>
+              <li>Bấm <strong>Xuất JSON</strong> để lưu hồ sơ riêng của từng khách hàng hoặc <strong>In / PDF</strong> gửi họp.</li>
+            </ol>
+          </div>
+          <div class="p-4 rounded-xl bg-jade-50/60 border border-jade-600/25 space-y-2">
+            <strong class="text-jade-900 text-sm block">Cách 2: Sửa cứng mặc định trước khi đem bán file (Mất 2 phút)</strong>
+            <ol class="list-decimal pl-4 space-y-1.5 text-ink-700 leading-relaxed">
+              <li>Mở tệp HTML bằng Notepad / VS Code, nhấn <code class="mono bg-white px-1 rounded">Ctrl + F</code> tìm <code class="mono bg-amber-100 px-1 rounded font-bold">VÙNG CẬP NHẬT DỮ LIỆU</code>.</li>
+              <li>Đổi <code class="mono bg-white px-1 rounded">defaultMode: 'kd3'</code> thành <code class="mono bg-white px-1 rounded">'blank'</code> nếu muốn người mua mở lên thấy ngay bản sạch (và xóa khối <code class="mono bg-white px-1 rounded">kd3</code> nếu không muốn giữ ví dụ cũ trong mã nguồn).</li>
+              <li>Cập nhật <code class="mono bg-white px-1 rounded">asOfDate</code>, <code class="mono bg-white px-1 rounded">defaultMeetingDate</code> và bảng <code class="mono bg-white px-1 rounded">minWages</code> khi có Nghị định lương tối thiểu mới.</li>
+              <li>Bấm <code class="mono bg-white px-1 rounded">Ctrl + S</code> và nhấn <code class="mono bg-white px-1 rounded">F5</code> để kiểm tra lại.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-5 space-y-3">
+        <h3 class="text-sm font-black text-ink-900 border-b border-canvas-200 pb-2">3. Kho Nguồn Nghiên Cứu Đã Kiểm Chứng (Chất Lượng Cao 2025–2026)</h3>
+        <div id="aboutSourcesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-ink-950 text-slate-400 text-[11px] border-t border-slate-800 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div>Career Survival &amp; Restructuring Executive Studio v4.1 (02/12/2026)</div>
+      <div class="text-slate-300">Lưu ý: Các tính toán pháp lý mang tính tham khảo theo văn bản hiện hành 2026–2027; nội dung sức khỏe không thay thế tư vấn y tế chuyên khoa.</div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- === VÙNG CẬP NHẬT DỮ LIỆU (NON-CODER SAFE CONFIG: APP_DATA) === -->
+  <!-- ===================================================================== -->
+  <script>
+    const APP_DATA = {
+      defaultMode: 'kd3', // Đổi thành 'blank' trước khi bán file sạch cho khách hàng ngoài
+      asOfDate: '2026-12-02',
+      defaultMeetingDate: '2026-12-12',
+      prevGeminiUrl: 'https://gemini.google.com/app/dcce990b3fd28a5e',
+      currentGeminiUrl: '',
+      minWages: {
+        2026: { 1: 5.31, 2: 4.73, 3: 4.14, 4: 3.70 },
+        2027: { 1: 5.70, 2: 5.08, 3: 4.45, 4: 4.04 }
+      },
+      presets: {
+        kd3: {
+          brandTag: 'CAREER SURVIVAL & RESTRUCTURING STUDIO • KD3',
+          mainTitle: 'Bộ Công Cụ Ứng Phó Phân Rã Đội Ngũ, Đàm Phán Trực Tiếp & Chuyển Tiếp An Toàn (2026–2027)',
+          userName: 'Trưởng nhóm / Điều phối Giải pháp KD3',
+          orgName: 'Phòng KD3 (ODS) – FTI',
+          cA_risks: '1) Khóa ví B2C đúng 31/12/2026 và giữ 6 máy DC7 (~700 TB) để giảm 90% nợ bồi hoàn (tiết kiệm 6,45 tỷ VNĐ; 4,35 tỷ trong 2027).\n2) Cứu khẩn cấp 66 KH Enterprise FDrive đang 0% backup vật lý.\n3) Giữ hợp đồng Whitelist (Tổng cục Thuế đến 24/08/2028, Việt Ba, Vinama) & tệp 1.649 VIP >10 GB.',
+          cA_assets: 'Nắm trọn hồ sơ 50 máy chủ (DC5/DC7), quy trình đối soát B2C, phân tích tuân thủ pháp lý NHNN/Luật 91/NĐ 333 và điều phối kỹ thuật cùng Tech SIS/Cloud.',
+          cA_value: 'Đóng vai trò Quản lý Chuyển tiếp & Solution Orchestrator (Pre-sales/PMO): khóa sạch rủi ro B2C/FDrive trong Q1/2027 và hỗ trợ chốt deal MS365, HiGIO Cloud, Compliance Storage tại đơn vị tiếp nhận.',
+          cB_boss: 'Anh Sơn (Quản lý gần): Cần sự minh bạch sớm, không để bị bất ngờ trước BGĐ cấp cao; cần sẵn bản nháp phương án gọn nhẹ.',
+          cB_exec: 'Anh Chu Thế Anh & BGĐ CC (Sếp Dương, Sếp Chiến): Đòi hỏi cắt lỗ OPEX dàn máy cũ 2012–2018 (~40Tr/th), không giữ phòng độc lập kém hiệu quả.',
+          cB_peers: 'PKD2 / FPT Cloud (nhận luồng lead MS365 ~1T của anh Tuấn); Tech SIS / TạiCV (bàn giao 50 máy & đón Châu UI/UX); HR (đúng Điều 42/44).',
+          cC_accusations: '1) Các phương án Chân 1 trước đây bị kéo dài, chậm trả bài chỉ đạo 11/09.\n2) Cố giữ bộ máy gốc B2C không bán được dự án B2B lớn.\n3) Phần cứng cũ 1GbE (hỏng 5 ổ/tháng, sự cố 40 TB Server 034) tiềm ẩn rủi ro quá lớn.',
+          cC_facts: 'Em nhận thẳng trách nhiệm giai đoạn trước bị khựng lại vì kẹt giữa tiến độ đóng B2C và kiểm toán rủi ro 50 máy cũ. Hôm nay em không xin giữ mô hình phòng độc lập nữa, mà trình phương án bàn giao sạch và tái định vị vị trí hiệu quả nhất.',
+          cC_questions: '1) Điều gì là ưu tiên sống còn nhất của BGĐ trong kỳ chuyển giao này để bảo toàn 6,45 tỷ và 66 KH FDrive?\n2) Làm thế nào để năng lực điều phối giải pháp của em tạo giá trị tốt nhất cho đơn vị tiếp nhận sau phân rã?',
+          cD_redlines: 'Không nhận cam kết KPI doanh số B2B gắn trên phần cứng 2012–2015 thiếu đội ngũ hỗ trợ; không tự viết đơn xin nghỉ ngang.',
+          cD_transfer: '1) Sang Tech SIS (PMO / Product Management mảng hạ tầng-dữ liệu).\n2) Sang FPT Cloud hoặc PKD2 làm Solution Pre-sales (MS365, HiGIO, Compliance Storage).',
+          cD_exit: 'Nếu tái cơ cấu không còn vị trí phù hợp: áp dụng đúng Điều 42/47 BLLĐ 2019 (tối thiểu 2 tháng lương miễn thuế) hoặc Thỏa thuận có gói hỗ trợ tương đương ≥2 tháng + BHTN 2026–2027.',
+          trTargetName: 'Ban Lãnh Đạo SIS / FPT Cloud / PKD2',
+          trStrength: 'Am hiểu kiến trúc Cloud/Storage, tuân thủ pháp lý NHNN/Luật 91 & quản trị chuyển tiếp 66 KH FDrive',
+          trHandover: 'Hoàn tất khóa ví B2C 31/12 & đóng gói tài liệu vận hành 50 máy chủ trước khi nhận việc mới',
+          fuReceivers: 'PKD2, Tech SIS (TạiCV), FPT Cloud & HR',
+          fuNextDate: '31/12/2026 (Khóa ví B2C) & 31/03/2027 (Hoàn tất chuyển tiếp)',
+          qas: [
+            { q: '1. Vì sao các phương án trước đây đều dừng và đến giờ vẫn chưa chốt được?', a: 'Nhận thẳng không biện minh: Thời gian qua tập trung giữ an toàn mốc đóng B2C 31/12 (giảm 6,45 tỷ nợ) và khi kiểm toán kỹ 50 máy chủ cũ (hỏng 5 ổ/tháng, MinIO CE ngừng duy trì 2026) đã phát hiện rủi ro mất dữ liệu nếu bán đại trà. Hôm nay trình phương án thu gọn để bảo vệ tài sản và đặt nhân sự vào đơn vị phù hợp.' },
+            { q: '2. Nếu giải thể đội cũ thì bạn đề xuất bản thân sẽ làm gì tiếp theo?', a: 'Đưa 2 lựa chọn thực chất: (1) Đảm nhiệm Điều phối Chuyển tiếp & Solution Pre-sales gắn vào khối B2B tiếp nhận (khóa 66 FDrive, 1.649 VIP, hỗ trợ giải pháp MS365/HiGIO/Tuân thủ), hoặc (2) Luân chuyển chính thức sang SIS / FPT Cloud ở vị trí Product/PMO sau khi bàn giao mốc 31/12.' },
+            { q: '3. Mảng B2C đã đóng, giữ các bạn nhân sự hay bản thân bạn để làm gì?', a: 'Phân vai theo KPI 2025: Chuyển Châu (KPI 82,25%, +21,62% DT UX) sang SIS Product, Thủy (KPI 90%) sang Sales Admin/BO Kế toán, dùng Vân-Huy hoàn tất khóa sổ không khủng hoảng MXH rồi thu gọn.' },
+            { q: '4. Nếu giữ lại nhưng giao KPI B2B rất cao từ tháng 1 thì bạn có nhận không?', a: 'Dùng câu hỏi hiệu chỉnh: Đề xuất tách rõ 2 giai đoạn (Q1 ghi nhận bàn giao an toàn + dẫn giải pháp, Q2–Q4 đo theo phễu chuẩn) nếu muốn ở lại, hoặc kích hoạt phương án điều chuyển sang đơn vị phù hợp hơn.' },
+            { q: '5. Nếu Ban Điều Hành quyết định cắt giảm luôn vị trí của bạn thì phản ứng ra sao?', a: 'Điềm tĩnh cam kết bàn giao 100% tài liệu, dữ liệu và 66 KH FDrive, đồng thời phối hợp cùng HR xử lý đúng quy trình thông báo 30 ngày và quyền lợi Điều 42/47 BLLĐ 2019.' }
+          ],
+          hrTeam: [
+            { name: 'Châu (ChauPTM3)', kpi: 'KPI 2025: 82,25%', core: 'UI/UX, Order Docs SIS, Google Analytics; tối ưu UX T8/2025 tăng +21,62% doanh thu.', dest: 'Điều chuyển sang Đội Kỹ thuật SIS (Product / UI-UX)', talk: 'Viết thư ghi nhận thành tích +21,62% doanh thu; định vị đây là bước thăng tiến đúng chuyên môn Product.' },
+            { name: 'Thủy (ThuyNTT204)', kpi: 'KPI 2025: 90,0% (Cao nhất)', core: 'Đối soát 100% cổng thanh toán, 30–35 mã SCM/tháng, 1,4 tỷ doanh thu đại lý.', dest: 'Sales Admin B2B toàn khối hoặc BO Kế toán FTI', talk: 'Giao trọng trách chốt sổ ví B2C 31/12 & giảm nợ 6,45 tỷ trong Q1/2027; đảm bảo lộ trình chuyển sang Admin/BO.' },
+            { name: 'Vân (VanNT)', kpi: 'KPI 2025: 73,6%', core: '131 Uploader (6,356 tỷ), xử lý sự cố Server 034, gia hạn 100% HĐ B2B KD3.', dest: 'Vận hành chuyển tiếp Whitelist & 1.649 VIP → PKD2 B2B Admin', talk: 'Khẳng định không ép tự săn thầu Ngân hàng; tập trung khai thác tệp quen thuộc và bảo toàn gia hạn B2B.' },
+            { name: 'Huy (HuyDM16)', kpi: 'KPI 2025: 84,5%', core: 'Quản trị Fanpage, TikTok, Threads (2.238 clicks), hỗ trợ đa kênh.', dest: 'L1 Support / CSKH B2B (SLA <4h) & Giám sát MXH kỳ Soft Close', talk: 'Nhấn mạnh dừng seeding là yêu cầu pháp lý bản quyền DMCA; đào tạo chuyển sang ticket B2B.' },
+            { name: 'Anh Tuấn (TuấnNM)', kpi: 'Chủ lực Lead MS365', core: 'Khai thác các lead MS365 hàng trăm license (~1 tỷ/HĐ) & HiGIO Cloud năm 2026.', dest: 'Sáp nhập trực tiếp phễu B2B sang PKD2 / Khối Thương mại FTI', talk: 'Chốt cơ chế ghi nhận quyền lợi đầy đủ cho các cơ hội MS365/HiGIO đang theo đuổi.' }
+          ],
+          roadmap: {
+            sprint10: [
+              { id: 's1', day: '02–03/12/2026', title: 'Tập 5p Cyclic Sighing + Điền xong 4 Canvas & Check số 66 FDrive / 50 máy', desc: 'Khóa sạch con số thực tế (6,45 tỷ, 66 FDrive 0% backup, 1.649 VIP) để làm đòn bẩy.' },
+              { id: 's2', day: '04–05/12/2026', title: 'Xin gặp riêng Anh Sơn 15p (Nháp 60% bản mới)', desc: 'Thẳng thắn nhìn nhận phòng cũ không giữ được và kéo anh Sơn làm đồng minh cho phương án chuyển tiếp.' },
+              { id: 's3', day: '06–07/12/2026', title: 'Thăm dò kín 2–3 vị trí điều chuyển nội bộ (SIS / FPT Cloud / PKD2)', desc: 'Hỏi khéo nhu cầu nhân sự Pre-sales, Product/PMO để chuẩn bị sẵn Đường B.' },
+              { id: 's4', day: '08–09/12/2026', title: 'Họp 1-1 trấn an 4 nhân sự & Kiểm tra hợp đồng cá nhân (Tab 5)', desc: 'Rà soát thời hạn báo trước trên HĐLĐ (45 hay 120 ngày) và chốt phương án bảo vệ đội ngũ.' },
+              { id: 's5', day: '10–11/12/2026', title: 'Diễn tập 60 giây Kiểm toán cáo buộc + Ngủ đủ giấc trước 23h', desc: 'Tập nói to kịch bản từ Tab 3; không thức khuya sửa slide dài dòng.' },
+              { id: 's6', day: '12–13/12/2026', title: 'Dự Review trực tiếp & Gửi Email khóa biên bản trong 24h', desc: 'Áp dụng Keyword tạo tin tưởng; không ký vội đơn nghỉ hoặc thỏa thuận thiếu sàn 2 tháng lương.' }
+            ],
+            year2027: [
+              { id: 'y1', day: '15–31/12/2026', title: 'Khóa ví B2C đúng 31/12/2026 & Kích hoạt Form B2B', desc: 'Hoàn thành cam kết lớn nhất năm 2026: ngắt doanh thu rủi ro B2C, 0% khủng hoảng MXH.' },
+              { id: 'y2', day: 'Tháng 01/2027', title: 'Hoàn tất cứu 66 KH FDrive (Backup 1-1) & Tắt máy DC5 dư', desc: 'Xóa rủi ro mất dữ liệu Critical; hoàn thiện bàn giao vận hành.' },
+              { id: 'y3', day: 'Tháng 02/2027 (Tết 06/02)', title: 'Nghỉ Tết Đinh Mùi ngắt kết nối + Mở luồng chuyển giao Châu/Thủy', desc: 'Nạp lại năng lượng và bắt đầu xúc tiến chuyển đơn vị cho đội ngũ.' },
+              { id: 'y4', day: '31/03/2027 (Gate 1)', title: 'Hoàn tất chuyển giao Q1 & Rà soát KPI chuyển tiếp', desc: 'Đánh giá kết quả cứu FDrive, chuyển đổi VIP và chính thức chốt bến đỗ mới nếu điều chuyển.' },
+              { id: 'y5', day: '30/06/2027 (Gate 2)', title: 'Mốc tự đánh giá sức khỏe & độ khớp công việc sau 6 tháng', desc: 'Nếu vai trò mới ổn định và sức khỏe tốt → đi tiếp; nếu kiệt sức kéo dài → đổi vị trí dứt khoát.' },
+              { id: 'y6', day: '30/09 – 12/12/2027', title: 'Gate 3 & Kỳ Review Tổng Kết 12/12/2027', desc: 'Đạt trạng thái nghề nghiệp vững vàng mới, khóa sạch nghĩa vụ dự án cũ, chuẩn bị 2028.' }
+            ]
+          }
+        },
+        blank: {
+          brandTag: 'CAREER SURVIVAL & RESTRUCTURING STUDIO',
+          mainTitle: 'Bộ Công Cụ Ứng Phó Tái Cấu Trúc, Đàm Phán Review & Bảo Toàn Sự Nghiệp',
+          userName: '[Họ tên / Chức danh hiện tại của bạn]',
+          orgName: '[Tên Phòng ban / Doanh nghiệp]',
+          cA_risks: '[1. Liệt kê 2–3 dự án dở dang, khách hàng trọng yếu hoặc rủi ro vận hành công ty cần bạn bàn giao an toàn]',
+          cA_assets: '[2. Liệt kê dữ liệu, quy trình, đối tác hoặc chuyên môn sâu bạn đang nắm giữ]',
+          cA_value: '[3. Vai trò mới (Giải pháp / PMO / Vận hành chuyển tiếp) bạn có thể đóng góp ngay sau tái cơ cấu]',
+          cB_boss: '[Sếp trực tiếp: Kỳ vọng, KPI và nỗi lo lớn nhất của họ trước cấp trên]',
+          cB_exec: '[Ban Giám đốc: Mục tiêu cắt giảm chi phí, tinh gọn hoặc chuyển dịch chiến lược]',
+          cB_peers: '[Đơn vị tiếp nhận / Phòng Nhân sự (HR): Nhu cầu nhân lực mở và quy trình tiếp nhận]',
+          cC_accusations: '[Viết thẳng 3 lời phê bình khắt khe nhất lãnh đạo có thể nghĩ về bộ phận của bạn]',
+          cC_facts: '[2 câu thừa nhận thẳng thắn bằng số liệu khách quan + khẳng định không cố giữ mô hình cũ bằng mọi giá]',
+          cC_questions: '[2 câu hỏi hiệu chỉnh mở đường hợp tác bắt đầu bằng "Làm thế nào..." hoặc "Điều gì..."]',
+          cD_redlines: '[Các ngưỡng không chấp nhận: KPI thiếu nguồn lực, giảm thu nhập quá mức hoặc rủi ro pháp lý]',
+          cD_transfer: '[2 phòng ban nội bộ tiềm năng bạn có thể xin chuyển sang và lý do họ cần bạn]',
+          cD_exit: '[Phương án dự phòng tài chính và bảo vệ quyền lợi theo Điều 42/47 BLLĐ 2019 + BHTN]',
+          trTargetName: '[Ban Lãnh Đạo Phòng Ban Tiếp Nhận Nội Bộ]',
+          trStrength: '[Kỹ năng lõi, hiểu biết hệ thống và thành tích nổi bật bạn mang theo sang bộ phận mới]',
+          trHandover: '[Cam kết bàn giao dứt điểm các hạng mục tồn đọng trước khi chuyển vị trí]',
+          fuReceivers: '[Quản lý trực tiếp, Ban Giám đốc, Đơn vị tiếp nhận & HR]',
+          fuNextDate: '[Mốc rà soát chuyển tiếp sau 30 ngày & sau 90 ngày]',
+          qas: [
+            { q: '1. Vì sao các đề xuất cũ của bộ phận bạn không được thông qua hoặc bị chậm trễ?', a: 'Nhận thẳng trách nhiệm ngắn gọn trong 2 câu mà không đổ lỗi hoàn cảnh; chỉ rõ nút thắt cấu trúc đã được kiểm toán và chuyển ngay sang phương án thu gọn ít rủi ro nhất.' },
+            { q: '2. Nếu giải thể nhóm cũ, bạn đề xuất bản thân đóng góp gì tiếp theo?', a: 'Đưa ra 2 lựa chọn rõ ràng dựa trên Canvas A: đảm nhận vai trò chuyển tiếp/chuyên môn tại khối tiếp nhận hoặc xin luân chuyển nội bộ sang đơn vị đang thiếu người.' },
+            { q: '3. Nếu phải nhận chỉ tiêu mới rất áp lực từ quý tới, bạn phản hồi thế nào?', a: 'Dùng câu hỏi hiệu chỉnh: hỏi cách tách bạch KPI giai đoạn bàn giao khỏi KPI tăng trưởng mới để đảm bảo công bằng đánh giá và tính khả thi.' },
+            { q: '4. Nếu Ban Giám đốc quyết định cắt giảm luôn vị trí của bạn?', a: 'Giữ thái độ điềm tĩnh tối đa, cam kết bàn giao đầy đủ tài liệu và phối hợp HR chốt lộ trình thông báo trước 30 ngày cùng quyền lợi đúng Điều 42/47.' }
+          ],
+          hrTeam: [
+            { name: '[Thành viên 1 – Chuyên môn Kỹ thuật/Product]', kpi: '[KPI gần nhất]', core: '[Thành tích nổi bật và kỹ năng lõi]', dest: '[Phòng ban kỹ thuật / sản phẩm mục tiêu]', talk: '[Định vị chuyển sang đúng sở trường để giữ động lực]' },
+            { name: '[Thành viên 2 – Vận hành / Admin / CSKH]', kpi: '[KPI gần nhất]', core: '[Kỹ năng quy trình, đối soát, chăm sóc khách hàng]', dest: '[Khối Back-Office / Admin hoặc hỗ trợ vận hành]', talk: '[Ghi nhận đóng góp và làm rõ lộ trình ổn định thu nhập]' },
+            { name: '[Thành viên 3 – Kinh doanh / Chăm sóc KH]', kpi: '[KPI gần nhất]', core: '[Tệp khách hàng hoặc hợp đồng đang quản lý]', dest: '[Sáp nhập sang phòng kinh doanh chủ lực]', talk: '[Cam kết cơ chế ghi nhận quyền lợi hợp đồng đang theo]' }
+          ],
+          roadmap: {
+            sprint10: [
+              { id: 's1', day: 'Ngày 1–2', title: 'Hạ nhiệt thần kinh 5p + Hoàn thiện 4 Canvas & Khóa số liệu rủi ro', desc: 'Liệt kê đầy đủ tài sản và nghĩa vụ tồn đọng để làm đòn bẩy trước họp.' },
+              { id: 's2', day: 'Ngày 3–4', title: 'Trao đổi riêng 15p với Quản lý trực tiếp', desc: 'Đưa bản nháp phương án thu gọn để sếp gần góp ý trước khi gặp cấp cao.' },
+              { id: 's3', day: 'Ngày 5–6', title: 'Thăm dò kín 2–3 đơn vị tiếp nhận nội bộ', desc: 'Tìm hiểu nhu cầu đầu việc mở phù hợp kỹ năng lõi của bạn.' },
+              { id: 's4', day: 'Ngày 7–8', title: 'Trao đổi 1-1 với thành viên đội & Rà soát HĐLĐ (Tab 5)', desc: 'Kiểm tra loại hợp đồng, thời hạn báo trước và mức sàn tài chính.' },
+              { id: 's5', day: 'Ngày 9', title: 'Diễn tập mở màn 60 giây & Bảo vệ giấc ngủ', desc: 'Đọc thành tiếng kịch bản từ Tab 3; không thức khuya.' },
+              { id: 's6', day: 'Ngày Họp & +24h', title: 'Dự Review trực tiếp & Gửi Email khóa biên bản', desc: 'Giữ thái độ hợp tác; không ký vội văn bản làm mất quyền lợi.' }
+            ],
+            year2027: [
+              { id: 'y1', day: 'Tháng 1', title: 'Hoàn tất bàn giao rủi ro trọng yếu & Chốt vai trò mới', desc: 'Xác nhận mô tả công việc mới hoặc quy trình chuyển bộ phận bằng văn bản.' },
+              { id: 'y2', day: 'Quý I', title: 'Ổn định nhịp làm việc tại vị trí mới / Thực hiện bàn giao đợt 2', desc: 'Giữ báo cáo chủ động hàng tuần để xây dựng tín nhiệm với sếp mới.' },
+              { id: 'y3', day: 'Mốc 6 Tháng', title: 'Tự đánh giá độ khớp công việc & sức khỏe', desc: 'Đánh giá lại bằng công cụ MCDA Tab 4 để quyết định đi tiếp hay đổi hướng.' },
+              { id: 'y4', day: 'Cuối Năm', title: 'Tổng kết thành quả & Lập kế hoạch năm tiếp theo', desc: 'Hoàn thành chuyển tiếp nghề nghiệp vững vàng.' }
+            ]
+          },
+          customAssets: [
+            { item: '[Hạng mục / Rủi ro 1]', scale: '[Quy mô giá trị / số lượng]', action: '[Người phụ trách & hạn bàn giao]' },
+            { item: '[Hạng mục / Rủi ro 2]', scale: '[Quy mô giá trị / số lượng]', action: '[Người phụ trách & hạn bàn giao]' },
+            { item: '[Hạng mục / Rủi ro 3]', scale: '[Quy mô giá trị / số lượng]', action: '[Người phụ trách & hạn bàn giao]' }
+          ]
+        }
+      },
+      triageCriteria: [
+        { id: 't1', label: '1. Rủi ro đội bị giải thể / cắt đầu mối', val: 5 },
+        { id: 't2', label: '2. Áp lực KPI thay đổi vượt kiểm soát', val: 5 },
+        { id: 't3', label: '3. Mức độ lo âu, mất ngủ về layoff', val: 4 },
+        { id: 't4', label: '4. Độ rõ ràng vai trò cá nhân sau review', val: 5 },
+        { id: 't5', label: '5. Mức sẵn sàng xin chuyển nội bộ', val: 4 },
+        { id: 't6', label: '6. Áp lực tài chính cá nhân nếu nghỉ việc', val: 4 }
+      ],
+      keywords: [
+        { bad: '"Đội em sắp bị phân rã, em rất sợ bị layoff."', good: '"Trong bối cảnh tái cấu trúc hiện nay, em muốn chủ động làm rõ lộ trình đóng góp và bảo toàn giá trị chuyển tiếp."', note: 'Thay cảm xúc lo âu bằng tư duy trách nhiệm quản trị.' },
+        { bad: '"Không còn phương án nào cho em chọn nữa."', good: '"Em đã chuẩn bị sẵn 3 kịch bản phối hợp (Tái định vị • Chuyển giao nội bộ • Tinh gọn) để lãnh đạo chọn phương án tối ưu nhất."', note: 'Giành lại thế chủ động có cấu trúc.' },
+        { bad: '"Tại hạ tầng/điều kiện cũ quá nên em không làm nổi."', good: '"Số liệu thực tế buộc chúng ta phải tách rào rủi ro khỏi phần cứng cũ để bảo vệ an toàn dữ liệu và uy tín tổ chức."', note: 'Chuyển từ đổ lỗi sang bảo vệ an toàn vận hành.' },
+        { bad: '"Nếu rủi ro quá thì em xin chuyển phòng khác."', good: '"Nếu cấu trúc mới không còn đầu mối giải pháp tại đây, em xin phép được đánh giá cơ hội luân chuyển sang đơn vị phù hợp để giữ nguồn lực am hiểu hệ thống."', note: 'Khung luân chuyển nội bộ dựa trên lợi ích của công ty.' },
+        { bad: '"Sếp giao KPI thế này là ép bọn em nghỉ."', good: '"Để đảm bảo tính khả thi và công bằng, làm thế nào để chúng ta tách riêng KPI giai đoạn bàn giao khỏi KPI mở mới?"', note: 'Câu hỏi hiệu chỉnh tạo đồng thuận hai bên.' },
+        { bad: '"Thôi để em viết đơn xin nghỉ cho nhẹ đầu."', good: '"Nếu phương án cắt giảm vị trí thuộc diện thay đổi cơ cấu tổ chức, nhờ HR trao đổi cụ thể lộ trình triển khai theo quy chế công ty và Điều 42."', note: 'Bảo vệ sàn trợ cấp mất việc làm 2 tháng lương theo Điều 47.' }
+      ],
+      mcdaCriteria: [
+        { id: 'm1', name: 'An toàn tài chính & thu nhập 12 tháng tới', w: 25, sStay: 6, sTrans: 8, sExit: 6 },
+        { id: 'm2', name: 'Bảo vệ sức khỏe tâm thần & giảm kiệt sức', w: 25, sStay: 4, sTrans: 8, sExit: 7 },
+        { id: 'm3', name: 'Mức độ kiểm soát KPI công bằng (không bẫy)', w: 20, sStay: 4, sTrans: 7, sExit: 8 },
+        { id: 'm4', name: 'Cơ hội phát triển nghề nghiệp 2027–2029', w: 15, sStay: 5, sTrans: 8, sExit: 7 },
+        { id: 'm5', name: 'Tính khả thi / Tỷ lệ được duyệt ngay', w: 15, sStay: 5, sTrans: 7, sExit: 9 }
+      ],
+      sources: [
+        { cat: '1. Tâm Lý, Căng Thẳng & Chuyển Đổi Nội Bộ', items: [
+          { t: 'Balban et al. (2023) — Stanford RCT Cyclic Sighing (PubMed 36630953)', u: 'https://pubmed.ncbi.nlm.nih.gov/36630953/' },
+          { t: 'ACT Psychological Flexibility & Career Adaptability (PMC12959957)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12959957/' },
+          { t: 'Job Stress & Information Anxiety Resource Spiral (PMC13424781)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13424781/' },
+          { t: 'Internal Mobility & Post-Layoff Redeployment Playbook (2026)', u: 'https://worldwellbeingmovement.org/wp-content/uploads/2026/04/Work-Wellbeing-Playbook-2.0-Full-Deck.pdf' },
+          { t: 'External Hiring vs Internal Mobility Study (MDPI 2026)', u: 'https://www.mdpi.com/2076-328X/16/11/2186/pdf' }
+        ]},
+        { cat: '2. Pháp Lý Lao Động & Thuế VN (2026–2027)', items: [
+          { t: 'Văn bản hợp nhất 18/VBHN-VPQH (2026) Bộ luật Lao động (Chinhphu.vn)', u: 'https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/02/18-vbhn-vpqh.pdf' },
+          { t: 'Luật Việc làm 74/2025/QH15 (Hiệu lực 01/01/2026)', u: 'https://luatvietnam.vn/lao-dong/luat-viec-lam-2025-so-74-2025-qh15-405176-d1.html' },
+          { t: '3 Thay đổi lớn về BHTN từ 01/01/2026 (Xaydungchinhsach.chinhphu.vn)', u: 'https://xaydungchinhsach.chinhphu.vn/3-thay-doi-lon-ve-bao-hiem-that-nghiep-tu-1-1-2026-119251015152823506.htm' },
+          { t: 'Nghị định 374/2025/NĐ-CP chi tiết BHTN & Hỗ trợ đào tạo', u: 'https://luatvietnam.vn/bao-hiem/nghi-dinh-374-2025-nd-cp-quy-dinh-chi-tiet-luat-viec-lam-ve-bao-hiem-that-nghiep-423280-d1.html' },
+          { t: 'Nghị định 399/2026/NĐ-CP Lương tối thiểu vùng từ 01/01/2027', u: 'https://thuvienphapluat.vn/phap-luat/muc-luong-toi-thieu-vung-phuong-sai-gon-tp-ho-chi-minh-tu-112027-theo-nghi-dinh-3992026nd-cp-ra-sao-301008.html' },
+          { t: 'NĐ 253/2026/NĐ-CP & Luật Thuế TNCN 109/2025/QH15 (Miễn thuế trợ cấp)', u: 'https://mva.vn/tro-cap-mat-viec-lam-cao-hon-muc-quy-dinh-co-tinh-thue-tncn/' }
+        ]},
+        { cat: '3. Pháp Lý Lưu Trữ, Bối Cảnh 2026 & Ver Cũ', items: [
+          { t: 'Luật BVDLCN 91/2025/QH15 (Vanban.chinhphu.vn)', u: 'https://vanban.chinhphu.vn/?pageid=27160&docid=214590' },
+          { t: 'Luật BHXH 41/2024/QH15 (Vanban.chinhphu.vn)', u: 'https://vanban.chinhphu.vn/?pageid=27160&docid=211199' },
+          { t: 'Luật ANM 116/2025/QH15 & NĐ 333/2026/NĐ-CP', u: 'https://luatvietnam.vn/linh-vuc-khac/nghi-dinh-333-2026-nd-cp-quy-dinh-viec-luu-tru-du-lieu-tai-viet-nam-ra-sao-883-114886-article.html' },
+          { t: 'Thông tư 04/2025 & TT 37/2026/TT-NHNN lưu trữ hồ sơ ngân hàng', u: 'https://luatvietnam.vn/tai-chinh/thong-tu-37-2026-tt-nhnn-sua-doi-thong-tu-04-2025-ve-luu-tru-ho-so-nganh-ngan-hang-441279-d1.html' },
+          { t: 'Phiên bản gốc Gemini v3.0 (26/11/2026)', u: 'https://gemini.google.com/app/dcce990b3fd28a5e' }
+        ]}
+      ]
+    };
+    /* === KẾT THÚC VÙNG CẬP NHẬT DỮ LIỆU === */
+
+    const STORE_KEY = 'cs_studio_v41_state';
+    let appState = {};
+    let currentRoadmapView = 'sprint10';
+    let breathTimer = null;
+    let breathRunning = false;
+    let breathTotalSec = 300;
+    let breathTick = 0;
+    let charts = {};
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      hydrateProfileAndCanvas();
+      renderTriageSliders();
+      renderKeywords();
+      renderQAs();
+      renderMcdaSliders();
+      renderHrTable();
+      renderRoadmap();
+      renderTab7();
+      renderAboutSources();
+      initCharts();
+      calcMcda();
+      calcLawBenefits();
+      generateMeetingScript();
+      generateTransferPitch();
+      generateFollowUp();
+      updateInfoPermalink();
+      checkUrlInfoParam();
+    });
+
+    function checkUrlInfoParam() {
+      const fullUrl = window.location.search + window.location.hash + window.location.href;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('info') === '1' || fullUrl.includes('info=1')) {
+        openTab('tab8');
+        const b = document.getElementById('infoParamBanner');
+        if (b) b.classList.remove('hidden');
+      }
+    }
+
+    function openTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.nav-pill').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.remove('hidden');
+      document.getElementById('nav-' + tabId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => { Object.values(charts).forEach(c => { if (c) c.resize(); }); }, 80);
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (saved) {
+        try { appState = JSON.parse(saved); return; } catch (e) {}
+      }
+      resetToPreset(APP_DATA.defaultMode || 'kd3', false);
+    }
+
+    function resetToPreset(mode, saveNow = true) {
+      const p = JSON.parse(JSON.stringify(APP_DATA.presets[mode] || APP_DATA.presets.kd3));
+      appState = {
+        mode,
+        meetingDate: APP_DATA.defaultMeetingDate,
+        ...p,
+        triageVals: APP_DATA.triageCriteria.map(c => c.val),
+        mcda: APP_DATA.mcdaCriteria.map(c => ({ sStay: c.sStay, sTrans: c.sTrans, sExit: c.sExit })),
+        rmChecks: {},
+        currentGeminiUrl: APP_DATA.currentGeminiUrl
+      };
+      if (saveNow) persistState();
+    }
+
+    function persistState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(appState));
+    }
+
+    function switchPresetMode(mode) {
+      if (mode === 'blank' && !confirm('Chuyển sang Chế độ Bán / White-Label sẽ xóa toàn bộ dữ liệu mẫu nội bộ khỏi trình duyệt để hiện bộ form sạch. Tiếp tục?')) {
+        document.getElementById('presetModeSelect').value = appState.mode || 'kd3';
+        return;
+      }
+      resetToPreset(mode, true);
+      hydrateProfileAndCanvas();
+      renderTriageSliders();
+      renderQAs();
+      renderMcdaSliders();
+      renderHrTable();
+      renderRoadmap();
+      renderTab7();
+      calcMcda();
+      generateMeetingScript();
+      generateTransferPitch();
+      generateFollowUp();
+    }
+
+    function hydrateProfileAndCanvas() {
+      document.getElementById('presetModeSelect').value = appState.mode || 'kd3';
+      document.getElementById('hdrBrandTag').innerText = appState.brandTag || 'CAREER SURVIVAL & RESTRUCTURING STUDIO';
+      document.getElementById('hdrMainTitle').innerText = appState.mainTitle || 'Bộ Công Cụ Ứng Phó Tái Cấu Trúc & Chuyển Tiếp An Toàn';
+      document.getElementById('inpMeetingDate').value = appState.meetingDate || APP_DATA.defaultMeetingDate;
+      document.getElementById('inpUserName').value = appState.userName || '';
+      document.getElementById('inpOrgName').value = appState.orgName || '';
+      ['cA_risks', 'cA_assets', 'cA_value', 'cB_boss', 'cB_exec', 'cB_peers', 'cC_accusations', 'cC_facts', 'cC_questions', 'cD_redlines', 'cD_transfer', 'cD_exit', 'trTargetName', 'trStrength', 'trHandover', 'fuReceivers', 'fuNextDate'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = appState[id] || '';
+      });
+      document.getElementById('inpCurrentGeminiUrl').value = appState.currentGeminiUrl || '';
+      updateCountdownBadge();
+    }
+
+    function applyDateHypothesis(val) {
+      document.getElementById('inpMeetingDate').value = val;
+      saveProfileFields();
+    }
+
+    function saveProfileFields() {
+      appState.meetingDate = document.getElementById('inpMeetingDate').value || APP_DATA.defaultMeetingDate;
+      appState.userName = document.getElementById('inpUserName').value;
+      appState.orgName = document.getElementById('inpOrgName').value;
+      persistState();
+      updateCountdownBadge();
+      generateMeetingScript();
+      generateFollowUp();
+    }
+
+    function updateCountdownBadge() {
+      const mStr = appState.meetingDate || APP_DATA.defaultMeetingDate;
+      const now = new Date(APP_DATA.asOfDate + 'T00:00:00');
+      const target = new Date(mStr + 'T00:00:00');
+      const diff = Math.round((target - now) / (1000 * 60 * 60 * 24));
+      const parts = mStr.split('-');
+      const disp = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : mStr;
+      document.getElementById('hdrCountdownBadge').innerText = `${diff >= 0 ? diff : 0} ngày → ${disp}`;
+    }
+
+    function saveCanvasFields() {
+      ['cA_risks', 'cA_assets', 'cA_value', 'cB_boss', 'cB_exec', 'cB_peers', 'cC_accusations', 'cC_facts', 'cC_questions', 'cD_redlines', 'cD_transfer', 'cD_exit'].forEach(id => {
+        appState[id] = document.getElementById(id).value;
+      });
+      persistState();
+      generateMeetingScript();
+    }
+
+    function saveTransferFields() {
+      ['trTargetName', 'trStrength', 'trHandover'].forEach(id => { appState[id] = document.getElementById(id).value; });
+      persistState();
+      generateTransferPitch();
+    }
+
+    function saveFollowUpFields() {
+      ['fuReceivers', 'fuNextDate'].forEach(id => { appState[id] = document.getElementById(id).value; });
+      persistState();
+      generateFollowUp();
+    }
+
+    function toggleBreathing() {
+      if (breathRunning) {
+        clearInterval(breathTimer); breathRunning = false;
+        document.getElementById('btnBreathStart').innerText = 'Tiếp tục';
+        return;
+      }
+      breathRunning = true;
+      document.getElementById('btnBreathStart').innerText = 'Tạm dừng';
+      breathTimer = setInterval(() => {
+        if (breathTotalSec <= 0) {
+          resetBreathing();
+          document.getElementById('breathPhase').innerText = 'Hoàn tất!';
+          return;
+        }
+        breathTotalSec--;
+        breathTick = (breathTick + 1) % 14;
+        const orb = document.getElementById('breathOrb');
+        const phase = document.getElementById('breathPhase');
+        if (breathTick < 4) { phase.innerText = 'Hít vào (Mũi)'; orb.style.transform = 'scale(1.12)'; }
+        else if (breathTick < 6) { phase.innerText = 'Nhấp thêm căng phổi'; orb.style.transform = 'scale(1.22)'; }
+        else { phase.innerText = 'Thở ra chậm (Miệng)'; orb.style.transform = 'scale(0.92)'; }
+        const m = String(Math.floor(breathTotalSec / 60)).padStart(2, '0');
+        const s = String(breathTotalSec % 60).padStart(2, '0');
+        document.getElementById('breathSec').innerText = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function resetBreathing() {
+      clearInterval(breathTimer); breathRunning = false; breathTotalSec = 300; breathTick = 0;
+      document.getElementById('breathOrb').style.transform = 'scale(1)';
+      document.getElementById('breathPhase').innerText = 'Sẵn sàng';
+      document.getElementById('breathSec').innerText = '05:00';
+      document.getElementById('btnBreathStart').innerText = 'Bắt đầu 5 phút';
+    }
+
+    function renderTriageSliders() {
+      document.getElementById('triageSlidersContainer').innerHTML = APP_DATA.triageCriteria.map((item, idx) => {
+        const v = appState.triageVals[idx] ?? item.val;
+        return `<div class="p-2.5 rounded-lg bg-canvas-50 border border-canvas-200">
+          <div class="flex justify-between font-bold text-ink-900 mb-1"><span>${item.label}</span><span id="trVal-${idx}" class="mono text-rose-700">${v}/5</span></div>
+          <input type="range" min="1" max="5" value="${v}" oninput="updateTriage(${idx}, this.value)" class="w-full accent-rose-600" />
+        </div>`;
+      }).join('');
+      calcTriage();
+    }
+
+    function updateTriage(idx, val) {
+      appState.triageVals[idx] = parseInt(val);
+      document.getElementById('trVal-' + idx).innerText = val + '/5';
+      persistState();
+      calcTriage();
+    }
+
+    function calcTriage() {
+      const sum = appState.triageVals.reduce((a, b) => a + b, 0);
+      const badge = document.getElementById('triageBadge');
+      const box = document.getElementById('triageResultBox');
+      if (sum >= 23) {
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800';
+        badge.innerText = `Cảnh báo Đỏ (${sum}/30)`;
+        box.className = 'p-4 rounded-xl bg-rose-50 border border-rose-300 text-xs text-rose-950 leading-relaxed';
+        box.innerHTML = `<strong>Khuyến nghị Triage Ngay (${sum}/30):</strong> Ngừng nỗ lực giữ nguyên cơ cấu cũ ngay hôm nay. Tập trung 100% vào 3 bước: (1) Điền Canvas A biến rủi ro tồn đọng thành lá chắn giá trị; (2) Gặp riêng sếp gần trước buổi review; (3) Không tự viết đơn xin nghỉ ngang để bảo vệ sàn Điều 42/47 (Tab 5).`;
+      } else if (sum >= 15) {
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900';
+        badge.innerText = `Nguy cơ Trung bình (${sum}/30)`;
+        box.className = 'p-4 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 leading-relaxed';
+        box.innerHTML = `<strong>Khuyến nghị Đàm Phán Tái Định Vị (${sum}/30):</strong> Tình thế còn dư địa điều phối. Chuẩn bị kỹ Accusation Audit (Tab 2–3) và sẵn sàng phương án chuyển nội bộ dự phòng (Tab 4).`;
+      } else {
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-jade-100 text-jade-900';
+        badge.innerText = `Kiểm soát Tốt (${sum}/30)`;
+        box.className = 'p-4 rounded-xl bg-jade-50 border border-jade-600/30 text-xs text-jade-950 leading-relaxed';
+        box.innerHTML = `<strong>Trạng thái Vững Vàng (${sum}/30):</strong> Giữ nhịp báo cáo minh bạch và hoàn thành mốc bàn giao theo lộ trình Tab 6.`;
+      }
+    }
+
+    function copyCanvasBrief() {
+      const txt = `=== TÓM TẮT 4 CANVAS REVIEW (${appState.meetingDate}) ===\n[A. RỦI RO & GIÁ TRỊ]\n- Nghĩa vụ tồn đọng: ${appState.cA_risks}\n- Tài sản nắm giữ: ${appState.cA_assets}\n- Vai trò mới: ${appState.cA_value}\n\n[B. BÊN LIÊN QUAN]\n- Quản lý trực tiếp: ${appState.cB_boss}\n- BGĐ: ${appState.cB_exec}\n- Tiếp nhận/HR: ${appState.cB_peers}\n\n[C. KIỂM TOÁN CÁO BUỘC & STATE]\n- Chỉ trích: ${appState.cC_accusations}\n- Sự thật & Nhận trách nhiệm: ${appState.cC_facts}\n- Câu hỏi hiệu chỉnh: ${appState.cC_questions}\n\n[D. GIỚI HẠN ĐỎ & ĐƯỜNG LUI]\n- Red lines: ${appState.cD_redlines}\n- Xin chuyển nội bộ: ${appState.cD_transfer}\n- Bảo vệ pháp lý: ${appState.cD_exit}`;
+      navigator.clipboard.writeText(txt).then(() => {
+        const b = document.getElementById('btnCopyCanvas'); b.innerText = 'Đã sao chép 4 Canvas!'; setTimeout(() => { b.innerText = 'Sao chép Tóm tắt 4 Canvas'; }, 2000);
+      });
+    }
+
+    function generateMeetingScript() {
+      const target = document.getElementById('scrTarget').value;
+      const goal = document.getElementById('scrGoal').value;
+      const tone = document.getElementById('scrTone').value;
+      const greeting = target === 'direct' ? 'Kính gửi anh/chị (Quản lý trực tiếp),' : (target === 'hr' ? 'Thưa anh/chị Nhân sự và Ban Điều Hành,' : 'Thưa các anh/chị trong Ban Điều Hành,');
+      const empathyLine = tone === 'empathy'
+        ? `Em hiểu áp lực tối ưu chi phí và tái cấu trúc hiện tại đang buộc lãnh đạo phải rà soát rất gắt mọi đơn vị chưa đạt chuẩn. Em cũng nhìn thẳng những điểm bộ phận mình còn chậm hoặc tiềm ẩn rủi ro trước đây:\n${appState.cC_accusations}`
+        : `${appState.cC_facts}`;
+      let goalBlock = '';
+      if (goal === 'reposition') {
+        goalBlock = `Hôm nay em không đến để xin giữ lại cơ cấu phòng độc lập cũ. Thay vào đó, em đề xuất phương án tái định vị gọn nhất để tổ chức không đứt gãy các nghĩa vụ thực tế:\n${appState.cA_risks}\n\nĐề xuất vai trò cá nhân: ${appState.cA_value}\n\nCâu hỏi trao đổi cùng anh/chị:\n${appState.cC_questions}`;
+      } else if (goal === 'transfer') {
+        goalBlock = `Khi mô hình cũ không còn tiếp tục độc lập, để giữ nguồn lực đã hiểu sâu hệ thống, em xin đề xuất lộ trình hai bước: (1) Hoàn tất bàn giao dứt điểm các hạng mục tồn đọng (${appState.cA_risks.split('\n')[0]}); và (2) Được xem xét điều chuyển nội bộ sang vị trí phù hợp:\n${appState.cD_transfer}\n\nTheo anh/chị, hướng phối hợp bàn giao nào giúp đơn vị tiếp nhận đón người êm và hiệu quả nhất?`;
+      } else {
+        goalBlock = `Em hoàn toàn tôn trọng quyết định tái cấu trúc tổng thể của công ty. Nếu phương án sắp xếp mới không còn vị trí phù hợp, em cam kết bàn giao 100% tài liệu, dữ liệu và quy trình vận hành an toàn.\n\nVề phía thủ tục, nhờ các anh/chị và HR trao đổi rõ lộ trình thông báo và phương án áp dụng theo đúng quy chế công ty (Điều 42/47 BLLĐ nếu thuộc diện thay đổi cơ cấu) để hai bên phối hợp văn minh, trọn vẹn nhất.`;
+      }
+      document.getElementById('generatedScriptBox').innerText = `${greeting}\n\n${empathyLine}\n\n${goalBlock}`;
+    }
+
+    function renderKeywords() {
+      const q = (document.getElementById('kwFilter').value || '').toLowerCase();
+      const rows = APP_DATA.keywords.filter(k => !q || k.bad.toLowerCase().includes(q) || k.good.toLowerCase().includes(q) || k.note.toLowerCase().includes(q));
+      document.getElementById('keywordsGrid').innerHTML = rows.map(k => `<div class="p-3.5 rounded-xl bg-canvas-50 border border-canvas-200 space-y-1.5">
+        <div class="text-rose-700 font-semibold">✕ Tránh nói: ${k.bad}</div>
+        <div class="text-jade-800 font-extrabold">✓ Nên nói: ${k.good}</div>
+        <div class="text-[11px] text-ink-600 pt-1 border-t border-canvas-200">${k.note}</div>
+      </div>`).join('');
+    }
+
+    function renderQAs() {
+      const qas = appState.qas || [];
+      document.getElementById('qaList').innerHTML = qas.map((it, i) => `<details class="group rounded-xl border border-canvas-200 bg-canvas-50 open:bg-white open:border-cobalt-300" ${i === 0 ? 'open' : ''}>
+        <summary class="cursor-pointer p-3 text-xs sm:text-sm font-extrabold text-ink-900 flex justify-between list-none"><span>${it.q}</span><span class="text-cobalt-600 font-black ml-2">▾</span></summary>
+        <div class="px-3.5 pb-3 pt-1 text-xs text-ink-700 leading-relaxed border-t border-canvas-200/70">${it.a}</div>
+      </details>`).join('');
+    }
+
+    function renderMcdaSliders() {
+      document.getElementById('mcdaSliders').innerHTML = APP_DATA.mcdaCriteria.map((c, idx) => {
+        const cur = appState.mcda[idx] || { sStay: c.sStay, sTrans: c.sTrans, sExit: c.sExit };
+        return `<div class="p-3 rounded-xl bg-canvas-50 border border-canvas-200 space-y-2">
+          <div class="flex justify-between font-bold text-ink-900"><span>${c.name}</span><span class="mono text-cobalt-700">Trọng số ${c.w}%</span></div>
+          <div class="grid grid-cols-3 gap-2 text-[11px]">
+            <div><span class="block text-ink-600">Ở lại: <strong id="mcS-${idx}">${cur.sStay}</strong></span><input type="range" min="1" max="10" value="${cur.sStay}" oninput="updateMcda(${idx},'sStay',this.value)" class="w-full accent-cobalt-600" /></div>
+            <div><span class="block text-jade-800">Xin chuyển: <strong id="mcT-${idx}">${cur.sTrans}</strong></span><input type="range" min="1" max="10" value="${cur.sTrans}" oninput="updateMcda(${idx},'sTrans',this.value)" class="w-full accent-jade-600" /></div>
+            <div><span class="block text-ochre-800">Layoff/Ngoài: <strong id="mcE-${idx}">${cur.sExit}</strong></span><input type="range" min="1" max="10" value="${cur.sExit}" oninput="updateMcda(${idx},'sExit',this.value)" class="w-full accent-ochre-600" /></div>
+          </div>
+        </div>`;
+      }).join('');
+      calcMcda();
+    }
+
+    function updateMcda(idx, key, val) {
+      appState.mcda[idx][key] = parseInt(val);
+      const map = { sStay: 'mcS-', sTrans: 'mcT-', sExit: 'mcE-' };
+      document.getElementById(map[key] + idx).innerText = val;
+      persistState();
+      calcMcda();
+    }
+
+    function calcMcda() {
+      let s1 = 0, s2 = 0, s3 = 0;
+      APP_DATA.mcdaCriteria.forEach((c, i) => {
+        const cur = appState.mcda[i] || c;
+        s1 += (c.w / 100) * cur.sStay;
+        s2 += (c.w / 100) * cur.sTrans;
+        s3 += (c.w / 100) * cur.sExit;
+      });
+      const arr = [{ n: 'Ở lại tái định vị', v: s1 }, { n: 'Xin chuyển nội bộ', v: s2 }, { n: 'Layoff (Điều 42) / Việc ngoài', v: s3 }].sort((a, b) => b.v - a.v);
+      document.getElementById('mcdaWinnerBox').innerHTML = `Phương án tối ưu hiện tại theo điểm của bạn: <strong class="text-jade-800">${arr[0].n} (${arr[0].v.toFixed(2)}/10)</strong> → Tiếp theo: ${arr[1].n} (${arr[1].v.toFixed(2)}/10) → ${arr[2].n} (${arr[2].v.toFixed(2)}/10).`;
+      if (charts.mcda) {
+        charts.mcda.data.datasets[0].data = [Number(s1.toFixed(2)), Number(s2.toFixed(2)), Number(s3.toFixed(2))];
+        charts.mcda.update();
+      }
+    }
+
+    function generateTransferPitch() {
+      const target = appState.trTargetName || '[Ban Lãnh Đạo Bộ Phận Tiếp Nhận]';
+      const str = appState.trStrength || '';
+      const hnd = appState.trHandover || '';
+      document.getElementById('transferPitchBox').innerText = `Kính gửi ${target},\n\nTrong bối cảnh tái cấu trúc mô hình hoạt động phòng ban cũ tại ${appState.orgName}, em chủ động trao đổi nguyện vọng được đánh giá luân chuyển sang đơn vị mình.\n\nĐiểm em tự tin có thể đóng góp ngay cho team (không mất thời gian làm quen văn hóa nội bộ): ${str}.\n\nVề trách nhiệm hiện tại, em cam kết: ${hnd}, tuyệt đối không để tồn đọng rủi ro trước khi chuyển giao.\n\nKính mong anh/chị dành 15 phút trao đổi để xem xét mức độ phù hợp với vị trí đang mở của bộ phận. Em xin chân thành cảm ơn!`;
+    }
+
+    function renderHrTable() {
+      const hr = appState.hrTeam || [];
+      document.getElementById('hrTableBody').innerHTML = hr.map(h => `<tr class="hover:bg-canvas-50">
+        <td class="p-3 align-top"><strong class="text-ink-900 block">${h.name}</strong><span class="inline-block mt-1 px-2 py-0.5 rounded bg-jade-100 text-jade-900 font-bold text-[10px]">${h.kpi}</span></td>
+        <td class="p-3 align-top text-ink-700">${h.core}</td>
+        <td class="p-3 align-top font-bold text-cobalt-800">${h.dest}</td>
+        <td class="p-3 align-top text-ink-700">${h.talk}</td>
+      </tr>`).join('');
+    }
+
+    function calcLawBenefits() {
+      const sal = parseFloat(document.getElementById('lawSalary').value) || 0;
+      const bhtnSal = parseFloat(document.getElementById('lawBhtnSal').value) || 0;
+      const totY = parseFloat(document.getElementById('lawTotalYrs').value) || 0;
+      const paidY = parseFloat(document.getElementById('lawPaidYrs').value) || 0;
+      const reg = parseInt(document.getElementById('lawRegion').value);
+      const yr = parseInt(document.getElementById('lawYear').value);
+      const bhtnMo = parseInt(document.getElementById('lawBhtnMonths').value) || 0;
+      const extraMo = parseFloat(document.getElementById('lawExtraMo').value) || 0;
+      const inPol = document.getElementById('lawInPolicy').checked;
+
+      const minW = APP_DATA.minWages[yr][reg];
+      const capMonthly = 5 * minW;
+      const uncovRaw = Math.max(0, totY - paidY);
+      const whole = Math.floor(uncovRaw);
+      const frac = uncovRaw - whole;
+      const uncov = frac === 0 ? whole : (frac <= 0.5 ? whole + 0.5 : whole + 1);
+
+      const statArt47 = totY >= 1 ? Math.max(2 * sal, uncov * sal) : 0;
+      const statArt46 = totY >= 1 ? 0.5 * uncov * sal : 0;
+      const extraGross = extraMo * sal;
+      const extraNet = inPol ? extraGross : extraGross * 0.90;
+
+      const bhtnMonthly = Math.min(0.6 * bhtnSal, capMonthly);
+      let bhtnDur = 0;
+      if (bhtnMo >= 12) {
+        bhtnDur = bhtnMo <= 36 ? 3 : Math.min(12, 3 + Math.floor((bhtnMo - 36) / 12));
+      }
+      const bhtnTotal = bhtnMonthly * bhtnDur;
+
+      const tLayoff = statArt47 + bhtnTotal;
+      const tMutual = statArt46 + extraNet + bhtnTotal;
+      const tResign = statArt46 + bhtnTotal;
+
+      document.getElementById('lawSummaryCards').innerHTML = `
+        <div class="p-3 rounded-xl bg-jade-50 border border-jade-600/30"><span class="text-[10px] font-bold uppercase text-jade-800 block">Layoff Điều 42/47</span><strong class="text-base font-black text-jade-900 block mt-0.5">${tLayoff.toFixed(1)} Tr</strong><span class="text-[10px] text-ink-600">Sàn ${statArt47.toFixed(1)}T + BHTN ${bhtnTotal.toFixed(1)}T</span></div>
+        <div class="p-3 rounded-xl bg-cobalt-50 border border-cobalt-200"><span class="text-[10px] font-bold uppercase text-cobalt-800 block">Thỏa thuận Đ34(3)</span><strong class="text-base font-black text-cobalt-900 block mt-0.5">${tMutual.toFixed(1)} Tr</strong><span class="text-[10px] text-ink-600">Thêm net ${extraNet.toFixed(1)}T</span></div>
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><span class="text-[10px] font-bold uppercase text-rose-800 block">Tự xin nghỉ Đ35</span><strong class="text-base font-black text-rose-800 block mt-0.5">${tResign.toFixed(1)} Tr</strong><span class="text-[10px] text-rose-700">Trần ${capMonthly.toFixed(2)}T/th (${bhtnDur}T)</span></div>
+      `;
+
+      if (charts.law) {
+        charts.law.data.datasets[0].data = [Number(statArt47.toFixed(1)), Number((statArt46 + extraNet).toFixed(1)), Number(statArt46.toFixed(1))];
+        charts.law.data.datasets[1].data = [Number(bhtnTotal.toFixed(1)), Number(bhtnTotal.toFixed(1)), Number(bhtnTotal.toFixed(1))];
+        charts.law.update();
+      }
+    }
+
+    function setRoadmapView(v) {
+      currentRoadmapView = v;
+      document.getElementById('btnView10').className = v === 'sprint10' ? 'px-3 py-1.5 rounded-lg font-bold bg-jade-600 text-white' : 'px-3 py-1.5 rounded-lg font-semibold bg-slate-200 text-ink-700';
+      document.getElementById('btnView2027').className = v === 'year2027' ? 'px-3 py-1.5 rounded-lg font-bold bg-cobalt-600 text-white' : 'px-3 py-1.5 rounded-lg font-semibold bg-slate-200 text-ink-700';
+      renderRoadmap();
+    }
+
+    function renderRoadmap() {
+      const rm = appState.roadmap || APP_DATA.presets.blank.roadmap;
+      const list = rm[currentRoadmapView] || [];
+      const done = list.filter(x => appState.rmChecks[x.id]).length;
+      const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+      document.getElementById('rmBar').style.width = pct + '%';
+      document.getElementById('rmPct').innerText = `${pct}% (${done}/${list.length})`;
+      document.getElementById('roadmapGrid').innerHTML = list.map(x => `<label class="p-4 rounded-xl border cursor-pointer transition flex items-start gap-2.5 ${appState.rmChecks[x.id] ? 'bg-jade-50/70 border-jade-600/40' : 'bg-canvas-50 border-canvas-200'}">
+        <input type="checkbox" onchange="toggleRm('${x.id}')" ${appState.rmChecks[x.id] ? 'checked' : ''} class="mt-1 accent-jade-600 shrink-0" />
+        <div class="text-xs space-y-1">
+          <span class="mono text-[10px] font-black px-2 py-0.5 rounded bg-ink-900 text-amber-400 inline-block">${x.day}</span>
+          <strong class="block text-ink-900 font-extrabold ${appState.rmChecks[x.id] ? 'line-through text-slate-400' : ''}">${x.title}</strong>
+          <p class="text-ink-700 leading-relaxed">${x.desc}</p>
+        </div>
+      </label>`).join('');
+    }
+
+    function toggleRm(id) { appState.rmChecks[id] = !appState.rmChecks[id]; persistState(); renderRoadmap(); }
+    function resetRoadmapChecks() { appState.rmChecks = {}; persistState(); renderRoadmap(); }
+
+    function generateFollowUp() {
+      const out = document.getElementById('fuOutcome').value;
+      const rec = appState.fuReceivers || '';
+      const nxt = appState.fuNextDate || '';
+      const mapOut = {
+        transition: 'Thống nhất không tiếp tục mô hình phòng độc lập cũ; chuyển sang cơ chế Điều phối Chuyển tiếp Bàn giao An toàn & hỗ trợ Giải pháp theo đầu mối tiếp nhận.',
+        transfer: 'Thống nhất kế hoạch hoàn tất bàn giao các hạng mục tồn đọng trước khi thực hiện thủ tục luân chuyển sang đơn vị nội bộ phù hợp.',
+        restructure: 'Thống nhất phối hợp cùng HR rà soát phương án sắp xếp lại nhân sự minh bạch theo quy chế công ty và quy định pháp luật hiện hành.'
+      };
+      document.getElementById('followUpEmailBox').innerText = `Kính gửi Ban Điều Hành & các anh/chị liên quan (${rec}),\n\nEm xin tổng hợp lại 4 điểm đã trao đổi thống nhất tại buổi làm việc ngày ${appState.meetingDate} để các bên cùng phối hợp triển khai:\n\n1. Định hướng thống nhất: ${mapOut[out]}\n2. Các đầu việc chuyển giao ưu tiên khóa rủi ro (từ Canvas A):\n${appState.cA_risks}\n3. Giới hạn phạm vi KHÔNG triển khai nhằm tránh rủi ro (từ Canvas D): ${appState.cD_redlines}\n4. Mốc rà soát kế tiếp: ${nxt}.\n\nNếu trong vòng 24 giờ tới không có nội dung điều chỉnh khác, em xin phép triển khai theo các đầu mối đã thống nhất ở trên.\nTrân trọng!`;
+    }
+
+    function renderTab7() {
+      const c = document.getElementById('tab7Container');
+      if (appState.mode === 'blank') {
+        const rows = appState.customAssets || APP_DATA.presets.blank.customAssets;
+        c.innerHTML = `
+          <div class="border-b border-canvas-200 pb-2.5 flex justify-between items-center">
+            <div><span class="text-[11px] font-extrabold uppercase text-jade-700">Chế độ White-Label • Bảng Tự Nhập Tài Sản &amp; Nghĩa Vụ</span><h2 class="text-base sm:text-lg font-black text-ink-900">Kho Chứng Cứ Bàn Giao &amp; Tài Sản Của Bạn (Mang Theo Vào Buổi Họp)</h2></div>
+          </div>
+          <p class="text-xs text-ink-600">Nhập trực tiếp 3 hạng mục tài sản, khách hàng hoặc nghĩa vụ rủi ro quan trọng nhất của bộ phận bạn để làm số liệu chứng minh giá trị bàn giao (tự động lưu).</p>
+          <div class="overflow-x-auto"><table class="w-full text-left text-xs border-collapse border border-canvas-200">
+            <thead class="bg-slate-100 text-ink-800 uppercase font-bold"><tr><th class="p-2.5">Hạng mục / Rủi ro</th><th class="p-2.5">Quy mô / Giá trị định lượng</th><th class="p-2.5">Phương án bàn giao &amp; Đầu mối</th></tr></thead>
+            <tbody class="divide-y divide-canvas-200">${rows.map((r, i) => `<tr>
+              <td class="p-2"><input class="field" value="${r.item}" oninput="updateCustomAsset(${i},'item',this.value)"/></td>
+              <td class="p-2"><input class="field" value="${r.scale}" oninput="updateCustomAsset(${i},'scale',this.value)"/></td>
+              <td class="p-2"><input class="field" value="${r.action}" oninput="updateCustomAsset(${i},'action',this.value)"/></td>
+            </tr>`).join('')}</tbody>
+          </table></div>`;
+        return;
+      }
+      c.innerHTML = `
+        <div class="border-b border-canvas-200 pb-2.5">
+          <span class="text-[11px] font-extrabold uppercase text-ochre-600">Số Liệu Gốc Đã Kiểm Chứng (Dùng Làm Chứng Cứ Trong Buổi Review KD3)</span>
+          <h2 class="text-base sm:text-lg font-black text-ink-900">Tài Sản, Nghĩa Vụ B2C, Rủi Ro Phần Cứng &amp; Bối Cảnh 50 Máy Chủ</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-jade-50 border border-jade-600/30"><span class="text-[10px] font-bold uppercase text-jade-800 block">Tiết kiệm nợ B2C</span><strong class="text-xl font-black text-jade-900">6,45 Tỷ VNĐ</strong><span class="block text-[11px] text-ink-600 mt-0.5">7,15T → 2,8T (27) → 0,7T (28)</span></div>
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200"><span class="text-[10px] font-bold uppercase text-rose-800 block">FDrive 0% Backup</span><strong class="text-xl font-black text-rose-700">66 KH Enterprise</strong><span class="block text-[11px] text-ink-600 mt-0.5">Rủi ro Critical cần cứu khẩn T1/27</span></div>
+          <div class="p-3.5 rounded-xl bg-ochre-50 border border-ochre-500/30"><span class="text-[10px] font-bold uppercase text-ochre-900 block">Hỏng ổ 2TB thực tế</span><strong class="text-xl font-black text-ochre-700">6,58% / năm</strong><span class="block text-[11px] text-ink-600 mt-0.5">5 ổ/tháng trên 38 máy 1GbE (912 ổ)</span></div>
+          <div class="p-3.5 rounded-xl bg-cobalt-50 border border-cobalt-200"><span class="text-[10px] font-bold uppercase text-cobalt-900 block">Tệp VIP &amp; Whitelist</span><strong class="text-xl font-black text-cobalt-800">1.649 VIP &gt;10GB</strong><span class="block text-[11px] text-ink-600 mt-0.5">+ Tổng cục Thuế đến 24/08/2028</span></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 overflow-x-auto"><table class="w-full text-left text-xs border-collapse border border-canvas-200">
+            <thead class="bg-slate-100 text-ink-800 uppercase font-bold"><tr><th class="p-2.5">Phân tầng 50 máy chủ</th><th class="p-2.5 text-center">Số máy</th><th class="p-2.5">Thực trạng &amp; Khuyến nghị bàn giao</th></tr></thead>
+            <tbody class="divide-y divide-canvas-200 text-ink-700">
+              <tr><td class="p-2.5 font-bold text-ink-900">Tầng 0: Hậu kỳ B2C (DC7)</td><td class="p-2.5 text-center font-bold">6 máy</td><td class="p-2.5">~700 TB (24×6TB + 12×480GB SSD/máy). Giữ đến 31/12/2028 xóa 6,45 tỷ nợ.</td></tr>
+              <tr><td class="p-2.5 font-bold text-ink-900">Tầng 2: Cụm 1GbE (DC5/DC7)</td><td class="p-2.5 text-center font-bold">38 máy</td><td class="p-2.5">912 ổ 2TB (1.558 TB). Cấm chạy Ceph 16GB RAM; tắt bớt máy DC5 cũ hạ OPEX, giữ cụm chọn lọc sync 1-1 cứu 66 FDrive.</td></tr>
+              <tr><td class="p-2.5 font-bold text-ink-900">Tầng 1: Cụm 10GbE DC7</td><td class="p-2.5 text-center font-bold">5 máy</td><td class="p-2.5">4 máy 6TB+SSD (480TB+19,2TB) + STT 35 (560TB). Bỏ MinIO CE; chỉ dùng nếu SIS vận hành Veeam cách ly iLO.</td></tr>
+              <tr><td class="p-2.5 font-bold text-ink-900">Máy lỗi biên (Server 034 / STT 33)</td><td class="p-2.5 text-center font-bold">1 máy</td><td class="p-2.5">Đối soát bàn giao dứt điểm với bộ phận hạ tầng SIS/TạiCV.</td></tr>
+            </tbody>
+          </table></div>
+          <div class="lg:col-span-5"><div class="chart-wrap"><canvas id="chartDebtRef"></canvas></div></div>
+        </div>`;
+      if (document.getElementById('chartDebtRef')) initDebtChart();
+    }
+
+    function updateCustomAsset(idx, key, val) {
+      if (!appState.customAssets) appState.customAssets = JSON.parse(JSON.stringify(APP_DATA.presets.blank.customAssets));
+      appState.customAssets[idx][key] = val;
+      persistState();
+    }
+
+    function renderAboutSources() {
+      document.getElementById('aboutSourcesGrid').innerHTML = APP_DATA.sources.map(g => `<div class="p-4 rounded-xl bg-canvas-50 border border-canvas-200 space-y-2">
+        <strong class="text-ink-900 font-extrabold block border-b border-canvas-200 pb-1.5">${g.cat}</strong>
+        <ul class="space-y-1.5 text-[11px]">${g.items.map(s => `<li><a href="${s.u}" target="_blank" rel="noopener noreferrer" class="text-cobalt-700 hover:underline font-medium">↗ ${s.t}</a></li>`).join('')}</ul>
+      </div>`).join('');
+    }
+
+    function updateInfoPermalink() {
+      const inp = document.getElementById('inpCurrentGeminiUrl');
+      const val = (inp ? inp.value.trim() : '') || APP_DATA.prevGeminiUrl;
+      appState.currentGeminiUrl = inp ? inp.value.trim() : '';
+      persistState();
+      document.getElementById('outInfoPermalink').innerText = val + '&info=1';
+    }
+
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Career_Survival_Backup_${appState.meetingDate || 'v4'}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJsonBackup(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = (e) => {
+        try {
+          appState = JSON.parse(e.target.result);
+          persistState();
+          hydrateProfileAndCanvas();
+          renderTriageSliders();
+          renderQAs();
+          renderMcdaSliders();
+          renderHrTable();
+          renderRoadmap();
+          renderTab7();
+          calcMcda();
+          generateMeetingScript();
+          generateTransferPitch();
+          generateFollowUp();
+          alert('Đã khôi phục dữ liệu JSON thành công!');
+        } catch (err) { alert('Tệp JSON không hợp lệ.'); }
+      };
+      r.readAsText(file);
+    }
+
+    function copyEl(elId, btnId) {
+      navigator.clipboard.writeText(document.getElementById(elId).innerText).then(() => {
+        const b = document.getElementById(btnId); const old = b.innerText; b.innerText = 'Đã sao chép!'; setTimeout(() => { b.innerText = old; }, 2000);
+      });
+    }
+
+    function initCharts() {
+      Chart.defaults.font.family = '"Be Vietnam Pro", sans-serif';
+      Chart.defaults.font.size = 11;
+
+      charts.mcda = new Chart(document.getElementById('chartMcda'), {
+        type: 'bar',
+        data: {
+          labels: ['Ở lại Tái định vị', 'Xin Chuyển Nội Bộ', 'Layoff (Điều 42) / Ngoài'],
+          datasets: [{ label: 'Điểm Tổng Hợp (/10)', data: [4.8, 7.65, 7.3], backgroundColor: ['#1d4ed8', '#059669', '#d97706'], borderRadius: 6 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 10 } } }
+      });
+
+      charts.law = new Chart(document.getElementById('chartLawCompare'), {
+        type: 'bar',
+        data: {
+          labels: ['Layoff Đ42/47', 'Thỏa thuận Đ34(3)', 'Tự xin nghỉ Đ35'],
+          datasets: [
+            { label: 'Trợ cấp từ Công ty (Triệu)', data: [70, 0, 0], backgroundColor: '#059669', stack: 'l', borderRadius: 4 },
+            { label: 'Bảo hiểm Thất nghiệp (Triệu)', data: [126, 126, 126], backgroundColor: '#1d4ed8', stack: 'l', borderRadius: 4 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, title: { display: true, text: 'Triệu VNĐ' } } } }
+      });
+
+      if (document.getElementById('chartDebtRef')) initDebtChart();
+    }
+
+    function initDebtChart() {
+      if (charts.debtRef) charts.debtRef.destroy();
+      charts.debtRef = new Chart(document.getElementById('chartDebtRef'), {
+        type: 'line',
+        data: {
+          labels: ['Cuối 2026', 'Cuối 2027', 'Cuối 2028', 'Năm 2029'],
+          datasets: [{ label: 'Dư nợ Bồi hoàn B2C (Tỷ VNĐ)', data: [7.15, 2.80, 0.70, 0.0], borderColor: '#dc2626', backgroundColor: 'rgba(220,38,38,0.12)', fill: true, tension: 0.25, borderWidth: 2.5 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, title: { display: true, text: 'Tỷ VNĐ' } } } }
+      });
+    }
+  </script>
+</body>
+</html>
+<!-- https://gemini.google.com/app/cf8d84da8afb48bc -->
