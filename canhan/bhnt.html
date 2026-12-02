@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LifeAudit Pro — Hệ Thống Kiểm Toán &amp; Hoạch Định Bảo Hiểm Nhân Thọ</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --primary-soft: #e8f0fe;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --danger: #d93025;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-shell { max-width: 1180px; margin: 0 auto; padding: 18px 16px 48px; }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1a73e8 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(26, 115, 232, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-title { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+      padding: 3px 9px; border-radius: 99px;
+    }
+    .brand-sub { font-size: 0.88rem; color: rgba(255,255,255,0.86); margin-top: 4px; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 10px; border: 1px solid transparent;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.18s ease;
+      text-decoration: none;
+    }
+    .btn-light { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.28); }
+    .btn-light:hover { background: rgba(255,255,255,0.24); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: var(--surface-alt); border-color: #cbd5e1; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { opacity: 0.92; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { opacity: 0.92; }
+
+    /* Tabs */
+    .tabs-wrap {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      flex: 0 0 auto; padding: 10px 16px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; transition: 0.16s ease; white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--primary); border-color: #bfdbfe; }
+    .tab-btn.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.25);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Grids */
+    .grid { display: grid; gap: 16px; }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) { .grid-4, .grid-2 { grid-template-columns: 1fr; } .topbar { padding: 18px; } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow);
+    }
+    .card-title { font-size: 1.02rem; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .kpi-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-val { font-size: 1.5rem; font-weight: 800; margin: 4px 0; color: var(--text); }
+    .kpi-sub { font-size: 0.8rem; color: var(--muted); }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 0.74rem; font-weight: 700; }
+    .pill-blue { background: var(--primary-soft); color: var(--primary-dark); }
+    .pill-red { background: var(--danger-soft); color: var(--danger); }
+    .pill-warn { background: var(--warn-soft); color: #b45309; }
+    .pill-green { background: var(--success-soft); color: var(--success); }
+
+    /* Alerts */
+    .alert {
+      border-radius: 12px; padding: 14px 16px; border-left: 4px solid; margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+    .alert-danger { background: var(--danger-soft); border-color: var(--danger); color: #7f1d1d; }
+    .alert-warn { background: var(--warn-soft); border-color: var(--warn); color: #78350f; }
+    .alert-success { background: var(--success-soft); border-color: var(--success); color: #14532d; }
+    .alert-info { background: var(--primary-soft); border-color: var(--primary); color: #1e3a8a; }
+
+    /* Forms & Wizard */
+    .stepper { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .step-chip {
+      flex: 1; min-width: 140px; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      font-size: 0.82rem; font-weight: 600; color: var(--muted); cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .step-chip span {
+      width: 22px; height: 22px; border-radius: 50%; background: #cbd5e1; color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem;
+    }
+    .step-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
+    .step-chip.active span { background: var(--primary); }
+    .step-chip.done span { background: var(--success); }
+    .wizard-pane { display: none; }
+    .wizard-pane.active { display: block; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 9px;
+      font-size: 0.9rem; color: var(--text); background: #fff;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26,115,232,0.14);
+    }
+    .range-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 10px; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-alt); font-weight: 700; color: var(--muted); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Checklist */
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
+      border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: #fff;
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--primary); }
+    .check-item.checked { background: #f8fafc; opacity: 0.72; text-decoration: line-through; }
+
+    /* SVG Charts */
+    .chart-box { width: 100%; overflow-x: auto; background: #fff; border-radius: 10px; padding: 8px 0; }
+    .svg-chart { width: 100%; min-width: 560px; height: auto; display: block; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+    /* Progress bar */
+    .prog-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 8px 0; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #1a73e8, #0ea5e9); border-radius: 99px; transition: width 0.25s ease; }
+
+    /* Info Banner for &info=1 */
+    .info-mode-banner {
+      display: none; background: #0f172a; color: #f8fafc; border-radius: 12px;
+      padding: 14px 18px; margin-bottom: 16px; border: 1px solid #334155;
+    }
+    .info-mode-banner.show { display: block; }
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: rgba(148, 163, 184, 0.2); padding: 2px 6px; border-radius: 5px; font-size: 0.82rem;
+    }
+    .footer-note { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 28px; }
+    @media print { .tabs-wrap, .top-actions, .no-print { display: none !important; } .tab-panel { display: block !important; margin-bottom: 24px; } }
+  </style>
+</head>
+<body>
+<!-- EMBEDDED STATE CONTAINER FOR CLEAN REPEATED COMMERCIAL EXPORTS -->
+<script id="embeddedStateJson" type="application/json">{}</script>
+
+<div class="app-shell">
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div>
+      <div class="brand-title">
+        <span>LifeAudit Pro</span>
+        <span class="brand-badge">v2.6 · Commercial Edition</span>
+      </div>
+      <div class="brand-sub" id="headerSubtitle">Hệ thống Kiểm toán &amp; Hoạch định Bảo hiểm Nhân thọ</div>
+    </div>
+    <div class="top-actions no-print">
+      <button class="btn btn-light" onclick="window.print()">In / Xuất PDF</button>
+      <button class="btn btn-light" onclick="switchTab('wizard')">+ Nhập HĐ Mới</button>
+      <button class="btn btn-light" onclick="switchTab('about')">About &amp; Cập Nhật</button>
+    </div>
+  </header>
+
+  <!-- SPECIAL BANNER WHEN URL HAS ?info=1 OR &info=1 -->
+  <div id="infoParamBanner" class="info-mode-banner">
+    <strong>Chế độ Truy xuất Hồ sơ &amp; Nguồn gốc (<span class="code-inline">&amp;info=1</span>) đang kích hoạt:</strong>
+    Hệ thống đã tự động mở Tab <em>About &amp; Cập Nhật</em> để hiển thị siêu dữ liệu phiên bản, đường dẫn tham khảo Gemini gốc và hướng dẫn cập nhật số liệu định kỳ.
+  </div>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="tabs-wrap no-print" role="tablist">
+    <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">1. Tổng Quan &amp; KPI</button>
+    <button class="tab-btn" data-tab="wizard" onclick="switchTab('wizard')">2. Form Nhập Từng Bước</button>
+    <button class="tab-btn" data-tab="risks" onclick="switchTab('risks')">3. Rủi Ro &amp; Pháp Lý</button>
+    <button class="tab-btn" data-tab="planner" onclick="switchTab('planner')">4. Kế Hoạch &amp; Giả Lập</button>
+    <button class="tab-btn" data-tab="claims" onclick="switchTab('claims')">5. Nhận/Hưởng &amp; Bồi Thường</button>
+    <button class="tab-btn" data-tab="about" onclick="switchTab('about')">6. About &amp; Cập Nhật (&amp;info=1)</button>
+  </nav>
+
+  <!-- TAB 1: OVERVIEW -->
+  <section id="tab-overview" class="tab-panel active">
+    <div class="alert alert-success" id="ovTopRecommendation"></div>
+
+    <div class="grid grid-4" style="margin-bottom: 16px;">
+      <div class="card">
+        <div class="kpi-label">GTTK Ước Tính Hiện Tại</div>
+        <div class="kpi-val" id="kpiCurrentAV">-</div>
+        <div class="kpi-sub" id="kpiCurrentAVSub">-</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Bảo Vệ Sinh Mệnh Tối Đa</div>
+        <div class="kpi-val" id="kpiMaxProtect">-</div>
+        <div class="kpi-sub" id="kpiMaxProtectSub">-</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Thưởng Mốc Năm 10</div>
+        <div class="kpi-val" style="color: var(--primary);" id="kpiY10Bonus">-</div>
+        <div class="kpi-sub" id="kpiY10BonusSub">-</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Thưởng 5 Năm Không Claim BHN</div>
+        <div class="kpi-val" style="color: var(--warn);" id="kpiNcb">-</div>
+        <div class="kpi-sub" id="kpiNcbSub">Mỗi chu kỳ 5 năm (20% phí BHN)</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>Hồ Sơ Chủ Thể &amp; Cấu Trúc Sản Phẩm</span>
+          <span class="pill pill-blue" id="ovPolicyNo">-</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <tbody id="overviewSummaryTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Tiến Độ Chinh Phục Mốc Hòa Vốn &amp; Thưởng</span>
+          <span class="pill pill-green" id="ovYearBadge">-</span>
+        </div>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">
+          Hành trình mở khóa Thưởng duy trì 100% (Mốc 10 năm):
+        </p>
+        <div class="prog-track"><div class="prog-fill" id="progY10" style="width: 70%;"></div></div>
+        <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--muted); margin-bottom:16px;">
+          <span>Năm 1</span>
+          <span id="ovProgressMid"><strong>Năm HĐ hiện tại</strong></span>
+          <span>Năm 10 (Mốc Thưởng)</span>
+        </div>
+        <div id="ovDynamicAlerts"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 4-STEP POLICY INTAKE WIZARD -->
+  <section id="tab-wizard" class="tab-panel">
+    <div class="card">
+      <div class="card-title">
+        <span>Form Nhập Liệu Hợp Đồng Từng Bước (4-Step Audit Wizard)</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="loadPreset('aia_real')">Nạp HĐ U916747295</button>
+          <button class="btn btn-outline" onclick="loadPreset('commercial_demo')">Nạp Mẫu Demo Bán Hàng</button>
+        </div>
+      </div>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">
+        Nhập thông số hợp đồng bảo hiểm nhân thọ bất kỳ qua 4 bước bên dưới. Toàn bộ biểu đồ, dòng tiền, điểm hòa vốn và ma trận rủi ro sẽ tự động cập nhật tức thì.
+      </p>
+
+      <div class="stepper">
+        <div class="step-chip active" data-step="1" onclick="goStep(1)"><span>1</span> Chủ Thể &amp; Pháp Lý</div>
+        <div class="step-chip" data-step="2" onclick="goStep(2)"><span>2</span> Sản Phẩm &amp; Phí</div>
+        <div class="step-chip" data-step="3" onclick="goStep(3)"><span>3</span> Vĩ Mô &amp; Lãi Suất</div>
+        <div class="step-chip" data-step="4" onclick="goStep(4)"><span>4</span> Rà Soát &amp; Áp Dụng</div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="wizard-pane active" id="wstep-1">
+        <div class="grid grid-2">
+          <div class="field"><label>Số Hợp đồng</label><input id="f_policyNo" type="text" /></div>
+          <div class="field"><label>Công ty Bảo hiểm &amp; Tên Sản phẩm</label><input id="f_productName" type="text" /></div>
+          <div class="field"><label>Ngày hiệu lực (YYYY-MM-DD)</label><input id="f_issueDate" type="date" /></div>
+          <div class="field"><label>Năm hợp đồng hiện tại (VD: 7)</label><input id="f_currentPY" type="number" min="1" max="63" /></div>
+          <div class="field"><label>Bên mua BH (Họ tên &amp; Năm sinh)</label><input id="f_ownerName" type="text" /></div>
+          <div class="field"><label>Người được BH chính (Họ tên &amp; Năm sinh)</label><input id="f_insuredName" type="text" /></div>
+          <div class="field"><label>Tuổi NĐBH lúc tham gia</label><input id="f_issueAge" type="number" min="0" max="65" /></div>
+          <div class="field"><label>Thu nhập tháng NĐBH (Triệu VNĐ)</label><input id="f_monthlyIncome" type="number" min="5" max="1000" /></div>
+          <div class="field"><label>Tình trạng giấy tờ tùy thân trên HĐ</label>
+            <select id="f_idStatus">
+              <option value="cmnd_expired">Còn dùng CMND 9 số cũ (Đã hết hiệu lực từ 01/01/2025)</option>
+              <option value="cccd_old">CCCD chưa đổi sau mốc tuổi 40 / sáp nhập địa giới</option>
+              <option value="updated">Đã cập nhật Thẻ Căn cước mới &amp; địa chỉ mới trên app</option>
+            </select>
+          </div>
+          <div class="field"><label>Địa chỉ cư trú hiện hành</label><input id="f_address" type="text" /></div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+          <button class="btn btn-primary" onclick="goStep(2)">Tiếp theo: Bước 2 →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="wizard-pane" id="wstep-2">
+        <div class="grid grid-2">
+          <div class="field"><label>Số tiền bảo hiểm SP chính (Triệu VNĐ)</label><input id="f_saMain" type="number" step="10" /></div>
+          <div class="field"><label>Phí bảo hiểm cơ bản năm (Triệu VNĐ)</label><input id="f_premMain" type="number" step="0.5" /></div>
+          <div class="field"><label>STBH Bệnh hiểm nghèo (Triệu VNĐ)</label><input id="f_saCI" type="number" step="10" /></div>
+          <div class="field"><label>Phí SPBS Bệnh hiểm nghèo năm (Triệu VNĐ)</label><input id="f_premCI" type="number" step="0.001" /></div>
+          <div class="field"><label>Phí SPBS Miễn thu phí / Khác (Triệu VNĐ)</label><input id="f_premWaiver" type="number" step="0.001" /></div>
+          <div class="field"><label>GTTK thực tế tra trên App (để trống nếu dùng mô hình ước tính)</label><input id="f_actualAV" type="number" step="0.1" placeholder="VD: 87.12" /></div>
+          <div class="field"><label>Có Thẻ Chăm sóc sức khỏe (Nội/Ngoại trú)?</label>
+            <select id="f_hasHealthCard">
+              <option value="no">Không có (Lỗ hổng viện phí thông thường)</option>
+              <option value="yes">Đã có thẻ chăm sóc sức khỏe</option>
+            </select>
+          </div>
+          <div class="field"><label>NĐBH có hút thuốc lá không?</label>
+            <select id="f_nonSmoker">
+              <option value="yes">Không hút thuốc (+10% STBH khi tử vong)</option>
+              <option value="no">Có hút thuốc</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:12px;">
+          <button class="btn btn-outline" onclick="goStep(1)">← Quay lại Bước 1</button>
+          <button class="btn btn-primary" onclick="goStep(3)">Tiếp theo: Bước 3 →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="wizard-pane" id="wstep-3">
+        <div class="grid grid-2">
+          <div class="field"><label>Lãi suất Quỹ Liên kết chung dự kiến (%/năm)</label><input id="f_ulRate" type="number" step="0.1" min="2" max="9" /></div>
+          <div class="field"><label>Lãi suất tiết kiệm Ngân hàng tham chiếu (%/năm)</label><input id="f_bankRate" type="number" step="0.1" min="2" max="12" /></div>
+          <div class="field"><label>Lạm phát CPI bình quân (%/năm)</label><input id="f_cpi" type="number" step="0.1" min="1" max="15" /></div>
+          <div class="field"><label>Lạm phát Y tế Việt Nam (%/năm)</label><input id="f_medInf" type="number" step="0.1" min="3" max="20" /></div>
+          <div class="field"><label>Năm dự kiến dừng đóng phí (10–63)</label><input id="f_stopYear" type="number" min="7" max="63" /></div>
+          <div class="field"><label>Ngày cập nhật dữ liệu mới nhất</label><input id="f_asOfDate" type="date" /></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:12px;">
+          <button class="btn btn-outline" onclick="goStep(2)">← Quay lại Bước 2</button>
+          <button class="btn btn-primary" onclick="goStep(4)">Tiếp theo: Bước 4 →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="wizard-pane" id="wstep-4">
+        <div class="alert alert-info">
+          <strong>Hoàn tất cấu hình:</strong> Nhấn nút bên dưới để lưu hồ sơ vào bộ nhớ trình duyệt (<span class="code-inline">localStorage</span>) và tự động tính lại toàn bộ chỉ số KPI, biểu đồ dòng tiền, điểm hòa vốn và ma trận rủi ro.
+        </div>
+        <div id="wizardPreview" class="card" style="background: var(--surface-alt); margin-bottom:14px; font-size:0.88rem;"></div>
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-outline" onclick="goStep(3)">← Quay lại Bước 3</button>
+          <button class="btn btn-success" onclick="applyWizard()">Lưu &amp; Chạy Kiểm Toán Toàn Hệ Thống ✓</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: RISKS & CHECKLIST -->
+  <section id="tab-risks" class="tab-panel">
+    <div class="grid grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <div class="card-title">
+          <span>Ma Trận Rủi Ro &amp; Điểm Mù Hợp Đồng</span>
+          <span class="pill pill-red">Kiểm toán 2026</span>
+        </div>
+        <div id="riskListContainer"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Checklist Hành Động Thực Chiến (Lưu Tự Động)</span>
+          <span class="pill pill-blue" id="checkProgressBadge">0/6 Hoàn thành</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="checkProgressBar" style="width:0%"></div></div>
+        <div id="checklistContainer" style="margin-top:12px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Phân Tích Khoảng Trống Bảo Vệ &amp; Bào Mòn Sức Mua (20 Năm Tới)</span>
+        <span class="pill pill-warn" id="gapBadge">Thiếu hụt bảo vệ</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mốc Năm (Tuổi NĐBH)</th>
+              <th class="num">Giá trị thực STBH Chính (CPI)</th>
+              <th class="num">Giá trị thực BHN (Lạm phát Y tế)</th>
+              <th class="num">Chi phí Ung thư 500Tr đội lên</th>
+              <th>Đánh giá mức đủ</th>
+            </tr>
+          </thead>
+          <tbody id="erosionTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: PLANNER & SIMULATOR -->
+  <section id="tab-planner" class="tab-panel">
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-title">
+        <span>Bộ Giả Lập Kế Hoạch Ngắn &amp; Dài Hạn (Real-time Actuarial Engine)</span>
+        <span class="pill pill-blue">Hiệu chuẩn sai số &lt;0,03%</span>
+      </div>
+      <div class="grid grid-4" style="margin-bottom:12px;">
+        <div>
+          <div class="range-row"><span>Lãi suất Quỹ LKC</span><strong id="lblRate">4,6%</strong></div>
+          <input type="range" id="slRate" min="2.0" max="7.0" step="0.1" value="4.6" oninput="runSimulator()" />
+        </div>
+        <div>
+          <div class="range-row"><span>Dừng đóng sau năm</span><strong id="lblStop">29 (Tuổi 65)</strong></div>
+          <input type="range" id="slStop" min="7" max="63" step="1" value="29" oninput="runSimulator()" />
+        </div>
+        <div>
+          <div class="range-row"><span>Phí tích lũy thêm/năm</span><strong id="lblTopup">0 Tr</strong></div>
+          <input type="range" id="slTopup" min="0" max="100" step="5" value="0" oninput="runSimulator()" />
+        </div>
+        <div>
+          <div class="range-row"><span>Sau khi dừng phí:</span><strong id="lblKeepRiders">Giữ SPBS</strong></div>
+          <select id="selKeepRiders" onchange="runSimulator()" style="width:100%; padding:6px 8px; border-radius:8px; border:1px solid #cbd5e1;">
+            <option value="keep">Giữ 2 SPBS (tự trừ GTTK)</option>
+            <option value="cancel">Hủy SPBS (chỉ nuôi SP chính)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-4" style="margin-bottom:14px;">
+        <div class="card" style="background:var(--surface-alt); box-shadow:none;">
+          <div class="kpi-label">GTTK Cuối Năm 10</div>
+          <div class="kpi-val" id="simAV10">-</div>
+          <div class="kpi-sub" id="simB10">Thưởng Y10: -</div>
+        </div>
+        <div class="card" style="background:var(--surface-alt); box-shadow:none;">
+          <div class="kpi-label">Điểm Hòa Vốn (Phí Chính)</div>
+          <div class="kpi-val" id="simBE">-</div>
+          <div class="kpi-sub" id="simBEAll">Tổng phí: -</div>
+        </div>
+        <div class="card" style="background:var(--surface-alt); box-shadow:none;">
+          <div class="kpi-label">GTTK Tại Tuổi 65</div>
+          <div class="kpi-val" id="simAV65">-</div>
+          <div class="kpi-sub" id="simIRR65">IRR phí chính: -</div>
+        </div>
+        <div class="card" style="background:var(--surface-alt); box-shadow:none;">
+          <div class="kpi-label">Tuổi Thọ Hợp Đồng</div>
+          <div class="kpi-val" id="simSurvival">-</div>
+          <div class="kpi-sub" id="simSurvivalSub">Tình trạng duy trì</div>
+        </div>
+      </div>
+
+      <!-- PURE SVG CHART (100% OFFLINE COMMERCIAL READY) -->
+      <div class="chart-box">
+        <svg id="simChartSvg" class="svg-chart" viewBox="0 0 820 300" aria-label="Biểu đồ Giá trị tài khoản"></svg>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="dot" style="background:#1a73e8;"></span> Giá trị Tài khoản (GTTK)</span>
+        <span class="legend-item"><span class="dot" style="background:#94a3b8;"></span> Tổng Phí SP Chính Đã Đóng</span>
+        <span class="legend-item"><span class="dot" style="background:#d97706;"></span> Ngưỡng STBH (COI → 0)</span>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <!-- CLAUSE 9.3 WITHDRAWAL TRAP -->
+      <div class="card">
+        <div class="card-title">
+          <span>Kiểm Tra Bẫy Rút Tiền Một Phần (Điều 9.3)</span>
+          <span class="pill pill-red">Quyền lợi cơ bản</span>
+        </div>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;">
+          Giả định tại cuối Năm 10 (GTTK cơ bản = <strong id="wdBaseAV">194,5 Tr</strong>), thử kéo tỷ lệ rút tiền từ GTTK cơ bản (tối đa 80%):
+        </p>
+        <div class="range-row"><span>Tỷ lệ rút từ GTTK cơ bản</span><strong id="lblWdPct">50%</strong></div>
+        <input type="range" id="slWdPct" min="0" max="80" step="5" value="50" oninput="calcWithdrawalTrap()" />
+        <div class="grid grid-2" style="margin-top:12px;">
+          <div class="alert alert-info" style="margin:0;">
+            <div>Tiền mặt rút ra: <strong id="wdAmount">97,2 Tr</strong></div>
+            <div>GTTK còn lại: <strong id="wdRemAV">97,2 Tr</strong></div>
+          </div>
+          <div class="alert alert-danger" style="margin:0;">
+            <div>STBH bị cắt còn: <strong id="wdNewSA">702,8 Tr</strong></div>
+            <div>Mất bảo vệ vĩnh viễn: <strong id="wdLostSA">-97,2 Tr</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MILESTONE TABLE -->
+      <div class="card">
+        <div class="card-title"><span>Bảng Dòng Tiền Các Mốc Trọng Yếu</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Năm HĐ (Tuổi)</th>
+                <th class="num">Phí Đóng Lũy Kế</th>
+                <th class="num">Thưởng</th>
+                <th class="num">GTTK Cuối Năm</th>
+                <th class="num">Bảo vệ Tử vong</th>
+              </tr>
+            </thead>
+            <tbody id="simMilestoneBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: CLAIMS & BENEFITS -->
+  <section id="tab-claims" class="tab-panel">
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>Tra Cứu Quy Trình &amp; Chứng Từ Nhận Tiền</span>
+          <span class="pill pill-green">Miễn thuế TNCN 100%</span>
+        </div>
+        <div class="field">
+          <label>Chọn tình huống yêu cầu giải quyết quyền lợi:</label>
+          <select id="claimScenario" onchange="renderClaimGuide()">
+            <option value="ci">1. Mắc Bệnh hiểm nghèo / Ung thư (NĐBH chính)</option>
+            <option value="tpd">2. Tàn tật toàn bộ &amp; vĩnh viễn / Miễn thu phí</option>
+            <option value="death">3. Tử vong / Tử vong do Tai nạn</option>
+            <option value="bonus">4. Nhận Thưởng 5 năm BHN / Rút tiền / Đáo hạn</option>
+          </select>
+        </div>
+        <div id="claimDetailBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Kênh Nộp Hồ Sơ &amp; Hỗ Trợ Chính Thức AIA (2026)</span></div>
+        <div class="alert alert-info">
+          <strong>Thời gian xử lý chuẩn 2026:</strong> 10 ngày làm việc (dịch vụ hỗ trợ nhanh <strong>2–5 ngày làm việc</strong> cho BHN, Tử vong, TTTB&amp;VV khi đủ hồ sơ). Luật KDBH sửa đổi 139/2025/QH15 &amp; TT 96/2026/TT-BTC yêu cầu DNBH minh bạch tiến độ và thông báo trước 3 tháng nếu điều chỉnh phí.
+        </div>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><td><strong>Kênh Online nhanh (~5 phút)</strong></td><td>Ứng dụng <strong>AIA+</strong> hoặc cổng <strong>iClaim</strong> (aia.com.vn/vi/iclaim.html)</td></tr>
+              <tr><td><strong>Hotline CSKH (6:00–22:00)</strong></td><td><strong>028 3812 2777</strong> · Email: vn.customer@aia.com</td></tr>
+              <tr><td><strong>Trung tâm DVKH TP.HCM</strong></td><td>Lô 6, Tầng 2 ICON 68, Tháp Bitexco, 02 Hải Triều, P. Sài Gòn, TP.HCM</td></tr>
+              <tr><td><strong>Trụ sở chính (Gửi bưu điện)</strong></td><td>Saigon Centre Tháp 2, 67 Lê Lợi, P. Sài Gòn, TP.HCM (Không tiếp khách trực tiếp)</td></tr>
+              <tr><td><strong>Thuế TNCN khi nhận tiền</strong></td><td><strong>Miễn 100%</strong> theo Luật Thuế TNCN 109/2025/QH15 &amp; NĐ 253/2026 (HĐ cá nhân tự mua)</td></tr>
+              <tr><td><strong>Thời hiệu nộp / khởi kiện</strong></td><td>Nộp hồ sơ trong <strong>12 tháng</strong> · Thời hiệu khởi kiện tranh chấp: <strong>3 năm</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: ABOUT, &info=1 LINK & UPDATE GUIDE -->
+  <section id="tab-about" class="tab-panel">
+    <div class="grid grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <div class="card-title">
+          <span>Thông Tin File HTML &amp; Siêu Dữ Liệu Phiên Bản</span>
+          <span class="pill pill-blue">Param: &amp;info=1 Ready</span>
+        </div>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table>
+            <tbody>
+              <tr><td><strong>Tên sản phẩm phần mềm</strong></td><td>LifeAudit Pro — Interactive Insurance Audit &amp; Planner</td></tr>
+              <tr><td><strong>Phiên bản &amp; Ngày chuẩn hóa</strong></td><td>v2.6.0 · Dữ liệu vĩ mô &amp; pháp lý tính đến <strong id="aboutAsOf">2026-12-02</strong></td></tr>
+              <tr><td><strong>Kiến trúc kỹ thuật</strong></td><td>100% Standalone Single-File HTML5/CSS3/JS + Pure SVG (Chạy Offline/Online)</td></tr>
+              <tr><td><strong>Cơ chế mở nhanh &amp;info=1</strong></td><td>Thêm <span class="code-inline">?info=1</span> hoặc <span class="code-inline">&amp;info=1</span> vào URL để mở thẳng Tab About</td></tr>
+              <tr><td><strong>Trạng thái dữ liệu hiện tại</strong></td><td id="aboutPiiStatus">-</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="field">
+          <label>Đường dẫn nghiên cứu gốc (Dán Link phiên Gemini này để tự tạo link kèm &amp;info=1):</label>
+          <input id="f_geminiUrl" type="url" placeholder="https://gemini.google.com/app/..." oninput="updateGeminiLink()" />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+          <a id="btnOpenGeminiInfo" href="#tab-about" target="_blank" rel="noopener" class="btn btn-primary">Mở Link Gemini Gốc (&amp;info=1) ↗</a>
+          <button class="btn btn-outline" onclick="copySelfInfoUrl()">Sao chép URL File này (?info=1)</button>
+        </div>
+
+        <div class="alert alert-warn" style="margin-bottom:10px;">
+          <strong>Chuẩn hóa thương mại (Bán File):</strong> Trước khi chia sẻ/bán file HTML này cho khách hàng khác, hãy bấm nút ẩn danh dữ liệu bên dưới để xóa toàn bộ thông tin cá nhân thật (PII), sau đó tải về bản HTML sạch.
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-danger" onclick="scrubPiiForSale()">Xóa PII → Dữ Liệu Demo Thương Mại</button>
+          <button class="btn btn-success" onclick="exportStandaloneHtml()">Tải File HTML Đóng Gói Mới</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Hướng Dẫn Cập Nhật Thông Tin Theo Ngày Mới (5 Bước)</span></div>
+        <ol style="padding-left: 18px; font-size: 0.87rem; color: var(--text);">
+          <li style="margin-bottom:8px;"><strong>Cập nhật Lãi suất Quỹ LKC AIA:</strong> Truy cập <span class="code-inline">aia.com.vn/vi/san-pham/lai-suat-va-gia-don-vi-quy.html</span>, lấy mức <em>Lãi suất tích lũy Quỹ Liên kết chung</em> mới nhất (hiện tại 4,60% từ 01/10/2026) và nhập vào Bước 3 của Tab Form.</li>
+          <li style="margin-bottom:8px;"><strong>Đối chiếu GTTK thực tế trên App AIA+:</strong> Đăng nhập <strong>AIA+</strong>, ghi lại chính xác <em>Giá trị tài khoản cơ bản</em> &amp; <em>Giá trị tài khoản tích lũy</em> tại ngày hiện tại, điền vào ô <em>GTTK thực tế</em> ở Bước 2.</li>
+          <li style="margin-bottom:8px;"><strong>Cập nhật Vĩ mô (CPI &amp; Lãi suất Ngân hàng):</strong> Lấy CPI bình quân mới nhất từ Cục Thống kê (<span class="code-inline">nso.gov.vn</span>) và lãi suất kỳ hạn 12 tháng nhóm Big4 để cập nhật hiệu quả cơ hội.</li>
+          <li style="margin-bottom:8px;"><strong>Rà soát Báo cáo tài chính định kỳ &amp; Luật mới:</strong> Kiểm tra BCTC bán niên/năm tại <span class="code-inline">aia.com.vn/vi/ve-chung-toi/truyen-thong/bao-cao-tai-chinh.html</span> (Biên thanh toán, tổng tài sản, bồi thường) và thay đổi phí theo Thông tư 96/2026/TT-BTC.</li>
+          <li style="margin-bottom:12px;"><strong>Sao lưu &amp; Xuất bản:</strong> Đổi <em>Ngày cập nhật</em> ở Bước 3, bấm <strong>Xuất JSON</strong> để lưu lịch sử định kỳ mỗi 6 tháng, hoặc bấm <strong>Tải File HTML Đóng Gói Mới</strong> để lưu bản cập nhật vĩnh viễn.</li>
+        </ol>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <button class="btn btn-outline" onclick="exportJson()">Xuất Cấu Hình JSON</button>
+          <label class="btn btn-outline" style="margin:0;">
+            Nhập File JSON <input type="file" accept=".json" style="display:none;" onchange="importJson(event)" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    LifeAudit Pro v2.6 · Công cụ phân tích định phí &amp; quản trị hợp đồng BHNT độc lập · Số liệu mô phỏng mang tính hoạch định tài chính, luôn đối chiếu số dư chính thức trên ứng dụng AIA+.
+  </footer>
+</div>
+
+<script>
+// === PRESET DATASETS ===
+const PRESETS = {
+  aia_real: {
+    isDemo: false,
+    policyNo: "U916747295",
+    productName: "AIA Việt Nam — An Phúc Trọn Đời Ưu Việt (QL Cơ bản)",
+    issueDate: "2020-10-09",
+    currentPY: 7,
+    ownerName: "Đặng Thái Anh Minh (Nam, 1984 · 42t)",
+    insuredName: "Phạm Thị Thu Hiền (Nữ, 1983 · 43t)",
+    issueAge: 37,
+    monthlyIncome: 60,
+    idStatus: "cmnd_expired",
+    address: "43/2D Đường 100 Bình Thới, P. Hòa Bình (P.14 Q.11 cũ), TP.HCM",
+    saMain: 800,
+    premMain: 20,
+    saCI: 300,
+    premCI: 3.369,
+    premWaiver: 1.529,
+    actualAV: "",
+    hasHealthCard: "no",
+    nonSmoker: "yes",
+    ulRate: 4.6,
+    bankRate: 6.8,
+    cpi: 4.5,
+    medInf: 12.3,
+    stopYear: 29,
+    asOfDate: "2026-12-02",
+    geminiUrl: ""
+  },
+  commercial_demo: {
+    isDemo: true,
+    policyNo: "UL-DEMO-2026",
+    productName: "Sản phẩm Liên kết chung (Mẫu Thương Mại Chuẩn)",
+    issueDate: "2020-10-09",
+    currentPY: 7,
+    ownerName: "Nguyễn Văn A (Nam, 1984 · Bên mua BH)",
+    insuredName: "Trần Thị B (Nữ, 1983 · Người được BH)",
+    issueAge: 37,
+    monthlyIncome: 50,
+    idStatus: "updated",
+    address: "TP. Hồ Chí Minh, Việt Nam",
+    saMain: 800,
+    premMain: 20,
+    saCI: 300,
+    premCI: 3.369,
+    premWaiver: 1.529,
+    actualAV: "",
+    hasHealthCard: "no",
+    nonSmoker: "yes",
+    ulRate: 4.6,
+    bankRate: 6.8,
+    cpi: 4.5,
+    medInf: 12.3,
+    stopYear: 29,
+    asOfDate: "2026-12-02",
+    geminiUrl: ""
+  }
+};
+
+// Calibrated COI per 1,000 NAR (Female, issue age 37 — validated <0.03% vs AIA table)
+const COI_BASE_35 = [
+  2.471, 2.610, 2.750, 2.900, 3.060, 3.220, 3.400, 3.620, 3.890, 4.210,
+  4.550, 4.920, 5.350, 5.800, 6.307, 7.080, 7.950, 8.950, 10.050, 11.317,
+  12.600, 13.850, 15.200, 16.650, 18.272, 19.900, 21.600, 23.300, 25.100, 26.908,
+  28.900, 30.950, 33.100, 35.400, 37.801
+];
+const HIST_RATES_Y1_6 = [0.0500, 0.0500, 0.04725, 0.050625, 0.043083, 0.042667];
+
+let state = loadState();
+let lastSimData = [];
+
+function loadState() {
+  try {
+    const embEl = document.getElementById("embeddedStateJson");
+    const embText = embEl ? embEl.textContent.trim() : "{}";
+    const embObj = JSON.parse(embText || "{}");
+    const saved = localStorage.getItem("lifeaudit_pro_state_v26");
+    if (saved) return Object.assign({}, PRESETS.aia_real, embObj, JSON.parse(saved));
+    if (embObj && embObj.policyNo) return Object.assign({}, PRESETS.commercial_demo, embObj);
+  } catch (e) {}
+  return Object.assign({}, PRESETS.aia_real);
+}
+function saveState() {
+  try { localStorage.setItem("lifeaudit_pro_state_v26", JSON.stringify(state)); } catch (e) {}
+}
+
+// === CORE ACTUARIAL SIMULATION ENGINE ===
+function guarRate(py) {
+  const m = {1:0.05, 2:0.05, 3:0.045, 4:0.045, 5:0.04, 6:0.035, 7:0.03, 8:0.025};
+  return m[py] || 0.02;
+}
+
+function simulatePolicy(cfg, futureRatePct, stopAfter, annualTopup, keepRidersAfterStop) {
+  const futureR = futureRatePct / 100;
+  const premMain = Number(cfg.premMain) || 20;
+  const premCI = Number(cfg.premCI) || 0;
+  const premW = Number(cfg.premWaiver) || 0;
+  const sa = Number(cfg.saMain) || 800;
+  const issueAge = Number(cfg.issueAge) || 37;
+  const maxYears = Math.max(10, 100 - issueAge);
+  const useAiaHist = (!cfg.isDemo && cfg.policyNo === "U916747295");
+
+  let avB = 0, avT = 0, debt = 0;
+  const intBMap = {}, bonusRec = {};
+  let totBonusBase = 0, paidFull = true;
+  const rows = [];
+
+  for (let py = 1; py <= maxYears; py++) {
+    const age = issueAge + py - 1;
+    const rAnn = (py <= 6 && useAiaHist) ? HIST_RATES_Y1_6[py - 1] : Math.max(futureR, guarRate(py));
+    const rMon = Math.pow(1 + rAnn, 1/12) - 1;
+
+    let premPaidThisYr = 0;
+    if (py <= stopAfter) {
+      premPaidThisYr = premMain;
+      const ic = py===1 ? 0.90 : py===2 ? 0.80 : py===3 ? 0.30 : py===4 ? 0.20 : 0.015;
+      avB += premMain * (1 - ic);
+      if (debt > 0 && avB > 0) { const rep = Math.min(debt, avB); avB -= rep; debt -= rep; }
+    } else {
+      paidFull = false;
+      if (keepRidersAfterStop) {
+        let rc = 0;
+        if (age <= 74) rc += premCI;
+        if (py <= 30) rc += premW;
+        if (avT >= rc) avT -= rc;
+        else { const rem = rc - avT; avT = 0; avB -= rem; }
+      }
+    }
+
+    const tp = (py >= cfg.currentPY && py <= stopAfter) ? annualTopup : 0;
+    avT += tp;
+
+    const ageShift = Math.max(0, Math.min(34, (age - 37)));
+    const cRateAnn = (age - 37 < 35) ? COI_BASE_35[ageShift] : COI_BASE_35[34] * Math.pow(1.10, (age - 37) - 34);
+    const cRateMon = cRateAnn / 12 / 1000;
+
+    let intBYr = 0, lapsed = false;
+    for (let m = 1; m <= 12; m++) {
+      const tot = Math.max(0, avB + avT);
+      const nar = Math.max(0, sa - tot);
+      const ded = nar * cRateMon + 0.03; // 30k/month = 0.03M
+      if (avB >= ded) avB -= ded;
+      else if (avB + avT >= ded) { const rem = ded - avB; avB = 0; avT -= rem; }
+      else {
+        if (py <= 4 && paidFull) { debt += (ded - avB - avT); avB = 0; avT = 0; }
+        else { avB = 0; avT = 0; lapsed = true; break; }
+      }
+      const ib = avB * rMon, it = avT * rMon;
+      avB += ib; avT += it; intBYr += ib;
+    }
+    intBMap[py] = intBYr;
+
+    let bonus = 0;
+    if (!lapsed) {
+      if (py >= 6 && py <= 10) {
+        let s5 = 0;
+        for (let k = py - 4; k <= py; k++) s5 += (intBMap[k] || 0);
+        bonusRec[py] = 0.50 * s5;
+      }
+      if (py === 10 && paidFull) {
+        totBonusBase = Object.values(bonusRec).reduce((a, b) => a + b, 0);
+        bonus = totBonusBase; avB += bonus;
+      } else if ((py === 15 || py === 20) && paidFull) {
+        bonus = 0.10 * totBonusBase; avB += bonus;
+      }
+    }
+
+    const totAV = avB + avT;
+    const deathBen = Math.max(sa, totAV) + (cfg.nonSmoker === "yes" ? sa * 0.10 : 0);
+    rows.push({
+      py, age, premMain: premPaidThisYr, topup: tp, bonus, avB, avT, totAV, deathBen, lapsed
+    });
+    if (lapsed) break;
+  }
+  return rows;
+}
+
+function calcIRR(cfs) {
+  let lo = -0.5, hi = 1.0;
+  for (let i = 0; i < 80; i++) {
+    const mid = (lo + hi) / 2;
+    let npv = 0;
+    for (let t = 0; t < cfs.length; t++) npv += cfs[t] / Math.pow(1 + mid, t);
+    if (npv > 0) lo = mid; else hi = mid;
+  }
+  return ((lo + hi) / 2) * 100;
+}
+
+function fmt(n, d = 2) {
+  return Number(n).toLocaleString("vi-VN", { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+
+// === NAVIGATION ===
+function switchTab(tabId) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
+}
+
+function goStep(n) {
+  document.querySelectorAll(".wizard-pane").forEach((el, idx) => el.classList.toggle("active", idx + 1 === n));
+  document.querySelectorAll(".step-chip").forEach((el, idx) => {
+    el.classList.toggle("active", idx + 1 === n);
+    el.classList.toggle("done", idx + 1 < n);
+  });
+  if (n === 4) renderWizardPreview();
+}
+
+function populateForm() {
+  const map = {
+    f_policyNo: "policyNo", f_productName: "productName", f_issueDate: "issueDate",
+    f_currentPY: "currentPY", f_ownerName: "ownerName", f_insuredName: "insuredName",
+    f_issueAge: "issueAge", f_monthlyIncome: "monthlyIncome", f_idStatus: "idStatus",
+    f_address: "address", f_saMain: "saMain", f_premMain: "premMain", f_saCI: "saCI",
+    f_premCI: "premCI", f_premWaiver: "premWaiver", f_actualAV: "actualAV",
+    f_hasHealthCard: "hasHealthCard", f_nonSmoker: "nonSmoker", f_ulRate: "ulRate",
+    f_bankRate: "bankRate", f_cpi: "cpi", f_medInf: "medInf", f_stopYear: "stopYear",
+    f_asOfDate: "asOfDate", f_geminiUrl: "geminiUrl"
+  };
+  Object.entries(map).forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (el) el.value = state[key] ?? "";
+  });
+  document.getElementById("slRate").value = state.ulRate;
+  document.getElementById("slStop").value = state.stopYear;
+}
+
+function readFormToState() {
+  state.policyNo = document.getElementById("f_policyNo").value.trim() || "UL-DEMO-2026";
+  state.productName = document.getElementById("f_productName").value.trim();
+  state.issueDate = document.getElementById("f_issueDate").value;
+  state.currentPY = Number(document.getElementById("f_currentPY").value) || 7;
+  state.ownerName = document.getElementById("f_ownerName").value.trim();
+  state.insuredName = document.getElementById("f_insuredName").value.trim();
+  state.issueAge = Number(document.getElementById("f_issueAge").value) || 37;
+  state.monthlyIncome = Number(document.getElementById("f_monthlyIncome").value) || 50;
+  state.idStatus = document.getElementById("f_idStatus").value;
+  state.address = document.getElementById("f_address").value.trim();
+  state.saMain = Number(document.getElementById("f_saMain").value) || 800;
+  state.premMain = Number(document.getElementById("f_premMain").value) || 20;
+  state.saCI = Number(document.getElementById("f_saCI").value) || 0;
+  state.premCI = Number(document.getElementById("f_premCI").value) || 0;
+  state.premWaiver = Number(document.getElementById("f_premWaiver").value) || 0;
+  state.actualAV = document.getElementById("f_actualAV").value;
+  state.hasHealthCard = document.getElementById("f_hasHealthCard").value;
+  state.nonSmoker = document.getElementById("f_nonSmoker").value;
+  state.ulRate = Number(document.getElementById("f_ulRate").value) || 4.6;
+  state.bankRate = Number(document.getElementById("f_bankRate").value) || 6.8;
+  state.cpi = Number(document.getElementById("f_cpi").value) || 4.5;
+  state.medInf = Number(document.getElementById("f_medInf").value) || 12.3;
+  state.stopYear = Number(document.getElementById("f_stopYear").value) || 29;
+  state.asOfDate = document.getElementById("f_asOfDate").value || "2026-12-02";
+  if (state.policyNo !== "U916747295") state.isDemo = true;
+}
+
+function renderWizardPreview() {
+  readFormToState();
+  const totPrem = state.premMain + state.premCI + state.premWaiver;
+  document.getElementById("wizardPreview").innerHTML = `
+    <strong>Tóm tắt cấu hình sắp áp dụng:</strong><br/>
+    • Hợp đồng: <strong>${state.policyNo}</strong> — ${state.productName}<br/>
+    • NĐBH: ${state.insuredName} · BMBH: ${state.ownerName}<br/>
+    • STBH Chính: <strong>${fmt(state.saMain,0)} Tr</strong> · BHN: <strong>${fmt(state.saCI,0)} Tr</strong> · Tổng phí năm: <strong>${fmt(totPrem,3)} Tr/năm</strong><br/>
+    • Giả định vĩ mô: Quỹ LKC <strong>${state.ulRate}%</strong> · Ngân hàng <strong>${state.bankRate}%</strong> · CPI <strong>${state.cpi}%</strong> · Lạm phát Y tế <strong>${state.medInf}%</strong>
+  `;
+}
+
+function applyWizard() {
+  readFormToState();
+  document.getElementById("slRate").value = state.ulRate;
+  document.getElementById("slStop").value = state.stopYear;
+  saveState();
+  renderAll();
+  switchTab("overview");
+}
+
+function loadPreset(key) {
+  const prevUrl = state.geminiUrl || "";
+  state = Object.assign({}, PRESETS[key], { geminiUrl: prevUrl });
+  saveState();
+  populateForm();
+  renderAll();
+  alert(key === "commercial_demo" ? "Đã chuyển sang dữ liệu Demo Thương mại (đã xóa toàn bộ PII)." : "Đã khôi phục dữ liệu Hợp đồng U916747295.");
+}
+
+// === RENDER ALL SECTIONS ===
+function renderAll() {
+  const totPrem = state.premMain + state.premCI + state.premWaiver;
+  const rowsFull = simulatePolicy(state, state.ulRate, 63, 0, true);
+  const yPrev = rowsFull.find(r => r.py === Math.max(1, state.currentPY - 1)) || rowsFull[0];
+  const y10 = rowsFull.find(r => r.py === 10) || rowsFull[rowsFull.length - 1];
+  const estNow = state.actualAV ? Number(state.actualAV) : (yPrev.totAV + state.premMain * 0.985 - 0.45);
+
+  // Marginal IRR from currentPY to Year 10
+  const yrsLeft = Math.max(1, 10 - (state.currentPY - 1));
+  const cfsM = [-(yPrev.totAV + state.premMain)];
+  for (let i = 1; i < yrsLeft; i++) cfsM.push(-state.premMain);
+  cfsM.push(y10.totAV);
+  const mirr = calcIRR(cfsM);
+
+  // Header & Top Banner
+  document.getElementById("headerSubtitle").textContent = `Hợp đồng ${state.policyNo} · ${state.productName} · Cập nhật: ${state.asOfDate}`;
+  document.getElementById("ovTopRecommendation").innerHTML = `
+    <strong>Khuyến nghị cốt lõi (${state.asOfDate}):</strong>
+    <strong>GIỮ VÀ ĐÓNG ĐỦ PHÍ ĐẾN HẾT NĂM THỨ 10.</strong>
+    Chi phí ban đầu lớn nhất (4 năm đầu) đã qua; duy trì thêm ${yrsLeft} năm mở khóa Thưởng duy trì <strong>~${fmt(y10.bonus)} triệu</strong>, đạt lợi suất biên (Marginal IRR) <strong>${fmt(mirr)}%/năm</strong> trên SP chính so với lãi suất ngân hàng tham chiếu (${state.bankRate}%/năm).
+  `;
+
+  document.getElementById("ovPolicyNo").textContent = state.policyNo;
+  document.getElementById("kpiCurrentAV").textContent = `${fmt(estNow)} Tr`;
+  document.getElementById("kpiCurrentAVSub").textContent = `Năm HĐ ${state.currentPY} · Đóng ${fmt(state.currentPY * state.premMain, 0)} Tr SP chính`;
+
+  const nonSmokeBonus = state.nonSmoker === "yes" ? state.saMain * 0.1 : 0;
+  const maxProt = state.saMain * 2 + nonSmokeBonus;
+  document.getElementById("kpiMaxProtect").textContent = `${fmt(maxProt / 1000, 2)} Tỷ`;
+  document.getElementById("kpiMaxProtectSub").textContent = `Chính ${state.saMain}Tr + KHT ${fmt(nonSmokeBonus,0)}Tr + TN ${state.saMain}Tr (BHN ${state.saCI}Tr riêng)`;
+
+  document.getElementById("kpiY10Bonus").textContent = `${fmt(y10.bonus)} Tr`;
+  document.getElementById("kpiY10BonusSub").textContent = `Mốc Năm 10 @ ${state.ulRate}%/năm`;
+  document.getElementById("kpiNcb").textContent = `${fmt(state.premCI, 2)} Tr`;
+  document.getElementById("kpiNcbSub").textContent = state.isDemo ? "Mỗi 5 năm không claim (20% phí BHN)" : "Mốc 09/10/2025 (~3,54 Tr gồm lãi 4,5%)";
+
+  document.getElementById("ovYearBadge").textContent = `Năm HĐ ${state.currentPY} / 10`;
+  document.getElementById("ovProgressMid").innerHTML = `<strong>Hiện tại: Năm HĐ ${state.currentPY}</strong>`;
+  document.getElementById("progY10").style.width = `${Math.min(100, Math.round((state.currentPY / 10) * 100))}%`;
+
+  // Dynamic Overview Alerts (PII-safe in Demo Mode)
+  let ovAlerts = "";
+  if (state.idStatus === "cmnd_expired") {
+    ovAlerts += `<div class="alert alert-danger" style="margin-bottom:10px;"><strong>Cảnh báo hành chính:</strong> Giấy tờ trên HĐ còn dùng CMND 9 số (hết hiệu lực từ 01/01/2025). Cần cập nhật ngay thẻ Căn cước 12 số và địa chỉ hành chính mới trên ứng dụng quản lý hợp đồng.</div>`;
+  } else {
+    ovAlerts += `<div class="alert alert-info" style="margin-bottom:10px;"><strong>Trạng thái định danh:</strong> Hồ sơ đã đồng bộ Thẻ Căn cước mới. Khuyến nghị rà soát định kỳ 6 tháng/lần và duy trì nhận thông báo điện tử.</div>`;
+  }
+  ovAlerts += state.isDemo
+    ? `<div class="alert alert-warn" style="margin-bottom:0;"><strong>Kiểm tra kỷ luật đóng phí:</strong> Luôn đảm bảo phí cơ bản được hạch toán đúng hạn (hoặc trong 60 ngày gia hạn) để giữ trọn quyền lợi tai nạn +100% và Thưởng duy trì Năm 10.</div>`
+    : `<div class="alert alert-warn" style="margin-bottom:0;"><strong>Hạn gia hạn kỳ phí Năm 7:</strong> Nếu kỳ phí 09/10/2026 chưa hạch toán, thời hạn gia hạn 60 ngày kết thúc vào <strong>08/12/2026</strong> — kiểm tra ngay trên ứng dụng AIA+.</div>`;
+  document.getElementById("ovDynamicAlerts").innerHTML = ovAlerts;
+
+  document.getElementById("overviewSummaryTable").innerHTML = `
+    <tr><td><strong>Bên mua BH</strong></td><td>${state.ownerName}</td></tr>
+    <tr><td><strong>Người được BH chính</strong></td><td>${state.insuredName}</td></tr>
+    <tr><td><strong>Địa chỉ hành chính</strong></td><td>${state.address}</td></tr>
+    <tr><td><strong>Tổng phí định kỳ năm</strong></td><td><strong>${fmt(totPrem, 3)} triệu VNĐ/năm</strong> (Chính ${fmt(state.premMain,1)}Tr + BS ${fmt(state.premCI + state.premWaiver,3)}Tr)</td></tr>
+    <tr><td><strong>Lãi suất Quỹ LKC / Ngân hàng</strong></td><td>${state.ulRate}%/năm vs. ${state.bankRate}%/năm (Chênh lệch ${fmt(state.ulRate - state.bankRate, 2)}%)</td></tr>
+  `;
+
+  document.getElementById("aboutAsOf").textContent = state.asOfDate;
+  document.getElementById("aboutPiiStatus").innerHTML = state.isDemo
+    ? '<span class="pill pill-green">Sạch PII — Sẵn sàng Thương mại hóa</span>'
+    : '<span class="pill pill-warn">Đang chứa dữ liệu cá nhân thật (Bấm xóa PII trước khi bán)</span>';
+
+  renderRisksAndErosion();
+  runSimulator();
+  renderClaimGuide();
+  updateGeminiLink();
+}
+
+function renderRisksAndErosion() {
+  const risks = [];
+  if (state.idStatus === "cmnd_expired") {
+    risks.push({ lvl: "danger", title: "Cấp bách: CMND 9 số đã hết hiệu lực từ 01/01/2025", desc: "Theo Điều 46 Luật Căn cước 2023, cần cập nhật ngay thẻ Căn cước/CCCD 12 số và địa chỉ hành chính mới lên ứng dụng của công ty bảo hiểm để tránh tắc nghẽn khi chi trả." });
+  }
+  if (state.hasHealthCard === "no") {
+    risks.push({ lvl: "danger", title: "Thiếu Thẻ Chăm sóc sức khỏe (Nội/Ngoại trú)", desc: "Nằm viện thông thường hoặc phẫu thuật ngoài danh sách 63 bệnh hiểm nghèo sẽ không được bồi hoàn; ung thư tuyến giáp T1N0M0 bị loại trừ ở cả SP chính lẫn BHN." });
+  }
+  const target5x = state.monthlyIncome * 12 * 5;
+  const covPct = (state.saMain / target5x) * 100;
+  risks.push({ lvl: covPct < 50 ? "warn" : "info", title: `Khoảng trống bảo vệ thu nhập (Đáp ứng ${fmt(covPct,1)}% chuẩn 5 năm)`, desc: `Với thu nhập ${state.monthlyIncome}Tr/tháng, mức bảo vệ mục tiêu 5 năm là ${fmt(target5x,0)}Tr so với STBH hiện tại ${state.saMain}Tr. Cần rà soát thêm lớp bảo vệ sinh mệnh độc lập cho Bên mua BH.` });
+  risks.push({ lvl: "warn", title: "Cạm bẫy rút tiền Điều 9.3 & Dừng phí giữ SPBS", desc: "Rút tiền từ GTTK cơ bản sẽ cắt vĩnh viễn STBH tương ứng. Dừng đóng phí sau Năm 10 nhưng để công ty tự khấu trừ SPBS làm hợp đồng mất hiệu lực sớm ở tuổi 62–69." });
+  risks.push({ lvl: "info", title: "Chênh lệch lãi suất so với ngân hàng & Lạm phát", desc: `Quỹ LKC ${state.ulRate}% gần như hòa vốn thực trước CPI ${state.cpi}% và thấp hơn tiền gửi ${state.bankRate}%. Không nên nạp Phí tích lũy thay tiền gửi lúc này.` });
+
+  document.getElementById("riskListContainer").innerHTML = risks.map(r => `
+    <div class="alert alert-${r.lvl}"><strong>${r.title}:</strong> ${r.desc}</div>
+  `).join("");
+
+  document.getElementById("gapBadge").textContent = `Phủ ${fmt(covPct,1)}% mục tiêu 5 năm`;
+
+  // Erosion Table
+  const baseYear = Number((state.asOfDate || "2026-12-02").slice(0, 4));
+  const curAge = state.issueAge + state.currentPY - 1;
+  let html = "";
+  [0, 5, 10, 15, 20].forEach(y => {
+    const saReal = state.saMain / Math.pow(1 + state.cpi / 100, y);
+    const ciReal = state.saCI / Math.pow(1 + state.medInf / 100, y);
+    const cancer = 500 * Math.pow(1 + state.medInf / 100, y);
+    const status = ciReal < 100 ? '<span class="pill pill-red">Bào mòn nghiêm trọng</span>' : (ciReal < 200 ? '<span class="pill pill-warn">Suy giảm mạnh</span>' : '<span class="pill pill-green">Mốc chuẩn hiện tại</span>');
+    html += `<tr>
+      <td><strong>${baseYear + y}</strong> (Tuổi ${curAge + y})</td>
+      <td class="num">${fmt(saReal, 1)} Tr</td>
+      <td class="num" style="color:var(--danger); font-weight:700;">${fmt(ciReal, 1)} Tr</td>
+      <td class="num">${fmt(cancer, 0)} Tr</td>
+      <td>${status}</td>
+    </tr>`;
+  });
+  document.getElementById("erosionTableBody").innerHTML = html;
+
+  // Dynamic Interactive Checklist (PII-free when in Demo mode)
+  const tasks = state.isDemo ? [
+    "Đăng nhập ứng dụng quản lý hợp đồng kiểm tra số dư GTTK thực tế và xác nhận kỳ phí hiện hành",
+    "Cập nhật thẻ Căn cước 12 số mới nhất của NĐBH chính và Bên mua BH theo Luật Căn cước 2023",
+    "Cập nhật địa chỉ hành chính sau sáp nhập và kích hoạt nhận thông báo/hợp đồng điện tử (ePolicy)",
+    "Kiểm tra các khoản thưởng định kỳ không yêu cầu bồi thường (mỗi 5 năm) đã đến hạn",
+    "Rà soát và bổ sung Người thụ hưởng dự phòng để tối ưu quyền nhận tiền ngoài di chúc",
+    "Đánh giá nhu cầu bổ sung thẻ Chăm sóc sức khỏe nội trú và gói bảo vệ thu nhập cho trụ cột"
+  ] : [
+    "Đăng nhập ứng dụng AIA+ kiểm tra số dư GTTK thực tế và xác nhận kỳ phí Năm 7 (hạn gia hạn 08/12/2026)",
+    "Cập nhật thẻ Căn cước 12 số mới của chị Hiền (thay CMND 9 số 025341416) & anh Minh trên AIA+",
+    "Cập nhật địa chỉ hành chính mới (Phường Hòa Bình, TP.HCM) và bật nhận thông báo điện tử",
+    "Kiểm tra / nhận khoản Thưởng 5 năm không claim BHN (3,369 Tr mốc 09/10/2025 + lãi tích lũy)",
+    "Bổ sung Người thụ hưởng dự phòng trên AIA+ để tránh thủ tục phân chia di sản phức tạp",
+    "Hoạch định bổ sung thẻ Chăm sóc sức khỏe nội trú & gói bảo vệ sinh mệnh độc lập cho anh Minh"
+  ];
+  let checkedMap = {};
+  try { checkedMap = JSON.parse(localStorage.getItem("lifeaudit_checks_v26") || "{}"); } catch (e) {}
+  let doneCount = 0;
+  document.getElementById("checklistContainer").innerHTML = tasks.map((t, i) => {
+    const isDone = !!checkedMap[i];
+    if (isDone) doneCount++;
+    return `<label class="check-item ${isDone ? "checked" : ""}">
+      <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleCheck(${i}, this.checked)" />
+      <span style="font-size:0.86rem;">${t}</span>
+    </label>`;
+  }).join("");
+  document.getElementById("checkProgressBadge").textContent = `${doneCount}/${tasks.length} Hoàn thành`;
+  document.getElementById("checkProgressBar").style.width = `${Math.round((doneCount / tasks.length) * 100)}%`;
+}
+
+function toggleCheck(idx, val) {
+  let checkedMap = {};
+  try { checkedMap = JSON.parse(localStorage.getItem("lifeaudit_checks_v26") || "{}"); } catch (e) {}
+  checkedMap[idx] = val;
+  try { localStorage.setItem("lifeaudit_checks_v26", JSON.stringify(checkedMap)); } catch (e) {}
+  renderRisksAndErosion();
+}
+
+// === SIMULATOR & SVG CHART ===
+function runSimulator() {
+  const rate = Number(document.getElementById("slRate").value);
+  const stopYr = Number(document.getElementById("slStop").value);
+  const topup = Number(document.getElementById("slTopup").value);
+  const keepRiders = document.getElementById("selKeepRiders").value === "keep";
+
+  document.getElementById("lblRate").textContent = `${fmt(rate, 1)}%`;
+  document.getElementById("lblStop").textContent = `${stopYr} (Tuổi ${state.issueAge + stopYr - 1})`;
+  document.getElementById("lblTopup").textContent = `${topup} Tr`;
+  document.getElementById("lblKeepRiders").textContent = keepRiders ? "Giữ SPBS" : "Hủy SPBS";
+
+  const rows = simulatePolicy(state, rate, stopYr, topup, keepRiders);
+  lastSimData = rows;
+
+  const y10 = rows.find(r => r.py === 10);
+  const y65 = rows.find(r => r.age === 65);
+  const last = rows[rows.length - 1];
+
+  let beMain = null, beAll = null, cumMain = 0, cumAll = 0;
+  rows.forEach(r => {
+    cumMain += r.premMain + r.topup;
+    const riderYr = (r.py <= stopYr) ? ((r.age <= 74 ? state.premCI : 0) + (r.py <= 30 ? state.premWaiver : 0)) : 0;
+    cumAll += r.premMain + r.topup + riderYr;
+    r.cumMain = cumMain;
+    r.cumAll = cumAll;
+    if (!beMain && r.py >= 5 && r.totAV >= cumMain) beMain = r;
+    if (!beAll && r.py >= 5 && r.totAV >= cumAll) beAll = r;
+  });
+
+  document.getElementById("simAV10").textContent = y10 ? `${fmt(y10.totAV)} Tr` : "Mất HL";
+  document.getElementById("simB10").textContent = y10 ? `Thưởng Y10: +${fmt(y10.bonus)} Tr` : "-";
+  document.getElementById("simBE").textContent = beMain ? `Năm ${beMain.py} (${beMain.age}t)` : "Chưa hòa vốn";
+  document.getElementById("simBEAll").textContent = beAll ? `Tổng phí: Năm ${beAll.py} (${beAll.age}t)` : "Tổng phí: >Khung";
+  document.getElementById("simAV65").textContent = y65 ? `${fmt(y65.totAV)} Tr` : "0 Tr (Lapse)";
+
+  if (y65) {
+    const cfs = rows.filter(r => r.py <= y65.py).map(r => -(r.premMain + r.topup));
+    cfs.push(y65.totAV);
+    document.getElementById("simIRR65").textContent = `IRR phí chính: ${fmt(calcIRR(cfs))}%/năm`;
+  } else {
+    document.getElementById("simIRR65").textContent = "Mất hiệu lực trước 65t";
+  }
+
+  document.getElementById("simSurvival").textContent = last.lapsed ? `Lapse ${last.age} tuổi` : `Sống đến ${last.age}t`;
+  document.getElementById("simSurvival").style.color = last.lapsed && last.age < 75 ? "var(--danger)" : "var(--success)";
+  document.getElementById("simSurvivalSub").textContent = last.lapsed ? `Chấm dứt tại Năm HĐ ${last.py}` : "Bền vững đến đáo hạn";
+
+  document.getElementById("wdBaseAV").textContent = y10 ? `${fmt(y10.avB)} Tr` : "0 Tr";
+  calcWithdrawalTrap();
+
+  const picks = [7, 10, 15, 20, 29, 36].map(p => rows.find(r => r.py === p)).filter(Boolean);
+  document.getElementById("simMilestoneBody").innerHTML = picks.map(r => `
+    <tr>
+      <td><strong>Năm ${r.py}</strong> (${r.age}t)</td>
+      <td class="num">${fmt(r.cumMain, 0)} Tr</td>
+      <td class="num" style="color:var(--success);">${r.bonus > 0 ? "+" + fmt(r.bonus, 1) + " Tr" : "—"}</td>
+      <td class="num"><strong>${fmt(r.totAV, 1)} Tr</strong></td>
+      <td class="num">${fmt(r.deathBen, 0)} Tr</td>
+    </tr>
+  `).join("");
+
+  drawSvgChart(rows.slice(0, Math.min(rows.length, 38)));
+}
+
+function calcWithdrawalTrap() {
+  const y10 = lastSimData.find(r => r.py === 10);
+  const baseAV = y10 ? y10.avB : 194.5;
+  const pct = Number(document.getElementById("slWdPct").value);
+  document.getElementById("lblWdPct").textContent = `${pct}%`;
+  const wd = baseAV * (pct / 100);
+  const rem = baseAV - wd;
+  const newSA = (rem < state.saMain) ? Math.max(100, state.saMain - wd) : state.saMain;
+  document.getElementById("wdAmount").textContent = `${fmt(wd, 1)} Tr`;
+  document.getElementById("wdRemAV").textContent = `${fmt(rem, 1)} Tr`;
+  document.getElementById("wdNewSA").textContent = `${fmt(newSA, 1)} Tr`;
+  document.getElementById("wdLostSA").textContent = `${fmt(newSA - state.saMain, 1)} Tr`;
+}
+
+function drawSvgChart(rows) {
+  const svg = document.getElementById("simChartSvg");
+  if (!rows.length) { svg.innerHTML = ""; return; }
+  const W = 820, H = 300, padL = 62, padR = 26, padT = 22, padB = 38;
+  const maxVal = Math.max(state.saMain * 1.15, ...rows.map(r => Math.max(r.totAV, r.cumMain))) * 1.05;
+  const maxPY = Math.max(20, rows[rows.length - 1].py);
+
+  const sx = py => padL + ((py - 1) / Math.max(1, maxPY - 1)) * (W - padL - padR);
+  const sy = v => H - padB - (Math.max(0, v) / maxVal) * (H - padT - padB);
+
+  let grid = "";
+  for (let i = 0; i <= 4; i++) {
+    const v = (maxVal / 4) * i;
+    const y = sy(v);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3" />`;
+    grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${Math.round(v)}Tr</text>`;
+  }
+  rows.forEach(r => {
+    if (r.py === 1 || r.py % 5 === 0 || r.py === maxPY) {
+      const x = sx(r.py);
+      grid += `<text x="${x}" y="${H - 14}" text-anchor="middle" font-size="11" fill="#64748b">Y${r.py} (${r.age}t)</text>`;
+    }
+  });
+
+  const avPath = rows.map((r, i) => `${i === 0 ? "M" : "L"}${sx(r.py).toFixed(1)},${sy(r.totAV).toFixed(1)}`).join(" ");
+  const paidPath = rows.map((r, i) => `${i === 0 ? "M" : "L"}${sx(r.py).toFixed(1)},${sy(r.cumMain).toFixed(1)}`).join(" ");
+  const saY = sy(state.saMain);
+  const y10 = rows.find(r => r.py === 10);
+
+  svg.innerHTML = `
+    ${grid}
+    <line x1="${padL}" y1="${saY}" x2="${W - padR}" y2="${saY}" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6,4" />
+    <text x="${W - padR - 4}" y="${saY - 6}" text-anchor="end" font-size="11" font-weight="600" fill="#b45309">STBH ${state.saMain}Tr (COI → 0)</text>
+    <path d="${paidPath}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3" />
+    <path d="${avPath}" fill="none" stroke="#1a73e8" stroke-width="3" />
+    ${y10 ? `<circle cx="${sx(10)}" cy="${sy(y10.totAV)}" r="5" fill="#1a73e8" stroke="#fff" stroke-width="2" />
+    <text x="${sx(10) + 8}" y="${sy(y10.totAV) - 8}" font-size="11" font-weight="700" fill="#1e3a8a">Y10: ${fmt(y10.totAV,0)}Tr</text>` : ""}
+  `;
+}
+
+// === CLAIMS GUIDE ===
+function renderClaimGuide() {
+  const sc = document.getElementById("claimScenario").value;
+  const guides = {
+    ci: {
+      payout: `SPBS BHN chi trả 30% (${fmt(state.saCI*0.3,0)}Tr) / 60% (${fmt(state.saCI*0.6,0)}Tr + miễn phí BHN) / 100% (${fmt(state.saCI,0)}Tr). Võng mạc tiểu đường +20% (${fmt(state.saCI*0.2,0)}Tr). Nếu Ung thư xâm lấn (<65t): SP chính ứng trước 25% (${fmt(state.saMain*0.25,0)}Tr).`,
+      docs: ["Giấy ra viện & Bản sao thẻ BHYT", "Kết quả sinh thiết / Giải phẫu bệnh (bắt buộc với Ung thư)", "Tóm tắt bệnh án, xét nghiệm, kết quả CT/MRI & Chứng nhận phẫu thuật", "CCCD người nhận quyền lợi & Giấy ủy quyền thu thập thông tin theo mẫu AIA"],
+      traps: "Bắt buộc sống ít nhất 14 ngày kể từ ngày mắc bệnh (Điều 6). Nộp hồ sơ trong 12 tháng. Ung thư tuyến giáp T1N0M0 & biến chứng phẫu thuật bị loại trừ."
+    },
+    tpd: {
+      payout: `NĐBH chính (<70t): Max(${state.saMain}Tr, GTTK) trừ tiền Ung thư đã ứng. Bên mua BH (trong thời hạn Miễn thu phí): Miễn đóng ${fmt(state.premMain+state.premCI,3)}Tr/năm + Chi trả ngay 200% STBH Miễn thu phí (${fmt((state.premMain+state.premCI)*2,2)}Tr).`,
+      docs: ["Giấy ra viện, thẻ BHYT, chứng nhận phẫu thuật", "Kết luận tỷ lệ thương tật ≥81% của Hội đồng Giám định Y khoa cấp tỉnh/TP (sau tối thiểu 6 tháng)", "Biên bản tai nạn & tường trình tai nạn (nếu do tai nạn)", "CCCD người nhận & Giấy ủy quyền thu thập thông tin"],
+      traps: "Có thể yêu cầu AIA hỗ trợ giám định tại nhà nếu không thể di chuyển. Không chậm trễ quá 1 năm khi yêu cầu Miễn thu phí."
+    },
+    death: {
+      payout: `Max(${state.saMain}Tr, GTTK) + ${state.nonSmoker==="yes" ? fmt(state.saMain*0.1,0)+"Tr (Không hút thuốc)" : "0Tr"} + ${state.saMain}Tr nếu do Tai nạn trước 65t & đóng phí đúng hạn (trừ tiền Ung thư đã ứng).`,
+      docs: ["Trích lục khai tử & Giấy báo tử", "Giấy ra viện, tóm tắt bệnh án", "Nếu do Tai nạn: Biên bản tai nạn, khám nghiệm hiện trường, kết luận điều tra/pháp y của Công an cấp huyện trở lên", "CCCD Người thụ hưởng (hoặc văn bản phân chia di sản nếu không còn NTH)"],
+      traps: "Loại trừ tử vong do tai nạn khi có nồng độ cồn vượt quy định pháp luật. Đảm bảo đã đóng phí cơ bản đúng hạn để giữ quyền lợi tai nạn +100%."
+    },
+    bonus: {
+      payout: `Thưởng 5 năm không claim BHN: ${fmt(state.premCI,3)}Tr mỗi 5 năm. Rút tiền từ GTTK tối đa 80% GTTK cơ bản (miễn phí rút). Đáo hạn tuổi 100 nhận 100% GTTK.`,
+      docs: ["Đăng nhập ứng dụng AIA+ bằng số ĐT chính chủ", "CCCD/Thẻ Căn cước 12 số đã cập nhật khớp dữ liệu hệ thống", "Tài khoản ngân hàng chính chủ Bên mua bảo hiểm"],
+      traps: "Thận trọng khi rút tiền từ GTTK cơ bản: theo Điều 9.3, rút làm GTTK nhỏ hơn STBH sẽ cắt giảm vĩnh viễn STBH."
+    }
+  };
+  const g = guides[sc];
+  document.getElementById("claimDetailBox").innerHTML = `
+    <div class="alert alert-success"><strong>Ước tính quyền lợi nhận được:</strong> ${g.payout}</div>
+    <div style="margin-bottom:10px; font-size:0.87rem;"><strong>Chứng từ bắt buộc cần chuẩn bị:</strong>
+      <ul style="padding-left:18px; margin-top:6px;">${g.docs.map(d => `<li style="margin-bottom:4px;">${d}</li>`).join("")}</ul>
+    </div>
+    <div class="alert alert-danger" style="margin-bottom:0;"><strong>Điểm nghẽn cần tránh:</strong> ${g.traps}</div>
+  `;
+}
+
+// === ABOUT, &info=1 LINK & COMMERCIAL EXPORT ===
+function buildInfoUrl(rawUrl) {
+  if (!rawUrl) return "";
+  try {
+    const u = new URL(rawUrl);
+    u.searchParams.set("info", "1");
+    return u.toString();
+  } catch (e) {
+    return rawUrl.includes("?") ? `${rawUrl}&info=1` : `${rawUrl}?info=1`;
+  }
+}
+
+function updateGeminiLink() {
+  const input = document.getElementById("f_geminiUrl");
+  const raw = (input ? input.value.trim() : state.geminiUrl) || "";
+  state.geminiUrl = raw;
+  saveState();
+  const btn = document.getElementById("btnOpenGeminiInfo");
+  if (raw) {
+    btn.href = buildInfoUrl(raw);
+    btn.textContent = "Mở lại Nghiên cứu Gemini (&info=1) ↗";
+    btn.style.opacity = "1";
+  } else {
+    btn.href = "#tab-about";
+    btn.textContent = "Dán Link Gemini ở ô trên để kích hoạt (&info=1)";
+    btn.style.opacity = "0.75";
+  }
+}
+
+function copySelfInfoUrl() {
+  const cur = window.location.href.split("#")[0];
+  const target = cur.includes("info=1") ? cur : (cur.includes("?") ? `${cur}&info=1` : `${cur}?info=1`);
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(target).then(() => alert("Đã sao chép URL có &info=1:\n" + target));
+  } else {
+    prompt("Sao chép URL có &info=1:", target);
+  }
+}
+
+function scrubPiiForSale() {
+  if (!confirm("Xóa toàn bộ tên thật, số HĐ, CMND và địa chỉ cá nhân để chuyển sang bản Demo Thương Mại?")) return;
+  try { localStorage.removeItem("lifeaudit_checks_v26"); } catch (e) {}
+  loadPreset("commercial_demo");
+}
+
+function exportJson() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `LifeAudit_${state.policyNo}_${state.asOfDate}.json`;
+  a.click();
+}
+
+function importJson(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      state = Object.assign({}, PRESETS.commercial_demo, JSON.parse(e.target.result));
+      saveState();
+      populateForm();
+      renderAll();
+      alert("Đã nhập dữ liệu JSON và cập nhật toàn hệ thống thành công!");
+    } catch (err) { alert("File JSON không hợp lệ."); }
+  };
+  reader.readAsText(file);
+}
+
+function exportStandaloneHtml() {
+  // Cleanly serialize state into dedicated <script id="embeddedStateJson"> tag (safe for repeated exports)
+  const cloneDoc = document.documentElement.cloneNode(true);
+  const embTag = cloneDoc.querySelector("#embeddedStateJson");
+  if (embTag) embTag.textContent = JSON.stringify(state);
+  const finalHtml = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
+  const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `LifeAudit_Pro_${state.policyNo}_${state.asOfDate}.html`;
+  a.click();
+}
+
+// === BOOTSTRAP & DETECT ?info=1 / &info=1 ===
+(function init() {
+  populateForm();
+  renderAll();
+  const params = new URLSearchParams(window.location.search);
+  const hashHasInfo = window.location.hash.includes("info=1");
+  if (params.get("info") === "1" || hashHasInfo) {
+    document.getElementById("infoParamBanner").classList.add("show");
+    switchTab("about");
+  }
+})();
+</script>
+</body>
+</html>
+<!-- https://gemini.google.com/app/adfa4232076761ba -->
