@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Yu-Gi-Oh! The Duelists of the Roses — Cẩm Nang Thương Mại Toàn Tập Pro v1.0 (12 Tabs • SLUS-20515)</title>
+<style>
+  :root, [data-theme="dark"] {
+    --bg: #08060c;
+    --bg-grad: radial-gradient(ellipse at top center, #2d1122 0%, #110b19 48%, #08060c 100%);
+    --surface: #14101d;
+    --surface-2: #1d1629;
+    --surface-3: #281e38;
+    --glass: rgba(16, 11, 24, 0.93);
+    --rose: #e11d48;
+    --rose-hi: #fb7185;
+    --gold: #f5b700;
+    --gold-hi: #fde047;
+    --gold-dim: #9a6d08;
+    --cyan: #22d3ee;
+    --blue: #3b82f6;
+    --emerald: #10b981;
+    --crimson: #ef4444;
+    --purple: #a855f7;
+    --amber: #f97316;
+    --text: #f6f3fa;
+    --text-2: #d6cee2;
+    --muted: #9c92ad;
+    --border: #332647;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
+    --code-bg: #090710;
+    --code-text: #7dd3fc;
+  }
+  [data-theme="light"] {
+    --bg: #faf5ee;
+    --bg-grad: radial-gradient(ellipse at top center, #fffdf9 0%, #f8efe6 55%, #efe2d5 100%);
+    --surface: #ffffff;
+    --surface-2: #fdf8f3;
+    --surface-3: #f5e9de;
+    --glass: rgba(255, 252, 248, 0.95);
+    --rose: #be123c;
+    --rose-hi: #e11d48;
+    --gold: #b45309;
+    --gold-hi: #92400e;
+    --gold-dim: #d97706;
+    --cyan: #0369a1;
+    --blue: #1d4ed8;
+    --emerald: #047857;
+    --crimson: #b91c1c;
+    --purple: #6d28d9;
+    --amber: #c2410c;
+    --text: #1c1621;
+    --text-2: #3b3246;
+    --muted: #6b5f78;
+    --border: #e2d1c3;
+    --shadow: 0 10px 28px rgba(68, 24, 38, 0.09);
+    --code-bg: #1e1829;
+    --code-text: #bae6fd;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.62;
+    padding-bottom: 84px;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    padding: 18px 14px 14px;
+    background: linear-gradient(135deg, rgba(225,29,72,0.18) 0%, rgba(20,16,29,0.28) 50%, rgba(245,183,0,0.15) 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-inner {
+    max-width: 1260px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-emblem { width: 52px; height: 52px; flex-shrink: 0; filter: drop-shadow(0 4px 14px rgba(225,29,72,0.45)); }
+  .brand-text h1 {
+    font-size: clamp(1.02rem, 3.1vw, 1.56rem); font-weight: 800; letter-spacing: 0.4px;
+    text-transform: uppercase; color: var(--gold); line-height: 1.2;
+  }
+  .brand-text p { font-size: clamp(0.73rem, 2.1vw, 0.85rem); color: var(--muted); margin-top: 3px; }
+  .hero-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tool-btn {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 7px 12px;
+    border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    font-size: 0.81rem; font-weight: 700; cursor: pointer; transition: all 0.16s ease;
+  }
+  .tool-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .tool-btn.primary { background: linear-gradient(135deg, #be123c, #e11d48); color: #fff; border-color: #fb7185; }
+
+  .tab-bar-wrap {
+    position: sticky; top: 0; z-index: 95;
+    background: var(--glass); backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--rose);
+    box-shadow: 0 6px 22px rgba(0,0,0,0.3);
+  }
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding: 9px 10px;
+    max-width: 1260px; margin: 0 auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto; min-height: 38px; background: var(--surface-2); color: var(--muted);
+    border: 1px solid var(--border); padding: 8px 13px; border-radius: 10px;
+    cursor: pointer; font-weight: 700; font-size: 0.8rem; transition: all 0.18s ease; white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--text); border-color: var(--rose-hi); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #be123c, #f59e0b); color: #fff;
+    border-color: #fde047; box-shadow: 0 0 16px rgba(225,29,72,0.4);
+  }
+  .tab-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--gold-hi); margin-left: 5px; vertical-align: middle; }
+
+  main { max-width: 1260px; margin: 16px auto 0; padding: 0 12px; }
+  .panel { display: none; animation: fadeIn 0.22s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  h2 {
+    color: var(--gold); font-size: clamp(1.04rem, 3vw, 1.3rem);
+    border-left: 4px solid var(--rose); padding-left: 11px; line-height: 1.3; margin-bottom: 10px;
+  }
+  .section-head h2 { margin-bottom: 0; }
+  h3 { color: var(--cyan); font-size: clamp(0.95rem, 2.5vw, 1.07rem); margin: 15px 0 8px; }
+  p { font-size: 0.91rem; color: var(--text-2); }
+  strong { color: var(--text); }
+  code {
+    background: rgba(148,163,184,0.16); color: var(--cyan);
+    padding: 1px 6px; border-radius: 5px; font-size: 0.84em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  pre {
+    background: var(--code-bg); color: var(--code-text); border: 1px solid var(--border);
+    border-radius: 12px; padding: 13px; overflow-x: auto; font-size: 0.78rem; line-height: 1.55; margin: 10px 0;
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+    font-size: 0.71rem; font-weight: 800; letter-spacing: 0.2px; vertical-align: middle;
+  }
+  .b-gold { background: rgba(245,183,0,0.16); color: var(--gold); border: 1px solid rgba(245,183,0,0.45); }
+  .b-red { background: rgba(225,29,72,0.18); color: var(--rose-hi); border: 1px solid rgba(225,29,72,0.45); }
+  .b-cyan { background: rgba(34,211,238,0.15); color: var(--cyan); border: 1px solid rgba(34,211,238,0.42); }
+  .b-green { background: rgba(16,185,129,0.16); color: var(--emerald); border: 1px solid rgba(16,185,129,0.42); }
+  .b-purple { background: rgba(168,85,247,0.16); color: var(--purple); border: 1px solid rgba(168,85,247,0.42); }
+  .tier-sp { background: linear-gradient(135deg, #be123c, #f59e0b); color: #fff; border: none; }
+  .tier-s  { background: linear-gradient(135deg, #d97706, #eab308); color: #090d16; border: none; }
+  .tier-ap { background: linear-gradient(135deg, #7c3aed, #a855f7); color: #fff; border: none; }
+  .tier-a  { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; border: none; }
+
+  .alert {
+    background: rgba(245,183,0,0.09); border: 1px solid rgba(245,183,0,0.36);
+    border-left: 4px solid var(--gold); border-radius: 11px; padding: 12px 14px;
+    margin: 12px 0; font-size: 0.89rem; color: var(--text-2);
+  }
+  .alert.danger { background: rgba(225,29,72,0.1); border-color: rgba(225,29,72,0.38); border-left-color: var(--rose); }
+  .alert.info { background: rgba(34,211,238,0.08); border-color: rgba(34,211,238,0.35); border-left-color: var(--cyan); }
+  .alert.success { background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.35); border-left-color: var(--emerald); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .step-list { padding-left: 20px; margin: 8px 0; }
+  .step-list li { margin-bottom: 7px; font-size: 0.9rem; color: var(--text-2); }
+
+  .dor-wrap { display: grid; grid-template-columns: minmax(270px, 400px) 1fr; gap: 16px; align-items: start; margin: 12px 0; }
+  .dor-board {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; background: #090710;
+    padding: 6px; border-radius: 13px; border: 2px solid var(--gold-dim); aspect-ratio: 1 / 1;
+  }
+  .dor-cell {
+    border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 0.65rem; font-weight: 800; cursor: pointer; border: 1px solid rgba(255,255,255,0.16);
+    user-select: none; position: relative; transition: transform 0.12s ease;
+  }
+  .dor-cell:hover { transform: scale(1.06); z-index: 2; }
+  .dor-cell.summon-zone { box-shadow: inset 0 0 0 2px #fde047, 0 0 8px rgba(253,224,71,0.55); }
+  .dor-cell.hidden-spot { box-shadow: inset 0 0 0 2px #22d3ee, 0 0 10px rgba(34,211,238,0.7); }
+  .t-normal { background: #334155; color: #e2e8f0; }
+  .t-forest { background: #166534; color: #dcfce7; }
+  .t-mountain { background: #78350f; color: #fef3c7; }
+  .t-sea { background: #0369a1; color: #e0f2fe; }
+  .t-meadow { background: #4d7c0f; color: #ecfccb; }
+  .t-wasteland { background: #a16207; color: #fef9c3; }
+  .t-dark { background: #4c1d95; color: #ede9fe; }
+  .t-toon { background: #be185d; color: #fce7f3; }
+  .t-crush { background: #991b1b; color: #fee2e2; }
+  .t-labyrinth { background: #3f3f46; color: #e4e4e7; border: 1px dashed #a1a1aa; }
+  .leader-badge { font-size: 0.92rem; line-height: 1; }
+
+  .deck-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .stat-pill { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 7px 11px; font-size: 0.81rem; color: var(--text-2); }
+  .stat-pill strong { color: var(--gold); }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+  .ygo-card {
+    --frame-accent: #d97706;
+    background: var(--surface-2); border: 1px solid var(--border); border-top: 3px solid var(--frame-accent);
+    border-radius: 14px; padding: 10px; display: flex; flex-direction: column;
+    position: relative; cursor: pointer; overflow: hidden;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .ygo-card.cat-magic { --frame-accent: #10b981; }
+  .ygo-card.cat-trap  { --frame-accent: #ec4899; }
+  .ygo-card.cat-equip { --frame-accent: #3b82f6; }
+  .ygo-card.cat-field { --frame-accent: #14b8a6; }
+  .ygo-card.cat-ritual { --frame-accent: #6366f1; }
+  .ygo-card.cat-immortal { --frame-accent: #e11d48; }
+  .ygo-card:hover { transform: translateY(-4px); border-color: var(--frame-accent); box-shadow: 0 12px 26px rgba(0,0,0,0.38); }
+  .ygo-art-frame {
+    position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 10px;
+    overflow: hidden; border: 2px solid rgba(245,183,0,0.38); background: #090710; margin-bottom: 9px;
+  }
+  .ygo-art-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+  .ygo-card:hover .ygo-art-frame img { transform: scale(1.06); }
+  .id-tag {
+    position: absolute; top: 6px; left: 6px; background: rgba(9,7,16,0.88); color: #67e8f9;
+    font-weight: 800; font-size: 0.67rem; padding: 2px 7px; border-radius: 6px;
+    border: 1px solid rgba(103,232,249,0.35); z-index: 2;
+  }
+  .qty-tag {
+    position: absolute; top: 6px; right: 6px; background: linear-gradient(135deg, #be123c, #f59e0b);
+    color: #fff; font-weight: 900; font-size: 0.72rem; padding: 2px 7px; border-radius: 7px; z-index: 2;
+  }
+  .art-stat-bar {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 5px;
+    background: linear-gradient(to top, rgba(9,7,16,0.94) 15%, rgba(9,7,16,0) 100%);
+    color: #fde047; font-size: 0.72rem; font-weight: 800;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ygo-name { font-weight: 800; font-size: 0.85rem; color: var(--text); line-height: 1.25; }
+  .ygo-type-row { font-size: 0.72rem; color: var(--cyan); font-weight: 700; margin-top: 3px; }
+  .ygo-sub { font-size: 0.73rem; color: var(--muted); margin-top: 4px; line-height: 1.38; flex: 1; }
+  .ygo-pass { font-family: monospace; font-size: 0.69rem; color: var(--gold); margin-top: 6px; word-break: break-word; }
+
+  .item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; margin-top: 12px; }
+  .item-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px; display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+  .item-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+  .item-art {
+    width: 78px; height: 78px; border-radius: 11px; overflow: hidden;
+    border: 2px solid var(--gold-dim); background: #090710; flex-shrink: 0;
+  }
+  .item-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .item-body { flex: 1; min-width: 0; }
+  .item-body h4 { font-size: 0.91rem; color: var(--text); line-height: 1.25; }
+  .item-badges { display: flex; flex-wrap: wrap; gap: 5px; margin: 5px 0; }
+  .item-body p { font-size: 0.8rem; color: var(--text-2); margin-top: 4px; line-height: 1.44; }
+
+  .fusion-eq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(335px, 1fr)); gap: 13px; margin-top: 12px; }
+  .fusion-eq-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 13px;
+    display: flex; flex-direction: column; gap: 10px; transition: border-color 0.16s ease, transform 0.16s ease;
+  }
+  .fusion-eq-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .fusion-eq-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .fusion-eq-row { display: grid; grid-template-columns: 1fr auto 1fr auto 1.12fr; align-items: center; gap: 6px; }
+  .f-slot {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 6px 4px;
+  }
+  .f-slot.result { border: 2px solid var(--gold); background: rgba(245,183,0,0.09); }
+  .f-slot img { width: 68px; height: 68px; border-radius: 8px; object-fit: cover; background: #090710; border: 1px solid rgba(245,183,0,0.35); }
+  .f-slot .f-nm { font-size: 0.71rem; font-weight: 800; color: var(--text); margin-top: 4px; line-height: 1.18; }
+  .f-slot .f-atk { font-size: 0.67rem; font-weight: 700; color: var(--gold); margin-top: 2px; }
+  .f-op { font-size: 1.1rem; font-weight: 900; color: var(--cyan); text-align: center; }
+  .f-desc { font-size: 0.79rem; color: var(--text-2); line-height: 1.42; }
+
+  .story-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+    margin-bottom: 12px; overflow: hidden;
+  }
+  .story-head {
+    padding: 11px 14px; background: var(--surface-3); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .story-body { padding: 13px 14px; display: grid; grid-template-columns: 110px 1fr; gap: 14px; align-items: start; }
+  .story-art { width: 105px; height: 105px; border-radius: 11px; overflow: hidden; border: 2px solid var(--gold-dim); background: #090710; }
+  .story-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .subtabs, .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 12px; }
+  .subtab-btn, .filter-btn {
+    min-height: 36px; background: var(--surface-2); color: var(--muted);
+    border: 1px solid var(--border); padding: 7px 12px; border-radius: 9px;
+    cursor: pointer; font-weight: 700; font-size: 0.8rem; transition: all 0.15s ease;
+  }
+  .subtab-btn.active, .filter-btn.active { background: var(--rose); color: #fff; border-color: #fb7185; }
+  .subpanel { display: none; }
+  .subpanel.active { display: block; }
+
+  .search-input {
+    width: 100%; max-width: 480px; background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px; padding: 9px 13px; font-size: 0.88rem; margin: 6px 0 10px;
+  }
+  .search-input:focus { outline: none; border-color: var(--gold); }
+
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; min-width: 560px; }
+  th, td { border-bottom: 1px solid var(--border); border-right: 1px solid rgba(148,163,184,0.14); padding: 8px 10px; text-align: left; vertical-align: top; color: var(--text-2); }
+  th { background: var(--surface-3); color: var(--gold); font-weight: 800; white-space: nowrap; }
+  tr:nth-child(even) td { background: rgba(148,163,184,0.03); }
+  tr:last-child td { border-bottom: none; }
+
+  .calc-box { background: var(--surface-2); border: 1px solid var(--cyan); border-radius: 13px; padding: 14px; margin: 12px 0; }
+  .calc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+  select, input[type="number"] { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.85rem; min-height: 36px; }
+  .gs-out { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.85rem; color: var(--text-2); margin-top: 10px; }
+
+  .action-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none;
+    border-radius: 9px; padding: 8px 13px; font-size: 0.81rem; font-weight: 700; cursor: pointer; min-height: 36px;
+  }
+  .action-btn.gold { background: linear-gradient(135deg, #be123c, #f59e0b); color: #fff; }
+  .action-btn.soft { background: var(--surface-3); color: var(--text); border: 1px solid var(--border); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(5,4,10,0.84); backdrop-filter: blur(5px);
+    z-index: 200; display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--surface); border: 1px solid var(--gold); border-radius: 18px;
+    max-width: 600px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 20px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.75); position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 1rem; font-weight: 800; cursor: pointer;
+  }
+  .modal-top { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  .modal-img-col { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .modal-img-col img { width: 150px; height: 150px; object-fit: cover; border-radius: 12px; border: 2px solid var(--gold); background: #090710; }
+  .modal-img-col img.scan-mode { height: 218px; border-radius: 8px; }
+  .modal-info { flex: 1; min-width: 210px; }
+  .modal-info h3 { margin: 0 0 8px; color: var(--gold); font-size: 1.15rem; }
+  .modal-row { font-size: 0.85rem; margin-bottom: 6px; color: var(--text-2); }
+  .modal-row span { color: var(--muted); }
+
+  .search-res-item { display: flex; gap: 10px; align-items: center; padding: 9px 10px; border-bottom: 1px solid var(--border); cursor: pointer; border-radius: 8px; }
+  .search-res-item:hover { background: var(--surface-2); }
+  .search-res-item img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: #090710; }
+
+  .scroll-top {
+    position: fixed; right: 16px; bottom: 18px; z-index: 120; width: 44px; height: 44px;
+    border-radius: 50%; border: 1px solid var(--gold); background: var(--surface); color: var(--gold);
+    font-size: 1.15rem; font-weight: 900; box-shadow: var(--shadow); cursor: pointer; display: none;
+  }
+  .scroll-top.show { display: flex; align-items: center; justify-content: center; }
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+    background: #14101d; color: #fde047; border: 1px solid #f5b700; padding: 9px 16px;
+    border-radius: 999px; font-size: 0.83rem; font-weight: 700; z-index: 300; opacity: 0; pointer-events: none; transition: all 0.22s ease;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  footer { text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 26px; padding: 0 14px; }
+
+  @media (max-width: 820px) {
+    .dor-wrap { grid-template-columns: 1fr; }
+    .dor-board { max-width: 370px; margin: 0 auto; width: 100%; }
+    .story-body { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .hero { padding: 13px 10px 11px; }
+    main { padding: 0 8px; }
+    .section-box { padding: 13px 10px; border-radius: 13px; }
+    .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .item-grid, .fusion-eq-grid { grid-template-columns: 1fr; }
+    .f-slot img { width: 56px; height: 56px; }
+    .modal-top { flex-direction: column; align-items: center; }
+  }
+  @media print {
+    .tab-bar-wrap, .hero-tools, .scroll-top, .action-btn, .filter-row, .search-input { display: none !important; }
+    .panel { display: block !important; page-break-after: always; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <svg class="brand-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="roseG" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fb7185"/>
+            <stop offset="50%" stop-color="#e11d48"/>
+            <stop offset="100%" stop-color="#f5b700"/>
+          </linearGradient>
+        </defs>
+        <circle cx="32" cy="32" r="28" fill="url(#roseG)" fill-opacity="0.16" stroke="url(#roseG)" stroke-width="2.8"/>
+        <path d="M32 13 C38 19, 46 21, 46 30 C46 40, 39 46, 32 49 C25 46, 18 40, 18 30 C18 21, 26 19, 32 13 Z" fill="#14101d" stroke="#fde047" stroke-width="2.4"/>
+        <circle cx="32" cy="30" r="6" fill="url(#roseG)"/>
+        <path d="M32 49 L32 57 M25 53 L39 53" stroke="#fde047" stroke-width="2.3" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-text">
+        <h1>Yu-Gi-Oh! The Duelists of the Roses Pro v1.0</h1>
+        <p>PS2 USA SLUS-20515 (854 Lá Bài) • 12 Tab Chuyên Sâu • Laptop &amp; Samsung S25 • 8 Bộ Bài 40 Lá • Cốt Truyện 2 Nhánh Hoa Hồng</p>
+      </div>
+    </div>
+    <div class="hero-tools">
+      <button class="tool-btn primary" id="openSearchBtn">🔍 Tìm nhanh toàn cục</button>
+      <button class="tool-btn" id="themeToggleBtn">☀️ Chế độ Sáng</button>
+    </div>
+  </div>
+</header>
+
+<div class="tab-bar-wrap">
+  <nav class="tabs" id="mainTabs" aria-label="Điều hướng 12 Tab">
+    <button class="tab-btn active" data-tab="intro">0. Luật Perfect Rule</button>
+    <button class="tab-btn" data-tab="setup">1. Cài đặt Laptop &amp; S25<span class="tab-dot"></span></button>
+    <button class="tab-btn" data-tab="board">2. Bàn cờ 7×7 &amp; 10 Địa hình</button>
+    <button class="tab-btn" data-tab="story">3. Cốt truyện 2 Nhánh<span class="tab-dot"></span></button>
+    <button class="tab-btn" data-tab="leaders">4. Thủ lĩnh &amp; 12 Cấp bậc</button>
+    <button class="tab-btn" data-tab="fullcards">5. Lấy Full 854 Bài &amp; Pass<span class="tab-dot"></span></button>
+    <button class="tab-btn" data-tab="fusion">6. Ghép bài &amp; Biến hình<span class="tab-dot"></span></button>
+    <button class="tab-btn" data-tab="rituals">7. 24 Tế lễ (Rituals)</button>
+    <button class="tab-btn" data-tab="items">8. Power-Up, Phép &amp; Bẫy</button>
+    <button class="tab-btn" data-tab="decks">9. 8 Bộ Bài 40 Lá<span class="tab-dot"></span></button>
+    <button class="tab-btn" data-tab="tips">10. Mẹo &amp; Combo Vô Địch</button>
+    <button class="tab-btn" data-tab="about">11. About &amp; Cập nhật</button>
+  </nav>
+</div>
+
+<main>
+  <!-- TAB 0 -->
+  <section class="panel active" id="tab-intro">
+    <div class="section-box">
+      <h2>Hướng Dẫn Từ Con Số 0 Cho Người Chưa Biết Gì Về Yu-Gi-Oh!</h2>
+      <div class="alert">
+        <strong>Bản chất trò chơi:</strong> <em>Yu-Gi-Oh! The Duelists of the Roses</em> (PS2 USA — <code>SLUS-20515</code>) kết hợp giữa <strong>đấu bài chiến thuật</strong> và <strong>cờ bàn 7×7 ô</strong>. Bạn không cần biết trước luật Yu-Gi-Oh!: chỉ cần bảo vệ <strong>Thủ lĩnh (Deck Leader)</strong>, đặt quái vật vào 8 ô liền kề quanh Thủ lĩnh, tận dụng địa hình thuận lợi để áp sát và đánh thẳng vào Thủ lĩnh đối phương.
+      </div>
+      <div class="grid-2">
+        <div class="section-box" style="margin:0;background:var(--surface-2);box-shadow:none;">
+          <h3>6 Nguyên Tắc Cốt Lõi Của Luật "Perfect Rule"</h3>
+          <ol class="step-list">
+            <li><strong>40 Lá + 1 Thủ lĩnh riêng:</strong> Mỗi bộ bài đúng 40 lá (tối đa 3 bản sao cùng tên) và 1 lá <strong>Deck Leader</strong> không tính vào 40 lá hay Deck Cost.</li>
+            <li><strong>4.000 LP &amp; Summon Power (SP):</strong> Khởi đầu 4.000 LP và 4 SP; từ lượt 2 hồi thêm <strong>+3 SP/lượt</strong>. Quái cấp mấy sao tốn bấy nhiêu SP để triệu hồi.</li>
+            <li><strong>Giới hạn Deck Cost (DC) ở Chiến dịch:</strong> Tổng DC 40 lá của bạn phải <strong>thấp hơn DC đối thủ</strong> mới được khiêu chiến. Công thức nền cho quái: <code>(ATK + DEF) ÷ 100 + số hiệu ứng</code> (làm tròn).</li>
+            <li><strong>Di chuyển &amp; Giao chiến:</strong> Mỗi lượt đi Thủ lĩnh 1 ô, đặt 1 lá vào vùng 8 ô xanh quanh Thủ lĩnh và di chuyển quân trên sân 1 ô (hoặc <strong>2 ô</strong> — thẳng 2 ô hoặc chéo 1 ô — nếu đang lật ngửa trên ô địa hình thuận lợi).</li>
+            <li><strong>Thế Công / Thế Thủ:</strong> Quái ở <strong>Thế Công</strong> mới di chuyển được; ở <strong>Thế Thủ</strong> đứng yên phòng thủ và kích hoạt hiệu ứng ẩn dạng <em>Nature Effect</em> (như <code>Pumpking</code>).</li>
+            <li><strong>4 Cách Chiến Thắng:</strong> (1) Đưa LP địch về 0; (2) Bao vây kín 8 ô quanh Thủ lĩnh địch đến hết lượt địch; (3) Hơn LP sau 100 lượt; (4) Đặt đủ 4 chi <code>Exodia</code> lật ngửa quanh Thủ lĩnh <code>Exodia</code>.</li>
+          </ol>
+        </div>
+        <div class="section-box" style="margin:0;background:var(--surface-2);box-shadow:none;">
+          <h3>Bảng Nút Điều Khiển Chuẩn PS2 (Bàn Cờ &amp; Xếp Bài)</h3>
+          <div class="table-wrap">
+            <table style="min-width:340px;">
+              <thead><tr><th>Phím PS2</th><th>Trong Trận Đấu (Duel)</th><th>Trong Menu Xếp Bài (Deck Edit)</th></tr></thead>
+              <tbody>
+                <tr><td><code>✕ (Cross)</code></td><td>Chọn ô di chuyển (ô vàng) / Xác nhận</td><td>Đưa lá bài từ Rương (Chest) vào Bộ bài</td></tr>
+                <tr><td><code>□ (Square)</code></td><td>Bấm lên Thủ lĩnh → chọn ô xanh → Triệu hồi từ tay</td><td>Gỡ lá bài ra khỏi Bộ bài về Rương</td></tr>
+                <tr><td><code>△ (Triangle)</code></td><td>Xem chỉ số, hiệu ứng &amp; mô hình 3D lá bài</td><td>Xem thông tin chi tiết &amp; Power-Up tương thích</td></tr>
+                <tr><td><code>○ (Circle)</code></td><td>Quay lại / Hủy thao tác</td><td>Thoát màn hình Deck Edit (khi đủ 40 lá)</td></tr>
+                <tr><td><code>L1 / R1</code></td><td>Chuyển thế Công (L1) / Thủ (R1); xem Mộ bài</td><td>Cuộn nhanh 5 lá lên / xuống</td></tr>
+                <tr><td><code>R2 / L2</code></td><td><code>R2</code>: Lật ngửa bài trên sân • <code>L2</code>: Hủy lật nhầm</td><td>Sắp xếp bài theo DC, ATK, Tộc, Rank</td></tr>
+                <tr><td><code>L3 / R3</code></td><td>Xoay góc nhìn / Zoom bàn cờ 3D</td><td><strong><code>L3</code>: Reincarnation • <code>R3</code>: Nhập Password!</strong></td></tr>
+                <tr><td><code>START</code></td><td>Kết thúc lượt (End Turn)</td><td>Đặt lá làm <strong>Deck Leader</strong> / Đổi Deck A-B-C</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1 -->
+  <section class="panel" id="tab-setup">
+    <div class="section-box">
+      <h2>Hướng Dẫn Cài Đặt Giả Lập PS2 — Laptop (PCSX2) &amp; Samsung Galaxy S25 (NetherSX2)</h2>
+      <div class="subtabs">
+        <button class="subtab-btn active" data-sub="set-pc">1. Laptop / PC (PCSX2 2.x Qt)</button>
+        <button class="subtab-btn" data-sub="set-s25">2. Samsung Galaxy S25 (NetherSX2)</button>
+        <button class="subtab-btn" data-sub="set-sync">3. Đồng bộ Save .ps2 &amp; Cheat .pnach</button>
+      </div>
+
+      <div class="subpanel active" id="sub-set-pc">
+        <div class="alert success"><strong>Nhẹ và ổn định:</strong> <em>The Duelists of the Roses</em> không đòi hỏi phần cứng nặng, chạy mượt ngay trên nhiều mẫu laptop phổ thông ở độ phân giải nâng cao.</div>
+        <ol class="step-list">
+          <li><strong>Tải PCSX2 Qt chính thức:</strong> Tải từ <code>pcsx2.net</code> hoặc GitHub chính thức của PCSX2 (nên dùng bản Portable giải nén vào <code>D:\Emulators\PCSX2\</code>).</li>
+          <li><strong>Tổ chức thư mục BIOS &amp; dùng định dạng `.chd`:</strong> Chuyển file <code>.iso</code> sang <strong><code>.chd</code></strong> giúp tiết kiệm khoảng 30% dung lượng lưu trữ mà không giảm tốc độ đọc (chuẩn bản Mỹ <code>SLUS-20515</code>):
+<pre>D:\Emulation\PS2\
+├── bios\
+│   └── scph39001.bin       (Đúng 4.194.304 bytes, dump hợp pháp từ PS2)
+└── games\
+    └── Yu-Gi-Oh! The Duelists of the Roses (USA).chd</pre>
+          </li>
+          <li><strong>Cấu hình Đồ họa:</strong> <em>Settings → Graphics</em> → chọn Renderer <strong>Vulkan</strong> (hoặc Direct3D 12), chỉnh <em>Internal Resolution</em> lên <strong>2x–4x Native</strong> tùy GPU để mô hình quái vật 3D sắc nét.</li>
+          <li><strong>Tay cầm &amp; Phím tua nhanh:</strong> Trong <em>Settings → Controllers → Controller Port 1</em> chọn <em>Automatic Mapping</em>; trong <em>Hotkeys</em> gán phím cho <strong>Toggle Fast Forward</strong> để tua nhanh khi cày EXP Thủ lĩnh.</li>
+          <li><strong>Quy tắc vàng lưu game:</strong> Dùng Save State để thử chiến thuật trong trận, nhưng <strong>LUÔN lưu vào Memory Card trong game</strong> ngoài bản đồ vì Save State sẽ không tương thích khi bạn cập nhật phiên bản PCSX2 mới!</li>
+        </ol>
+      </div>
+
+      <div class="subpanel" id="sub-set-s25">
+        <div class="alert info"><strong>Tối ưu cho Samsung Galaxy S25 / S25+ / S25 Ultra (Snapdragon 8 Elite for Galaxy • Android 15/16):</strong> Kết hợp Vulkan và tính năng Game Booster giúp máy mát và ổn định.</div>
+        <ol class="step-list">
+          <li><strong>Cài NetherSX2 Classic hoặc NetherSX2-Turnip:</strong> Bật quyền <em>Cài đặt ứng dụng không xác định</em> cho My Files trong Cài đặt Samsung, sau đó cài <strong>NetherSX2 Classic</strong> (nhánh ổn định dựa trên nhân 3668 đã gỡ quảng cáo) hoặc nhánh <strong>NetherSX2-Turnip</strong> (cài song song, tích hợp driver Vulkan thử nghiệm cho Snapdragon 8 Elite).</li>
+          <li><strong>Tạo thư mục ngoài <code>/Android/data/</code> để tránh lỗi Scoped Storage:</strong>
+<pre>/Internal Storage/Emulation/PS2/
+├── bios/
+│   └── scph39001.bin       (Đuôi .bin viết thường)
+└── games/
+    └── Yu-Gi-Oh! The Duelists of the Roses (USA).chd</pre>
+          </li>
+          <li><strong>Thiết lập Wizard &amp; Đồ họa:</strong> Chọn <strong>Optimal/Safe</strong> → <em>Import BIOS</em> → <em>Add Game Directory</em> → nhấn <strong>Use This Folder → Allow</strong>. Chọn GPU Renderer <strong>Vulkan</strong>, <em>Upscale Multiplier</em> <strong>2x–3x Native</strong>, bật <strong>Threaded Presentation</strong>. Nếu có lỗi đồ họa cục bộ, mở <em>Game Properties → Advanced Settings → Enable Hardware Hacks</em> để chỉnh Skip-Draw riêng cho game.</li>
+          <li><strong>Tối ưu Samsung Game Booster (chống nóng &amp; chống văng app):</strong>
+            (1) Cập nhật <em>Game Booster</em> bản mới nhất trên Galaxy Store;
+            (2) Khi cắm sạc bằng củ sạc hỗ trợ USB Power Delivery (USB PD), bật <strong>Pause USB Power Delivery</strong> (Bypass Charging) trong menu Game Booster để cấp nguồn trực tiếp không qua pin, giảm rõ rệt nhiệt độ và hạn chế tụt xung;
+            (3) Vào <em>Game Booster → Labs</em> bật <strong>Alternate game performance management</strong>;
+            (4) Tắt <em>RAM ảo (Virtual RAM / RAM Plus)</em> nếu gặp hiện tượng văng app.
+          </li>
+        </ol>
+      </div>
+
+      <div class="subpanel" id="sub-set-sync">
+        <div class="grid-2">
+          <div class="section-box" style="margin:0;background:var(--surface-2);box-shadow:none;">
+            <h3>Đồng bộ Save giữa PC ⇄ Samsung S25</h3>
+            <ol class="step-list">
+              <li><strong>Không chép file Save State</strong> giữa hai thiết bị; chỉ đồng bộ file thẻ nhớ <strong><code>.ps2</code></strong>.</li>
+              <li>Trên Samsung S25 (NetherSX2): Mở menu bên → <strong>Transfer Data → Export Memory Card</strong> (hoặc lấy file <code>.ps2</code> tại <code>/sdcard/NetherSX2/memcards/</code>).</li>
+              <li>Chép file <code>.ps2</code> vào thư mục <code>memcards/</code> của PCSX2 (mở qua <em>Tools → Open Data Directory</em>) rồi gắn vào Slot 1 trong <em>Settings → Memory Cards</em>.</li>
+              <li>Thực hiện ngược lại khi mang tiến trình từ PC sang Samsung S25.</li>
+            </ol>
+          </div>
+          <div class="section-box" style="margin:0;background:var(--surface-2);box-shadow:none;">
+            <h3>Nạp mã Cheat <code>.pnach</code> chuẩn SLUS-20515</h3>
+            <ol class="step-list">
+              <li>Bật <strong>Enable Cheats</strong> trong <em>Settings → Emulation</em> (PCSX2) hoặc mục cài đặt hệ thống của NetherSX2.</li>
+              <li>Mở <em>Properties</em> của đĩa game USA <code>SLUS-20515</code> để sao chép đúng <strong>mã CRC 8 ký tự</strong>.</li>
+              <li>Tạo file <code>[MÃ_CRC].pnach</code> đặt trong thư mục <code>cheats/</code> (PC) hoặc nạp qua mục Patch Codes (NetherSX2):
+<pre>gametitle=Yu-Gi-Oh! The Duelists of the Roses (USA) [SLUS-20515]
+comment=Luôn sao lưu file .ps2 trước khi kích hoạt mã cheat!
+// Dán các dòng patch=1,EE,XXXXXXXX,extended,YYYYYYYY đã kiểm chứng tại đây</pre>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section class="panel" id="tab-board">
+    <div class="section-box">
+      <h2>Bàn Cờ 7×7 Tương Tác — 6 Bản Đồ Chiến Dịch Tiêu Biểu &amp; 10 Loại Địa Hình</h2>
+      <p>Chọn một bản đồ bên dưới rồi <strong>chạm vào từng ô (A1 → G7)</strong> để xem địa hình, hiệu ứng +500/-500, tốc độ di chuyển và vị trí <strong>Lá bài ẩn (Hidden Card)</strong> phát sáng viền xanh dương.</p>
+      <div class="filter-row" id="mapSelector"></div>
+      <div class="dor-wrap">
+        <div class="dor-board" id="dorBoard" aria-label="Bàn cờ 7x7 tương tác"></div>
+        <div class="section-box" style="margin:0;background:var(--surface-2);box-shadow:none;">
+          <h3 style="margin-top:0">Phân Tích Ô Địa Hình Đang Chọn</h3>
+          <div id="dorInfo" style="font-size:0.87rem;color:var(--text-2);">Chạm vào bất kỳ ô nào trên bàn cờ để tra cứu hiệu ứng chi tiết.</div>
+          <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="badge" style="background:#166534;color:#dcfce7">Forest +500</span>
+            <span class="badge" style="background:#a16207;color:#fef9c3">Wasteland +500</span>
+            <span class="badge" style="background:#78350f;color:#fef3c7">Mountain +500</span>
+            <span class="badge" style="background:#4d7c0f;color:#ecfccb">Meadow +500</span>
+            <span class="badge" style="background:#0369a1;color:#e0f2fe">Sea +500</span>
+            <span class="badge" style="background:#4c1d95;color:#ede9fe">Dark +500</span>
+            <span class="badge" style="background:#be185d;color:#fce7f3">Toon +500</span>
+            <span class="badge" style="background:#991b1b;color:#fee2e2">Crush (Hủy ≥1500)</span>
+            <span class="badge" style="background:#3f3f46;color:#e4e4e7">Labyrinth (Tường)</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>Bảng Chuẩn 10 Loại Địa Hình &amp; Tương Khắc 21 Tộc Quái Vật</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Địa hình</th><th>Bài Phép Sân (Field)</th><th>Thuận lợi (+500 &amp; đi 2 ô)</th><th>Bất lợi (-500)</th><th>Ghi chú chiến thuật</th></tr></thead>
+          <tbody id="terrainTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section class="panel" id="tab-story">
+    <div class="section-box">
+      <div class="section-head">
+        <h2>Cốt Truyện Chiến Tranh Hoa Hồng (1485–1490) &amp; Hướng Dẫn Qua Màn 2 Nhánh</h2>
+        <span class="badge tier-sp">21 Trận Chiến • 2 Kết Thúc</span>
+      </div>
+      <div class="alert info">
+        <strong>Mẹo chọn nhánh cho người mới:</strong> Sau phần mở đầu với <code>Simon McMooran</code>, <code>C. Seto Rosenkreuz</code> sẽ mời bạn chọn phe. Nếu bạn <strong>không dùng Password</strong>, chọn nhánh <strong>Hoa Hồng Trắng (York — Seto)</strong> thường dễ qua màn hơn; hoàn thành <strong>cả 2 nhánh</strong> (chỉ cắm 1 tay cầm) sẽ mở khóa toàn bộ đối thủ và trình tạo bản đồ <strong>Edit Map</strong>!
+      </div>
+      <div class="subtabs">
+        <button class="subtab-btn active" data-sub="st-red">🌹 Nhánh Hoa Hồng Đỏ (Lancaster — Yugi • 11 Trận)</button>
+        <button class="subtab-btn" data-sub="st-white">⚜️ Nhánh Hoa Hồng Trắng (York — Seto • 10 Trận)</button>
+      </div>
+      <div class="subpanel active" id="sub-st-red"><div id="storyRedList"></div></div>
+      <div class="subpanel" id="sub-st-white"><div id="storyWhiteList"></div></div>
+    </div>
+  </section>
+
+  <!-- TAB 4 -->
+  <section class="panel" id="tab-leaders">
+    <div class="section-box">
+      <h2>Hệ Thống Thủ Lĩnh (Deck Leader), 12 Cấp Bậc Quân Hàm &amp; Máy Tính EXP</h2>
+      <div class="calc-box">
+        <strong style="color:var(--cyan);">Máy tính kiểm tra Cấp Bậc &amp; EXP Thủ Lĩnh (Dữ liệu giải mã chuẩn game):</strong>
+        <div class="calc-row">
+          <label>Nhập EXP hiện tại (0 – 65535): <input id="expInput" type="number" min="0" max="65535" value="4200" style="width:110px;"/></label>
+          <label>Hoặc chọn nhanh mốc:
+            <select id="rankQuickSelect">
+              <option value="500">2LT (500 — Mở Deck Leader)</option>
+              <option value="4000" selected>MAJ (4.000 — Mốc Find ở tộc Beast)</option>
+              <option value="11000">COL (11.000 — Kỹ năng cấp trung)</option>
+              <option value="30000">VADM (30.000 — Kỹ năng cấp cao)</option>
+              <option value="65535">SD (65.535 — Cấp tối thượng!)</option>
+            </select>
+          </label>
+        </div>
+        <div id="expOut" class="gs-out"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="section-box" style="margin:0;background:var(--surface-2);box-shadow:none;">
+          <h3>Bảng Công Thức Cộng / Trừ EXP Chuẩn Game</h3>
+          <ul class="step-list">
+            <li><strong>Đứng trên sân cuối lượt:</strong> Lật ngửa <code>+4 EXP</code> • Úp <code>+2 EXP</code> (Làm Thủ lĩnh: 0 EXP/lượt).</li>
+            <li><strong>Tiêu diệt quái địch trong giao chiến:</strong> <code>Cấp sao × 3 EXP</code> (Quái có Hiệu ứng: <code>Cấp sao × 4 EXP</code>).</li>
+            <li><strong>Đánh trực tiếp Thủ lĩnh địch:</strong> <code>+20 EXP</code> (Đòn kết liễu thắng trận: <code>+24 EXP</code>).</li>
+            <li><strong>Giẫm phá Phép/Bẫy địch:</strong> <code>+6 EXP</code> • <strong>Thắng cả trận:</strong> <code>+32 EXP</code>.</li>
+            <li><strong>Trừ điểm cần tránh:</strong> Bỏ bài / dùng làm nguyên liệu Dung hợp: <code>-4 EXP</code> • Bị đánh thẳng: <code>-8 EXP</code> • Thua trận: <code>-32 EXP</code>.</li>
+          </ul>
+        </div>
+        <div class="section-box" style="margin:0;background:var(--surface-2);box-shadow:none;">
+          <h3>Bãi Cày EXP &amp; Rank Hiệu Quả Nhất</h3>
+          <p>Đấu với <strong>Rex Raptor (960 DC)</strong>: địa hình của Rex có nhiều dải tường Labyrinth hẹp. Đặt 2 quái công mạnh chốt ngay trước hành lang Thủ lĩnh của hắn, Rex sẽ bị kẹt cứng và liên tục qua lượt. Bạn cứ đặt dàn quái muốn cày Rank lật ngửa trên sân đứng nhiều lượt hưởng <code>+4 EXP/lượt</code> mỗi quân rồi mới chốt hạ thắng lấy thêm <code>+32 EXP</code>.</p>
+        </div>
+      </div>
+
+      <h3>Bảng Kỹ Năng Thủ Lĩnh Theo Tộc Quái Vật</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tộc Quái (Type)</th><th>Kỹ năng Thủ lĩnh mở khóa theo Rank &amp; Cấp sao</th><th>Gợi ý Thủ lĩnh tiêu biểu</th></tr></thead>
+          <tbody id="leaderAbilitiesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5 -->
+  <section class="panel" id="tab-fullcards">
+    <div class="section-box">
+      <h2>Cẩm Nang Lấy Full 854 Lá Bài — Passwords, 17 Bộ Khởi Đầu, 21 Lá Ẩn, Slot &amp; Reincarnation</h2>
+      <div class="subtabs">
+        <button class="subtab-btn active" data-sub="fc-pass">1. Kho Password (Copy 1 Chạm)</button>
+        <button class="subtab-btn" data-sub="fc-starters">2. 17 Bộ Khởi Đầu Theo Tên</button>
+        <button class="subtab-btn" data-sub="fc-hidden">3. 21 Lá Ẩn &amp; 11 Quái Immortal</button>
+        <button class="subtab-btn" data-sub="fc-slot">4. Slot Rare &amp; Reincarnation</button>
+      </div>
+
+      <div class="subpanel active" id="sub-fc-pass">
+        <div class="alert">Tại màn hình <strong>Build Deck</strong>, bấm phím <strong><code>R3</code></strong> (nhấn cần Analog phải) để mở bảng nhập mã 8 ký tự. Chạm vào thẻ bất kỳ để copy mã!</div>
+        <input type="text" id="passSearch" class="search-input" placeholder="Tìm nhanh tên lá bài hoặc công dụng (VD: Mirror Wall, Exodia, Royal Decree, Dark Hole)..." />
+        <div class="item-grid" id="passGrid"></div>
+      </div>
+
+      <div class="subpanel" id="sub-fc-starters">
+        <p>Nhập đúng tên gợi ý khi Simon McMooran hỏi tên lúc tạo file mới để nhận ngay bộ bài khởi đầu phù hợp chiến thuật:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Deck Leader khởi đầu</th><th>Tộc chủ đạo</th><th>DC gốc</th><th>Tên nhập gợi ý</th><th>Điểm mạnh nổi bật</th></tr></thead>
+            <tbody id="starterTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="subpanel" id="sub-fc-hidden">
+        <div class="alert danger"><strong>Điều kiện bắt buộc:</strong> Thủ lĩnh cần có kỹ năng ẩn <strong>Find Hidden Card</strong> (nhanh nhất là cày một quái tộc <code>Beast</code> lên cấp <strong>MAJ — 4.000 EXP</strong>, hoặc dùng <code>Pumpking</code> / <code>Thunder Nyan Nyan</code> cấp cao) rồi đứng đúng ô tọa độ dưới đây!</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Đối thủ</th><th>Nhánh</th><th>Tọa độ</th><th>Lá bài Ẩn nhận được</th><th>Phân loại &amp; Giá trị</th></tr></thead>
+            <tbody id="hiddenTableBody"></tbody>
+          </table>
+        </div>
+        <h3>Danh Sách Đầy Đủ 11 Quái Bất Tử Độc Quyền (Immortal #672–#682)</h3>
+        <div class="item-grid" id="immortalGrid"></div>
+      </div>
+
+      <div class="subpanel" id="sub-fc-slot">
+        <div class="grid-2">
+          <div class="section-box" style="margin:0;background:var(--surface-2);box-shadow:none;">
+            <h3>Bí Kíp Quay Graveyard Slot &amp; Nhân Bản Deck Master K</h3>
+            <ul class="step-list">
+              <li><strong>Nhân bản mọi lá hiếm (1 → 3 bản):</strong> Vào <em>Custom Duel</em> đấu với <strong>Deck Master K</strong> (hắn dùng bộ bài giống hệt bạn). Tiêu diệt đúng lá bạn muốn nhân bản rồi thắng trận để quay lấy thêm từ vòng quay Slot.</li>
+              <li><strong>Canh 3 ô trùng nhau (Slot Rare):</strong> Quan sát mũi tên nhấp nháy cạnh bánh quay; khi mũi tên tắt là lá mục tiêu nằm ở mặt đối diện. Diệt duy nhất 1 loại quái rồi quay trúng 3 ô trùng nhau mở khóa hàng hiếm:
+                <code>3× Koumori Dragon → Blue-Eyes White Dragon</code>;
+                <code>3× Dark Magician → Dark Magician Girl</code>;
+                <code>3× Thunder Nyan Nyan → Raigeki</code>;
+                <code>3× Curse of Dragon → Black Luster Soldier</code>;
+                <code>3× Two-Mouth Darkruler → Barrel Dragon</code>!
+              </li>
+            </ul>
+          </div>
+          <div class="section-box" style="margin:0;background:var(--surface-2);box-shadow:none;">
+            <h3>Cơ Chế Reincarnation (Bấm L3 Sau Mỗi 5 Trận Thắng)</h3>
+            <ul class="step-list">
+              <li>Cứ thắng đủ <strong>5 trận</strong>, mở Rương (Chest) nhấn <strong><code>L3</code></strong> để tế 1 lá bài dư đổi lấy <strong>3 lá bài mới cùng dải Deck Cost</strong>.</li>
+              <li><strong>Săn 2 Chân Exodia (Không có Password):</strong> Dùng Reincarnation với các lá quanh <strong>15–20 DC</strong> (hoặc lá 5 DC như <code>Fake Trap</code>).</li>
+              <li><strong>Săn Bài Tế lễ (Rituals):</strong> Mọi bài Ritual đều có đúng <strong>5 DC</strong> — tế <code>Fake Trap</code> (5 DC) rất dễ ra <code>Commencement Dance</code>, <code>Yamadron Ritual</code>, <code>Contract of Mask</code>.</li>
+              <li><strong>Săn Phép mạnh &amp; Mystical Sand:</strong> Tế bài Magic quanh <strong>30 DC</strong> săn <code>Shield &amp; Sword</code>; tế quái đồng dải DC săn <code>Mystical Sand</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6 -->
+  <section class="panel" id="tab-fusion">
+    <div class="section-box">
+      <div class="section-head">
+        <h2>Kho Ghép Bài (Fusion) Nhiều Chủ Đề Có Hình Ảnh Minh Họa &amp; Biến Hình Đặc Biệt</h2>
+        <span class="badge tier-sp">22 Công Thức Trực Quan + 4 Biến Hình</span>
+      </div>
+      <div class="alert">
+        <strong>Quy tắc dung hợp chuẩn DOTR:</strong> Đặt lá từ tay chồng lên 1 lá trên sân hoặc chọn nhiều lá từ tay cùng lúc. <strong>Luật ngưỡng công:</strong> Không thể dung hợp 2 quái để tạo kết quả có ATK gốc <strong>bằng hoặc thấp hơn</strong> 1 trong 2 nguyên liệu! Hãy chú ý các ngưỡng sao/ATK riêng của DOTR (như <code>Dragon ≥2000 + Thunder → Twin-Headed Thunder Dragon</code>).
+      </div>
+
+      <div class="filter-row" id="fusionFilters">
+        <button class="filter-btn active" data-fcat="all">Tất cả chủ đề</button>
+        <button class="filter-btn" data-fcat="dragon">Rồng &amp; Sấm (3500 ATK)</button>
+        <button class="filter-btn" data-fcat="female">Mỹ Nhân &amp; Tiên Nữ</button>
+        <button class="filter-btn" data-fcat="warrior">Chiến Binh, Lửa &amp; Chim</button>
+        <button class="filter-btn" data-fcat="dark">Thây Ma, Máy Móc &amp; Thủy</button>
+      </div>
+      <input type="text" id="fusionSearch" class="search-input" placeholder="Tìm nhanh công thức ghép (VD: Twin-Headed, Mystical Sand, Pumpking, Flame Swordsman, Meteor)..." />
+      <div class="fusion-eq-grid" id="fusionEqGrid"></div>
+
+      <h3>4 Cơ Chế Biến Hình &amp; Tiến Hóa Độc Nhất Trên Bàn Cờ 7×7</h3>
+      <div class="grid-2">
+        <div class="alert info" style="margin:0;"><strong>1) Shadow Ghoul → Wall Shadow (1600/3000):</strong> Đưa <code>Shadow Ghoul</code> đi thẳng vào ô tường <strong>Labyrinth</strong>, nó tự động biến thân thành <strong>Wall Shadow</strong> di chuyển xuyên tường Mê cung!</div>
+        <div class="alert info" style="margin:0;"><strong>2) Zoa / Red-Eyes + Metalmorph:</strong> Gắn trang bị <code>#799 Metalmorph</code> (Pass <code>0RJBAT4V</code>) lên <code>Zoa</code> → <strong>Metalzoa (3000/2300)</strong>; gắn lên <code>Red-Eyes B. Dragon</code> → <strong>Red-Eyes Black Metal Dragon</strong>!</div>
+        <div class="alert success" style="margin:0;"><strong>3) Petit Moth + Cocoon of Evolution → Great Moth (3500/3000):</strong> Gắn <code>#798 Cocoon of Evolution</code> (Pass <code>URWTWDEH</code>) cho <code>Petit Moth</code> rồi bảo vệ qua nhiều lượt để tiến hóa lên <strong>Perfectly Ultimate Great Moth</strong>!</div>
+        <div class="alert success" style="margin:0;"><strong>4) Biến Toàn Đội Thành Zombie + Pumpking Vô Hạn:</strong> Đặt <code>Pumpking</code> lật ngửa ở thế Thủ, gọi thêm đồng minh rồi kích hoạt <code>Call of the Haunted</code> (Pass <code>0RWZ6FN7</code>) — toàn bộ quái biến thành Zombie nhận <strong>+100 ATK/DEF mỗi lượt</strong>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 7 -->
+  <section class="panel" id="tab-rituals">
+    <div class="section-box">
+      <div class="section-head">
+        <h2>Danh Mục Trọn Bộ 24 Bài Tế Lễ (Rituals #830 – #853) Chuẩn SLUS-20515</h2>
+        <span class="badge b-gold">Đều chỉ tốn 5 Deck Cost!</span>
+      </div>
+      <div class="alert success"><strong>Cách gọi quái Tế lễ:</strong> (1) Đưa đủ <strong>3 quái vật yêu cầu</strong> lên bàn cờ; (2) Kích hoạt lá bài <strong>Ritual</strong> từ tay lên sân để tự động hiến tế 3 quái vật gọi ra Siêu quái (như <code>Blue-Eyes Ultimate Dragon 4500</code>, <code>Gate Guardian 3750</code>, <code>Black Luster Soldier 3000</code>). Mọi bài Ritual chỉ tốn đúng <strong>5 DC</strong> nên rất hữu ích để hạ tổng DC bộ bài.</div>
+      <input type="text" id="ritualSearch" class="search-input" placeholder="Tìm nhanh bài Tế lễ hoặc quái triệu hồi (VD: Ultimate Dragon, Gate Guardian, Cosmo Queen, Black Luster)..." />
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mã</th><th>Tên Lá Bài Tế Lễ (5 DC)</th><th>Quái Vật Triệu Hồi (ATK/DEF)</th><th>3 Quái Hiến Tế Bắt Buộc Trên Sân</th></tr></thead>
+          <tbody id="ritualTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 8 -->
+  <section class="panel" id="tab-items">
+    <div class="section-box">
+      <div class="section-head">
+        <h2>Bách Khoa Power-Up (#752–#800), Phép Thuần (#683–#751) &amp; Bẫy (#801–#829)</h2>
+        <span class="badge tier-s">Limited Range vs Full Range Traps</span>
+      </div>
+      <div class="alert info">
+        <strong>Phân biệt 2 dòng Bẫy quan trọng trong DOTR:</strong><br/>
+        • <strong>Bẫy Tầm Hẹp (Limited Range #801–#813):</strong> Kích hoạt khi quái địch bước vào phạm vi quanh ô bẫy (VD: <code>Acid Trap Hole</code>, <code>Gravity Bind</code>, <code>Infinite Dismissal</code>, <code>Widespread Ruin</code>).<br/>
+        • <strong>Bẫy Toàn Sân (Full Range #814–#829):</strong> Úp an toàn ở góc sau Thủ lĩnh vẫn tự động kích hoạt khắp bàn cờ 7×7 (VD: <code>Mirror Wall</code>, <code>Mirror Force</code>, <code>Royal Decree</code>, <code>Fake Trap</code>, <code>Negate Attack</code>)!
+      </div>
+      <div class="filter-row" id="itemFilters">
+        <button class="filter-btn active" data-cat="all">Tất cả</button>
+        <button class="filter-btn" data-cat="top">Hạng S+ / S (Ưu tiên)</button>
+        <button class="filter-btn" data-cat="trap_full">Bẫy Toàn Sân (Full Range)</button>
+        <button class="filter-btn" data-cat="trap_lim">Bẫy Tầm Hẹp (Limited Range)</button>
+        <button class="filter-btn" data-cat="magic">Phép Chiến Thuật</button>
+        <button class="filter-btn" data-cat="powerup">Trang bị Power-Up</button>
+      </div>
+      <input type="text" id="itemSearch" class="search-input" placeholder="Tìm nhanh tên lá bài, Password hoặc hiệu ứng (VD: Mirror Wall, Riryoku, Darkness Approaches, Mimicat)..." />
+      <div class="item-grid" id="itemGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 9 -->
+  <section class="panel" id="tab-decks">
+    <div class="section-box">
+      <div class="section-head">
+        <h2>8 Bộ Bài 40 Lá + 1 Thủ Lĩnh Theo Chủ Đề (Đạt Chuẩn Kiểm Toán)</h2>
+        <button class="action-btn gold" id="copyCurrentDeckBtn">📋 Copy Bộ Đang Xem</button>
+      </div>
+      <div class="subtabs" id="deckSubtabs">
+        <button class="subtab-btn active" data-deckkey="d1">1. Máy Móc Tân Thủ</button>
+        <button class="subtab-btn" data-deckkey="d2">2. Zombie Pumpking</button>
+        <button class="subtab-btn" data-deckkey="d3">3. Rồng Sấm Dung Hợp</button>
+        <button class="subtab-btn" data-deckkey="d4">4. Mỹ Nhân &amp; Tiên Nữ</button>
+        <button class="subtab-btn" data-deckkey="d5">5. Chiến Binh Swordstalker</button>
+        <button class="subtab-btn" data-deckkey="d6">6. Hắc Ma Pháp Flip Loop</button>
+        <button class="subtab-btn" data-deckkey="d7">7. Bất Tử Immortal Crush</button>
+        <button class="subtab-btn" data-deckkey="d8">8. Triệu Hồi Exodia</button>
+      </div>
+      <div id="deckHeaderBox"></div>
+      <div class="card-grid" id="deckCardGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 10 -->
+  <section class="panel" id="tab-tips">
+    <div class="section-box">
+      <h2>10 Mẹo Chơi &amp; Combo Độc Quyền Từ Tân Thủ Đến Cao Thủ</h2>
+      <div class="grid-2" id="tipsGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 11 -->
+  <section class="panel" id="tab-about">
+    <div class="section-box">
+      <h2>About — Thông Tin Phiên Bản Thương Mại Pro v1.0 &amp; Nguồn Tham Khảo</h2>
+      <div class="deck-summary">
+        <div class="stat-pill">Phiên bản: <strong>DOTR Pro v1.0 Commercial Edition (12 Tabs)</strong></div>
+        <div class="stat-pill">Chuẩn ROM: <strong>PS2 USA SLUS-20515 (854 Lá Bài)</strong></div>
+        <div class="stat-pill">Thiết bị tối ưu: <strong>Laptop (PCSX2 2.x) &amp; Samsung Galaxy S25 (NetherSX2)</strong></div>
+        <div class="stat-pill">Bộ bài chuẩn: <strong>8 Bộ 40/40 Lá + 1 Thủ Lĩnh</strong></div>
+      </div>
+
+      <div class="alert info">
+        <strong>Đường dẫn tham khảo phiên bản tiền nhiệm &amp; nguồn cập nhật đúng phiên bản này:</strong><br/>
+        🔗 Khung chuẩn Pro v4.0/v4.1: <a href="https://gemini.google.com/app/98b467bb332b961f" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:800;word-break:break-all;">https://gemini.google.com/app/98b467bb332b961f</a><br/>
+        🔗 Bản mở rộng v4.1: <a href="https://gemini.google.com/app/203be40320b1a4c2" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);font-weight:800;word-break:break-all;">https://gemini.google.com/app/203be40320b1a4c2</a><br/>
+        <span style="font-size:0.82rem;color:var(--muted);">Lưu giữ hai đường dẫn này để quay lại tiếp tục cập nhật thêm dữ liệu lá bài, bản mod DOTR Redux hoặc cấu hình giả lập mới nhất.</span>
+      </div>
+
+      <h3>Công Cụ Kiểm Toán Tự Động 8 Bộ Bài &amp; Xuất Dữ Liệu JSON</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;">
+        <button class="action-btn gold" id="runAuditBtn">✅ Chạy kiểm toán toàn bộ 8 bộ bài (40/40 lá)</button>
+        <button class="action-btn" id="copyDecksJsonBtn">📋 Copy DECKS (JSON)</button>
+        <button class="action-btn soft" id="copyFusionJsonBtn">📋 Copy FUSION + RITUALS (JSON)</button>
+        <button class="action-btn soft" onclick="window.print()">🖨️ In / Xuất PDF</button>
+      </div>
+      <div id="auditOutput" class="gs-out">Nhấn nút kiểm toán để xác minh tổng số 40/40 lá và giới hạn tối đa 3 bản sao của cả 8 bộ bài.</div>
+    </div>
+
+    <div class="section-box">
+      <h2>Sổ Tay Kỹ Thuật: Hướng Dẫn Tự Cập Nhật &amp; Đóng Gói Thương Mại Vượt 250KB Offline</h2>
+      <p>Mở file <code>yugioh-dotr-pro-v1.0.html</code> bằng <strong>VS Code</strong> (Laptop) hoặc <strong>Acode / QuickEdit</strong> (Samsung S25). Toàn bộ dữ liệu nằm gọn trong <strong>7 mảng JavaScript tách biệt</strong> cuối file:</p>
+      <ul class="step-list">
+        <li><code>STORY_DATA</code>: 21 đối thủ (11 Hoa Hồng Đỏ + 10 Hoa Hồng Trắng) kèm DC, Deck Leader, địa điểm và chiến thuật.</li>
+        <li><code>PASSWORDS_DATA</code>, <code>HIDDEN_CARDS</code>, <code>IMMORTALS_DATA</code>: Kho mã Password 8 ký tự, 21 tọa độ lá ẩn và 11 quái Immortal.</li>
+        <li><code>FUSION_RECIPES</code> &amp; <code>RITUALS_24</code>: Cập nhật thêm công thức dung hợp hoặc chỉnh sửa theo bản mod DOTR Redux.</li>
+        <li><code>ITEMS_DATA</code> &amp; <code>DECKS_DATA</code>: Thêm Phép/Bẫy hoặc nhân bản bộ bài thứ 9, 10... rồi chạy nút Kiểm toán để bảo đảm đúng 40/40 lá.</li>
+        <li><strong>Cách nâng cấp thành bản thương mại Offline &gt;250KB – 1,5MB+:</strong>
+          (1) Bổ sung mảng danh mục đầy đủ 854 lá bài JSON (~180KB–220KB dữ liệu tra cứu) và nhúng trực tiếp bộ ảnh WebP sở hữu bản quyền dạng Base64 vào đối tượng <code>LOCAL_ART_MAP</code> trong thẻ <code>&lt;script&gt;</code>;
+          (2) Đổi hàm <code>cardArtUrl</code> thành <code>return LOCAL_ART_MAP[id] || `./assets/cards/${id}.webp`;</code>;
+          (3) Khi phân phối thương mại, thay thế ảnh tải nóng từ bên thứ ba bằng hình minh họa thuộc quyền sở hữu của bạn và giữ ghi chú hướng dẫn độc lập (Unofficial Strategy Guide).
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- PRO CARD INSPECTOR MODAL -->
+<div class="modal-backdrop" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Đóng">✕</button>
+    <div class="modal-top">
+      <div class="modal-img-col">
+        <img id="modalImg" src="" alt="" />
+        <button class="action-btn soft" id="toggleArtModeBtn" style="font-size:0.74rem;padding:5px 10px;min-height:30px;">🖼️ Xem Scan lá bài</button>
+      </div>
+      <div class="modal-info">
+        <h3 id="modalTitle"></h3>
+        <div class="modal-row"><span>Phân loại / Tộc:</span> <strong id="modalType"></strong></div>
+        <div class="modal-row"><span>Chỉ số / DC:</span> <strong id="modalStats"></strong></div>
+        <div class="modal-row">
+          <span>Password DOTR (R3):</span> <code id="modalPass"></code>
+          <button class="action-btn soft" id="copyPassBtn" style="font-size:0.7rem;padding:3px 8px;min-height:26px;margin-left:4px;">📋 Copy mã</button>
+        </div>
+        <div class="modal-row"><span>Nguồn săn bài:</span> <span id="modalDrop" style="color:var(--text);"></span></div>
+      </div>
+    </div>
+    <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:11px;">
+      <div class="modal-row"><span>Công dụng &amp; Chiến thuật thực chiến:</span><br/><span id="modalNote" style="color:var(--text);"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- GLOBAL SEARCH MODAL -->
+<div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="Tìm kiếm toàn cục">
+  <div class="modal-box">
+    <button class="modal-close" id="searchClose" aria-label="Đóng">✕</button>
+    <h3 style="margin-top:0;color:var(--gold);">🔍 Tìm Nhanh Xuyên Suốt 12 Tab</h3>
+    <input type="text" id="globalSearchInput" class="search-input" style="max-width:100%;" placeholder="Gõ tên lá bài, đối thủ, tọa độ, Password, Ritual hoặc công thức ghép (VD: Seto, Mirror Wall, Pumpking, D4)..." />
+    <div id="globalSearchResults" style="max-height:54vh;overflow-y:auto;margin-top:6px;">
+      <p style="font-size:0.84rem;color:var(--muted);">Nhập tối thiểu 2 ký tự để tra cứu ngay...</p>
+    </div>
+  </div>
+</div>
+
+<button class="scroll-top" id="scrollTopBtn" aria-label="Lên đầu trang">↑</button>
+<div class="toast" id="toast"></div>
+
+<footer>
+  Cẩm Nang Thương Mại Toàn Tập Yu-Gi-Oh! The Duelists of the Roses Pro v1.0 (PS2 USA SLUS-20515 • 854 Lá Bài) • Responsive Laptop &amp; Samsung Galaxy S25 • Hướng dẫn độc lập (Unofficial Strategy Guide).
+</footer>
+
+<script>
+const THEME_KEY = 'ygo_dotr_pro_theme_v1';
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  const btn = document.getElementById('themeToggleBtn');
+  if (btn) btn.textContent = t === 'light' ? '🌙 Chế độ Tối' : '☀️ Chế độ Sáng';
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+}
+applyTheme((() => { try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) { return 'dark'; } })());
+document.getElementById('themeToggleBtn').addEventListener('click', () => {
+  applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
+});
+
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+const LOCAL_ART_MAP = {};
+function makeFallback(title, sub, kind) {
+  const safeT = String(title || '').replace(/[&<>"]/g, '');
+  const safeS = String(sub || '').replace(/[&<>"]/g, '');
+  const palette = {
+    Magic:['#064e3b','#10b981'], Field:['#115e59','#14b8a6'], Trap:['#831843','#ec4899'],
+    Equip:['#1e3a8a','#3b82f6'], Ritual:['#312e81','#818cf8'], Immortal:['#7f1d1d','#fb7185'],
+    Monster:['#4c1d3d','#f5b700']
+  };
+  const [c1, c2] = palette[kind] || palette.Monster;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="#090710"/></linearGradient></defs>
+    <rect width="220" height="220" rx="14" fill="url(#bg)" stroke="${c2}" stroke-width="5"/>
+    <circle cx="110" cy="80" r="38" fill="rgba(255,255,255,0.08)" stroke="${c2}" stroke-width="2.5"/>
+    <text x="110" y="88" fill="#fde047" font-size="26" font-weight="800" font-family="sans-serif" text-anchor="middle">${safeT.slice(0,2).toUpperCase()}</text>
+    <text x="110" y="150" fill="#f8fafc" font-size="13.5" font-weight="700" font-family="sans-serif" text-anchor="middle">${safeT.slice(0,21)}</text>
+    <text x="110" y="174" fill="#d6cee2" font-size="11" font-family="sans-serif" text-anchor="middle">${safeS.slice(0,24)}</text>
+  </svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
+function cleanId(id) { return parseInt(String(id || '0').replace(/\D/g, ''), 10) || 0; }
+function cardArtUrl(id, title, sub, kind) {
+  const n = cleanId(id);
+  if (n && LOCAL_ART_MAP[n]) return LOCAL_ART_MAP[n];
+  return n ? `https://images.ygoprodeck.com/images/cards_cropped/${n}.jpg` : makeFallback(title, sub, kind);
+}
+function cardScanUrl(id, title, sub, kind) {
+  const n = cleanId(id);
+  return n ? `https://images.ygoprodeck.com/images/cards_small/${n}.jpg` : makeFallback(title, sub, kind);
+}
+window.handleCardErr = function(img, imgId, title, sub, kind) {
+  const step = Number(img.dataset.step || 0);
+  if (step === 0 && cleanId(imgId)) { img.dataset.step = '1'; img.src = cardScanUrl(imgId, title, sub, kind); return; }
+  img.onerror = null; img.src = makeFallback(title, sub, kind);
+};
+function cardCatClass(type) {
+  const t = String(type || '');
+  if (t.includes('Magic')) return 'cat-magic';
+  if (t.includes('Trap')) return 'cat-trap';
+  if (t.includes('Power-Up') || t.includes('Equip')) return 'cat-equip';
+  if (t.includes('Field')) return 'cat-field';
+  if (t.includes('Ritual')) return 'cat-ritual';
+  if (t.includes('Immortal')) return 'cat-immortal';
+  return '';
+}
+function guessKind(type) {
+  const t = String(type || '');
+  if (t.includes('Trap')) return 'Trap';
+  if (t.includes('Field')) return 'Field';
+  if (t.includes('Power-Up') || t.includes('Equip')) return 'Equip';
+  if (t.includes('Ritual')) return 'Ritual';
+  if (t.includes('Magic')) return 'Magic';
+  if (t.includes('Immortal')) return 'Immortal';
+  return 'Monster';
+}
+
+// ==================== 1. TAB 2: 7x7 BOARD & 10 TERRAINS ====================
+const TERRAIN_INFO = {
+  normal:{name:"Normal (Thường)", card:"—", good:"Không", bad:"Không", note:"Trung tính ±0 ATK/DEF; mọi quái di chuyển 1 ô/lượt."},
+  forest:{name:"Forest (Rừng rậm)", card:"#689 Forest", good:"Plant, Beast, Beast-Warrior, Insect, Pyro", bad:"Fiend", note:"+500 ATK/DEF & đi 2 ô cho 5 tộc thiên nhiên; giảm -500 Ác quỷ."},
+  wasteland:{name:"Wasteland (Hoang mạc)", card:"#690 Wasteland", good:"Dinosaur, Zombie, Machine, Rock", bad:"Plant, Fish, Sea Serpent, Aqua", note:"Sân cực mạnh cho Machine (Robotic Knight), Zombie (Pumpking) & Dinosaur."},
+  mountain:{name:"Mountain (Núi cao)", card:"#691 Mountain", good:"Dragon, Winged Beast, Fairy, Thunder", bad:"Zombie", note:"Khác bản PS1: Mountain ở DOTR buff thêm cả tộc Fairy (+500 & 2 ô)!"},
+  meadow:{name:"Meadow (Thảo nguyên)", card:"#692 Sogen", good:"Warrior, Beast-Warrior", bad:"Spellcaster", note:"Sân nhà của chiến binh & Richard Slysheen; giảm -500 Pháp sư."},
+  sea:{name:"Sea (Biển cả)", card:"#693 Umi", good:"Aqua, Fish, Sea Serpent, Thunder", bad:"Machine, Pyro", note:"Thế trận của Mako; khắc chế mạnh đội Máy móc của Keith."},
+  dark:{name:"Dark (Bóng tối)", card:"#694 Yami", good:"Zombie, Spellcaster, Fiend", bad:"Fairy", note:"Buff cả 3 tộc hắc ám (Zombie hưởng kép cả Dark lẫn Wasteland!)."},
+  toon:{name:"Toon (Hoạt hình)", card:"#695 Toon World", good:"Quái hệ Toon / Comic", bad:"Các quái thường khác (-500)", note:"Sân độc quyền của Pegasus; hãy xóa ngay bằng bài Field bất kỳ!"},
+  crush:{name:"Crush (Nghiền nát)", card:"Tạo khi Immortal chết", good:"Immortal (+500)", bad:"HỦY NGAY quái thường ATK ≥ 1500!", note:"Quái thường ATK ≤ 1499 hoặc tộc Immortal đi qua an toàn."},
+  labyrinth:{name:"Labyrinth (Tường Mê cung)", card:"#697 Labyrinth Wall", good:"Không buff chỉ số", bad:"Chặn đường tuyệt đối!", note:"Chỉ quái đặc biệt (Wall Shadow, Labyrinth Tank, Shadow Ghoul...) đi qua được."}
+};
+
+const SAMPLE_MAPS = [
+  {
+    key:"seto", label:"Seto (Stonehenge)", hidden:"D4", hiddenName:"Moisture Creature (Immortal)",
+    desc:"Sân cân bằng nhiều Mountain & Meadow bao quanh trung tâm; Seto thường chạy 2 ô và ẩn góc.",
+    grid:[
+      ["mountain","mountain","meadow","dark","meadow","mountain","mountain"],
+      ["mountain","normal","normal","mountain","normal","normal","mountain"],
+      ["meadow","normal","labyrinth","normal","labyrinth","normal","meadow"],
+      ["dark","normal","normal","normal","normal","normal","dark"],
+      ["meadow","normal","labyrinth","normal","labyrinth","normal","meadow"],
+      ["mountain","normal","normal","meadow","normal","normal","mountain"],
+      ["mountain","mountain","meadow","meadow","meadow","mountain","mountain"]
+    ]
+  },
+  {
+    key:"shadi", label:"J. Shadi Morton (Chữ thập Crush)", hidden:"D4", hiddenName:"Souleater (Immortal)",
+    desc:"Hàng giữa & cột giữa toàn bộ là ô CRUSH (hủy quái ≥1500 ATK) chia sân thành 4 vùng địa hình!",
+    grid:[
+      ["wasteland","wasteland","wasteland","crush","dark","dark","dark"],
+      ["wasteland","wasteland","wasteland","crush","dark","dark","dark"],
+      ["wasteland","wasteland","wasteland","crush","dark","dark","dark"],
+      ["crush","crush","crush","crush","crush","crush","crush"],
+      ["sea","sea","sea","crush","meadow","meadow","meadow"],
+      ["sea","sea","sea","crush","meadow","meadow","meadow"],
+      ["sea","sea","sea","crush","meadow","meadow","meadow"]
+    ]
+  },
+  {
+    key:"pegasus", label:"Pegasus (Vương quốc Toon)", hidden:"A4", hiddenName:"Electromagnetic Bagworm",
+    desc:"Nửa sân trên phủ dày địa hình Toon (-500 quái thường); nên ném bài Field xóa sân ngay lượt đầu!",
+    grid:[
+      ["toon","toon","toon","toon","toon","toon","toon"],
+      ["toon","toon","toon","toon","toon","toon","toon"],
+      ["toon","normal","toon","toon","toon","normal","toon"],
+      ["normal","normal","normal","normal","normal","normal","normal"],
+      ["meadow","meadow","normal","normal","normal","meadow","meadow"],
+      ["meadow","meadow","meadow","meadow","meadow","meadow","meadow"],
+      ["meadow","meadow","meadow","meadow","meadow","meadow","meadow"]
+    ]
+  },
+  {
+    key:"rex", label:"Rex Raptor (Bãi cày Rank #1)", hidden:"A7", hiddenName:"Cold Wave",
+    desc:"Wasteland xen kẽ tường Labyrinth hẹp — cực dễ chặn 2 quái mạnh trước hành lang để cày EXP Thủ lĩnh!",
+    grid:[
+      ["wasteland","labyrinth","wasteland","labyrinth","wasteland","labyrinth","wasteland"],
+      ["wasteland","labyrinth","wasteland","normal","wasteland","labyrinth","wasteland"],
+      ["wasteland","normal","wasteland","wasteland","wasteland","normal","wasteland"],
+      ["wasteland","wasteland","normal","normal","normal","wasteland","wasteland"],
+      ["normal","wasteland","wasteland","normal","wasteland","wasteland","normal"],
+      ["forest","normal","normal","normal","normal","normal","forest"],
+      ["forest","forest","normal","normal","normal","forest","forest"]
+    ]
+  },
+  {
+    key:"joey", label:"Joey (7 Cột Địa Hình)", hidden:"E7", hiddenName:"Rigras Leever (Immortal)",
+    desc:"7 cột liên tiếp từ trái sang phải: Sea, Meadow, Forest, Mountain, Wasteland, Dark, Toon!",
+    grid:[
+      ["sea","meadow","forest","mountain","wasteland","dark","toon"],
+      ["sea","meadow","forest","mountain","wasteland","dark","toon"],
+      ["sea","meadow","forest","mountain","wasteland","dark","toon"],
+      ["sea","meadow","forest","mountain","wasteland","dark","toon"],
+      ["sea","meadow","forest","mountain","wasteland","dark","toon"],
+      ["sea","meadow","forest","mountain","wasteland","dark","toon"],
+      ["sea","meadow","forest","mountain","wasteland","dark","toon"]
+    ]
+  },
+  {
+    key:"yugi", label:"Yugi (Brest)", hidden:"D1", hiddenName:"Carat Idol (Immortal)",
+    desc:"Bàn cờ pha trộn nhiều địa hình kèm ô Crush ở trung tâm; Yugi ít di chuyển Thủ lĩnh nên dễ bao vây.",
+    grid:[
+      ["dark","dark","meadow","dark","meadow","dark","dark"],
+      ["dark","normal","normal","crush","normal","normal","dark"],
+      ["forest","normal","wasteland","normal","wasteland","normal","forest"],
+      ["normal","crush","normal","normal","normal","crush","normal"],
+      ["meadow","normal","sea","normal","sea","normal","meadow"],
+      ["meadow","normal","normal","meadow","normal","normal","meadow"],
+      ["meadow","meadow","meadow","meadow","meadow","meadow","meadow"]
+    ]
+  }
+];
+
+let currentMapKey = 'seto';
+const COLS = ['A','B','C','D','E','F','G'];
+function renderBoard(key) {
+  currentMapKey = key;
+  const m = SAMPLE_MAPS.find(x => x.key === key) || SAMPLE_MAPS[0];
+  document.querySelectorAll('#mapSelector .filter-btn').forEach(b => b.classList.toggle('active', b.dataset.mkey === key));
+  let html = '';
+  for (let r = 0; r < 7; r++) {
+    for (let c = 0; c < 7; c++) {
+      const t = m.grid[r][c], coord = COLS[c] + (r + 1);
+      const isEnemy = (r === 0 && c === 3), isYou = (r === 6 && c === 3);
+      const isSum = (r >= 5 && c >= 2 && c <= 4 && !isYou);
+      const isHid = (coord === m.hidden);
+      html += `<div class="dor-cell t-${t} ${isSum?'summon-zone':''} ${isHid?'hidden-spot':''}" data-t="${t}" data-coord="${coord}" data-role="${isYou?'you':isEnemy?'enemy':isSum?'sum':''}" data-hid="${isHid?'1':''}">
+        ${isEnemy?'<span class="leader-badge">⚜️</span>':isYou?'<span class="leader-badge">🌹</span>':isHid?'<span class="leader-badge">💎</span>':''}
+        <span>${coord}</span>
+      </div>`;
+    }
+  }
+  document.getElementById('dorBoard').innerHTML = html;
+  document.getElementById('dorInfo').innerHTML = `<strong>Bản đồ: ${m.label}</strong><p style="margin-top:5px;">${m.desc}</p><div style="margin-top:8px;"><span class="badge b-cyan">💎 Ô ẩn ${m.hidden}: ${m.hiddenName}</span></div><p style="margin-top:8px;font-size:0.82rem;color:var(--muted);">Chạm vào bất kỳ ô nào bên trái để xem chi tiết địa hình.</p>`;
+}
+document.getElementById('mapSelector').innerHTML = SAMPLE_MAPS.map(m => `<button class="filter-btn ${m.key==='seto'?'active':''}" data-mkey="${m.key}">${m.label}</button>`).join('');
+document.getElementById('mapSelector').addEventListener('click', e => {
+  const b = e.target.closest('.filter-btn'); if (b) renderBoard(b.dataset.mkey);
+});
+document.getElementById('dorBoard').addEventListener('click', e => {
+  const cell = e.target.closest('.dor-cell'); if (!cell) return;
+  const info = TERRAIN_INFO[cell.dataset.t], m = SAMPLE_MAPS.find(x => x.key === currentMapKey);
+  const hidNote = cell.dataset.hid ? `<div class="alert info" style="margin-top:8px;">💎 <strong>TỌA ĐỘ LÁ ẨN (${cell.dataset.coord}):</strong> Đưa Thủ lĩnh có kỹ năng <em>Find Hidden Card</em> đứng vào ô này để nhận <strong>${m.hiddenName}</strong>!</div>` : '';
+  const roleNote = cell.dataset.role === 'you' ? '<span class="badge b-red">🌹 Vị trí Thủ lĩnh của bạn (D7)</span>'
+    : cell.dataset.role === 'enemy' ? '<span class="badge b-purple">⚜️ Vị trí Thủ lĩnh đối thủ (D1)</span>'
+    : cell.dataset.role === 'sum' ? '<span class="badge b-gold">Vùng Triệu Hồi (8 ô quanh Thủ lĩnh)</span>' : '';
+  document.getElementById('dorInfo').innerHTML = `<strong>Ô ${cell.dataset.coord} — Địa hình ${info.name}</strong> ${roleNote}<p style="margin-top:6px;"><strong>Thuận lợi (+500 &amp; đi 2 ô):</strong> <span style="color:var(--emerald);">${info.good}</span></p><p><strong>Bất lợi (-500):</strong> <span style="color:var(--rose-hi);">${info.bad}</span></p><p><strong>Ghi chú:</strong> ${info.note}</p>${hidNote}`;
+});
+renderBoard('seto');
+document.getElementById('terrainTableBody').innerHTML = Object.values(TERRAIN_INFO).map(t =>
+  `<tr><td><strong>${t.name}</strong></td><td><code>${t.card}</code></td><td style="color:var(--emerald);font-weight:700;">${t.good}</td><td style="color:var(--rose-hi);">${t.bad}</td><td>${t.note}</td></tr>`
+).join('');
+
+// ==================== 2. TAB 3: STORY DATA (2 CAMPAIGNS) ====================
+const STORY_DATA = {
+  red: [
+    { num:"TRẬN 1", name:"Weevil Underwood", loc:"Chester", dc:854, leader:"Basic Insect", img:"48579379", hidden:"Eradicating Aerosol (D7)", lore:"Chặng mở đầu phe Hoa Hồng Đỏ đối đầu Đoàn Thập Tự Hoa Hồng trong rừng rậm Chester.", strat:"Phá sân Forest sớm; diệt ngay Cocoon of Evolution trước khi hắn nuôi thành Perfectly Ultimate Great Moth." },
+    { num:"TRẬN 2", name:"Rex Raptor", loc:"Tewkesbury", dc:960, leader:"Two-Headed King Rex", img:"16507828", hidden:"Cold Wave (A7)", lore:"Sân Wasteland xen tường Labyrinth của Rex là thử thách đầu cho các bộ bài Plant/Insect.", strat:"Chặn 2 quái mạnh trước hành lang Labyrinth là Rex bị khóa cứng — bãi cày EXP Thủ lĩnh hàng đầu!" },
+    { num:"TRẬN 3", name:"Necromancer (Bonz)", loc:"Exeter", dc:795, leader:"Pumpking", img:"29155212", hidden:"Eternal Rest (A1)", lore:"Điểm thắt Deck Cost thấp (795 DC)! Necromancer lùi Thủ lĩnh về góc A1 nuôi đàn Zombie.", strat:"Hạ DC bộ bài dưới 795 (kẹp Fake Trap/Ritual 5 DC). Diệt sớm Pumpking hoặc dùng Shield & Sword đảo DEF cực thấp của Zombie." },
+    { num:"TRẬN 4", name:"Darkness-Ruler", loc:"St. Albans", dc:982, leader:"King of Yamimakai", img:"24311372", hidden:"Exile of the Wicked (B6)", lore:"Pháp sư bóng tối của Đoàn Thập Tự Hoa Hồng chuyên gọi Ác quỷ và Zera Ritual trên sân Yami.", strat:"Đổi sân Yami thành sân thuận lợi của bạn; diệt nhanh Zoa trước khi bị buff quá mạnh." },
+    { num:"TRẬN 5", name:"Labyrinth-Ruler", loc:"Newcastle", dc:1016, leader:"Monster Tamer", img:"25833572", hidden:"Catapult Turtle (A7)", lore:"Hậu duệ của Labyrinth Mage, sử dụng 3 bức tường mê cung cùng bộ ba Sanga/Suijin/Kazejin.", strat:"Quái lẻ yếu nhưng có Gate Guardian Ritual; áp sát góc ép hắn không gọi kịp." },
+    { num:"TRẬN 6", name:"Keith", loc:"Towton", dc:1027, leader:"Slot Machine", img:"50705071", hidden:"Stain Storm (C4)", lore:"Keith mang băng rôn Union Jack chỉ huy binh đoàn Máy móc thép trên hoang mạc Wasteland.", strat:"Xóa Wasteland ngay lượt đầu! Coi chừng bài úp Zoa ghép Metalmorph hóa Metalzoa." },
+    { num:"TRẬN 7", name:"Ishtar", loc:"Isle of Man", dc:861, leader:"Witch of the Black Forest", img:"05257687", hidden:"Jowls of Dark Demise (D4)", lore:"Nữ tư tế canh giữ vùng biển cắt ngang bởi hàng ô Crush chết người (cần hạ DC dưới 861).", strat:"Dùng bài Field xóa hàng ô Crush ở giữa; nhớ quay lại bằng Thủ lĩnh có Find lấy Immortal ở ô D4." },
+    { num:"TRẬN 8", name:"Pegasus Crawford", loc:"Lancashire", dc:1254, leader:"Illusionist Faceless Mage", img:"04031928", hidden:"Electromagnetic Bagworm (A4)", lore:"Huân tước Thomas Stanley — AI duy nhất đọc chính xác 100% bài úp thường trên vương quốc Toon!", strat:"Xóa sân Toon ngay lập tức để cắt -500 toàn quân hắn; không úp quái mạnh sát Thủ lĩnh vì Pegasus cầm Brain Control & Change of Heart." },
+    { num:"TRẬN 9", name:"Richard Slysheen of York", loc:"Bosworth", dc:1039, leader:"Battle Steer", img:"50005633", hidden:"Warrior Elimination (B4)", lore:"Vua Richard III — hóa thân của Heishin — dẫn đội quân Chiến binh thiện chiến trên đồng cỏ Meadow.", strat:"Xóa sân Meadow lập tức sẽ khiến dàn Battle Ox/Swordstalker mất lợi thế 2 ô; dùng bài bẫy nhử phá bẫy úp của hắn." },
+    { num:"TRẬN 10", name:"C. Seto Rosenkreuz", loc:"Stonehenge", dc:1184, leader:"Blue-Eyes White Dragon", img:"89631139", hidden:"Moisture Creature (D4)", lore:"Thủ lĩnh Đoàn Thập Tự Hoa Hồng trong bộ giáp Rồng Trắng, mưu cầu nghi lễ tại vòng đá Stonehenge.", strat:"Cẩn trọng 3× BEWD, Swordstalker và Ultimate Dragon Ritual! Chia 2 mũi kẹp góc vì Thủ lĩnh Seto chạy 2 ô." },
+    { num:"BOSS CUỐI", name:"Manawyddan fab Llyr (Red)", loc:"Stonehenge", dc:1985, leader:"Skull Knight", img:"02504891", hidden:"Eye of Truth (D4)", lore:"Dù thua trận, Seto vẫn hoàn tất nghi lễ giải phong ấn Ác thần Manawyddan fab Llyr — anh em của DarkNite!", strat:"Phiên bản 1985 DC chuyên Phép/Bẫy cực hiểm (2× Mirror Force, 2× Gravity Bind, 2× Just Desserts, Crush Card). Mang Royal Decree & Harpie's Feather Duster!" }
+  ],
+  white: [
+    { num:"TRẬN 1", name:"Téa", loc:"Windsor", dc:933, leader:"Dancing Elf", img:"59983499", hidden:"Servant of Catabolism (E5)", lore:"Hôn thê của Henry Tudor (Elizabeth xứ York), dùng đội Tiên nữ buff hệ Ánh sáng lên 3000+ ATK.", strat:"Tấn công phủ đầu khi cô thủ đầu trận; dè chừng lá bẫy Mirror Wall cắt đôi ATK vĩnh viễn (mang Royal Decree hoặc dẫm phá)." },
+    { num:"TRẬN 2", name:"T. Tristan Grey", loc:"London", dc:1149, leader:"Karbonala Warrior", img:"91152256", hidden:"Novox's Prayer (D5)", lore:"Trận đấu thú vị tại London với chiến thuật 'đi ngang như cua' của Tristan trên sân sọc địa hình.", strat:"Đặt 1 lá Field để đồng bộ địa hình rồi đẩy thẳng vào trung tâm giành chiến thắng nhẹ nhàng." },
+    { num:"TRẬN 3", name:"Margaret Mai Beaufort", loc:"Canterbury", dc:1003, leader:"Harpie Lady", img:"12206212", hidden:"Dust Tornado (E7)", lore:"Thân mẫu của Henry Tudor, thống trị 5 cột núi Mountain bằng đàn Harpie tốc độ 2 ô.", strat:"Xóa địa hình Mountain và giữ sẵn Acid Trap Hole / Mirror Wall chặn Harpie Lady Sisters." },
+    { num:"TRẬN 4", name:"Mako", loc:"Dover", dc:1001, leader:"Kairyu-Shin", img:"17214465", hidden:"Timeater (E6)", lore:"Hạm đội Biển cả tại eo biển Dover với các quái Aqua/Sea Serpent như Aqua Dragon tự đổi sân Sea.", strat:"Chiếm giữa bản đồ, đổi sân sang Wasteland/Meadow và ép quân Mako sang vùng bất lợi." },
+    { num:"TRẬN 5", name:"Joey", loc:"Amiens", dc:970, leader:"Flame Swordsman", img:"45231177", hidden:"Rigras Leever (E7)", lore:"Chiến hữu trung thành của Yugi trên đất Pháp với bản đồ kỳ lạ gồm 7 cột địa hình liên tiếp.", strat:"Đối thủ nhẹ nhàng giữa game; săn Red-Eyes B. Dragon và Copycat ở vòng quay Graveyard Slot!" },
+    { num:"TRẬN 6", name:"J. Shadi Morton", loc:"Paris", dc:982, leader:"Millennium Golem", img:"13039848", hidden:"Souleater (D4)", lore:"Cố vấn hoàng gia canh giữ Paris trên bàn cờ chia 4 bởi dấu chữ thập Crush chết chóc.", strat:"Cho Thủ lĩnh hoặc quái ≤1499 ATK băng qua dải Crush; không đưa quái công cao vào ô Crush khi chưa đổi sân." },
+    { num:"TRẬN 7", name:"Jasper Dice Tudor", loc:"Le Mans", dc:1078, leader:"Exodia the Forbidden One", img:"33396948", hidden:"Dharma Cannon (D4)", lore:"Người chú của Yugi bảo vệ pháo đài Labyrinth với Thủ lĩnh Exodia định xếp đủ 5 mảnh thắng tức thì.", strat:"Exodia không rời khỏi khung tường Labyrinth; đẩy quân áp sát đánh trực diện trước khi hắn kịp xếp đủ 4 chi!" },
+    { num:"TRẬN 8", name:"Bakura", loc:"Rennes", dc:757, leader:"Dark Plant", img:"43500484", hidden:"Shapesnatch (A7)", lore:"Điểm thắt Deck Cost thấp nhất toàn game (757 DC)! Bakura dùng đội Thực vật trong rừng rậm.", strat:"Bắt buộc cắt giảm DC bộ bài xuống dưới 757 bằng Fake Trap / quái nhẹ; phá sân Forest để hạ gục nhanh." },
+    { num:"TRẬN 9", name:"Henry 'Yugi' Tudor", loc:"Brest", dc:1206, leader:"Dark Magician", img:"46986414", hidden:"Carat Idol (D1)", lore:"Hoàng tử Hoa Hồng Đỏ với Dark Magician, Black Luster Ritual, Dark Magic Ritual và Destiny Draw.", strat:"Yugi ít di chuyển Thủ lĩnh; tận dụng ô Crush chặn quái to của hắn rồi bao vây đánh thẳng vào góc!" },
+    { num:"BOSS CUỐI", name:"Manawyddan fab Llyr (White)", loc:"Stonehenge", dc:1891, leader:"Chakra", img:"74677422", hidden:"Brain Control (D4)", lore:"Ác thần thức tỉnh nhắc lại việc con người phong ấn anh em hắn (DarkNite) tại Ai Cập. Thắng xong Seto trao White Rose Pendant đưa bạn về nhà!", strat:"Phiên bản 1891 DC tập trung hỏa lực thuần quái 2400–3000 (BEWD, 3× Red-Eyes, Meteor Dragon). Khắc chế tốt bằng Mirror Wall, Gravity Bind và Riryoku!" }
+  ]
+};
+
+function renderStoryList(arr, elId) {
+  document.getElementById(elId).innerHTML = arr.map(s => `
+    <article class="story-card">
+      <div class="story-head">
+        <div><span class="badge tier-sp">${s.num}</span> <strong style="margin-left:6px;font-size:0.95rem;">${s.name}</strong> <span class="badge b-cyan">📍 ${s.loc}</span></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="badge ${s.dc < 870 ? 'b-red' : 'b-gold'}">Giới hạn DC: ${s.dc}</span>
+          <span class="badge b-purple">Thủ lĩnh: ${s.leader}</span>
+        </div>
+      </div>
+      <div class="story-body">
+        <div class="story-art"><img src="${cardArtUrl(s.img, s.leader, 'DC '+s.dc, 'Monster')}" alt="${s.leader}" loading="lazy" onerror="handleCardErr(this,'${s.img}','${s.leader.replace(/'/g,"\\'")}','DC ${s.dc}','Monster')" /></div>
+        <div>
+          <p><strong>Cốt truyện:</strong> ${s.lore}</p>
+          <p style="margin-top:6px;"><strong style="color:var(--emerald);">Chiến thuật hạ gục:</strong> ${s.strat}</p>
+          <p style="margin-top:6px;"><span class="badge b-cyan">💎 Lá ẩn trên sân: ${s.hidden}</span></p>
+        </div>
+      </div>
+    </article>`).join('');
+}
+renderStoryList(STORY_DATA.red, 'storyRedList');
+renderStoryList(STORY_DATA.white, 'storyWhiteList');
+
+// ==================== 3. TAB 4: DECK LEADER RANKS & ABILITIES ====================
+const RANKS_EXP = [
+  {code:"NCO", name:"Hạ sĩ quan (Chưa làm Leader)", min:0, next:500},
+  {code:"2LT", name:"Thiếu úy (Mở khóa Deck Leader!)", min:500, next:1000},
+  {code:"1LT", name:"Trung úy (Không tụt xuống NCO)", min:1000, next:2000},
+  {code:"CPT", name:"Đại úy", min:2000, next:4000},
+  {code:"MAJ", name:"Thiếu tá (Mốc mở Find ở tộc Beast)", min:4000, next:7000},
+  {code:"LTC", name:"Trung tá", min:7000, next:11000},
+  {code:"COL", name:"Đại tá", min:11000, next:16000},
+  {code:"BG",  name:"Chuẩn tướng", min:16000, next:22000},
+  {code:"RADM",name:"Chuẩn Đô đốc", min:22000, next:30000},
+  {code:"VADM",name:"Phó Đô đốc", min:30000, next:40000},
+  {code:"ADM", name:"Đô đốc", min:40000, next:52000},
+  {code:"SADM",name:"Thượng Đô đốc", min:52000, next:65535},
+  {code:"SD",  name:"Thống chế Tối thượng (MAX!)", min:65535, next:65535}
+];
+function updateExpCalc() {
+  const v = Math.max(0, Math.min(65535, parseInt(document.getElementById('expInput').value, 10) || 0));
+  let cur = RANKS_EXP[0];
+  for (const r of RANKS_EXP) { if (v >= r.min) cur = r; }
+  const rem = cur.code === 'SD' ? 0 : (cur.next - v);
+  const turnsFaceUp = Math.ceil(rem / 4);
+  document.getElementById('expOut').innerHTML = `Cấp bậc hiện tại: <strong style="color:var(--gold);font-size:1.05rem;">${cur.code} — ${cur.name}</strong><br/>` +
+    (cur.code === 'SD' ? '🏆 Đã chạm ngưỡng tối đa <strong>65.535 EXP</strong> — mở khóa trọn vẹn toàn bộ kỹ năng Thủ lĩnh!' :
+    `Cần thêm <strong>${rem.toLocaleString('vi-VN')} EXP</strong> để lên bậc kế tiếp (tương đương đứng ngửa khoảng <strong>${turnsFaceUp} lượt</strong> trên bãi cày Rex Raptor).`);
+}
+document.getElementById('expInput').addEventListener('input', updateExpCalc);
+document.getElementById('rankQuickSelect').addEventListener('change', e => { document.getElementById('expInput').value = e.target.value; updateExpCalc(); });
+updateExpCalc();
+
+const LEADER_ABILITIES = [
+  ["Dragon", "Tăng tốc di chuyển Thủ lĩnh (2 ô) • Giảm sao triệu hồi Rồng (Lv4+ giảm 1–2 sao) • Mở bài úp địch (Lv3-).", "Kaiser Dragon (Lv7), Mikazukinoyaiba, Baby Dragon"],
+  ["Fairy", "Mở rộng vùng hỗ trợ • Tăng công & kháng hiệu ứng Fairy • Diệt & Phong ấn tộc địch • Hồi LP (Lv2-) • Giảm nửa sát thương (Lv1).", "Airknight Parshath, Dark Witch, Dancing Elf"],
+  ["Machine", "Tăng tốc di chuyển Thủ lĩnh • Tăng tốc di chuyển (2 ô) cho đồng minh Machine • Giảm sao triệu hồi (Lv6+) • Mở bài úp (Lv3-).", "Barrel Dragon, Launcher Spider, Robotic Knight"],
+  ["Zombie", "Mở rộng vùng hỗ trợ • Tăng công đồng minh Zombie • Làm yếu tộc địch • Giảm nửa sát thương (Lv1) • Có Find ở cấp cao.", "Patrician of Darkness, Pumpking"],
+  ["Spellcaster / Fiend / Aqua / Insect", "Mở rộng vùng hỗ trợ • Tăng sức mạnh đồng minh cùng tộc • Làm yếu tộc địch • Đổi địa hình ô đứng (Lv1–2).", "Dark Magician, Summoned Skull, Maiden of the Aqua"],
+  ["Beast", "Tăng tốc di chuyển đồng minh Beast • Tăng sức mạnh Beast • Mở khóa sớm Find Hidden Card (từ cấp MAJ 4.000 EXP!).", "King Tiger Wanghu, Silver Fang"],
+  ["Beast-Warrior / Fish / Sea Serpent", "Tăng tốc di chuyển đồng minh cùng tộc • Giảm sao triệu hồi (Lv5+) • Mở bài úp địch (Lv3–4 trở xuống).", "Wolf Axwielder, Kairyu-Shin"],
+  ["Thunder / Warrior", "Mở rộng vùng hỗ trợ • Tăng sức mạnh đồng minh • Làm yếu tộc địch • Mở rộng 5 hàng Slot & Find ở cấp cao.", "Thunder Nyan Nyan, Luminous Soldier, Swordstalker"],
+  ["Pyro / Rock / Plant / Reptile", "Mở rộng vùng hỗ trợ • Tăng công cùng tộc • Diệt & Phong ấn tộc địch • Hồi LP / Giảm nửa sát thương (Lv2-).", "Molten Behemoth, Fairy King Truesdale, Millennium Golem"],
+  ["Immortal", "Giảm sao triệu hồi (Lv5+) • Đổi ô đứng sang địa hình CRUSH (Lv4-) • Mở bài úp (riêng Jowls & Mucus Yolk).", "Carat Idol, Slate Warrior, Jowls of Dark Demise"]
+];
+document.getElementById('leaderAbilitiesBody').innerHTML = LEADER_ABILITIES.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td style="color:var(--cyan);">${r[2]}</td></tr>`).join('');
+
+// ==================== 4. TAB 5: PASSWORDS, 17 STARTERS, 21 HIDDEN & 11 IMMORTALS ====================
+const PASSWORDS_DATA = [
+  { name:"Mirror Wall", pass:"53297534", type:"Trap (Full Range)", dc:"80", img:"", note:"Cắt đôi ATK vĩnh viễn của quái địch mỗi lần nó tấn công!" },
+  { name:"Royal Decree", pass:"8TETQHE1", type:"Trap (Full Range)", dc:"80", img:"", note:"Vô hiệu hóa hoàn toàn toàn bộ Bẫy đối thủ — khắc tinh của Téa & Manawyddan!" },
+  { name:"Gravity Bind", pass:"0HNFG9WX", type:"Trap (Limited Range)", dc:"60", img:"", note:"Phong ấn vĩnh viễn & trừ công quái mạnh bước vào tầm!" },
+  { name:"Change of Heart", pass:"SBYDQM8B", type:"Magic", dc:"High", img:"04031928", note:"Cướp 1 lá bài trên sân đối thủ trong 1 lượt để đánh ngược lại!" },
+  { name:"Dark Hole", pass:"UMJ10MQB", type:"Magic", dc:"Mid", img:"53129443", note:"Quét sạch toàn bộ quái vật hai bên trên bàn cờ 7×7 cứu nguy tức thì." },
+  { name:"Harpie's Feather Duster", pass:"8HJHQPNP", type:"Magic", dc:"Mid", img:"18144506", note:"Thổi bay toàn bộ bài Phép & Bẫy của đối thủ!" },
+  { name:"Crush Card", pass:"SRA7L5YR", type:"Power-Up", dc:"Mid", img:"57728570", note:"Tăng lực cho quái ≤1000 và tạo vùng Crush xung quanh khi chết trong giao chiến!" },
+  { name:"Mimicat", pass:"69YDQM85", type:"Magic", dc:"80", img:"", note:"Chọn hồi sinh và điều khiển 1 lá bất kỳ (Quái hoặc Phép!) từ Mộ hai bên!" },
+  { name:"Exodia the Forbidden One", pass:"37689434", type:"Spellcaster", dc:"20+", img:"33396948", note:"Đầu Exodia — lấy qua Password! Đặt làm Thủ lĩnh gọi đủ 4 chi thắng ngay." },
+  { name:"Left Arm of the Forbidden One", pass:"A5CF6HSH", type:"Spellcaster", dc:"15", img:"", note:"Tay trái Exodia — mảnh thứ 2 lấy thẳng bằng Password!" },
+  { name:"Barrel Dragon", pass:"GTJXSBJ7", type:"Machine", dc:"High", img:"81480460", note:"Quái Machine 2600/2200 + hiệu ứng hủy quái địch rất mạnh." },
+  { name:"Robotic Knight", pass:"S5S7NKNH", type:"Machine", dc:"Mid", img:"", note:"Machine 1600/1800, trụ cột bộ Máy móc Wasteland." },
+  { name:"Slate Warrior", pass:"73153736", type:"Immortal", dc:"38", img:"", note:"Quái Immortal DUY NHẤT có Password! 1900/400, chết tạo vùng Crush." },
+  { name:"Swordstalker", pass:"AH0PSHEB", type:"Warrior", dc:"Mid", img:"50005633", note:"Hấp thụ sức mạnh Mộ bài tăng vọt lên 4000–6300+ ATK!" },
+  { name:"Dark Magician", pass:"8M0KLZ6P", type:"Spellcaster", dc:"Mid", img:"46986414", note:"Pháp sư áo đen 2500/2100 + nguyên liệu Dark Magic Ritual." },
+  { name:"Pumpking the King of Ghosts", pass:"EFGVETEZ", type:"Zombie", dc:"Mid", img:"29155212", note:"Lật ngửa thủ cộng +100 ATK/DEF mỗi lượt cho toàn bộ Zombie!" },
+  { name:"Call of the Haunted", pass:"0RWZ6FN7", type:"Magic", dc:"Mid", img:"97077563", note:"Biến toàn bộ quái trên sân bạn thành tộc Zombie để ăn buff Pumpking!" },
+  { name:"Darkness Approaches", pass:"L5N1SV0K", type:"Magic", dc:"20", img:"80168720", note:"Úp lại toàn bộ bài trên sân → combo kích hoạt Flip vô hạn!" },
+  { name:"Metalmorph", pass:"0RJBAT4V", type:"Power-Up", dc:"Mid", img:"68540058", note:"Biến Zoa → Metalzoa và Red-Eyes → Red-Eyes Black Metal Dragon!" },
+  { name:"Cocoon of Evolution", pass:"URWTWDEH", type:"Power-Up", dc:"Low", img:"", note:"Gắn cho Petit Moth tiến hóa dần thành Perfectly Ultimate Great Moth!" },
+  { name:"Magician of Faith", pass:"GME1S3UM", type:"Spellcaster", dc:"Low", img:"31560081", note:"Flip lấy lại 1 lá Phép từ Mộ — kết hợp Darkness Approaches siêu mạnh!" },
+  { name:"Meteor Dragon", pass:"86985631", type:"Dragon", dc:"Mid", img:"64271667", note:"1800/2000 — ghép Red-Eyes tạo Meteor B. Dragon (3500/2000)!" },
+  { name:"Aqua Dragon", pass:"JXCB6FU7", type:"Sea Serpent", dc:"Mid", img:"", note:"2250/1900, tự đổi ô đứng sang Sea (+500) khi giao chiến!" },
+  { name:"Seiyaryu", pass:"2H4D85J7", type:"Dragon", dc:"Mid", img:"", note:"Rồng 2500/2300, +300 khi đấu với Fiend." },
+  { name:"Fairy King Truesdale", pass:"YF07QVEZ", type:"Plant", dc:"42", img:"45425051", note:"Thủ lĩnh Plant xuất sắc từ Starter Deck Mai." },
+  { name:"Airknight Parshath", pass:"LTQHUPAV", type:"Fairy", dc:"33", img:"18036057", note:"Thủ lĩnh Fairy 1900/1400 đa năng hàng đầu." },
+  { name:"Injection Fairy Lily", pass:"GD6FLB05", type:"Spellcaster", dc:"Low", img:"79575620", note:"Thủ lĩnh bộ khởi đầu Pegasus, vẫn ghép được Mystical Sand dù chỉ 3 sao!" },
+  { name:"Patrician of Darkness", pass:"GXSFQ9JH", type:"Zombie", dc:"Mid", img:"19153634", note:"Thủ lĩnh bộ Zombie khởi đầu của Kaiba." },
+  { name:"Luminous Soldier", pass:"670ZW58K", type:"Warrior", dc:"Mid", img:"57282479", note:"Thủ lĩnh bộ Chiến binh khởi đầu của Yugi Moto." },
+  { name:"Earthshaker", pass:"Y34PN1SV", type:"Magic", dc:"Low", img:"", note:"Xáo trộn bàn cờ & biến toàn bộ tường LABYRINTH thành ô Normal!" },
+  { name:"Fake Trap", pass:"WHQFGZ6B", type:"Trap (Full Range)", dc:"5", img:"03027001", note:"Chỉ 5 DC! Chặn Harpie's Feather Duster + công cụ hạ DC & Reincarnation số 1!" },
+  { name:"Infinite Dismissal", pass:"CHJTNBQ3", type:"Trap (Limited Range)", dc:"20", img:"", note:"Khóa phong ấn quái địch 3 lượt khi giẫm phải." }
+];
+
+function renderPassGrid() {
+  const q = (document.getElementById('passSearch').value || '').trim().toLowerCase();
+  const list = PASSWORDS_DATA.filter(p => !q || `${p.name} ${p.pass} ${p.type} ${p.note}`.toLowerCase().includes(q));
+  document.getElementById('passGrid').innerHTML = list.map(p => {
+    const k = guessKind(p.type);
+    return `<div class="item-card" data-pass-copy="${p.pass}" data-pass-name="${p.name}">
+      <div class="item-art"><img src="${cardArtUrl(p.img, p.name, p.pass, k)}" alt="${p.name}" loading="lazy" onerror="handleCardErr(this,'${p.img}','${p.name.replace(/'/g,"\\'")}','${p.pass}','${k}')" /></div>
+      <div class="item-body">
+        <h4>${p.name}</h4>
+        <div class="item-badges"><span class="badge b-gold">Pass: ${p.pass}</span><span class="badge b-cyan">DC: ${p.dc}</span></div>
+        <p>${p.note}</p>
+        <p style="font-size:0.74rem;color:var(--emerald);font-weight:700;">👆 Chạm để Copy mã ${p.pass}</p>
+      </div>
+    </div>`;
+  }).join('');
+}
+document.getElementById('passGrid').addEventListener('click', async e => {
+  const c = e.target.closest('[data-pass-copy]'); if (!c) return;
+  try { await navigator.clipboard.writeText(c.dataset.passCopy); showToast(`✅ Đã copy mã ${c.dataset.passName}: ${c.dataset.passCopy}`); }
+  catch (err) { showToast(`Mã ${c.dataset.passName}: ${c.dataset.passCopy}`); }
+});
+document.getElementById('passSearch').addEventListener('input', renderPassGrid);
+renderPassGrid();
+
+const STARTERS_17 = [
+  [1,"Robotic Knight","Machine",830,"Keith / Flame","Rất mạnh cho tân thủ! Đầy Machine ≥1500 + Wasteland đi 2 ô!"],
+  [2,"Patrician of Darkness","Zombie",815,"Kaiba","Dễ nâng cấp thành bộ Pumpking + Call of the Haunted."],
+  [3,"Luminous Soldier","Warrior",826,"Yugi Moto / Coke","Chiến binh dễ chơi, mạnh trên Meadow."],
+  [4,"Thunder Nyan Nyan","Thunder/Aqua",830,"Yugi Moto / Coke","Có sẵn Thunder Nyan Nyan hiếm, mở rộng Slot & Find rất tốt."],
+  [5,"Serpentine Princess","Dinosaur/Reptile",840,"Yugi Moto / Coke","Lối chơi lật bài độc đáo + dễ ghép khủng long."],
+  [6,"Airknight Parshath","Fairy",822,"Tristan","Thủ lĩnh Fairy mạnh (1900/1400, nhiều kỹ năng Leader)."],
+  [7,"Maiden of the Aqua","Aqua",823,"Tristan","Chuyên đổi sân Sea, mạnh trên bản đồ nước."],
+  [8,"Molten Behemoth","Pyro/Dragon",841,"Tristan","Chủ đạo Lửa/Rồng, dễ ghép Flame Swordsman & Crimson Sunbird."],
+  [9,"Tactical Warrior","Warrior",830,"Joey","Nhiều bài ghép Chiến binh cổ điển."],
+  [10,"Kryuel","Fiend/Zombie",780,"Joey","DC thấp nhất (780) vào thẳng mọi trận đầu; có Call of the Haunted!"],
+  [11,"Fairy King Truesdale","Plant/Insect",822,"Mai / Katsayu","Có sẵn 2× Hercules Beetle & Kwagar Hercules áp đảo Weevil."],
+  [12,"Birdface","Winged Beast/Dragon",814,"Tea","Tốc độ bay 2 ô trên Mountain, dễ săn Harpie & Rồng."],
+  [13,"King Tiger Wanghu","Beast",832,"Tea","Lên cấp MAJ (4000 EXP) mở khóa Find Hidden Card rất sớm!"],
+  [14,"Twin-Headed Behemoth","Dragon",825,"Pegasus","Tập trung Rồng cổ điển + giảm sao triệu hồi về sau."],
+  [15,"Injection Fairy Lily","Spellcaster",787,"Pegasus","DC rất thấp (787), hợp ghép nhóm Pháp sư / Mỹ nhân."],
+  [16,"The Illusory Gentleman","Spellcaster",847,"Yami","Thế mạnh Pháp sư sân Dark & nhiều bài phép hỗ trợ."],
+  [17,"Wolf Axwielder","Beast-Warrior",814,"Marik","Hưởng kép cả hai sân Forest lẫn Meadow (+500 & 2 ô)!"]
+];
+document.getElementById('starterTableBody').innerHTML = STARTERS_17.map(r => `<tr><td><strong>${r[0]}</strong></td><td><strong style="color:var(--gold);">${r[1]}</strong></td><td>${r[2]}</td><td><code>${r[3]}</code></td><td><code>${r[4]}</code></td><td>${r[5]}</td></tr>`).join('');
+
+const HIDDEN_CARDS = [
+  ["Ishtar","Đỏ","D4","Jowls of Dark Demise","Immortal (#672) — Ký sinh cướp quái địch!"],
+  ["J. Shadi Morton","Trắng","D4","Souleater","Immortal (#673) — Chuyên sân Crush"],
+  ["Bakura","Trắng","A7","Shapesnatch","Immortal (#675) — Bùng nổ chỉ số trên Crush"],
+  ["Yugi","Trắng","D1","Carat Idol","Immortal (#676) — Độc quyền DOTR, hút bài lại gần"],
+  ["Pegasus Crawford","Đỏ","A4","Electromagnetic Bagworm","Immortal (#677) — Ký sinh Machine"],
+  ["Mako","Trắng","E6","Timeater","Immortal (#678) — Tộc Immortal (DC 51)"],
+  ["Téa","Trắng","E5","Servant of Catabolism","Immortal (#680) — Bất tử xuyên Crush"],
+  ["Joey","Trắng","E7","Rigras Leever","Immortal (#681) — Tộc Immortal"],
+  ["Seto","Đỏ","D4","Moisture Creature","Immortal (#682) — Quái Immortal chủ lực"],
+  ["Manawyddan (1891)","Trắng","D4","Brain Control","Phép S — Cướp quái công cao nhất của địch 1 lượt"],
+  ["Manawyddan (1985)","Đỏ","D4","The Eye of Truth","Phép — Xem bài trên tay đối thủ"],
+  ["Labyrinth-Ruler","Đỏ","A7","Catapult Turtle","Quái hiến tế bắn LP trực tiếp"],
+  ["Jasper Dice Tudor","Trắng","D4","Dharma Cannon","Quái hiếm từ bàn cờ Jasper"],
+  ["Weevil Underwood","Đỏ","D7","Eradicating Aerosol","Phép diệt toàn bộ tộc Insect"],
+  ["Rex Raptor","Đỏ","A7","Cold Wave","Phép kiểm soát Phép/Bẫy"],
+  ["Necromancer","Đỏ","A1","Eternal Rest","Phép diệt toàn bộ tộc Zombie"],
+  ["Keith","Đỏ","C4","Stain Storm","Phép diệt toàn bộ tộc Machine"],
+  ["Darkness-Ruler","Đỏ","B6","Exile of the Wicked","Phép diệt toàn bộ tộc Fiend"],
+  ["Richard Slysheen","Đỏ","B4","Warrior Elimination","Phép diệt toàn bộ tộc Warrior"],
+  ["T. Tristan Grey","Trắng","D5","Novox's Prayer","Bài Tế lễ (5 DC) gọi Skull Guardian"],
+  ["Margaret Mai Beaufort","Trắng","E7","Dust Tornado","Phép phá bẫy & kiểm soát sân"]
+];
+document.getElementById('hiddenTableBody').innerHTML = HIDDEN_CARDS.map(r => `<tr><td><strong>${r[0]}</strong></td><td><span class="badge ${r[1]==='Đỏ'?'b-red':'b-cyan'}">${r[1]}</span></td><td><code>${r[2]}</code></td><td><strong style="color:var(--gold);">${r[3]}</strong></td><td>${r[4]}</td></tr>`).join('');
+
+const IMMORTALS_DATA = [
+  { id:"672", name:"Jowls of Dark Demise", stats:"200 / 100 • DC 18", img:"05257687", src:"Ẩn sân Ishtar (D4)", note:"Khi bị tấn công lật ngửa, ký sinh cướp ngay quái địch & vô hiệu hóa hiệu ứng; khi quái đó bị diệt, Jowls tự hồi sinh cạnh Thủ lĩnh!" },
+  { id:"673", name:"Souleater", stats:"1200 / 0 • DC 27", img:"", src:"Ẩn sân Shadi (D4)", note:"Chuyên gia sân Crush; kết hợp bẫy & bài phép cực mạnh trong Custom Duel." },
+  { id:"674", name:"Slate Warrior", stats:"1900 / 400 • DC 38", img:"", src:"Pass: 73153736", note:"Quái Immortal DUY NHẤT có Password! Lật ngửa tăng công, chết tạo ô Crush bao quanh." },
+  { id:"675", name:"Shapesnatch", stats:"1200 / 1700 • DC 44", img:"", src:"Ẩn sân Bakura (A7)", note:"Khả năng bùng nổ sức mạnh trên sân Crush; kết hợp Carat Idol cực dày." },
+  { id:"676", name:"Carat Idol", stats:"Immortal độc quyền DOTR", img:"", src:"Ẩn sân Yugi (D1)", note:"Không có bản giấy OCG! Lật ngửa thế thủ hút mọi lá bài trên bàn cờ tiến lại gần 1 ô; chết tạo Crush." },
+  { id:"677", name:"Electromagnetic Bagworm", stats:"Immortal • Không có Pass", img:"07914843", src:"Ẩn sân Pegasus (A4)", note:"Miễn nhiễm Crush (+500), chuyên khắc chế và cướp kiểm soát đội hình Machine." },
+  { id:"678", name:"Timeater", stats:"Immortal • DC 51", img:"", src:"Ẩn sân Mako (E6)", note:"Hoạt động mạnh trên địa hình Crush và tạo Crush xung quanh khi bị tiêu diệt." },
+  { id:"679", name:"Mucus Yolk", stats:"Immortal • Không có Pass", img:"", src:"Slot Rare / Reincarnation", note:"Miễn nhiễm Crush; mở khóa kỹ năng Open Opponent's Card khi làm Deck Leader!" },
+  { id:"680", name:"Servant of Catabolism", stats:"Immortal • Không có Pass", img:"", src:"Ẩn sân Téa (E5)", note:"Immortal nhỏ gọn đi xuyên Crush, dễ giữ DC thấp trong Campaign." },
+  { id:"681", name:"Rigras Leever", stats:"Immortal • Không có Pass", img:"", src:"Ẩn sân Joey (E7)", note:"Miễn nhiễm Crush và rải Crush xung quanh khi bị phá hủy trong giao chiến." },
+  { id:"682", name:"Moisture Creature", stats:"Immortal chủ lực", img:"", src:"Ẩn sân Seto (D4)", note:"Át chủ bài tộc Immortal lấy từ sân Seto (ô D4), hưởng +500 trên địa hình Crush." }
+];
+document.getElementById('immortalGrid').innerHTML = IMMORTALS_DATA.map(im => `
+  <div class="item-card">
+    <div class="item-art" style="border-color:var(--rose);"><img src="${cardArtUrl(im.img, im.name, '#'+im.id, 'Immortal')}" alt="${im.name}" loading="lazy" onerror="handleCardErr(this,'${im.img}','${im.name.replace(/'/g,"\\'")}','#${im.id}','Immortal')" /></div>
+    <div class="item-body">
+      <h4>#${im.id} ${im.name}</h4>
+      <div class="item-badges"><span class="badge b-red">${im.stats}</span><span class="badge b-cyan">${im.src}</span></div>
+      <p>${im.note}</p>
+    </div>
+  </div>`).join('');
+
+// ==================== 5. TAB 6: VISUAL FUSION RECIPES ====================
+const FUSION_RECIPES = [
+  { cat:"dragon", badge:"Rồng Sao Băng #1", bCls:"tier-sp", rule:"Red-Eyes + Meteor Dragon", a:{name:"Red-Eyes B. Dragon",atk:"2400/2000",img:"74677422"}, b:{name:"Meteor Dragon",atk:"1800/2000",img:"64271667"}, r:{name:"Meteor B. Dragon",atk:"3500/2000",img:"90660762"}, desc:"Quái dung hợp công mạnh nhất game! 4000 ATK trên Mountain, ăn Dragon Treasure & Salamandra." },
+  { cat:"dragon", badge:"Rồng Ác Ma #2", bCls:"b-purple", rule:"Red-Eyes + Summoned Skull", a:{name:"Red-Eyes B. Dragon",atk:"2400/2000",img:"74677422"}, b:{name:"Summoned Skull",atk:"2500/1200",img:"70781052"}, r:{name:"B. Skull Dragon",atk:"3200/2500",img:"11901678"}, desc:"3700 ATK trên Mountain; ăn Dark Energy, Dragon Treasure & Horn of the Unicorn." },
+  { cat:"dragon", badge:"Rồng Sấm 2 Đầu ★", bCls:"b-gold", rule:"Dragon (≥2000) + Thunder", a:{name:"Curse / Kaiser Dragon",atk:"2000–2300",img:"28279543"}, b:{name:"Thunder Dragon / Sấm",atk:"1600+",img:"31786629"}, r:{name:"Twin-Headed TD",atk:"2800/2100",img:"54752875"}, desc:"CHÚ Ý LUẬT DOTR: Rồng cần đạt ≥2000 ATK (hoặc Aqua Dragon / Sea King Dragon / Stone D.) + Sấm, hoặc ghép 2× Thunder Dragon!" },
+  { cat:"dragon", badge:"Rồng Ngàn Tuổi", bCls:"b-cyan", rule:"Time Wizard + Dragon (<2400)", a:{name:"Baby / Darkfire Dragon",atk:"1200–1500",img:"88819587"}, b:{name:"Time Wizard",atk:"500/400",img:"71625222"}, r:{name:"Thousand Dragon",atk:"2400/2000",img:"41462083"}, desc:"Combo kinh điển của Joey! Gọi nhanh từ bài yếu, sau đó ghép tiếp Sấm → Twin-Headed Thunder Dragon (2800)!" },
+  { cat:"dragon", badge:"Kỵ Sĩ Rồng", bCls:"b-gold", rule:"Gaia + Curse of Dragon", a:{name:"Gaia Fierce Knight",atk:"2300/2100",img:"06368038"}, b:{name:"Curse of Dragon",atk:"2000/1500",img:"28279543"}, r:{name:"Gaia Dragon Champion",atk:"2600/2100",img:"66889139"}, desc:"Dung hợp huyền thoại của Yugi — 3100 ATK & tốc độ 2 ô trên sân Mountain!" },
+  { cat:"dragon", badge:"Rồng Rừng Đen", bCls:"b-green", rule:"Dragon (≥1600) + Plant", a:{name:"Meteor / Kaiser Dragon",atk:"1800–2000",img:"64271667"}, b:{name:"Darkworld Thorns",atk:"1200/900",img:"43500484"}, r:{name:"B. Dragon Jungle King",atk:"2100/1800",img:"89832901"}, desc:"Đạt mốc ≥2000 ATK để ghép tiếp với bất kỳ lá Sấm nào lên THTD (2800)!" },
+  { cat:"dragon", badge:"Thú Cưng Harpie", bCls:"b-red", rule:"Harpie Lady + Dragon", a:{name:"Harpie Lady",atk:"1300/1400",img:"76812113"}, b:{name:"Baby / Darkfire Dragon",atk:"1200–1500",img:"17881964"}, r:{name:"Harpie's Pet Dragon",atk:"2000/2500",img:"52040216"}, desc:"Thủ 2500 cực dày; hưởng +500 & tốc độ 2 ô trên Mountain (đạt 2500/3000)!" },
+  { cat:"female", badge:"Mỹ Nhân Sa Mạc #1", bCls:"b-red", rule:"Female (4★+) + Rock", a:{name:"Ancient Elf / Kanan",atk:"1400–1450",img:"93221206"}, b:{name:"Giant Soldier of Stone",atk:"1300/2000",img:"13039848"}, r:{name:"Mystical Sand",atk:"2100/1700",img:"32751480"}, desc:"Mỹ nhân dung hợp mạnh nhất! Nữ cần ≥4 sao (ngoại lệ Goddess of Whim & Injection Fairy Lily 3 sao vẫn ghép được; Dryad không được)." },
+  { cat:"female", badge:"Hắc Tiên Nữ", bCls:"b-purple", rule:"Elf + DARK Spellcaster", a:{name:"Gemini / Ancient Elf",atk:"1450–1900",img:"69140098"}, b:{name:"Witch's Apprentice",atk:"550/500",img:"80741828"}, r:{name:"Dark Elf",atk:"2000/800",img:"21417692"}, desc:"2500 ATK trên sân Yami; dùng Gemini Elf khi ghép với nữ Spellcaster DARK để tránh nhảy sang Dark Witch." },
+  { cat:"female", badge:"Nữ Hoàng Mùa Thu", bCls:"b-green", rule:"Plant + Female (<1800)", a:{name:"Arlownay / Thorns",atk:"800–1200",img:"14708569"}, b:{name:"Mystical Elf / Kanan",atk:"800–1400",img:"15025844"}, r:{name:"Queen of Autumn Leaves",atk:"1800/1500",img:"04179849"}, desc:"2300 ATK trên Forest + là 1 trong 3 nguyên liệu hiến tế gọi Cosmo Queen!" },
+  { cat:"female", badge:"Nữ Kiếm Thú", bCls:"b-red", rule:"Female + Beast (<1900)", a:{name:"Kanan / Mystical Elf",atk:"800–1400",img:"12829151"}, b:{name:"Silver Fang",atk:"1200/800",img:"90357090"}, r:{name:"Nekogal #2",atk:"1900/2000",img:"43352213"}, desc:"Hưởng kép cả hai sân Forest & Meadow (+500 & 2 ô), thủ 2000 đa năng!" },
+  { cat:"female", badge:"Tiên Nữ & Phù Thủy", bCls:"b-cyan", rule:"Elf + Fairy / Light Caster", a:{name:"Dancing Elf",atk:"300/200",img:"59983499"}, b:{name:"Spirit of the Harp",atk:"800/2000",img:"80770678"}, r:{name:"Mystical Elf / Dark Witch",atk:"800–1800",img:"35565537"}, desc:"Ghép dễ dàng ở giai đoạn đầu; Dark Witch ăn trọn bộ trang bị Nữ & Mountain (+500 Fairy)!" },
+  { cat:"warrior", badge:"Kiếm Sĩ Lửa ★", bCls:"b-gold", rule:"Warrior + Pyro (<1800)", a:{name:"Masaki / Celtic Guardian",atk:"1100–1400",img:"44287299"}, b:{name:"Flame Manipulator",atk:"900/1000",img:"34460851"}, r:{name:"Flame Swordsman",atk:"1800/1600",img:"45231177"}, desc:"Chuẩn anime Joey! Lên 2300 ATK & tốc độ 2 ô ngay khi đặt Sogen (Meadow)." },
+  { cat:"warrior", badge:"Thẩm Phán Nam", bCls:"b-gold", rule:"Warrior (≥1000) + Judgment Hand", a:{name:"Celtic Guardian",atk:"1400/1200",img:"91152256"}, b:{name:"The Judgement Hand",atk:"1400/700",img:"30113682"}, r:{name:"Judge Man",atk:"2200/1500",img:"30113682"}, desc:"Chiến binh 2200 ATK cực khỏe (2700 trên Meadow) từ nguyên liệu rẻ!" },
+  { cat:"warrior", badge:"Phượng Hoàng Lửa", bCls:"b-red", rule:"Winged Beast (≥1300) + Pyro", a:{name:"Birdface (≥1300)",atk:"1600/1600",img:"45547649"}, b:{name:"Molten Behemoth / Pyro",atk:"1000+",img:"17192817"}, r:{name:"Crimson Sunbird",atk:"2300/1800",img:"46696593"}, desc:"Lưu ý DOTR: Harpie Lady không kích nhánh này; dùng Birdface/Droll Bird ≥1300 + Pyro (2800 ATK trên Mountain)!" },
+  { cat:"warrior", badge:"Đại Bàng Trừng Phạt", bCls:"b-cyan", rule:"Winged Beast (≥1300) + Warrior", a:{name:"Birdface / Winged",atk:"1300–1600",img:"45547649"}, b:{name:"Celtic / Masaki",atk:"1100–1400",img:"91152256"}, r:{name:"Punished Eagle",atk:"2100/1800",img:"74703140"}, desc:"Nhánh bay 2 ô trên Mountain (2600 ATK) cực dễ ghép từ bộ khởi đầu!" },
+  { cat:"warrior", badge:"Chó Ba Đầu Lửa", bCls:"b-red", rule:"Beast (≥1200) + Pyro", a:{name:"Silver Fang / Tiger",atk:"1200–1700",img:"90357090"}, b:{name:"Flame Manipulator",atk:"900/1000",img:"34460851"}, r:{name:"Flame Cerebrus",atk:"2100/1800",img:"60862676"}, desc:"2600 ATK trên Forest (không dùng Flame Snake làm nguyên liệu Pyro)!" },
+  { cat:"dark", badge:"Vua Bí Ngô Bất Tử ★", bCls:"b-purple", rule:"Zombie (≥1000) + Plant (≥1000)", a:{name:"Dragon Zombie",atk:"1600/0",img:"66672569"}, b:{name:"Darkworld Thorns",atk:"1200/900",img:"43500484"}, r:{name:"Pumpking",atk:"1800/2000",img:"29155212"}, desc:"Đỉnh cao chiến thuật Zombie! Lật ngửa thế thủ tăng +100 ATK/DEF mỗi lượt vô hạn cho cả đội Zombie!" },
+  { cat:"dark", badge:"Rồng Thép Hoang Mạc", bCls:"b-cyan", rule:"Machine + Dragon (<1850)", a:{name:"Cannon Soldier / Machine",atk:"1400/1300",img:"11384280"}, b:{name:"Darkfire / Lesser Dragon",atk:"1200–1500",img:"17881964"}, r:{name:"Metal Dragon",atk:"1850/1700",img:"72299832"}, desc:"Đạt 2350 ATK & chạy 2 ô trên Wasteland — vũ khí giá rẻ rất tốt cho tân thủ!" },
+  { cat:"dark", badge:"Rồng Nguyền Rủa", bCls:"b-purple", rule:"Dragon (≥1600) + Zombie (≥1200)", a:{name:"Meteor Dragon",atk:"1800/2000",img:"64271667"}, b:{name:"Dragon Zombie",atk:"1600/0",img:"66672569"}, r:{name:"Curse of Dragon",atk:"2000/1500",img:"28279543"}, desc:"Tự động biến ô đứng thành WASTELAND khi giao chiến + ghép tiếp Sấm lên THTD (2800)!" },
+  { cat:"dark", badge:"Xe Tăng Mê Cung", bCls:"b-cyan", rule:"Cannon Soldier + Giga-Tech Wolf", a:{name:"Cannon Soldier",atk:"1400/1300",img:"11384280"}, b:{name:"Giga-Tech Wolf",atk:"1200/1400",img:"07359741"}, r:{name:"Labyrinth Tank",atk:"2400/2400",img:"99551425"}, desc:"Đi xuyên tường Labyrinth! 2900/2900 trên Wasteland — khắc tinh của Labyrinth-Ruler!" },
+  { cat:"dark", badge:"Lôi Kích Pháp Sư", bCls:"b-gold", rule:"Thunder (≥1500) + Spellcaster", a:{name:"Thunder Dragon / Nyan",atk:"1600–1900",img:"70797118"}, b:{name:"Ancient / Mystical Elf",atk:"800–1450",img:"15025844"}, r:{name:"Kaminari Attack",atk:"1900/1400",img:"09653271"}, desc:"Hưởng kép cả Mountain lẫn Sea (+500 & tốc độ 2 ô — 2400 ATK)!" }
+];
+
+let curFcat = 'all';
+function renderFusion() {
+  const q = (document.getElementById('fusionSearch').value || '').trim().toLowerCase();
+  const list = FUSION_RECIPES.filter(f => (curFcat === 'all' || f.cat === curFcat) && (!q || `${f.badge} ${f.rule} ${f.a.name} ${f.b.name} ${f.r.name} ${f.desc}`.toLowerCase().includes(q)));
+  document.getElementById('fusionEqGrid').innerHTML = list.map(f => `
+    <div class="fusion-eq-card">
+      <div class="fusion-eq-top"><span class="badge ${f.bCls}">${f.badge}</span><code style="font-size:0.71rem;">${f.rule}</code></div>
+      <div class="fusion-eq-row">
+        <div class="f-slot">
+          <img src="${cardArtUrl(f.a.img, f.a.name, f.a.atk, 'Monster')}" alt="${f.a.name}" loading="lazy" onerror="handleCardErr(this,'${f.a.img}','${f.a.name.replace(/'/g,"\\'")}','${f.a.atk}','Monster')" />
+          <div class="f-nm">${f.a.name}</div><div class="f-atk">${f.a.atk}</div>
+        </div>
+        <div class="f-op">+</div>
+        <div class="f-slot">
+          <img src="${cardArtUrl(f.b.img, f.b.name, f.b.atk, 'Monster')}" alt="${f.b.name}" loading="lazy" onerror="handleCardErr(this,'${f.b.img}','${f.b.name.replace(/'/g,"\\'")}','${f.b.atk}','Monster')" />
+          <div class="f-nm">${f.b.name}</div><div class="f-atk">${f.b.atk}</div>
+        </div>
+        <div class="f-op">=</div>
+        <div class="f-slot result">
+          <img src="${cardArtUrl(f.r.img, f.r.name, f.r.atk, 'Monster')}" alt="${f.r.name}" loading="lazy" onerror="handleCardErr(this,'${f.r.img}','${f.r.name.replace(/'/g,"\\'")}','${f.r.atk}','Monster')" />
+          <div class="f-nm">${f.r.name}</div><div class="f-atk">${f.r.atk}</div>
+        </div>
+      </div>
+      <div class="f-desc">${f.desc}</div>
+    </div>`).join('');
+}
+document.querySelectorAll('#fusionFilters .filter-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#fusionFilters .filter-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); curFcat = b.dataset.fcat; renderFusion();
+}));
+document.getElementById('fusionSearch').addEventListener('input', renderFusion);
+renderFusion();
+
+// ==================== 6. TAB 7: ALL 24 RITUALS (#830 - #853) ====================
+const RITUALS_24 = [
+  ["#830","Curse of Millennium Shield","Millennium Shield (0/3000)","3 quái vật có DEF ≥ 2000"],
+  ["#831","Yamadron Ritual","Yamadron (1600/1800)","1 Beast-Warrior + 1 Dragon + 1 Pyro"],
+  ["#832","Gate Guardian Ritual","Gate Guardian (3750 ATK)","Kazejin + Suijin + Sanga of the Thunder"],
+  ["#833","Black Luster Ritual","Black Luster Soldier (3000/2500)","Gaia the Fierce Knight + 2 quái ATK ≤ 1500"],
+  ["#834","Zera Ritual","Zera the Mant (2800/2300)","King of Yamimakai + 2 quái Fiend"],
+  ["#835","War-Lion Ritual","Super War-Lion (2300/2100)","Leogun + 2 quái Beast"],
+  ["#836","Beastly Mirror Ritual","Fiend's Mirror (2100/1800)","Wicked Mirror + Fiend Reflection #1 + 1 Fiend"],
+  ["#837","Ultimate Dragon","Blue-Eyes Ultimate Dragon (4500/3800)","3× Blue-Eyes White Dragon trên sân!"],
+  ["#838","Commencement Dance","Performance of Sword (1950/1850)","Water Omotics + 1 Winged Beast + 1 Warrior"],
+  ["#839","Hamburger Recipe","Hungry Burger (2000/1850)","Battle Steer + Bio Plant + Griggle"],
+  ["#840","Revival of Sengenjin","Sengenjin (2750/2500)","Millennium Golem + 2 Beast-Warrior"],
+  ["#841","Novox's Prayer","Skull Guardian (2050/2550)","Mystical Elf + 2 Warrior (Ẩn sân Tristan D5)"],
+  ["#842","Curse of Tri-Horned Dragon","Tri-Horned Dragon (2850/2350)","Curse of Dragon + Feral Imp + Koumori Dragon"],
+  ["#843","Revived Serpent Night Dragon","Serpent Night Dragon (2350/2400)","Darkfire Dragon + 1 Warrior + 1 Winged Beast"],
+  ["#844","Turtle Oath","Crab Turtle (2550/2500)","30,000-Year White Turtle + 2 Aqua"],
+  ["#845","Contract of Mask","Mask of Shine & Dark (2000/1800)","Mask of Darkness + 2 Spellcaster"],
+  ["#846","Resurrection of Chakra","Chakra (2450/2000)","Versago the Destroyer + 2 quái ATK ≤ 1000"],
+  ["#847","Puppet Ritual","Psycho-Puppet (2000/2350)","Mysterious Puppeteer + 2 Machine"],
+  ["#848","Javelin Beetle Pact","Javelin Beetle (2450/2550)","Hercules Beetle + 2 Insect"],
+  ["#849","Garma Sword Oath","Garma Sword (2550/2150)","Swordstalker + 2 Warrior"],
+  ["#850","Cosmo Queen's Prayer","Cosmo Queen (2900/2450)","Queen of Autumn Leaves + Princess of Tsurugi + Dark Elf"],
+  ["#851","Revival of Dokurorider","Dokurorider (1900/1850)","1 Zombie + 1 Machine + 1 Insect"],
+  ["#852","Fortress Whale's Oath","Fortress Whale (2350/2150)","Mech Bass + 2 Fish"],
+  ["#853","Dark Magic Ritual","Magician of Black Chaos (2800/2600)","Dark Magician + 2 quái ATK ≤ 1500"]
+];
+function renderRituals() {
+  const q = (document.getElementById('ritualSearch').value || '').trim().toLowerCase();
+  const list = RITUALS_24.filter(r => !q || r.join(' ').toLowerCase().includes(q));
+  document.getElementById('ritualTableBody').innerHTML = list.map(r => `<tr><td><code>${r[0]}</code></td><td><strong>${r[1]}</strong></td><td style="color:var(--gold);font-weight:800;">${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+}
+document.getElementById('ritualSearch').addEventListener('input', renderRituals);
+renderRituals();
+
+// ==================== 7. TAB 8: ITEMS (VERIFIED 0-INDEXED IDs) ====================
+const ITEMS_DATA = [
+  { id:"829", name:"Mirror Wall", cat:"trap_full", top:true, tier:"sp", tl:"S+ • Bẫy mạnh nhất!", kind:"Trap (Full Range)", dc:"80", pass:"53297534", img:"", eff:"Cắt đôi ATK vĩnh viễn của quái địch mỗi lần nó tấn công (3000 → 1500 → 750)!", tip:"Úp ở góc sau Thủ lĩnh; bắt buộc có trong mọi bộ bài vượt trùm!" },
+  { id:"827", name:"Mirror Force", cat:"trap_full", top:true, tier:"sp", tl:"S+ • Phản đòn diệt sạch", kind:"Trap (Full Range)", dc:"99", pass:"Không có Pass (Slot/Manawyddan)", img:"", eff:"Khi quái địch tấn công, tiêu diệt toàn bộ quái công địch trong vùng ảnh hưởng!", tip:"Bẫy 99 DC rất mạnh nhưng cần cân nhắc tổng DC ở Campaign." },
+  { id:"825", name:"Royal Decree", cat:"trap_full", top:true, tier:"sp", tl:"S+ • Khắc tinh mọi Bẫy", kind:"Trap (Full Range)", dc:"80", pass:"8TETQHE1", img:"", eff:"Vô hiệu hóa hoàn toàn mọi Bẫy của đối thủ khi nằm ngửa trên sân!", tip:"Chìa khóa hạ Téa (Mirror Wall) và Manawyddan 1985 (2× Mirror Force)." },
+  { id:"806", name:"Gravity Bind", cat:"trap_lim", top:true, tier:"sp", tl:"S+ • Khóa vô hạn", kind:"Trap (Limited Range)", dc:"60", pass:"0HNFG9WX", img:"", eff:"Phong ấn vĩnh viễn & giảm ATK của quái mạnh bước vào tầm!", tip:"Tuyệt vời để bảo vệ Thủ lĩnh hoặc bộ Exodia/Pumpking." },
+  { id:"789", name:"Riryoku", cat:"powerup", top:true, tier:"sp", tl:"S+ • Nhất kích tất sát", kind:"Power-Up", dc:"High", pass:"Destiny Draw / Slot", img:"", eff:"Cắt đôi LP hiện tại của đối thủ và cộng thẳng lượng đó vào ATK quái của bạn!", tip:"Combo lật kèo kết liễu số 1 toàn game!" },
+  { id:"687", name:"Mimicat", cat:"magic", top:true, tier:"sp", tl:"S+ • Hồi sinh mọi lá", kind:"Magic", dc:"80", pass:"69YDQM85", img:"", eff:"Chọn hồi sinh và điều khiển 1 lá bất kỳ (kể cả Phép!) từ Mộ của bạn hoặc địch!", tip:"Gộp sức mạnh của cả Monster Reborn lẫn Magician of Faith!" },
+  { id:"717", name:"Darkness Approaches", cat:"magic", top:true, tier:"sp", tl:"S+ • Vòng lặp Flip vô hạn", kind:"Magic", dc:"20", pass:"L5N1SV0K", img:"80168720", eff:"Úp xuống toàn bộ bài trên bàn cờ 7×7 (chỉ 20 DC!).", tip:"Kết hợp 2× Magician of Faith để lấy lại Darkness Approaches & Tremendous Fire mỗi lượt!" },
+  { id:"732", name:"Change of Heart", cat:"magic", top:true, tier:"s", tl:"S • Cướp quái 1 lượt", kind:"Magic", dc:"High", pass:"SBYDQM8B", img:"04031928", eff:"Chọn 1 lá bài trên sân địch và điều khiển nó trong 1 lượt!", tip:"Cướp quái mạnh nhất địch rồi quay đầu đấm thẳng vào Thủ lĩnh hắn!" },
+  { id:"733", name:"Brain Control", cat:"magic", top:true, tier:"s", tl:"S • Cướp chủ lực địch", kind:"Magic", dc:"High", pass:"Ẩn Manawyddan 1891 (D4)", img:"87910978", eff:"Tự động chiếm quyền điều khiển quái có ATK cao nhất của đối thủ trong 1 lượt!", tip:"Vũ khí tủ của Pegasus và Yugi." },
+  { id:"700", name:"Raigeki", cat:"magic", top:true, tier:"s", tl:"S • Quét sạch quái địch", kind:"Magic", dc:"80", pass:"Slot Rare 3× Thunder Nyan Nyan", img:"12580477", eff:"Tiêu diệt toàn bộ quái vật đối thủ trên bàn cờ!", tip:"Săn cực nhanh qua mẹo Slot 3× Thunder Nyan Nyan." },
+  { id:"699", name:"Dark Hole", cat:"magic", top:false, tier:"ap", tl:"A+ • Reset bàn cờ", kind:"Magic", dc:"Mid", pass:"UMJ10MQB", img:"53129443", eff:"Tiêu diệt toàn bộ quái vật hai bên trên sân.", tip:"Có Password chính thức!" },
+  { id:"702", name:"Harpie's Feather Duster", cat:"magic", top:false, tier:"ap", tl:"A+ • Quét sạch Bẫy", kind:"Magic", dc:"Mid", pass:"8HJHQPNP", img:"18144506", eff:"Quét sạch toàn bộ Phép & Bẫy của đối thủ.", tip:"Mở đường cho đợt tổng công kích không sợ Mirror Force." },
+  { id:"745", name:"Call of the Haunted", cat:"magic", top:false, tier:"ap", tl:"A+ • Hóa Zombie cả đội", kind:"Magic", dc:"Mid", pass:"0RWZ6FN7", img:"97077563", eff:"Biến toàn bộ quái vật của bạn trên sân thành tộc ZOMBIE!", tip:"Kết hợp Pumpking lật thủ tạo cỗ máy tăng +100 ATK/DEF mỗi lượt!" },
+  { id:"811", name:"Acid Trap Hole", cat:"trap_lim", top:false, tier:"ap", tl:"A+ • Diệt quái ≤3000", kind:"Trap (Limited Range)", dc:"30", pass:"Drop / Slot", img:"41356845", eff:"Tiêu diệt quái địch bước vào tầm có ATK ≤ 3000!", tip:"Chỉ 30 DC nhưng diệt gọn BEWD & Harpie Lady Sisters!" },
+  { id:"812", name:"Widespread Ruin", cat:"trap_lim", top:false, tier:"ap", tl:"A+ • Diệt mọi quái công", kind:"Trap (Limited Range)", dc:"60", pass:"Drop / Manawyddan", img:"77754944", eff:"Tiêu diệt quái địch bước vào ô bẫy bất kể ATK bao nhiêu!", tip:"Đặt trước mặt Thủ lĩnh chặn BEUD 4500." },
+  { id:"805", name:"Infinite Dismissal", cat:"trap_lim", top:false, tier:"a", tl:"A • Khóa 3 lượt (20 DC)", kind:"Trap (Limited Range)", dc:"20", pass:"CHJTNBQ3", img:"", eff:"Phong ấn bất động quái địch bước vào trong 3 lượt.", tip:"DC siêu thấp (20), cực tốt cho giai đoạn đầu!" },
+  { id:"795", name:"Paralyzing Potion", cat:"powerup", top:false, tier:"a", tl:"A • Khóa vĩnh viễn", kind:"Power-Up", dc:"Low", pass:"Drop / Slot", img:"", eff:"Gắn lên mọi quái không phải Machine khiến nó bị phong ấn vĩnh viễn!", tip:"Chiêu phòng thủ cực dị khi đối đầu dàn Rồng/Chiến binh." },
+  { id:"747", name:"Solomon's Lawbook", cat:"magic", top:false, tier:"a", tl:"A • Triệu hồi 2 lá/lượt", kind:"Magic", dc:"Low", pass:"Drop / Slot", img:"", eff:"Cho phép bạn đặt THÊM 1 lá bài nữa từ tay xuống sân ngay trong lượt đó!", tip:"Tăng gấp đôi tốc độ gọi Exodia hoặc triển khai combo." },
+  { id:"750", name:"Earthshaker", cat:"magic", top:false, tier:"a", tl:"A • Phá tường Labyrinth", kind:"Magic", dc:"Low", pass:"Y34PN1SV", img:"", eff:"Xáo trộn vị trí và phá hủy TOÀN BỘ tường Labyrinth thành ô Normal!", tip:"Khắc tinh của Jasper, Rex Raptor và Labyrinth-Ruler." },
+  { id:"738", name:"Limiter Removal", cat:"magic", top:false, tier:"a", tl:"A • +600 toàn Machine", kind:"Magic", dc:"Mid", pass:"Drop / Keith", img:"", eff:"Tăng ngay +600 ATK/DEF cho TOÀN BỘ tộc Machine trên bàn cờ!", tip:"Trụ cột không thể thiếu của bộ Robotic Knight." },
+  { id:"PU", name:"Megamorph (Power-Up #752–#800)", cat:"powerup", top:false, tier:"ap", tl:"A+ • Tăng công đột phá", kind:"Power-Up", dc:"High", pass:"Drop / Slot", img:"22046459", eff:"Tăng sức mạnh lớn cho quái chủ lực vượt ngưỡng trùm cuối.", tip:"Kết hợp cùng Dragon Treasure / Violet Crystal / Cyber Shield." },
+  { id:"820", name:"Fake Trap", cat:"trap_full", top:false, tier:"a", tl:"A • Hạ Deck Cost (5 DC!)", kind:"Trap (Full Range)", dc:"5", pass:"WHQFGZ6B", img:"03027001", eff:"Chặn Harpie's Feather Duster; chỉ tốn đúng 5 DC!", tip:"Vũ khí số 1 để hạ DC xuống dưới 757 (Bakura) / 795 (Necromancer) và cày Reincarnation!" }
+];
+
+let curIcat = 'all';
+function renderItems() {
+  const q = (document.getElementById('itemSearch').value || '').trim().toLowerCase();
+  const list = ITEMS_DATA.filter(it => {
+    const ok = curIcat === 'all' || it.cat === curIcat || (curIcat === 'top' && it.top);
+    return ok && (!q || `${it.id} ${it.name} ${it.kind} ${it.pass} ${it.eff} ${it.tip}`.toLowerCase().includes(q));
+  });
+  document.getElementById('itemGrid').innerHTML = list.map(it => {
+    const k = guessKind(it.kind);
+    return `<div class="item-card" data-it-id="${it.id}">
+      <div class="item-art" style="border-color:${k==='Trap'?'var(--rose)':k==='Equip'?'var(--blue)':'var(--emerald)'};">
+        <img src="${cardArtUrl(it.img, it.name, 'DC '+it.dc, k)}" alt="${it.name}" loading="lazy" onerror="handleCardErr(this,'${it.img}','${it.name.replace(/'/g,"\\'")}','DC ${it.dc}','${k}')" />
+      </div>
+      <div class="item-body">
+        <h4>${it.id==='PU'?'':('#'+it.id+' ')}${it.name}</h4>
+        <div class="item-badges"><span class="badge tier-${it.tier}">${it.tl}</span><span class="badge b-cyan">DC: ${it.dc}</span></div>
+        <p><strong>Hiệu ứng:</strong> ${it.eff}</p>
+        <p style="color:var(--gold);"><strong>Thực chiến:</strong> ${it.tip}</p>
+        <p style="font-family:monospace;font-size:0.74rem;color:var(--cyan);">Pass: ${it.pass}</p>
+      </div>
+    </div>`;
+  }).join('');
+}
+document.getElementById('itemGrid').addEventListener('click', e => {
+  const c = e.target.closest('[data-it-id]'); if (!c) return;
+  const it = ITEMS_DATA.find(x => x.id === c.dataset.itId);
+  if (it) openInspector({ name:`${it.id==='PU'?'':('#'+it.id+' ')}${it.name}`, type:it.kind, stats:`${it.tl} • DC ${it.dc}`, pass:it.pass, drop:'Password / Slot / Reincarnation', note:`${it.eff} — ${it.tip}`, img:it.img });
+});
+document.querySelectorAll('#itemFilters .filter-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#itemFilters .filter-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); curIcat = b.dataset.cat; renderItems();
+}));
+document.getElementById('itemSearch').addEventListener('input', renderItems);
+renderItems();
+
+// ==================== 8. TAB 9: 8 VERIFIED 40-CARD DECKS (+1 LEADER) ====================
+const DECKS_DATA = {
+  d1: {
+    title:"Bộ 1: Cỗ Máy Hoang Mạc (Khởi Đầu Tối Ưu Không Cheat)",
+    leader:"Robotic Knight (1600/1800 • Machine • Pass: S5S7NKNH)",
+    summary:"Nâng cấp trực tiếp từ Starter Deck 'Keith/Flame': toàn bộ Machine hưởng +500 & tốc độ 2 ô trên Wasteland, kẹp 3× Fake Trap (5 DC) giữ tổng DC dễ chịu đi thẳng Campaign!",
+    cards:[
+      {name:"Mechanicalchacer",qty:3,type:"Machine",stats:"1850/800",img:"07359741",pass:"Drop / Starter",note:"2350 ATK & đi 2 ô trên Wasteland."},
+      {name:"Giant Mech-Soldier",qty:3,type:"Machine",stats:"1750/1900",img:"72299832",pass:"Drop / Starter",note:"2250/2400 trên Wasteland, thủ rất chắc."},
+      {name:"Pendulum Machine",qty:3,type:"Machine",stats:"1750/2000",img:"24433920",pass:"Drop / Keith",note:"2250/2500 trên Wasteland."},
+      {name:"Machine King",qty:3,type:"Machine",stats:"2200/2000",img:"46700124",pass:"Drop / Keith",note:"Tăng sức mạnh theo số Machine trên bàn cờ."},
+      {name:"Launcher Spider",qty:2,type:"Machine",stats:"2200/2500",img:"87322377",pass:"Drop / Keith",note:"2700/3000 trên Wasteland."},
+      {name:"Barrel Dragon",qty:2,type:"Machine",stats:"2600/2200",img:"81480460",pass:"GTJXSBJ7",note:"3100/2700 trên Wasteland + hiệu ứng hủy quái địch."},
+      {name:"Cannon Soldier",qty:2,type:"Machine",stats:"1400/1300",img:"11384280",pass:"Starter / Drop",note:"Ghép Metal Dragon hoặc Labyrinth Tank."},
+      {name:"Wasteland",qty:3,type:"Field",stats:"+500 Machine",img:"23424603",pass:"Starter / Drop",note:"Biến toàn sân thành Wasteland (+500 & chạy 2 ô!)."},
+      {name:"Machine Conversion Factory",qty:3,type:"Power-Up",stats:"+500 Machine",img:"25769732",pass:"Starter / Drop",note:"Tăng sức mạnh cho cả 18 Machine."},
+      {name:"Laser Cannon Armor",qty:3,type:"Power-Up",stats:"+500 Machine",img:"77007920",pass:"Drop",note:"Tăng công thủ đồng bộ cho đội Machine."},
+      {name:"Limiter Removal",qty:2,type:"Magic",stats:"+600 toàn Machine",img:"",pass:"Drop / Keith",note:"Buff diện rộng +600 toàn bàn cờ!"},
+      {name:"Dark Hole",qty:2,type:"Magic",stats:"Quét sạch sân",img:"53129443",pass:"UMJ10MQB",note:"Xóa bàn cờ cứu nguy."},
+      {name:"Acid Trap Hole",qty:2,type:"Trap (L.Range)",stats:"Diệt ≤3000 (30 DC)",img:"41356845",pass:"Drop",note:"Chặn sớm quái mạnh."},
+      {name:"Mirror Wall",qty:2,type:"Trap (F.Range)",stats:"Chia đôi ATK (80 DC)",img:"",pass:"53297534",note:"Bẫy mạnh hàng đầu — úp sau Thủ lĩnh!"},
+      {name:"Gravity Bind",qty:2,type:"Trap (L.Range)",stats:"Khóa vô hạn (60 DC)",img:"",pass:"0HNFG9WX",note:"Khóa chân trùm địch."},
+      {name:"Fake Trap",qty:3,type:"Trap (F.Range)",stats:"Chặn HFD (5 DC)",img:"03027001",pass:"WHQFGZ6B",note:"Giữ tổng DC thấp để qua màn Necromancer/Bakura!"}
+    ]
+  },
+  d2: {
+    title:"Bộ 2: Bất Tử Pumpking & Call of the Haunted (Vô Hạn Sức Mạnh)",
+    leader:"Patrician of Darkness (Zombie • Pass: GXSFQ9JH)",
+    summary:"Lật ngửa Pumpking ở thế thủ rồi dùng Call of the Haunted biến cả sân thành Zombie để nhận +100 ATK/DEF mỗi lượt — càng kéo dài càng áp đảo!",
+    cards:[
+      {name:"Pumpking the King of Ghosts",qty:3,type:"Zombie",stats:"1800/2000",img:"29155212",pass:"EFGVETEZ",note:"Hạt nhân bộ bài: lật thủ cộng +100 mỗi lượt cho toàn bộ Zombie!"},
+      {name:"Dragon Zombie",qty:3,type:"Zombie",stats:"1600/0",img:"66672569",pass:"47EBLHA7",note:"DC rất thấp! + Darkworld Thorns → ghép thêm Pumpking!"},
+      {name:"Dokuroizo the Grim Reaper",qty:3,type:"Zombie",stats:"900/1200",img:"25882881",pass:"ATN5ATQP",note:"Zombie giá rẻ dễ gọi lượt 1."},
+      {name:"Shadow Ghoul",qty:3,type:"Zombie",stats:"1600/1300",img:"63162310",pass:"Drop",note:"Bước vào tường Labyrinth tự biến thành Wall Shadow (1600/3000)!"},
+      {name:"Curse of Dragon",qty:2,type:"Dragon",stats:"2000/1500",img:"28279543",pass:"Drop / Yugi",note:"Tự động trải sân Wasteland khi đánh nhau!"},
+      {name:"Darkworld Thorns",qty:3,type:"Plant",stats:"1200/900",img:"43500484",pass:"Drop",note:"+ Dragon Zombie → ghép Pumpking ngay trên sân!"},
+      {name:"Kuriboh",qty:3,type:"Fiend",stats:"300/200",img:"40640057",pass:"Drop",note:"Hóa Zombie bằng Call of the Haunted thành lá chắn bền bỉ."},
+      {name:"Call of the Haunted",qty:3,type:"Magic",stats:"Hóa Zombie cả sân",img:"97077563",pass:"0RWZ6FN7",note:"Biến mọi quân của bạn thành Zombie ăn buff Pumpking!"},
+      {name:"Wasteland",qty:3,type:"Field",stats:"+500 Zombie",img:"23424603",pass:"Drop",note:"+500 & tốc độ 2 ô cho toàn đội Zombie."},
+      {name:"Yami",qty:2,type:"Field",stats:"+500 Zombie/Fiend",img:"59197169",pass:"Drop",note:"Sân phụ +500 Zombie & phá sân địch."},
+      {name:"Violet Crystal",qty:3,type:"Power-Up",stats:"+500 Zombie",img:"15052462",pass:"Drop / Necromancer",note:"Cộng +500 trực tiếp cho Zombie."},
+      {name:"Dark Energy",qty:2,type:"Power-Up",stats:"+500 DARK",img:"04614116",pass:"Drop",note:"Cộng +500 toàn bộ tộc DARK."},
+      {name:"Mirror Wall",qty:2,type:"Trap (F.Range)",stats:"Chia đôi ATK (80 DC)",img:"",pass:"53297534",note:"Bảo vệ Pumpking khỏi bị xuyên thủ."},
+      {name:"Acid Trap Hole",qty:2,type:"Trap (L.Range)",stats:"Diệt ≤3000 (30 DC)",img:"41356845",pass:"Drop",note:"Diệt quái áp sát."},
+      {name:"Royal Decree",qty:1,type:"Trap (F.Range)",stats:"Khóa bẫy địch (80 DC)",img:"",pass:"8TETQHE1",note:"Chống Mirror Force."},
+      {name:"Swords of Revealing Light",qty:2,type:"Magic",stats:"Khóa 3 lượt",img:"72302403",pass:"Drop",note:"Câu 3 lượt cho Pumpking cộng dồn sức mạnh!"}
+    ]
+  },
+  d3: {
+    title:"Bộ 3: Rồng Sấm Dung Hợp Siêu Tốc (Meteor B. Dragon & THTD)",
+    leader:"Kaiser Dragon (2300/2000 • Dragon • Lv7 — Giảm 2 sao triệu hồi Rồng!)",
+    summary:"Khai thác kỹ năng giảm sao của Thủ lĩnh Rồng Lv7 kết hợp 4 trục dung hợp chủ lực: Meteor B. Dragon (3500), B. Skull Dragon (3200), Twin-Headed Thunder Dragon (2800) và Thousand Dragon (2400).",
+    cards:[
+      {name:"Red-Eyes B. Dragon",qty:3,type:"Dragon",stats:"2400/2000",img:"74677422",pass:"Joey / Slot",note:"Trục 3 dung hợp: +Meteor→MBD, +Skull→BSD, +Metalmorph→Metal!"},
+      {name:"Meteor Dragon",qty:3,type:"Dragon",stats:"1800/2000",img:"64271667",pass:"86985631",note:"+ Red-Eyes → Meteor B. Dragon (3500/2000)!"},
+      {name:"Kaiser Dragon",qty:3,type:"Dragon",stats:"2300/2000",img:"94566432",pass:"Drop / Slot",note:"≥2000 ATK: + bất kỳ Sấm nào → Twin-Headed Thunder Dragon (2800)!"},
+      {name:"Curse of Dragon",qty:3,type:"Dragon",stats:"2000/1500",img:"28279543",pass:"Yugi / Slot",note:"Đúng mốc 2000 ATK ghép thẳng THTD (2800)!"},
+      {name:"Thunder Dragon",qty:3,type:"Thunder",stats:"1600/1500",img:"31786629",pass:"Drop",note:"2× Thunder Dragon hoặc + Rồng ≥2000 → THTD (2800)!"},
+      {name:"Kaminari Attack",qty:3,type:"Thunder",stats:"1900/1400",img:"09653271",pass:"Drop",note:"2400 trên Mountain/Sea + nguyên liệu ghép THTD."},
+      {name:"Sanga of the Thunder",qty:2,type:"Thunder",stats:"2600/2200",img:"25955164",pass:"Labyrinth-Ruler",note:"3100 trên Mountain hoặc ghép Rồng → THTD."},
+      {name:"Time Wizard",qty:2,type:"Spellcaster",stats:"500/400",img:"71625222",pass:"4ZJFNHEK",note:"+ Rồng bất kỳ → Thousand Dragon (2400)!"},
+      {name:"Summoned Skull",qty:2,type:"Fiend",stats:"2500/1200",img:"70781052",pass:"Yugi / Slot",note:"+ Red-Eyes → B. Skull Dragon (3200/2500)!"},
+      {name:"Mountain",qty:3,type:"Field",stats:"+500 Rồng/Sấm",img:"50913601",pass:"Drop",note:"+500 & chạy 2 ô cho 20/24 quái trong bộ!"},
+      {name:"Dragon Treasure",qty:3,type:"Power-Up",stats:"+500 Rồng",img:"01435851",pass:"Drop",note:"Tăng công thủ cho mọi Rồng."},
+      {name:"Megamorph",qty:2,type:"Power-Up",stats:"Tăng lực đột phá",img:"22046459",pass:"Drop / Slot",note:"Đẩy MBD/BSD vượt ngưỡng trùm cuối."},
+      {name:"Salamandra",qty:2,type:"Power-Up",stats:"+500 Lửa/MBD",img:"32268901",pass:"Drop",note:"Tăng trực tiếp cho Meteor B. Dragon."},
+      {name:"Metalmorph",qty:2,type:"Power-Up",stats:"Biến Red-Eyes",img:"68540058",pass:"0RJBAT4V",note:"Biến Red-Eyes thành Red-Eyes Black Metal Dragon!"},
+      {name:"Mirror Wall",qty:2,type:"Trap (F.Range)",stats:"Chia đôi ATK (80 DC)",img:"",pass:"53297534",note:"Bảo vệ Thủ lĩnh."},
+      {name:"Royal Decree",qty:2,type:"Trap (F.Range)",stats:"Khóa bẫy địch (80 DC)",img:"",pass:"8TETQHE1",note:"Đảm bảo dàn Rồng càn quét không sợ bẫy."}
+    ]
+  },
+  d4: {
+    title:"Bộ 4: Mỹ Nhân & Tiên Nữ Khóa Bàn (Fairy Airknight + Mystical Sand)",
+    leader:"Airknight Parshath (1900/1400 • Fairy • DC 33 • Pass: LTQHUPAV)",
+    summary:"Tận dụng lợi thế độc nhất của DOTR: sân Mountain buff +500 & tốc độ 2 ô cho tộc Fairy! Kết hợp Mystical Elf buff Fairy, Mystical Sand (2100) và bộ trang bị Nữ đồng bộ.",
+    cards:[
+      {name:"Mystical Elf",qty:3,type:"Spellcaster",stats:"800/2000",img:"15025844",pass:"UPNK65UP",note:"Hỗ trợ mạnh cho dàn Fairy/LIGHT trên sân!"},
+      {name:"Gemini Elf",qty:3,type:"Spellcaster",stats:"1900/900",img:"69140098",pass:"0BS947QX",note:"Mỹ nhân 4 sao công 1900 áp đảo đầu trận."},
+      {name:"Dark Elf",qty:3,type:"Spellcaster",stats:"2000/800",img:"21417692",pass:"Elf + DARK Caster",note:"Tiên nữ hắc ám 2000 ATK."},
+      {name:"Ancient Elf",qty:3,type:"Spellcaster",stats:"1450/1200",img:"93221206",pass:"Drop",note:"+ Giant Soldier of Stone → Mystical Sand (2100/1700)!"},
+      {name:"Giant Soldier of Stone",qty:3,type:"Rock",stats:"1300/2000",img:"13039848",pass:"Drop",note:"Tường thủ 2000 + nguyên liệu ghép Mystical Sand!"},
+      {name:"Dark Witch",qty:3,type:"Fairy",stats:"1800/1700",img:"35565537",pass:"Drop",note:"2300/2200 & chạy 2 ô trên Mountain!"},
+      {name:"Injection Fairy Lily",qty:2,type:"Spellcaster",stats:"Nữ 3★ đặc biệt",img:"79575620",pass:"GD6FLB05",note:"Ngoại lệ 3 sao vẫn ghép được Mystical Sand + bùng nổ ATK!"},
+      {name:"Spirit of the Harp",qty:2,type:"Fairy",stats:"800/2000",img:"80770678",pass:"Drop",note:"Thủ 2500 trên Mountain."},
+      {name:"Mountain",qty:3,type:"Field",stats:"+500 Fairy",img:"50913601",pass:"Drop",note:"+500 & 2 ô cho Airknight Parshath & Dark Witch!"},
+      {name:"Electro-Whip",qty:3,type:"Power-Up",stats:"+500 Nữ",img:"37820550",pass:"Drop",note:"Gắn cho toàn bộ mỹ nhân trong bộ."},
+      {name:"Cyber Shield",qty:3,type:"Power-Up",stats:"+500 Nữ",img:"63224564",pass:"Drop",note:"Tăng công thủ đồng bộ cho dàn nữ."},
+      {name:"Elf's Light",qty:2,type:"Power-Up",stats:"+500 LIGHT",img:"39897277",pass:"E5G3NRAD",note:"Buff mạnh nhóm Tiên nữ ánh sáng."},
+      {name:"Mirror Wall",qty:2,type:"Trap (F.Range)",stats:"Chia đôi ATK (80 DC)",img:"",pass:"53297534",note:"Ác mộng phòng thủ của đội Fairy."},
+      {name:"Gravity Bind",qty:2,type:"Trap (L.Range)",stats:"Khóa vô hạn (60 DC)",img:"",pass:"0HNFG9WX",note:"Giữ khoảng cách an toàn cho Thủ lĩnh."},
+      {name:"Harpie's Feather Duster",qty:1,type:"Magic",stats:"Quét Phép/Bẫy",img:"18144506",pass:"8HJHQPNP",note:"Dọn bẫy địch."},
+      {name:"Swords of Revealing Light",qty:2,type:"Magic",stats:"Khóa 3 lượt",img:"72302403",pass:"Drop",note:"Câu lượt tích buff Fairy."}
+    ]
+  },
+  d5: {
+    title:"Bộ 5: Chiến Binh Thảo Nguyên & Swordstalker 6300+ ATK",
+    leader:"Luminous Soldier (Warrior • Pass: 670ZW58K)",
+    summary:"Tận dụng hiệu ứng ẩn cực khủng của Swordstalker (hấp thụ sức mạnh quái trong Mộ lên tới 6300+ ATK) kết hợp sân Sogen (Meadow) tốc độ 2 ô và Black Luster Ritual (3000/2500)!",
+    cards:[
+      {name:"Swordstalker",qty:3,type:"Warrior",stats:"2000/1600",img:"50005633",pass:"AH0PSHEB",note:"Át chủ bài! Càng nhiều quái trong Mộ, ATK càng vọt lên 4000–6300+!"},
+      {name:"Gaia the Fierce Knight",qty:3,type:"Warrior",stats:"2300/2100",img:"06368038",pass:"Yugi / Slot",note:"2800 trên Sogen + nguyên liệu gọi Black Luster Soldier!"},
+      {name:"Celtic Guardian",qty:3,type:"Warrior",stats:"1400/1200",img:"91152256",pass:"Drop",note:"1900 trên Sogen + hiến tế ≤1500 cho Black Luster Ritual!"},
+      {name:"Masaki the Legendary Swordsman",qty:3,type:"Warrior",stats:"1100/1100",img:"44287299",pass:"S3472VE9",note:"+ Flame Manipulator → Flame Swordsman (1800) + mồi Ritual!"},
+      {name:"Flame Manipulator",qty:3,type:"Spellcaster",stats:"900/1000",img:"34460851",pass:"Drop",note:"Ghép nhanh Flame Swordsman (2300 trên Sogen) & làm mồi Ritual."},
+      {name:"Kanan the Swordmistress",qty:3,type:"Warrior",stats:"1400/1400",img:"12829151",pass:"2H0TLD2X",note:"1900/1900 trên Sogen + mồi ≤1500 cho Ritual."},
+      {name:"Judge Man",qty:2,type:"Warrior",stats:"2200/1500",img:"30113682",pass:"Drop",note:"2700 trên Sogen càn quét rất khỏe."},
+      {name:"Black Luster Ritual",qty:2,type:"Ritual",stats:"Gọi BLS 3000 (5 DC)",img:"",pass:"Yugi / Reincarnation",note:"Hiến tế Gaia + 2 quái ≤1500 → Black Luster Soldier (3500 trên Sogen)!"},
+      {name:"Sogen",qty:3,type:"Field",stats:"+500 Warrior",img:"86318356",pass:"Drop",note:"+500 & tốc độ 2 ô cho toàn bộ Chiến binh!"},
+      {name:"Legendary Sword",qty:3,type:"Power-Up",stats:"+500 Warrior",img:"61854111",pass:"Drop",note:"Cộng +500 Chiến binh LIGHT/EARTH."},
+      {name:"Sword of Dark Destruction",qty:3,type:"Power-Up",stats:"+500 DARK",img:"37120512",pass:"Drop",note:"Cộng +500 cho Swordstalker & Gaia."},
+      {name:"Kunai with Chain",qty:2,type:"Power-Up",stats:"+500 Warrior",img:"37390589",pass:"Drop",note:"Đồ đa năng cho toàn đội."},
+      {name:"Riryoku",qty:2,type:"Power-Up",stats:"Cắt đôi LP cộng ATK",img:"",pass:"Destiny Draw / Slot",note:"Chốt hạ 1 đòn kết liễu trùm cuối!"},
+      {name:"Acid Trap Hole",qty:2,type:"Trap (L.Range)",stats:"Diệt ≤3000 (30 DC)",img:"41356845",pass:"Drop",note:"Chặn quái sớm."},
+      {name:"Mirror Wall",qty:2,type:"Trap (F.Range)",stats:"Chia đôi ATK (80 DC)",img:"",pass:"53297534",note:"Phòng thủ tối thượng."},
+      {name:"Change of Heart",qty:1,type:"Magic",stats:"Cướp quái địch",img:"04031928",pass:"SBYDQM8B",note:"Lật ngược tình thế tức thì."}
+    ]
+  },
+  d6: {
+    title:"Bộ 6: Hắc Ma Pháp & Vòng Lặp Lật Bài (Darkness Approaches Loop)",
+    leader:"Dark Magician (2500/2100 • Spellcaster • Pass: 8M0KLZ6P)",
+    summary:"Vòng lặp phá đảo trí tuệ: dùng 2× Magician of Faith + Darkness Approaches (20 DC) tái sử dụng liên tục Tremendous Fire (đốt 1000 LP), Brain Control và Mimicat mỗi lượt!",
+    cards:[
+      {name:"Dark Magician",qty:3,type:"Spellcaster",stats:"2500/2100",img:"46986414",pass:"8M0KLZ6P",note:"3000 trên Yami + nguyên liệu gọi Magician of Black Chaos!"},
+      {name:"Dark Magician Girl",qty:2,type:"Spellcaster",stats:"DC 42 • Slot Rare",img:"38033121",pass:"Slot 3× Dark Magician",note:"Tăng sức mạnh theo số Dark Magician trong Mộ!"},
+      {name:"Magician of Faith",qty:3,type:"Spellcaster",stats:"300/400",img:"31560081",pass:"GME1S3UM",note:"Hạt nhân vòng lặp: Flip lấy lại 1 lá Phép từ Mộ lên tay!"},
+      {name:"Witch's Apprentice",qty:3,type:"Spellcaster",stats:"550/500",img:"80741828",pass:"Drop",note:"Tăng sức mạnh cho nhóm DARK trên bàn cờ!"},
+      {name:"Gemini Elf",qty:3,type:"Spellcaster",stats:"1900/900",img:"69140098",pass:"0BS947QX",note:"2400 & đi 2 ô trên sân Yami."},
+      {name:"Summoned Skull",qty:3,type:"Fiend",stats:"2500/1200",img:"70781052",pass:"Yugi / Slot",note:"3000 & đi 2 ô trên sân Yami!"},
+      {name:"Kuriboh",qty:2,type:"Fiend",stats:"300/200",img:"40640057",pass:"Drop",note:"Mồi hiến tế ≤1500 cho Dark Magic Ritual."},
+      {name:"Dark Magic Ritual",qty:2,type:"Ritual",stats:"Gọi MoBC 2800 (5 DC)",img:"",pass:"Yugi / Reincarnation",note:"Hiến tế Dark Magician + 2 quái ≤1500 → Magician of Black Chaos (3300 trên Yami)!"},
+      {name:"Darkness Approaches",qty:3,type:"Magic",stats:"Úp toàn sân (20 DC)",img:"80168720",pass:"L5N1SV0K",note:"Úp lại Magician of Faith kích hoạt vòng lặp lấy Phép vô hạn!"},
+      {name:"Yami",qty:3,type:"Field",stats:"+500 Caster/Fiend",img:"59197169",pass:"Drop",note:"+500 & 2 ô cho cả 19 quái trong bộ!"},
+      {name:"Dark Energy",qty:3,type:"Power-Up",stats:"+500 DARK",img:"04614116",pass:"Drop",note:"Tăng lực trực tiếp."},
+      {name:"Black Pendant",qty:2,type:"Power-Up",stats:"+500 Caster/Fiend",img:"65169794",pass:"Drop",note:"Tăng lực cho nhóm Hắc ám."},
+      {name:"Mimicat",qty:2,type:"Magic",stats:"Hồi sinh mọi lá (80 DC)",img:"",pass:"69YDQM85",note:"Lấy lại cả Quái lẫn Phép từ 2 Mộ!"},
+      {name:"Brain Control",qty:2,type:"Magic",stats:"Cướp quái mạnh nhất",img:"87910978",pass:"Ẩn Manawyddan (D4)",note:"Tái sử dụng liên tục qua Magician of Faith!"},
+      {name:"Tremendous Fire",qty:2,type:"Magic",stats:"Đốt 1000 LP",img:"46918794",pass:"Drop",note:"Đốt thẳng 4000 LP đối thủ trong 4 lượt bằng vòng lặp Flip!"},
+      {name:"Mirror Force",qty:2,type:"Trap (F.Range)",stats:"Quét quái công (99 DC)",img:"",pass:"Drop / Manawyddan",note:"Khiên bảo vệ tối thượng."}
+    ]
+  },
+  d7: {
+    title:"Bộ 7: Bất Tử Immortal & Vùng Nghiền Nát Crush Control",
+    leader:"Slate Warrior (1900/400 • Immortal • DC 38 • Pass: 73153736) hoặc Carat Idol",
+    summary:"Bộ bài độc nhất chỉ có ở The Duelists of the Roses! Phủ kín bàn cờ bằng địa hình CRUSH (hủy diệt ngay mọi quái thường ≥1500 ATK) trong khi dàn Immortal của bạn nhận +500 & tự do càn quét!",
+    cards:[
+      {name:"Slate Warrior",qty:3,type:"Immortal",stats:"1900/400 (DC 38)",img:"",pass:"73153736",note:"Flip tăng công; chết tạo vòng Crush bao quanh!"},
+      {name:"Jowls of Dark Demise",qty:3,type:"Immortal",stats:"200/100 (DC 18)",img:"05257687",pass:"Ẩn Ishtar (D4)",note:"Ký sinh cướp thẳng quái địch tấn công nó!"},
+      {name:"Souleater",qty:3,type:"Immortal",stats:"1200/0 (DC 27)",img:"",pass:"Ẩn Shadi (D4)",note:"Chuyên gia sân Crush, chết rải Crush."},
+      {name:"Shapesnatch",qty:3,type:"Immortal",stats:"1200/1700 (DC 44)",img:"",pass:"Ẩn Bakura (A7)",note:"Mạnh trên sân Crush, kết hợp Carat Idol cực dày."},
+      {name:"Electromagnetic Bagworm",qty:3,type:"Immortal",stats:"Immortal",img:"07914843",pass:"Ẩn Pegasus (A4)",note:"Khắc tinh của tộc Machine trên sân Crush."},
+      {name:"Timeater",qty:2,type:"Immortal",stats:"Immortal (DC 51)",img:"",pass:"Ẩn Mako (E6)",note:"Immortal cao cấp thống trị nhịp trận."},
+      {name:"Mucus Yolk",qty:2,type:"Immortal",stats:"Immortal",img:"",pass:"Slot / Reincarnation",note:"Miễn nhiễm Crush & hỗ trợ bẫy kiểm soát."},
+      {name:"Moisture Creature",qty:2,type:"Immortal",stats:"Immortal chủ lực",img:"",pass:"Ẩn Seto (D4)",note:"Át chủ bài tộc Immortal lấy từ sân Seto (D4)."},
+      {name:"Carat Idol",qty:2,type:"Immortal",stats:"Immortal độc quyền",img:"",pass:"Ẩn Yugi (D1)",note:"Lật thủ kéo toàn bộ quái địch tiến 1 ô rơi thẳng vào vùng Crush!"},
+      {name:"Paralyzing Potion",qty:3,type:"Power-Up",stats:"Khóa vĩnh viễn",img:"",pass:"Drop",note:"Gắn khóa cứng quái địch trên ô bất lợi."},
+      {name:"Dark Energy",qty:3,type:"Power-Up",stats:"+500 DARK",img:"04614116",pass:"Drop",note:"Tăng sức mạnh nhóm Immortal hệ DARK."},
+      {name:"Darkness Approaches",qty:2,type:"Magic",stats:"Úp toàn sân (20 DC)",img:"80168720",pass:"L5N1SV0K",note:"Úp lại Jowls & Slate Warrior tái kích hoạt hiệu ứng!"},
+      {name:"Gravity Bind",qty:2,type:"Trap (L.Range)",stats:"Khóa vô hạn (60 DC)",img:"",pass:"0HNFG9WX",note:"Khóa địch lại cho Carat Idol kéo vào Crush."},
+      {name:"Mirror Wall",qty:2,type:"Trap (F.Range)",stats:"Chia đôi ATK (80 DC)",img:"",pass:"53297534",note:"Chặn mọi quái công to."},
+      {name:"Widespread Ruin",qty:2,type:"Trap (L.Range)",stats:"Diệt mọi quái (60 DC)",img:"77754944",pass:"Drop",note:"Bảo vệ Thủ lĩnh."},
+      {name:"Fake Trap",qty:3,type:"Trap (F.Range)",stats:"Chặn HFD (5 DC)",img:"03027001",pass:"WHQFGZ6B",note:"Giữ cân bằng Deck Cost."}
+    ]
+  },
+  d8: {
+    title:"Bộ 8: Triệu Hồi Thần Exodia & Pháo Đài Phòng Thủ 3000 DEF",
+    leader:"Exodia the Forbidden One (1000/1000 • Pass: 37689434)",
+    summary:"Dựng tường thép 3000 DEF + Gravity Bind + Swords khóa đứng đối thủ, rồi dùng Solomon's Lawbook đặt nhanh đủ 4 chi Exodia lật ngửa quanh Thủ lĩnh để thắng tức thì (mở khóa #671 Summoned Lord Exodia)!",
+    cards:[
+      {name:"Right Arm of the Forbidden One",qty:2,type:"Spellcaster",stats:"DC 15",img:"",pass:"Slot Rare / Reincarnation",note:"Mảnh 1/4: đặt ngửa quanh Exodia."},
+      {name:"Left Arm of the Forbidden One",qty:2,type:"Spellcaster",stats:"DC 15",img:"",pass:"A5CF6HSH",note:"Mảnh 2/4: lấy thẳng bằng Password!"},
+      {name:"Right Leg of the Forbidden One",qty:2,type:"Spellcaster",stats:"DC 15",img:"",pass:"Reincarnation (~15-20 DC)",note:"Mảnh 3/4: săn qua Reincarnation!"},
+      {name:"Left Leg of the Forbidden One",qty:2,type:"Spellcaster",stats:"DC 15",img:"",pass:"Reincarnation (~15-20 DC)",note:"Mảnh 4/4: săn qua Reincarnation!"},
+      {name:"Labyrinth Wall",qty:3,type:"Rock",stats:"0/3000",img:"67284908",pass:"Drop",note:"Tường 3000 DEF bọc kín phía trước Exodia!"},
+      {name:"Millennium Shield",qty:3,type:"Warrior",stats:"0/3000",img:"32012841",pass:"Drop / Ritual",note:"Lá chắn 3000 DEF siêu cứng!"},
+      {name:"Giant Soldier of Stone",qty:3,type:"Rock",stats:"1300/2000",img:"13039848",pass:"Drop",note:"Tường thủ 2000 giá rẻ."},
+      {name:"Mystical Elf",qty:3,type:"Spellcaster",stats:"800/2000",img:"15025844",pass:"UPNK65UP",note:"Thủ 2000 chắn đường hiệu quả."},
+      {name:"Swords of Revealing Light",qty:3,type:"Magic",stats:"Khóa 3 lượt",img:"72302403",pass:"Drop",note:"Câu lượt an toàn tuyệt đối để rút đủ 4 chi!"},
+      {name:"Gravity Bind",qty:3,type:"Trap (L.Range)",stats:"Khóa vô hạn (60 DC)",img:"",pass:"0HNFG9WX",note:"Đóng băng toàn bộ quái công địch trước cửa pháo đài."},
+      {name:"Infinite Dismissal",qty:3,type:"Trap (L.Range)",stats:"Khóa 3 lượt (20 DC)",img:"",pass:"CHJTNBQ3",note:"Bẫy khóa giá rẻ 20 DC."},
+      {name:"Mirror Wall",qty:2,type:"Trap (F.Range)",stats:"Chia đôi ATK (80 DC)",img:"",pass:"53297534",note:"Khó ai đủ công đập vỡ tường 3000 DEF khi dính Mirror Wall!"},
+      {name:"Mirror Force",qty:2,type:"Trap (F.Range)",stats:"Quét quái công (99 DC)",img:"",pass:"Drop / Manawyddan",note:"Cắt đứt mọi đợt tấn công."},
+      {name:"Royal Decree",qty:2,type:"Trap (F.Range)",stats:"Khóa bẫy địch (80 DC)",img:"",pass:"8TETQHE1",note:"Bảo vệ các chi Exodia khỏi bẫy phá bài."},
+      {name:"Solomon's Lawbook",qty:2,type:"Magic",stats:"Đặt 2 lá/lượt",img:"",pass:"Drop",note:"Đặt liền 2 chi Exodia trong 1 lượt khiến địch không kịp trở tay!"},
+      {name:"Fake Trap",qty:3,type:"Trap (F.Range)",stats:"Chặn HFD (5 DC)",img:"03027001",pass:"WHQFGZ6B",note:"Bảo vệ bộ bẫy & giảm tổng DC."}
+    ]
+  }
+};
+
+let currentDeckKey = 'd1';
+function renderDeck(key) {
+  currentDeckKey = key;
+  const d = DECKS_DATA[key];
+  const totalQty = d.cards.reduce((s, c) => s + c.qty, 0);
+  document.querySelectorAll('#deckSubtabs .subtab-btn').forEach(b => b.classList.toggle('active', b.dataset.deckkey === key));
+  document.getElementById('deckHeaderBox').innerHTML = `
+    <div class="deck-summary">
+      <div class="stat-pill">Tổng số lá: <strong>${totalQty} / 40 lá</strong></div>
+      <div class="stat-pill">Thủ lĩnh riêng: <strong>${d.leader}</strong></div>
+      <div class="stat-pill">Lưu ý Campaign: <strong>Chỉnh DC thấp hơn đối thủ bằng Fake Trap / Ritual (5 DC)</strong></div>
+    </div>
+    <div class="alert info"><strong>${d.title}:</strong> ${d.summary}</div>`;
+  document.getElementById('deckCardGrid').innerHTML = d.cards.map((c, idx) => {
+    const k = guessKind(c.type);
+    return `<div class="ygo-card ${cardCatClass(c.type)}" data-dkey="${key}" data-didx="${idx}">
+      <div class="ygo-art-frame">
+        <span class="id-tag">${c.type}</span>
+        <span class="qty-tag">×${c.qty}</span>
+        <img src="${cardArtUrl(c.img, c.name, c.stats, k)}" alt="${c.name}" loading="lazy" onerror="handleCardErr(this,'${c.img}','${c.name.replace(/'/g,"\\'")}','${c.stats}','${k}')" />
+        <div class="art-stat-bar"><span>${c.stats}</span><span>${k==='Monster'?'⚔️':'✨'}</span></div>
+      </div>
+      <div class="ygo-name">${c.name}</div>
+      <div class="ygo-type-row">${c.type}</div>
+      <div class="ygo-sub">${c.note}</div>
+      <div class="ygo-pass">Pass/Nguồn: ${c.pass}</div>
+    </div>`;
+  }).join('');
+}
+document.getElementById('deckSubtabs').addEventListener('click', e => {
+  const b = e.target.closest('.subtab-btn'); if (b) renderDeck(b.dataset.deckkey);
+});
+document.getElementById('deckCardGrid').addEventListener('click', e => {
+  const el = e.target.closest('.ygo-card'); if (!el) return;
+  const c = DECKS_DATA[el.dataset.dkey].cards[Number(el.dataset.didx)];
+  openInspector({ name:c.name, type:`${c.type} (×${c.qty} trong bộ)`, stats:c.stats, pass:c.pass, drop:'Xem chi tiết Tab 5', note:c.note, img:c.img });
+});
+document.getElementById('copyCurrentDeckBtn').addEventListener('click', async () => {
+  const d = DECKS_DATA[currentDeckKey];
+  const txt = `${d.title}\nDeck Leader: ${d.leader}\n` + d.cards.map(c => `×${c.qty} ${c.name} (${c.stats}) — ${c.pass}`).join('\n');
+  try { await navigator.clipboard.writeText(txt); showToast(`✅ Đã copy ${d.title}!`); }
+  catch (e) { showToast('Không thể copy tự động trên trình duyệt này.'); }
+});
+renderDeck('d1');
+
+// ==================== 9. TAB 10: 10 COMMERCIAL TIPS ====================
+const PRO_TIPS = [
+  ["1. Quy Tắc Đổi Địa Hình Tạo Chênh Lệch 1.000 Điểm", "Khi đối thủ đứng trên sân thuận lợi (+500) còn bạn bất lợi (-500), chỉ cần kích hoạt 1 lá bài Field sẽ đảo ngược ngay 1.000 điểm sức mạnh và tước luôn tốc độ chạy 2 ô của địch!"],
+  ["2. Mẹo Phá Bẫy Bằng Bài Bẫy / Bài Phép Rẻ", "Thay vì đẩy quái chủ lực dẫm mìn Acid Trap Hole hay Gravity Bind, hãy đẩy 1 lá Bẫy/Phép úp của bạn đi trước vào ô nghi ngờ để kích nổ và phá bẫy địch mà không mất quái!"],
+  ["3. Soi Mộ Bài Địch (Phím R1) Để Đoán Bài Úp", "Bạn có thể bấm R1 xem Mộ bài đối thủ bất cứ lúc nào: nếu thấy 2 nguyên liệu vừa rơi vào Mộ khi đối thủ đặt 1 lá úp, hãy tra Tab 6 để biết chính xác đối thủ vừa dung hợp ra con quái nào!"],
+  ["4. Khắc Chế AI Đọc Xuyên Bài Úp (Pegasus)", "Pegasus Crawford là AI duy nhất đọc chính xác 100% bài úp thường của bạn để cướp bằng Brain Control/Change of Heart. Đừng đặt quái mạnh úp ngay cạnh Thủ lĩnh khi đấu với hắn!"],
+  ["5. Bí Kíp Ép Deck Cost Bằng Fake Trap & Ritual (5 DC)", "Khi gặp điểm thắt DC thấp như Bakura (757 DC), Necromancer (795 DC) hay Ishtar (861 DC), tạm bỏ bớt quái nặng và lắp 3× Fake Trap (5 DC) cùng bài Ritual (5 DC) để vào trận cực nhanh!"],
+  ["6. Nuôi Swordstalker Lên 6300+ ATK", "Hiệu ứng của Swordstalker cộng sức mạnh theo số quái nằm trong Mộ của bạn: hãy liên tục dung hợp thất bại hoặc dồn quái vào Mộ đầu trận, rồi thả Swordstalker ở giữa trận đấm vỡ mọi tường thủ!"],
+  ["7. Chiến Thắng Bằng Bao Vây 8 Ô (Không Cần Đánh LP)", "Với các đối thủ thụ động ít chạy Thủ lĩnh như Jasper Dice Tudor hay Yugi, hãy dồn quân khóa kín cả 8 ô quanh Thủ lĩnh của họ đến hết lượt địch để thắng ngay lập tức!"],
+  ["8. Nhân Bản Vô Hạn Lá Hiếm Qua Deck Master K", "Chỉ cần sở hữu duy nhất 1 bản sao Blue-Eyes, Red-Eyes, Dark Magician Girl hay Mirror Wall, vào Custom Duel đấu với Deck Master K (dùng bộ bài y hệt bạn), diệt đúng lá đó rồi thắng để quay Slot lấy đủ 3 bản!"],
+  ["9. Mở Khóa Edit Map Tạo Sân Nhà Toàn Tập", "Hoàn thành cả hai nhánh Hoa Hồng Đỏ và Hoa Hồng Trắng (chỉ cắm 1 tay cầm ở Port 1) sẽ mở tính năng Edit Map — tự tạo 5 bản đồ toàn địa hình tủ của bạn để farm Slot Rare siêu tốc trong Custom Duel!"],
+  ["10. Đừng Bỏ Quên Destiny Draw Khi Còn Ít Máu", "Khi LP xuống thấp và cấp bậc Thủ lĩnh càng cao, xác suất kích hoạt Destiny Draw (rút bài định mệnh như Riryoku, Raigeki, Swords...) càng lớn — đừng vội bấm Đầu hàng sớm!"]
+];
+document.getElementById('tipsGrid').innerHTML = PRO_TIPS.map(t => `<div class="section-box" style="margin:0;background:var(--surface-2);box-shadow:none;"><h3 style="margin-top:0;color:var(--gold);">${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+
+// ==================== 10. MODALS, GLOBAL SEARCH, NAV & AUDITOR ====================
+let activeModalCard = null, modalScanMode = false;
+function openInspector(card) {
+  activeModalCard = card; modalScanMode = false; updateModalImage();
+  document.getElementById('modalTitle').textContent = card.name;
+  document.getElementById('modalType').textContent = card.type || '—';
+  document.getElementById('modalStats').textContent = card.stats || '—';
+  document.getElementById('modalPass').textContent = card.pass || '—';
+  document.getElementById('modalDrop').textContent = card.drop || '—';
+  document.getElementById('modalNote').textContent = card.note || '—';
+  document.getElementById('cardModal').classList.add('open');
+}
+function updateModalImage() {
+  if (!activeModalCard) return;
+  const img = document.getElementById('modalImg'), btn = document.getElementById('toggleArtModeBtn');
+  const k = guessKind(activeModalCard.type);
+  img.dataset.step = modalScanMode ? '1' : '0';
+  img.classList.toggle('scan-mode', modalScanMode);
+  img.onerror = function() { handleCardErr(this, activeModalCard.img, activeModalCard.name, activeModalCard.stats, k); };
+  img.src = modalScanMode ? cardScanUrl(activeModalCard.img, activeModalCard.name, activeModalCard.stats, k) : cardArtUrl(activeModalCard.img, activeModalCard.name, activeModalCard.stats, k);
+  img.alt = activeModalCard.name;
+  btn.textContent = modalScanMode ? '🎨 Xem Artwork HD' : '🖼️ Xem Scan lá bài';
+}
+document.getElementById('toggleArtModeBtn').addEventListener('click', () => { modalScanMode = !modalScanMode; updateModalImage(); });
+document.getElementById('copyPassBtn').addEventListener('click', async () => {
+  if (!activeModalCard) return;
+  const code = (String(activeModalCard.pass || '').match(/[A-Z0-9]{8}/) || [null])[0];
+  if (!code) { showToast('Lá này không có Password 8 ký tự (săn qua Slot/Reincarnation/Hidden)!'); return; }
+  try { await navigator.clipboard.writeText(code); showToast(`✅ Đã copy Password: ${code}`); }
+  catch (e) { showToast(`Password: ${code}`); }
+});
+document.getElementById('modalClose').addEventListener('click', () => document.getElementById('cardModal').classList.remove('open'));
+document.getElementById('cardModal').addEventListener('click', e => { if (e.target.id === 'cardModal') document.getElementById('cardModal').classList.remove('open'); });
+
+const SEARCH_INDEX = (() => {
+  const out = [];
+  PASSWORDS_DATA.forEach(p => out.push({ group:'Password (Tab 5)', title:`${p.name} — ${p.pass}`, sub:`DC ${p.dc} • ${p.note}`, img:p.img, kind:guessKind(p.type), tab:'fullcards', data:{name:p.name,type:p.type,stats:'DC '+p.dc,pass:p.pass,drop:'Nhập R3 tại Build Deck',note:p.note,img:p.img} }));
+  FUSION_RECIPES.forEach(f => out.push({ group:'Ghép bài (Tab 6)', title:`${f.r.name} (${f.r.atk})`, sub:`${f.a.name} + ${f.b.name} — ${f.desc}`, img:f.r.img, kind:'Monster', tab:'fusion', data:null }));
+  RITUALS_24.forEach(r => out.push({ group:'Tế lễ (Tab 7)', title:`${r[0]} ${r[1]} → ${r[2]}`, sub:`Hiến tế: ${r[3]}`, img:'', kind:'Ritual', tab:'rituals', data:null }));
+  ITEMS_DATA.forEach(it => out.push({ group:`Phép/Bẫy (Tab 8)`, title:`${it.id==='PU'?'':('#'+it.id+' ')}${it.name}`, sub:`${it.tl} • ${it.eff}`, img:it.img, kind:guessKind(it.kind), tab:null, data:{name:`${it.id==='PU'?'':('#'+it.id+' ')}${it.name}`,type:it.kind,stats:`${it.tl} • DC ${it.dc}`,pass:it.pass,drop:'Password / Slot / Drop',note:`${it.eff} — ${it.tip}`,img:it.img} }));
+  [...STORY_DATA.red, ...STORY_DATA.white].forEach(s => out.push({ group:'Cốt truyện (Tab 3)', title:`${s.name} (DC ${s.dc})`, sub:`${s.loc} • Leader: ${s.leader} • Ẩn: ${s.hidden}`, img:s.img, kind:'Monster', tab:'story', data:null }));
+  IMMORTALS_DATA.forEach(im => out.push({ group:'Immortal (Tab 5)', title:`#${im.id} ${im.name}`, sub:`${im.stats} • ${im.src} — ${im.note}`, img:im.img, kind:'Immortal', tab:'fullcards', data:null }));
+  return out;
+})();
+document.getElementById('openSearchBtn').addEventListener('click', () => {
+  document.getElementById('searchModal').classList.add('open');
+  setTimeout(() => document.getElementById('globalSearchInput').focus(), 60);
+});
+document.getElementById('searchClose').addEventListener('click', () => document.getElementById('searchModal').classList.remove('open'));
+document.getElementById('searchModal').addEventListener('click', e => { if (e.target.id === 'searchModal') document.getElementById('searchModal').classList.remove('open'); });
+document.getElementById('globalSearchInput').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase(), box = document.getElementById('globalSearchResults');
+  if (q.length < 2) { box.innerHTML = '<p style="font-size:0.84rem;color:var(--muted);">Nhập tối thiểu 2 ký tự...</p>'; return; }
+  const hits = SEARCH_INDEX.filter(x => `${x.title} ${x.sub} ${x.group}`.toLowerCase().includes(q)).slice(0, 28);
+  if (!hits.length) { box.innerHTML = `<div class="alert">Không tìm thấy kết quả cho "${q}".</div>`; return; }
+  box.innerHTML = hits.map((h, i) => `
+    <div class="search-res-item" data-hit="${i}">
+      <img src="${cardArtUrl(h.img, h.title, h.group, h.kind)}" alt="${h.title}" onerror="handleCardErr(this,'${h.img}','${h.title.replace(/'/g,"\\'")}','${h.group}','${h.kind}')" />
+      <div style="min-width:0;flex:1;">
+        <div style="font-weight:800;font-size:0.85rem;color:var(--text);">${h.title} <span class="badge b-gold" style="margin-left:4px;">${h.group}</span></div>
+        <div style="font-size:0.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${h.sub}</div>
+      </div>
+    </div>`).join('');
+  box.querySelectorAll('.search-res-item').forEach(el => el.addEventListener('click', () => {
+    const h = hits[Number(el.dataset.hit)];
+    document.getElementById('searchModal').classList.remove('open');
+    if (h.data) openInspector(h.data); else if (h.tab) switchTab(h.tab);
+  }));
+});
+
+function switchTab(tabId) {
+  document.querySelectorAll('#mainTabs .tab-btn').forEach(b => {
+    const a = b.dataset.tab === tabId; b.classList.toggle('active', a);
+    if (a) b.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
+  });
+  document.querySelectorAll('main > .panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('#mainTabs .tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+document.querySelectorAll('.subtabs').forEach(group => {
+  if (group.id === 'deckSubtabs') return;
+  group.querySelectorAll('.subtab-btn').forEach(btn => btn.addEventListener('click', () => {
+    const parent = btn.closest('.section-box');
+    group.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+    parent.querySelectorAll('.subpanel').forEach(sp => sp.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('sub-' + btn.dataset.sub).classList.add('active');
+  }));
+});
+
+const scrollBtn = document.getElementById('scrollTopBtn');
+window.addEventListener('scroll', () => scrollBtn.classList.toggle('show', window.scrollY > 360));
+scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+document.getElementById('runAuditBtn').addEventListener('click', () => {
+  const lines = Object.values(DECKS_DATA).map(d => {
+    const total = d.cards.reduce((s, c) => s + c.qty, 0);
+    const maxQ = Math.max(...d.cards.map(c => c.qty));
+    const ok = total === 40 && maxQ <= 3;
+    return `${ok ? '✅' : '❌'} <strong>${d.title}</strong>: ${total}/40 lá | Max bản sao: ${maxQ}`;
+  });
+  lines.push(`<br/>🌹 <strong>Tổng dữ liệu DOTR Pro v1.0:</strong> 21 Đối thủ (2 Nhánh) • ${PASSWORDS_DATA.length} Passwords • 17 Starter Decks • 21 Lá ẩn • 11 Immortal • ${FUSION_RECIPES.length} Ghép bài trực quan • 24 Tế lễ • ${ITEMS_DATA.length} Phép/Bẫy/Power-Up • 8 Bộ bài 40 lá.`);
+  document.getElementById('auditOutput').innerHTML = lines.join('<br/>');
+});
+document.getElementById('copyDecksJsonBtn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(JSON.stringify(DECKS_DATA, null, 2)); showToast('✅ Đã copy toàn bộ 8 Bộ bài (JSON)!'); }
+  catch (e) { showToast('Không thể copy tự động trên trình duyệt này.'); }
+});
+document.getElementById('copyFusionJsonBtn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(JSON.stringify({ FUSION_RECIPES, RITUALS_24 }, null, 2)); showToast('✅ Đã copy dữ liệu Ghép bài & 24 Tế lễ (JSON)!'); }
+  catch (e) { showToast('Không thể copy tự động trên trình duyệt này.'); }
+});
+</script>
+</body>
+</html>
+<!-- https://gemini.google.com/app/d90a212d72ed9f39: yugioh-dotr-pro-v1.0.html | Reference base v4.1: https://gemini.google.com/app/98b467bb332b961f , https://gemini.google.com/app/203be40320b1a4c2 -->
