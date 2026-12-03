@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fshare → FshareStorage | Kế hoạch Tổng thể Chấm dứt & Thanh lý Hợp đồng (2026–2027)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #1a73e8;
+      --blue-soft: #e8f0fe;
+      --red: #d93025;
+      --red-soft: #fce8e6;
+      --orange: #e37400;
+      --orange-soft: #fef7e0;
+      --green: #188038;
+      --green-soft: #e6f4ea;
+      --gray: #64748b;
+      --gray-soft: #f1f5f9;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #0b2545 0%, #134074 60%, #1a73e8 100%);
+      color: #ffffff;
+      padding: 28px 20px 22px;
+      border-bottom: 4px solid #fa903e;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    header h1 { font-size: 24px; font-weight: 700; line-height: 1.25; }
+    header p { font-size: 14px; color: #dbeafe; margin-top: 6px; }
+    .countdown-box {
+      background: rgba(15, 23, 42, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 12px 18px;
+      text-align: center;
+      min-width: 185px;
+    }
+    .countdown-box .num { font-size: 30px; font-weight: 800; color: #fcc934; line-height: 1.1; }
+    .countdown-box .lbl { font-size: 12px; color: #e2e8f0; margin-top: 2px; }
+
+    .nav-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .tabs {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      gap: 4px;
+      padding: 8px 16px 0;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { color: var(--blue); background: var(--surface-alt); border-radius: 8px 8px 0 0; }
+    .tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); background: var(--blue-soft); border-radius: 8px 8px 0 0; }
+
+    main { max-width: 1200px; margin: 24px auto 0; padding: 0 16px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-card.red { border-top-color: var(--red); }
+    .kpi-card.orange { border-top-color: var(--orange); }
+    .kpi-card.green { border-top-color: var(--green); }
+    .kpi-card .k-val { font-size: 26px; font-weight: 800; color: var(--text); }
+    .kpi-card.red .k-val { color: var(--red); }
+    .kpi-card.orange .k-val { color: var(--orange); }
+    .kpi-card .k-title { font-size: 13px; font-weight: 700; margin-top: 4px; }
+    .kpi-card .k-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+    .card h3 { font-size: 15px; font-weight: 700; margin: 14px 0 8px; color: #1e293b; }
+
+    .alert {
+      border-left: 4px solid var(--red);
+      background: var(--red-soft);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .alert.warn { border-left-color: var(--orange); background: var(--orange-soft); }
+    .alert.info { border-left-color: var(--blue); background: var(--blue-soft); }
+    .alert strong { display: block; margin-bottom: 4px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .b-red { background: var(--red-soft); color: var(--red); }
+    .b-orange { background: var(--orange-soft); color: var(--orange); }
+    .b-blue { background: var(--blue-soft); color: var(--blue); }
+    .b-green { background: var(--green-soft); color: var(--green); }
+    .b-gray { background: var(--gray-soft); color: var(--gray); }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--blue); color: #ffffff; border-color: var(--blue); }
+
+    .contract-grid { display: grid; gap: 14px; }
+    .contract-item {
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .contract-item[data-tier="P1"] { border-left-color: var(--red); }
+    .contract-item[data-tier="P2"] { border-left-color: var(--orange); }
+    .contract-item[data-tier="P3"] { border-left-color: var(--gray); }
+    .c-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .c-title { font-size: 16px; font-weight: 700; color: var(--text); }
+    .c-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .c-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 13.5px;
+    }
+    .c-box strong { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; margin-bottom: 3px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; color: #1e293b; }
+    tr:nth-child(even) td { background: #fafcff; }
+
+    .entity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .entity-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; background: var(--surface-alt); }
+    .entity-card.restricted { border: 2px dashed var(--red); background: #fff8f7; }
+
+    .checklist-group { margin-bottom: 16px; }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: var(--surface);
+      font-size: 13.5px;
+    }
+    .check-row input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--blue); cursor: pointer; }
+    .check-row.done { background: var(--green-soft); border-color: #bbf7d0; }
+    .progress-bar-bg { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 8px 0 14px; }
+    .progress-bar-fill { height: 100%; background: var(--green); width: 0%; transition: width 0.25s ease; }
+
+    .template-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 10px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      position: relative;
+      margin-top: 8px;
+    }
+    .copy-btn {
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #1557b0; }
+    .tpl-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .timeline { position: relative; padding-left: 24px; border-left: 3px solid #cbd5e1; margin: 12px 0 0 8px; }
+    .tl-item { position: relative; margin-bottom: 18px; }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -32px;
+      top: 4px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px var(--blue);
+    }
+    .tl-item.urgent::before { background: var(--red); box-shadow: 0 0 0 2px var(--red); }
+    .tl-item.launch::before { background: var(--orange); box-shadow: 0 0 0 2px var(--orange); }
+    .tl-date { font-size: 12px; font-weight: 700; color: var(--blue); text-transform: uppercase; }
+    .tl-item.urgent .tl-date { color: var(--red); }
+    .tl-item.launch .tl-date { color: var(--orange); }
+    .tl-title { font-size: 15px; font-weight: 700; margin: 2px 0 4px; }
+    .tl-desc { font-size: 13.5px; color: var(--muted); }
+
+    @media print {
+      .nav-wrap, .filter-bar, .copy-btn { display: none !important; }
+      .tab-panel { display: block !important; page-break-before: always; }
+      .tab-panel:first-child { page-break-before: auto; }
+    }
+    @media (max-width: 640px) {
+      header h1 { font-size: 20px; }
+      .countdown-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <span class="brand-tag">Tài liệu Trình bày Nội bộ • Fshare → FshareStorage</span>
+        <h1>Kế hoạch Chấm dứt & Thanh lý Hợp đồng Cổng Thanh toán / Đối tác</h1>
+        <p>Mốc rà soát: Thứ Năm 03/12/2026 | Mốc chuyển đổi B2B qua FTI: 01/01/2027 | Đối tượng: BGĐ • LQA • TCKT • Tech • MKT</p>
+      </div>
+      <div class="countdown-box">
+        <div class="num">29 NGÀY</div>
+        <div class="lbl">Tới mốc 01/01/2027<br/>(Cut-off: 31/12/2026)</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap" aria-label="Điều hướng trình bày">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="t1">1. Tổng quan BGĐ</button>
+      <button class="tab-btn" data-tab="t2">2. Chi tiết 07 Hợp đồng</button>
+      <button class="tab-btn" data-tab="t3">3. Pháp nhân & RACI</button>
+      <button class="tab-btn" data-tab="t4">4. Kế toán – Thuế & LQA</button>
+      <button class="tab-btn" data-tab="t5">5. Bộ Mẫu Công văn</button>
+      <button class="tab-btn" data-tab="t6">6. Lộ trình & Họp Tuần sau</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- TAB 1: EXECUTIVE SUMMARY -->
+    <section id="t1" class="tab-panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="k-val">07 HĐ</div>
+          <div class="k-title">Tổng hồ sơ rà soát</div>
+          <div class="k-sub">05 Cổng TT • 01 Đầu số SMS • 01 Quảng cáo</div>
+        </div>
+        <div class="kpi-card red">
+          <div class="k-val">02 HĐ</div>
+          <div class="k-title">Đã trễ hạn không gia hạn</div>
+          <div class="k-sub">ShopeePay/VED (-3 ngày) & Yomedia (-2 ngày)</div>
+        </div>
+        <div class="kpi-card red">
+          <div class="k-val">01 Bẫy</div>
+          <div class="k-title">Bồi thường không giới hạn</div>
+          <div class="k-sub">MoMo Điều 11.2(c) nếu ghi "Đơn phương"</div>
+        </div>
+        <div class="kpi-card orange">
+          <div class="k-val">650k/th</div>
+          <div class="k-title">Phí cố định/MID NAPAS (chưa VAT)</div>
+          <div class="k-sub">715k/th (8,58tr/năm) nếu VAT 10% • tự trích nợ</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="k-val">18 Tháng</div>
+          <div class="k-title">Đuôi trách nhiệm Chargeback</div>
+          <div class="k-sub">VCB–NAPAS & VNPAY kéo dài đến 30/06/2028</div>
+        </div>
+      </div>
+
+      <div class="alert">
+        <strong>CẢNH BÁO ĐỎ CHO BGĐ & LQA (XỬ LÝ NGAY TRONG TUẦN NÀY)</strong>
+        1. <b>ShopeePay (VED cũ)</b> và <b>Yomedia</b> đã lỡ hạn báo trước 30 ngày không gia hạn (30/11 & 01/12/2026) và không có quyền đơn phương tự do giữa kỳ → Phải gửi công văn <b>Đề nghị thỏa thuận chấm dứt</b> ngay, tránh tự ý ngắt cổng bị phạt 8% + bồi thường.<br/>
+        2. <b>MoMo</b> vừa tự gia hạn ngày 18/11/2026; <b>TUYỆT ĐỐI CẤM</b> viện dẫn Điều 11.1(c) (đơn phương chấm dứt) vì sẽ kích hoạt Điều 11.2(c) buộc bồi thường mọi thiệt hại phát sinh.<br/>
+        3. <b>VCB – NAPAS</b> là hợp đồng khung cấp Công ty Mẹ (FTEL Hội sở) → <b>TUYỆT ĐỐI KHÔNG hủy hợp đồng tổng</b>; chỉ gửi Công văn/Phụ lục đóng riêng mã MID của Fshare để dừng trừ phí 650.000đ/tháng/MID.<br/>
+        4. <b>FTI không có tư cách pháp lý</b> ký thanh lý bất kỳ HĐ nào của FTEL / CN FTEL.
+      </div>
+
+      <div class="card">
+        <h2>03 Khoảng trống Hồ sơ Cần Kiểm tra Ngay Trước Khi Họp Tuần sau</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Hạng mục thiếu / bất thường</th><th>Hợp đồng liên quan</th><th>Rủi ro nếu không kiểm tra</th><th>Đơn vị kiểm tra</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Thiếu <b>Phụ lục 01A</b> (Danh sách MID); toàn văn HĐ không có từ "Fshare"</td>
+                <td>VCB – NAPAS ECOM (2017)</td>
+                <td>Không biết chính xác số lượng và mã MID của Fshare để đóng; rủi ro đóng nhầm dịch vụ khác của FTEL.</td>
+                <td>Kế toán FTEL / Fshare Tech</td>
+              </tr>
+              <tr>
+                <td>Trang 1 ghi ngày lập <b>29/12/2025</b> nhưng Số HĐ năm <b>2023</b>, hiệu lực 01/2024</td>
+                <td>New Pine / Yomedia</td>
+                <td>Tranh cãi về chu kỳ hiệu lực thực tế; cần kiểm tra bản giấy gốc lưu kho và doanh thu 3 tháng 09–11/2026 (&lt;500k/tháng?).</td>
+                <td>LQA / Kế toán CN FTEL</td>
+              </tr>
+              <tr>
+                <td>Bỏ trống ngày/tháng ký năm 2017, thiếu toàn bộ phụ lục; chưa rõ có HĐ Viettel Money mới hơn không</td>
+                <td>Viettel BankPlus (2017) & các cổng ngoài 07 file</td>
+                <td>Bỏ sót cổng thanh toán đang hoạt động thực tế trên production (VD: Viettel Money, ZaloPay, PayPal...).</td>
+                <td>Fshare Tech / Kế toán</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 7 CONTRACTS ANALYSIS -->
+    <section id="t2" class="tab-panel">
+      <div class="card">
+        <h2>Bộ lọc Phân loại 07 Hợp đồng Theo Mức độ Khẩn cấp</h2>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="ALL">Tất cả (7)</button>
+          <button class="filter-btn" data-filter="P1">Nhóm 1: Khẩn cấp – Xử lý ngay (3)</button>
+          <button class="filter-btn" data-filter="P2">Nhóm 2: Ưu tiên cao – Gửi tuần sau (3)</button>
+          <button class="filter-btn" data-filter="P3">Nhóm 3: Dọn dẹp hồ sơ (1)</button>
+        </div>
+
+        <div class="contract-grid" id="contractList">
+          <div class="contract-item" data-tier="P1">
+            <div class="c-head">
+              <div>
+                <div class="c-title">1. VED / AirPay → CTCP ShopeePay (MST: 0103959912)</div>
+                <div class="c-meta">Số HĐ: 54-2018/HĐHT/VED-FSHARE (ký 30/12/2018) • Chủ thể ký FPT: <b>CN FTEL TP.HCM</b></div>
+              </div>
+              <div><span class="badge b-red">Nhóm 1 • Trễ hạn 2–3 ngày</span></div>
+            </div>
+            <div class="c-cols">
+              <div class="c-box"><strong>Chu kỳ & Quy định báo trước</strong>Tự gia hạn 01 năm (hết 30–31/12/2026). Điều 9 yêu cầu báo không gia hạn trước 30 ngày (hạn chót 30/11–01/12/2026). Không có quyền đơn phương không lý do.</div>
+              <div class="c-box"><strong>Rủi ro phạt & Hậu chấm dứt</strong>Tự ngắt cổng chịu phạt 8% + bồi thường thiệt hại thực tế (vật chất hoặc tinh thần – Điều 10). Phí 2%/GD (tối thiểu 2.000đ, chưa VAT). Khiếu nại kéo dài 60 ngày (+30 ngày); lưu chứng từ 6 tháng.</div>
+              <div class="c-box"><strong>Hành động & Địa chỉ cập nhật 12/2026</strong>Gửi ngay Công văn <b>Thỏa thuận chấm dứt (Điều 14.2.b, 14.2.e)</b> qua email + thư bảo đảm về: Tầng 5, Tháp 2, Capital Place, 29 Liễu Giai, P. Ngọc Hà, Hà Nội (ĐDPL: Ông Vũ Minh Đức).</div>
+            </div>
+          </div>
+
+          <div class="contract-item" data-tier="P1">
+            <div class="c-head">
+              <div>
+                <div class="c-title">2. New Pine Multimedia Technologies / Yomedia (MST: 0311955789)</div>
+                <div class="c-meta">Số HĐ: 2912/HAKT/2023/Yomedia/NPT-FPT (Quảng cáo Banner/Pre-roll) • Chủ thể ký FPT: <b>CN FTEL TP.HCM</b></div>
+              </div>
+              <div><span class="badge b-red">Nhóm 1 • Trễ hạn 2 ngày</span></div>
+            </div>
+            <div class="c-cols">
+              <div class="c-box"><strong>Chu kỳ & Quy định báo trước</strong>Hết chu kỳ 31/12/2026, tự gia hạn 01 năm nếu không báo trước 30 ngày (hạn 01/12/2026). Có quyền chấm dứt 30 ngày nếu 3 tháng liên tục doanh thu &lt; 500.000đ/tháng (Điều 8.3.5).</div>
+              <div class="c-box"><strong>Rủi ro phạt & Lỗi văn bản</strong>Tự gỡ code chịu phạt 8% + bồi thường (trần bằng cước tháng liền trước). Trang 1 ghi nhầm năm ký 2025; Điều 4.5 ghi "45 (mười lăm) ngày" thanh toán → cần chốt cứng công nợ.</div>
+              <div class="c-box"><strong>Hành động & Địa chỉ cập nhật 12/2026</strong>Check FshareStorage có gỡ banner không. Nếu dừng: ký <b>Phụ lục thỏa thuận chấm dứt (Điều 8.3.2 & 10.3)</b> gửi 14-16-18 Chu Mạnh Trinh, P. Sài Gòn, TP.HCM (ĐDPL mới: Ông Tạ Văn Nhì).</div>
+            </div>
+          </div>
+
+          <div class="contract-item" data-tier="P1">
+            <div class="c-head">
+              <div>
+                <div class="c-title">3. M_Service / Ví MoMo (MST: 0305289153)</div>
+                <div class="c-meta">Số HĐ: 234/2014/HĐ/PTKD (ký 18/11/2014) • Chủ thể ký FPT: <b>CN FTEL TP.HCM</b></div>
+              </div>
+              <div><span class="badge b-red">Nhóm 1 • Bẫy bồi thường Đ.11.2(c)</span></div>
+            </div>
+            <div class="c-cols">
+              <div class="c-box"><strong>Chu kỳ & Bẫy pháp lý nghiêm trọng</strong>Vừa tự động gia hạn ngày 18/11/2026 đến 18/11/2027. Điều 11.1(c) cho đơn phương báo trước 30 ngày NHƯNG <b>Điều 11.2(c) buộc bên đơn phương chịu mọi chi phí & bồi thường thiệt hại phát sinh</b>.</div>
+              <div class="c-box"><strong>Ràng buộc Truyền thông & Bảo mật</strong>Phí 2%/GD (gồm VAT). Điều 13.7 cấm thông cáo báo chí khi chưa có văn bản đồng ý. Điều 9.5 bảo mật 3 năm; hoàn trả/hủy dữ liệu khi chấm dứt.</div>
+              <div class="c-box"><strong>Hành động & Địa chỉ cập nhật 12/2026</strong><b>CẤM ghi đơn phương</b>. Gửi <b>Đề nghị Thỏa thuận chấm dứt (Điều 11.1.a)</b> kèm miễn trừ bồi thường qua thư bảo đảm/chữ ký số về: Tầng 6, Phú Mỹ Hưng, 8 Hoàng Văn Thái, P. Tân Mỹ, TP.HCM (TGĐ: Ông Nguyễn Mạnh Tường).</div>
+            </div>
+          </div>
+
+          <div class="contract-item" data-tier="P2">
+            <div class="c-head">
+              <div>
+                <div class="c-title">4. Vietcombank (CN Sở Giao dịch) & NAPAS ECOM (Thẻ quốc tế)</div>
+                <div class="c-meta">Số HĐ: 12.28/2017/VCB-NAPAS-DVCNT/NAPAS ECOM/HDTT/QT • Chủ thể ký FPT: <b>FTEL Hội sở (MST: 0101778163)</b></div>
+              </div>
+              <div><span class="badge b-orange">Nhóm 2 • Phí cố định 650k/th/MID</span></div>
+            </div>
+            <div class="c-cols">
+              <div class="c-box"><strong>Chu kỳ & Phạm vi Toàn FTEL</strong>Chu kỳ 2 năm tự gia hạn đến 28/12/2027 (báo trước 60 ngày). HĐ ký cho toàn FTEL (fpt.vn), không ghi tên Fshare, quản lý qua Phụ lục 01A (đang thiếu).</div>
+              <div class="c-box"><strong>Chi phí rò rỉ & Đuôi 18 tháng</strong>VCB tự trích nợ 650.000đ/tháng/MID chưa VAT (8,58tr/năm nếu VAT 10%). Thư bảo lãnh NAPAS 500tr; ký quỹ hiện 0đ (hoàn sau 60 ngày nếu có). Chargeback <b>18 tháng</b> (30/06/2028); bảo mật 3 năm.</div>
+              <div class="c-box"><strong>Hành động & Địa chỉ cập nhật 12/2026</strong><b>FTEL Hội sở</b> gửi Công văn/Phụ lục 01A <b>đóng riêng MID Fshare</b> & hủy toàn bộ Token (Phụ lục 3). Gửi NAPAS (83B Lý Thường Kiệt, P. Cửa Nam, HN – Ông Nguyễn Quang Hưng) & VCB SGD (Ông Đặng Kiên Định – xác minh 191 Bà Triệu vs 11 Láng Hạ).</div>
+            </div>
+          </div>
+
+          <div class="contract-item" data-tier="P2">
+            <div class="c-head">
+              <div>
+                <div class="c-title">5. VNPAY (Dịch vụ VNPAY-QR Offline) (MST: 0102182292)</div>
+                <div class="c-meta">Số HĐ: 607282/HDMC/VNPAY-FSHARE/2023 (ký 23/05/2023) • Chủ thể ký FPT: <b>CN FTEL TP.HCM</b></div>
+              </div>
+              <div><span class="badge b-orange">Nhóm 2 • Đơn phương 30 ngày không phạt</span></div>
+            </div>
+            <div class="c-cols">
+              <div class="c-box"><strong>Chu kỳ & Quyền chấm dứt</strong>Hết chu kỳ 23/05/2027. Điều 12.3(b) cho phép <b>đơn phương chấm dứt không phạt, báo trước 30 ngày</b>. Điều 7.12 yêu cầu báo trong 05 ngày làm việc khi không còn nhu cầu.</div>
+              <div class="c-box"><strong>Ví ĐVCNTT & Nghĩa vụ 18 tháng</strong>Phí 0,66% nội địa / 2,20% quốc tế (gồm VAT, 0đ cố định). Cần rút hết số dư & đóng Ví VNPAY (SĐT 0899388799, xử lý số dư &lt;50k), trả ấn phẩm QR. Chargeback & lưu chứng từ <b>18 tháng</b> (30/06/2028).</div>
+              <div class="c-box"><strong>Hành động & Địa chỉ cập nhật 12/2026</strong>Gửi Thông báo theo Điều 12.3(b) ngay 07–08/12 + xin thỏa thuận cut-off 31/12/2026 (Điều 12.2.a). Gửi: Tầng 8, 22 Láng Hạ, P. Láng, HN (TGĐ: Ông Lê Tánh).</div>
+            </div>
+          </div>
+
+          <div class="contract-item" data-tier="P2">
+            <div class="c-head">
+              <div>
+                <div class="c-title">6. FTI Đầu số ngắn 8x00 (Nội bộ FPT – MST: 0305793402)</div>
+                <div class="c-meta">Số HĐ: SGME00506 (ký 12–17/04/2024; 8700 FCODE & 8100 MKFSUB) • Bên A: <b>CN FTEL</b> | Bên B: <b>FTI</b></div>
+              </div>
+              <div><span class="badge b-orange">Nhóm 2 • Bẫy HĐ VAT 2 tháng</span></div>
+            </div>
+            <div class="c-cols">
+              <div class="c-box"><strong>Chu kỳ & Tách cú pháp</strong>Hết chu kỳ 17/04/2027; Điều 8.3(vi) báo trước 30 ngày. <b>Check gấp</b>: 8700 FCODE bán tải nhanh (dừng), nhưng 8100 MKFSUB là tạo lại mật khẩu user đăng nhập SĐT → có giữ lại không?</div>
+              <div class="c-box"><strong>Hai bẫy mất trắng doanh thu</strong>Điều 4.10: DT tháng &lt; 2 triệu = 0 chia sẻ (phải cắt đúng 31/12/2026). Điều 3.3(ii): xuất HĐ VAT trễ quá <b>02 tháng</b> (sau 28/02/2027) = <b>FTI không có nghĩa vụ trả tiền</b>.</div>
+              <div class="c-box"><strong>Hành động</strong>Gửi Công văn/Phụ lục nội bộ chốt cắt đúng 23:59:59 ngày 31/12/2026; thanh toán dứt điểm phí duy trì mã Viettel và cước MT vượt.</div>
+            </div>
+          </div>
+
+          <div class="contract-item" data-tier="P3">
+            <div class="c-head">
+              <div>
+                <div class="c-title">7. Viettel Telecom / Viettel Digital (BankPlus)</div>
+                <div class="c-meta">Số HĐ: 001/2017/VIETTEL-FPT/HĐTT (trống ngày 2017) • Chủ thể ký FPT: <b>CN FTEL TP.HCM</b></div>
+              </div>
+              <div><span class="badge b-gray">Nhóm 3 • Đã hết hạn từ 11/2018</span></div>
+            </div>
+            <div class="c-cols">
+              <div class="c-box"><strong>Tình trạng pháp lý</strong>Điều 11.1 chỉ có hiệu lực 01 năm, <b>KHÔNG tự động gia hạn</b> → đã hết hiệu lực từ tháng 11/2018. BankPlus đã ngừng cung cấp. Điều 8.3.4 cho FTEL quyền tự chấm dứt nếu không còn lợi ích.</div>
+              <div class="c-box"><strong>Rủi ro cần kiểm tra</strong>Cần rà soát hệ thống thực tế xem Fshare có ký HĐ mới với <b>Viettel Digital (Viettel Money)</b> sau năm 2018 mà chưa đưa vào danh sách rà soát hay không.</div>
+              <div class="c-box"><strong>Hành động</strong>Gửi Công văn xác nhận hết hiệu lực & thanh lý 0 đồng tới Số 01 Giang Văn Minh, P. Giảng Võ, HN (Viettel Telecom – Ông Hoàng Trung Thành & Viettel Digital – Ông Lê Văn Đại).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ENTITIES & RACI -->
+    <section id="t3" class="tab-panel">
+      <div class="card">
+        <h2>Phân định Thẩm quyền Pháp nhân Ký kết (FTEL vs. CN FTEL vs. FTI)</h2>
+        <div class="entity-grid">
+          <div class="entity-card">
+            <span class="badge b-blue">Chủ thể 1 • Ký đóng MID</span>
+            <h3>FTEL Hội sở (Công ty Mẹ)</h3>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:8px;">MST: <b>0101778163</b> • 17 Duy Tân, P. Cầu Giấy, Hà Nội<br/>ĐDPL: Ông Hoàng Việt Anh / Ông Nguyễn Hoàng Linh</p>
+            <p style="font-size:13.5px;"><b>Trách nhiệm:</b> Ban hành Công văn & ký Phụ lục 01A <b>đóng riêng mã MID Fshare</b> với VCB Sở Giao dịch & NAPAS. Không thanh lý HĐ tổng.</p>
+          </div>
+          <div class="entity-card">
+            <span class="badge b-blue">Chủ thể 2 • Ký 06 HĐ còn lại</span>
+            <h3>CN FTEL TP.HCM</h3>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:8px;">MST: <b>0101778163-001</b> • Lô 37-39A Đường 19, KCX Tân Thuận, P. Tân Thuận, TP.HCM<br/>Giám đốc CN: Bà Hoàng Thanh Phương</p>
+            <p style="font-size:13.5px;"><b>Trách nhiệm:</b> Phát hành công văn & ký Biên bản thanh lý cho 06 HĐ (ShopeePay, Yomedia, MoMo, VNPAY, FTI 8x00, Viettel). <i>LQA cần check hiệu lực GUQ hiện hành của Bà Phương.</i></p>
+          </div>
+          <div class="entity-card restricted">
+            <span class="badge b-red">KHÔNG ĐƯỢC KÝ HỦY HĐ CŨ</span>
+            <h3>FTI (Pháp nhân FshareStorage)</h3>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:8px;">MST: <b>0305793402</b> • Lô L.29B-31B-33B Tân Thuận, P. Tân Thuận, TP.HCM<br/>Chủ tịch Công ty: Ông Trần Hải Dương</p>
+            <p style="font-size:13.5px;"><b>Trách nhiệm:</b> Pháp nhân độc lập, <b>không có thẩm quyền đại diện FTEL</b> (Điều 142 BLDS 2015). Chỉ ký với tư cách Bên B ở HĐ 8x00 và tiếp nhận ký mới B2B FshareStorage từ 01/01/2027.</p>
+          </div>
+        </div>
+
+        <h2>Ma trận Xác nhận Nội bộ (BGĐ – LQA – Kế toán – Tech – MKT)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Hạng mục Quyết định</th><th>Fshare Ops/Tech</th><th>Kế toán (TCKT)</th><th>LQA / DPO</th><th>BGĐ (CN/FTEL/FTI)</th><th>MKT / CSKH</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Chủ trương dừng thanh toán online 31/12/2026 & phương án hoàn tiền/bảo lưu gói VIP B2C</td><td>Đề xuất (R)</td><td>Thẩm định chi phí (C)</td><td>Rà soát Luật BVQLNTD (C)</td><td><b>Phê duyệt (A)</b></td><td>Thực thi truyền thông (I)</td></tr>
+              <tr><td>Soạn & duyệt 04 Bộ Công văn gửi đối tác</td><td>Cung cấp thông số (C)</td><td>Chốt công nợ/STK (C)</td><td><b>Ký nháy bắt buộc (A/R)</b></td><td><b>Ký ban hành (A)</b></td><td>Phối hợp câu chữ (C)</td></tr>
+              <tr><td>Chốt đối soát cuối kỳ, bù trừ công nợ, trích lập TK 352 & đóng Ví VNPAY</td><td>Xuất log hệ thống (R)</td><td><b>Chủ trì xác nhận (A/R)</b></td><td>Kiểm tra BB thanh lý (C)</td><td>Ký thanh lý (A)</td><td>—</td></tr>
+              <tr><td>Hủy Token NAPAS, đóng API/Webhook & chuyển giao dữ liệu sang FTI</td><td><b>Triển khai kỹ thuật (R)</b></td><td>—</td><td><b>DPO duyệt DPIA & xóa DLCN (A)</b></td><td>Phê duyệt (I)</td><td>Thông báo cập nhật ToS (R)</td></tr>
+              <tr><td>Thông báo User cuối & gỡ logo đối tác đúng 01/01/2027</td><td>Gỡ UI/Logo (R)</td><td>—</td><td><b>Duyệt nội dung & Đ.13.7 MoMo (A)</b></td><td>Duyệt phát ngôn (C)</td><td><b>Chủ trì thực hiện (R)</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ACCOUNTING & COMPLIANCE CHECKLIST -->
+    <section id="t4" class="tab-panel">
+      <div class="card">
+        <h2>Checklist Tuân thủ Kế toán – Thuế, Pháp chế & Kỹ thuật (Tương tác)</h2>
+        <p style="font-size:13.5px; color:var(--muted);">Tích chọn các hạng mục đã hoàn tất trong cuộc họp nội bộ để theo dõi tiến độ sẵn sàng trước 31/12/2026:</p>
+        <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-top:10px;">
+          <span>Tiến độ hoàn thành Checklist</span>
+          <span id="progressText">0 / 12 hạng mục (0%)</span>
+        </div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+
+        <div class="checklist-group">
+          <h3>A. Kế toán & Thuế (Áp dụng Quy định 2025–2026)</h3>
+          <label class="check-row"><input type="checkbox" class="chk" /><span><b>[Thông tư 99/2025/TT-BTC]</b> Đánh giá và trích lập <b>TK 352 (Dự phòng phải trả)</b> cho rủi ro Chargeback 18 tháng (VCB, VNPAY), hoàn tiền gói VIP B2C và rủi ro đàm phán Nhóm 1.</span></label>
+          <label class="check-row"><input type="checkbox" class="chk" /><span><b>[Nghị định 181/2025 & 320/2025/NĐ-CP]</b> Lập đầy đủ <b>Biên bản đối chiếu & bù trừ công nợ</b> có ký đóng dấu cho mọi hóa đơn phí cổng thanh toán >= <b>5 triệu đồng</b> bị cấn trừ trực tiếp (để không bị loại GTGT & chi phí TNDN).</span></label>
+          <label class="check-row"><input type="checkbox" class="chk" /><span><b>[Nghị định 70/2025/NĐ-CP – Điều 19]</b> Chuẩn hóa quy trình xuất hóa đơn điện tử điều chỉnh/thay thế cho các giao dịch hoàn tiền khách hàng hoặc điều chỉnh phí đối soát kỳ cuối.</span></label>
+          <label class="check-row"><input type="checkbox" class="chk" /><span><b>[FTI 8700 – Điều 3.3(ii)]</b> Khóa lịch xuất hóa đơn VAT doanh thu tháng 12/2026 cho FTI chậm nhất ngày <b>28/02/2027</b> (trễ quá 2 tháng sẽ mất quyền nhận thanh toán).</span></label>
+          <label class="check-row"><input type="checkbox" class="chk" /><span><b>[Tài khoản & Ký quỹ]</b> Tất toán Ví ĐVCNTT VNPAY (SĐT 0899388799, xử lý số dư &lt;50k), đối chiếu ký quỹ VCB & Thư bảo lãnh 500tr NAPAS, chặn chuyển nhầm tiền FshareStorage vào STK CN FTEL cũ.</span></label>
+          <label class="check-row"><input type="checkbox" class="chk" /><span><b>[Nghị định 174/2016/NĐ-CP]</b> Đóng gói lưu trữ toàn bộ HĐ, công văn, biên bản đối soát, hóa đơn, thanh lý tối thiểu <b>10 năm</b> (đến 31/12/2036).</span></label>
+        </div>
+
+        <div class="checklist-group">
+          <h3>B. Pháp chế (LQA), DPO, Người tiêu dùng & Kỹ thuật</h3>
+          <label class="check-row"><input type="checkbox" class="chk" /><span><b>[Luật BVQLNTD 19/2023/QH15 & NĐ 24/2025]</b> Chốt phương án bảo lưu quyền lợi hoặc hoàn tiền theo tỷ lệ cho gói VIP/Storage >= 3 tháng (dịch vụ liên tục) và phát hành thông báo user trước 15–30 ngày (tối thiểu luật: 03 ngày làm việc).</span></label>
+          <label class="check-row"><input type="checkbox" class="chk" /><span><b>[Luật Bảo vệ DLCN 91/2025/QH15 & NĐ 356/2025]</b> Thực hiện hủy toàn bộ Token thẻ NAPAS (Phụ lục 3), phân tách dữ liệu lưu theo luật kế toán/chargeback khỏi dữ liệu xóa bỏ; lập DPIA và xin đồng ý user trước khi chuyển dữ liệu FTEL → FTI.</span></label>
+          <label class="check-row"><input type="checkbox" class="chk" /><span><b>[Nghị định 363/2026/NĐ-CP & TT 50/2024/TT-NHNN]</b> Thu hồi toàn bộ API Keys, Webhook, IP Whitelist đúng 00:00 ngày 01/01/2027 để đảm bảo không chia sẻ dữ liệu ngoài phạm vi hợp đồng sau thanh lý.</span></label>
+          <label class="check-row"><input type="checkbox" class="chk" /><span><b>[Luật Viễn thông 2023 & NĐ 163/2024/NĐ-CP]</b> Xác minh thủ tục đăng ký/thông báo kinh doanh dịch vụ điện toán đám mây FshareStorage dưới pháp nhân FTI và cập nhật Điều khoản sử dụng (ToS) mới.</span></label>
+          <label class="check-row"><input type="checkbox" class="chk" /><span><b>[Kỹ thuật & Product]</b> Rà soát toàn bộ cổng thanh toán đang chạy trên production ngoài 07 file; chốt rõ số phận cú pháp <b>8100 MKFSUB</b> và banner <b>Yomedia</b>.</span></label>
+          <label class="check-row"><input type="checkbox" class="chk" /><span><b>[MKT & SHTT]</b> Gỡ toàn bộ logo VCB, NAPAS, Visa/MC/JCB/Amex, MoMo, VNPAY, ShopeePay đúng 01/01/2027; xin văn bản đồng ý của MoMo nếu truyền thông nhắc tên đối tác (Điều 13.7).</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LETTER TEMPLATES -->
+    <section id="t5" class="tab-panel">
+      <div class="alert info">
+        <strong>Hướng dẫn bàn giao cho MKT & LQA</strong>
+        Sử dụng nút "Sao chép mẫu" bên dưới để dán trực tiếp vào Word/Email nội bộ. Mọi thông báo chính thức phải in trên giấy tiêu đề đúng pháp nhân (CN FTEL hoặc FTEL Hội sở), ký đóng dấu đại diện hợp pháp và gửi song song qua Email đầu mối + Chuyển phát nhanh/Thư bảo đảm.
+      </div>
+
+      <div class="card">
+        <div class="tpl-head">
+          <h2>Mẫu A: Đề nghị Thỏa thuận Chấm dứt (MoMo / ShopeePay / Yomedia)</h2>
+          <button class="copy-btn" data-copy="tplA">Sao chép Mẫu A</button>
+        </div>
+        <div class="template-box" id="tplA">CHI NHÁNH CÔNG TY CỔ PHẦN VIỄN THÔNG FPT          CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Số: .../2026/CV-CNFTEL                              Độc lập - Tự do - Hạnh phúc
+V/v: Đề nghị thỏa thuận chấm dứt và thanh lý Hợp đồng số [Số HĐ]
+
+                                              TP. Hồ Chí Minh, ngày ... tháng 12 năm 2026
+
+Kính gửi: [TÊN PHÁP NHÂN ĐỐI TÁC CẬP NHẬT 2026]
+Địa chỉ:  [ĐỊA CHỈ TRỤ SỞ CHÍNH CẬP NHẬT 2026]
+Đại diện: Ông/Bà [TÊN ĐDPL 2026] – [Chức vụ]
+
+Căn cứ Hợp đồng số [Số HĐ] ký ngày [...] giữa Chi nhánh Công ty Cổ phần Viễn thông FPT (CN FTEL) và Quý Công ty (sau đây gọi là "Hợp đồng");
+Căn cứ [Điều 11.1(a) đối với MoMo / Điều 14.2(b)&(e) đối với ShopeePay / Điều 8.3.2 & 10.3 đối với Yomedia] về việc chấm dứt Hợp đồng theo thỏa thuận của Hai Bên;
+
+Trước hết, CN FTEL trân trọng cảm ơn sự đồng hành và hợp tác quý báu của Quý Công ty đối với dịch vụ Fshare trong suốt thời gian qua.
+
+Hiện nay, theo định hướng tái cấu trúc mô hình kinh doanh, kể từ 00:00 ngày 01/01/2027, dịch vụ Fshare sẽ chuyển đổi mô hình vận hành sang dịch vụ lưu trữ dành cho Khách hàng Doanh nghiệp và chính thức ngừng toàn bộ hình thức thanh toán trực tuyến [hoặc: ngừng khai thác vị trí quảng cáo] trên nền tảng fshare.vn.
+
+Vì vậy, bằng Công văn này, CN FTEL kính đề nghị Quý Công ty xem xét và thống nhất chấm dứt Hợp đồng nêu trên theo thỏa thuận với các nội dung cụ thể như sau:
+1. Thời điểm ngừng phát sinh giao dịch mới (Cut-off): 23:59:59 ngày 31/12/2026.
+2. Đối soát và thanh quyết toán: Hai Bên tiến hành đối soát kỳ cuối cho các giao dịch phát sinh đến hết ngày 31/12/2026, lập Biên bản xác nhận/bù trừ công nợ và xuất hóa đơn GTGT hợp lệ theo đúng quy định tại Hợp đồng.
+3. Thanh lý và miễn trừ trách nhiệm: Hai Bên ký kết Biên bản thanh lý (dự thảo đính kèm), theo đó xác nhận chấm dứt Hợp đồng trên tinh thần thiện chí, không áp dụng phạt vi phạm và miễn trừ mọi nghĩa vụ bồi thường thiệt hại phát sinh từ việc chấm dứt trước thời hạn.
+4. Nghĩa vụ hậu chấm dứt: Hai Bên cam kết tiếp tục thực hiện đầy đủ nghĩa vụ bảo mật thông tin và phối hợp xử lý tra soát, khiếu nại (nếu có) đối với các giao dịch phát sinh trước ngày 01/01/2027 theo đúng thời hạn quy định tại Hợp đồng.
+
+Rất mong nhận được phản hồi xác nhận bằng văn bản của Quý Công ty trước ngày .../12/2026 để hai bên phối hợp triển khai kỹ thuật và kế toán đúng tiến độ.
+Đầu mối phối hợp: [Họ tên] – SĐT: [...] – Email: [...]@fpt.com.
+
+Trân trọng cảm ơn!
+                                              ĐẠI DIỆN CHI NHÁNH CÔNG TY CP VIỄN THÔNG FPT
+                                                                GIÁM ĐỐC
+                                                      (Ký, ghi rõ họ tên và đóng dấu)
+                                                           HOÀNG THANH PHƯƠNG</div>
+      </div>
+
+      <div class="card">
+        <div class="tpl-head">
+          <h2>Mẫu B: Thông báo Chấm dứt 30 Ngày & Đề nghị Cut-off Sớm (VNPAY / FTI 8x00)</h2>
+          <button class="copy-btn" data-copy="tplB">Sao chép Mẫu B</button>
+        </div>
+        <div class="template-box" id="tplB">CHI NHÁNH CÔNG TY CỔ PHẦN VIỄN THÔNG FPT          CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Số: .../2026/TB-CNFTEL                              Độc lập - Tự do - Hạnh phúc
+V/v: Thông báo chấm dứt Hợp đồng số [607282/HDMC/VNPAY-FSHARE/2023 hoặc SGME00506]
+
+                                              TP. Hồ Chí Minh, ngày ... tháng 12 năm 2026
+
+Kính gửi: [CÔNG TY CP GIẢI PHÁP THANH TOÁN VIỆT NAM (VNPAY) / CÔNG TY TNHH MTV VIỄN THÔNG QUỐC TẾ FPT (FTI)]
+Địa chỉ:  [Tầng 8, Số 22 Láng Hạ, P. Láng, TP. Hà Nội / Lô L.29B-31B-33B Tân Thuận, TP.HCM]
+
+Căn cứ Hợp đồng số [Số HĐ] ký ngày [...] và các Phụ lục đính kèm;
+Căn cứ [Điều 12.2(a), Điều 12.3(b) và Điều 7.12 đối với VNPAY / Điều 8.3(ii) và Điều 8.3(vi) đối với FTI];
+
+Do kế hoạch chuyển đổi mô hình kinh doanh dịch vụ Fshare từ ngày 01/01/2027, CN FTEL trân trọng thông báo chấm dứt Hợp đồng nêu trên [Riêng FTI: ghi rõ chỉ chấm dứt đầu số 8700 FCODE hay toàn bộ cả 8100 MKFSUB] với lộ trình đề xuất như sau:
+1. Thời điểm hiệu lực chấm dứt theo quy định thông báo trước 30 ngày: ngày .../01/2027. Tuy nhiên, để đồng bộ kỹ thuật và chốt sổ sách năm tài chính 2026, CN FTEL kính đề nghị Quý Công ty thống nhất chốt thời điểm ngừng phát sinh giao dịch (Cut-off) vào 23:59:59 ngày 31/12/2026.
+2. [Riêng VNPAY] Đề nghị Quý Công ty hướng dẫn thủ tục tất toán toàn bộ số dư công nợ còn lại (bao gồm số dư nhỏ hơn 50.000 VNĐ nếu có), đóng Ví điện tử ĐVCNTT (SĐT 0899388799) và kiểm kê bàn giao tài sản/ấn phẩm QR (nếu có). CN FTEL cam kết lưu trữ chứng từ và phối hợp tra soát trong thời hạn 18 tháng theo Điều 8.3 Hợp đồng.
+3. [Riêng FTI] Hai Bên hoàn tất đối soát kỳ tháng 12/2026, chốt chi phí duy trì mã Telco/MT vượt và hoàn tất xuất hóa đơn GTGT chậm nhất ngày 28/02/2027.
+
+Kính đề nghị Quý Công ty phản hồi xác nhận trước ngày .../12/2026.
+
+Trân trọng!
+                                              ĐẠI DIỆN CHI NHÁNH CÔNG TY CP VIỄN THÔNG FPT
+                                                            HOÀNG THANH PHƯƠNG</div>
+      </div>
+
+      <div class="card">
+        <div class="tpl-head">
+          <h2>Mẫu C: Công văn Đóng riêng Mã MID Fshare & Hủy Token (Gửi VCB SGD & NAPAS – FTEL Hội sở Ký)</h2>
+          <button class="copy-btn" data-copy="tplC">Sao chép Mẫu C</button>
+        </div>
+        <div class="template-box" id="tplC">CÔNG TY CỔ PHẦN VIỄN THÔNG FPT                    CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Số: .../2026/CV-FTEL                                Độc lập - Tự do - Hạnh phúc
+V/v: Đề nghị đóng mã Merchant ID (MID) của dịch vụ Fshare và ngừng thu phí duy trì
+
+                                                     Hà Nội, ngày ... tháng 12 năm 2026
+
+Kính gửi: - NGÂN HÀNG TMCP NGOẠI THƯƠNG VIỆT NAM – CHI NHÁNH SỞ GIAO DỊCH (VCB)
+          - CÔNG TY CỔ PHẦN THANH TOÁN QUỐC GIA VIỆT NAM (NAPAS)
+
+Căn cứ Hợp đồng chấp nhận thanh toán trực tuyến thẻ quốc tế qua cổng NAPAS ECOM số 12.28/2017/VCB-NAPAS-DVCNT/NAPAS ECOM/HDTT/QT ký ngày 28/12/2017 giữa FTEL, VCB và NAPAS cùng Phụ lục 01A và các Phụ lục kèm theo;
+Căn cứ Điều 3.2.1.5 (nghĩa vụ thông báo thay đổi kênh/sản phẩm) và Phụ lục 3 (Quy trình hủy Token);
+
+Do kế hoạch tái cấu trúc dịch vụ Fshare (ngừng thanh toán trực tuyến từ 01/01/2027), Công ty Cổ phần Viễn thông FPT (FTEL) trân trọng thông báo và đề nghị Quý Đơn vị phối hợp thực hiện các nội dung sau:
+1. Đóng riêng mã Merchant ID (MID) phục vụ dịch vụ Fshare: [ĐIỀN CHÍNH XÁC MÃ MID TỪ PHỤ LỤC 01A] kể từ 00:00 ngày 01/01/2027. Các mã MID khác và hiệu lực chung của Hợp đồng số 12.28/2017 nêu trên đối với các dịch vụ khác của FTEL vẫn được GIỮ NGUYÊN.
+2. Ngừng tính và ngừng trích nợ phí dịch vụ hàng tháng (650.000 VNĐ/tháng/MID chưa VAT) đối với mã MID Fshare nêu trên kể từ kỳ cước tháng 01/2027.
+3. Phối hợp thực hiện quy trình Hủy toàn bộ mã Token thẻ khách hàng gắn với MID Fshare theo Phụ lục 3 Điều 2.4 và xác nhận bằng văn bản khi hoàn tất xóa Token.
+4. Đối chiếu, xác nhận số dư công nợ/ký quỹ (nếu có) và ký Phụ lục điều chỉnh Phụ lục 01A. FTEL cam kết duy trì đầu mối và chứng từ giải quyết tra soát, khiếu nại trong thời hạn 18 tháng đối với các giao dịch phát sinh trước ngày 01/01/2027.
+
+Đầu mối phối hợp của FTEL: [Họ tên] – SĐT: [...] – Email: [...]@fpt.com.
+Trân trọng cảm ơn!
+                                               ĐẠI DIỆN CÔNG TY CỔ PHẦN VIỄN THÔNG FPT
+                                                   (Người đại diện PL / Người được ủy quyền)</div>
+      </div>
+
+      <div class="card">
+        <div class="tpl-head">
+          <h2>Mẫu D: Công văn Xác nhận Hết hiệu lực & Thanh lý 0 Đồng (Viettel BankPlus)</h2>
+          <button class="copy-btn" data-copy="tplD">Sao chép Mẫu D</button>
+        </div>
+        <div class="template-box" id="tplD">CHI NHÁNH CÔNG TY CỔ PHẦN VIỄN THÔNG FPT          CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Số: .../2026/CV-CNFTEL                              Độc lập - Tự do - Hạnh phúc
+V/v: Xác nhận hết hiệu lực và thanh lý Hợp đồng số 001/2017/VIETTEL-FPT/HĐTT
+
+                                              TP. Hồ Chí Minh, ngày ... tháng 12 năm 2026
+
+Kính gửi: - TỔNG CÔNG TY VIỄN THÔNG VIETTEL (VIETTEL TELECOM)
+          - TỔNG CÔNG TY DỊCH VỤ SỐ VIETTEL (VIETTEL DIGITAL)
+Địa chỉ:  Số 01 Giang Văn Minh, Phường Giảng Võ, TP. Hà Nội
+
+Căn cứ Hợp đồng hợp tác cung cấp giải pháp thanh toán số 001/2017/VIETTEL-FPT/HĐTT ký năm 2017 giữa CN Công ty Cổ phần Viễn thông FPT và Tổng Công ty Viễn thông Viettel;
+Căn cứ Điều 11.1 Hợp đồng (thời hạn hiệu lực 01 năm, không có điều khoản tự động gia hạn) và thực tế dịch vụ thanh toán BankPlus đã ngừng cung cấp;
+
+Để hoàn tất công tác chuẩn hóa hồ sơ pháp lý và kế toán cuối năm 2026, CN FTEL trân trọng đề nghị Quý Công ty cùng xác nhận Hợp đồng số 001/2017/VIETTEL-FPT/HĐTT đã chấm dứt hiệu lực, công nợ giữa hai bên đến hiện tại bằng 0 VNĐ và phối hợp ký Biên bản thanh lý (đính kèm).
+
+Trân trọng!
+                                              ĐẠI DIỆN CHI NHÁNH CÔNG TY CP VIỄN THÔNG FPT
+                                                            HOÀNG THANH PHƯƠNG</div>
+      </div>
+    </section>
+
+    <!-- TAB 6: ROADMAP & AGENDA -->
+    <section id="t6" class="tab-panel">
+      <div class="card">
+        <h2>Agenda Cuộc họp Thống nhất Nội bộ Tuần sau (Dự kiến Thứ Hai 07/12/2026 • 60 Phút)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Khung giờ</th><th>Nội dung thảo luận & Chốt quyết định</th><th>Chủ trì</th><th>Đầu ra (Deliverable)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>00 – 15 phút</b></td><td>Trình bày bức tranh rủi ro 07 HĐ (Tab 1 & 2); chốt giờ Cut-off 31/12/2026; chốt phương án bảo lưu/hoàn tiền gói VIP B2C cũ.</td><td>Fshare Lead & BGĐ</td><td>Biên bản phê duyệt chủ trương BGĐ</td></tr>
+              <tr><td><b>15 – 30 phút</b></td><td>Chốt pháp nhân ký & câu chữ 04 Bộ Công văn (cấm ghi "đơn phương" MoMo; đóng riêng MID NAPAS; chốt 8100 MKFSUB & banner Yomedia).</td><td>LQA & FTEL Hội sở</td><td>04 Bộ Công văn final sẵn sàng trình ký</td></tr>
+              <tr><td><b>30 – 45 phút</b></td><td>Chốt quy trình đối soát cuối kỳ, BB bù trừ công nợ >=5tr (NĐ 181), dự phòng TK 352 (TT 99), hạn cứng hóa đơn 8700 (28/02/2027) & DPIA chuyển dữ liệu FTEL→FTI.</td><td>Kế toán & DPO</td><td>Checklist chốt sổ 31/12 & kế hoạch hủy Token</td></tr>
+              <tr><td><b>45 – 60 phút</b></td><td>Chốt lịch gửi thông báo người dùng cuối (10–15/12/2026), kế hoạch gỡ logo đối tác ngày 01/01/2027 và kịch bản CSKH giải quyết khiếu nại.</td><td>MKT & CSKH</td><td>Kế hoạch truyền thông đã qua LQA duyệt</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Lộ trình Thực thi Chi tiết (03/12/2026 → 30/06/2028)</h2>
+        <div class="timeline">
+          <div class="tl-item urgent">
+            <div class="tl-date">03/12 – 06/12/2026 (Ngay lập tức trước họp)</div>
+            <div class="tl-title">Tra cứu 03 hồ sơ thiếu & Liên hệ sớm Nhóm 1</div>
+            <div class="tl-desc">Tìm Phụ lục 01A (MID NAPAS), kiểm tra bản gốc HĐ Yomedia + DT 3 tháng gần nhất, rà soát cổng thanh toán ngoài 07 file trên production, kiểm tra hiệu lực GUQ Bà Hoàng Thanh Phương.</div>
+          </div>
+          <div class="tl-item urgent">
+            <div class="tl-date">07/12 – 08/12/2026 (Đợt 1 – Gấp)</div>
+            <div class="tl-title">Họp thống nhất & Phát hành Công văn Nhóm 1 + VNPAY</div>
+            <div class="tl-desc">Ký & gửi song song Email + Thư bảo đảm cho ShopeePay, Yomedia, MoMo (Mẫu A – Thỏa thuận) và VNPAY (Mẫu B – 30 ngày + xin cut-off 31/12).</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">09/12 – 15/12/2026 (Đợt 2 & Truyền thông User)</div>
+            <div class="tl-title">FTEL Hội sở gửi đóng MID VCB–NAPAS; gửi FTI 8x00 & Viettel; Thông báo User</div>
+            <div class="tl-desc">Phát hành Mẫu C (đóng MID NAPAS) & Mẫu D (Viettel); gửi văn bản nội bộ FTI 8x00; MKT công bố chính thức lộ trình dừng thanh toán online cho khách hàng (sớm hơn mốc 3 ngày làm việc của Luật BVQLNTD).</div>
+          </div>
+          <div class="tl-item launch">
+            <div class="tl-date">31/12/2026 (23:59:59) → 01/01/2027 (00:00)</div>
+            <div class="tl-title">Cut-off Cổng Thanh toán Online & Ra mắt FshareStorage B2B (FTI)</div>
+            <div class="tl-desc">Ngắt toàn bộ cổng thanh toán, hủy Token NAPAS, đóng API/Webhook, gỡ toàn bộ logo đối tác trên web/app và mở luồng ký HĐ doanh nghiệp chuyển khoản qua FTI.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">04/01 – 28/02/2027</div>
+            <div class="tl-title">Quyết toán Cuối kỳ, Ký Biên bản Thanh lý & Hạn cứng Hóa đơn 8700</div>
+            <div class="tl-desc">Đối soát kỳ cuối 12/2026, đóng Ví VNPAY, ký Biên bản bù trừ công nợ + Thanh lý, và hoàn tất xuất hóa đơn VAT 8700 cho FTI trước hạn cứng 28/02/2027.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">01/03/2027 – 30/06/2028 (và Lưu trữ đến 31/12/2036)</div>
+            <div class="tl-title">Hậu kiểm Chargeback 18 Tháng, NDA 2–3 Năm & Lưu Chứng từ 10 Năm</div>
+            <div class="tl-desc">Duy trì kho log & đầu mối tra soát cho VCB–NAPAS & VNPAY đến 30/06/2028; duy trì bảo mật 2–3 năm (đến 2029); lưu toàn bộ chứng từ kế toán đến 31/12/2036 theo NĐ 174/2016/NĐ-CP.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Contract priority filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const contractItems = document.querySelectorAll('.contract-item');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tier = btn.dataset.filter;
+        contractItems.forEach(item => {
+          item.style.display = (tier === 'ALL' || item.dataset.tier === tier) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Interactive checklist progress
+    const checks = document.querySelectorAll('.chk');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    function updateProgress() {
+      const total = checks.length;
+      let done = 0;
+      checks.forEach(c => {
+        const row = c.closest('.check-row');
+        if (c.checked) { done++; row.classList.add('done'); }
+        else { row.classList.remove('done'); }
+      });
+      const pct = Math.round((done / total) * 100);
+      progressBar.style.width = pct + '%';
+      progressText.textContent = `${done} / ${total} hạng mục (${pct}%)`;
+    }
+    checks.forEach(c => c.addEventListener('change', updateProgress));
+
+    // Copy template buttons
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = document.getElementById(btn.dataset.copy).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = 'Đã sao chép!';
+          setTimeout(() => btn.textContent = orig, 1800);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+<!-- https://gemini.google.com/app/3732232c99810523 -->
