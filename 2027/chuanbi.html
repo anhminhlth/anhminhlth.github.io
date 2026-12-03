@@ -10,30 +10,33 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
-          colors: {
-            ink: { 950: '#0b1120', 900: '#111827', 800: '#1e293b', 700: '#334155', 500: '#64748b' },
-            canvas: { 50: '#f8f7f4', 100: '#f1efe9', 200: '#e5e2d9' },
-            cobalt: { 50: '#eff6ff', 100: '#dbeafe', 500: '#2563eb', 600: '#1d4ed8', 700: '#1e40af', 900: '#1e3a8a' },
-            jade: { 50: '#ecfdf5', 100: '#d1fae5', 600: '#059669', 700: '#047857', 900: '#064e3b' },
-            ochre: { 50: '#fffbeb', 100: '#fef3c7', 500: '#d97706', 600: '#b45309', 900: '#78350f' }
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+            colors: {
+              ink: { 950: '#0b1120', 900: '#111827', 800: '#1e293b', 700: '#334155', 500: '#64748b' },
+              canvas: { 50: '#f8f7f4', 100: '#f1efe9', 200: '#e5e2d9' },
+              cobalt: { 50: '#eff6ff', 100: '#dbeafe', 500: '#2563eb', 600: '#1d4ed8', 700: '#1e40af', 900: '#1e3a8a' },
+              jade: { 50: '#ecfdf5', 100: '#d1fae5', 600: '#059669', 700: '#047857', 900: '#064e3b' },
+              ochre: { 50: '#fffbeb', 100: '#fef3c7', 500: '#d97706', 600: '#b45309', 900: '#78350f' }
+            }
           }
         }
-      }
-    };
+      };
+    }
   </script>
   <style>
     :root { scroll-behavior: smooth; }
-    body { background-color: #f8f7f4; color: #111827; }
-    .nav-pill { transition: all 0.16s ease; white-space: nowrap; border-bottom: 3px solid transparent; }
+    body { background-color: #f8f7f4; color: #111827; font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif; margin: 0; }
+    .hidden { display: none !important; }
+    .nav-pill { transition: all 0.16s ease; white-space: nowrap; border-bottom: 3px solid transparent; cursor: pointer; background: transparent; border-left: 0; border-right: 0; border-top: 3px solid transparent; }
     .nav-pill:hover:not(.active) { background: rgba(255,255,255,0.09); color: #93c5fd; }
     .nav-pill.active { background: #f8f7f4; color: #1e40af; font-weight: 800; border-top: 3px solid #f59e0b; border-top-left-radius: 0.55rem; border-top-right-radius: 0.55rem; }
     .nav-pill.calm-tab.active { color: #047857; border-top-color: #10b981; }
     .card { background: #fff; border: 1px solid #e5e2d9; border-radius: 0.95rem; box-shadow: 0 1px 3px rgba(15,23,42,0.04), 0 4px 12px rgba(15,23,42,0.02); }
-    .field { width: 100%; border: 1px solid #cbd5e1; border-radius: 0.65rem; padding: 0.5rem 0.75rem; font-size: 0.75rem; background: #fff; color: #0f172a; transition: border 0.15s; }
+    .field { width: 100%; border: 1px solid #cbd5e1; border-radius: 0.65rem; padding: 0.5rem 0.75rem; font-size: 0.75rem; background: #fff; color: #0f172a; transition: border 0.15s; box-sizing: border-box; }
     .field:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
     .chart-wrap { position: relative; width: 100%; height: 265px; }
     .mono { font-family: 'JetBrains Mono', monospace; }
@@ -57,13 +60,13 @@
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
-            <span id="hdrBrandTag" class="text-emerald-400">CAREER SURVIVAL &amp; RESTRUCTURING STUDIO</span>
+            <span id="hdrBrandTag" class="text-emerald-400">SỰ NGHIỆP • CAREERSURVIVAL &amp; RESTRUCTURING STUDIO</span>
             <span class="text-slate-600">|</span>
             <span class="text-amber-300">Đàm Phán Chuyên Sâu • Canvas • Pháp Lý • Lộ Trình Xa</span>
             <span id="hdrAsOfBadge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">02/12/2026</span>
           </div>
           <h1 id="hdrMainTitle" class="text-sm sm:text-base md:text-lg font-extrabold text-white tracking-tight mt-0.5">
-            Bộ Công Cụ Ứng Phó Phân Rã Đội Ngũ, Trao Đổi Đa Bên &amp; Chuyển Tiếp Đường Dài (2026–2028)
+            Sự nghiệp - Executive Restructuring &amp; Career Survival Studio v4.2 (2026–2028)
           </h1>
         </div>
       </div>
@@ -74,25 +77,25 @@
           <option value="kd3">Hồ sơ mẫu: Fshare / KD3 (Cập nhật 30/11)</option>
           <option value="blank">Chế độ Bán / White-Label (Sạch dữ liệu riêng)</option>
         </select>
-        <button onclick="exportJsonBackup()" class="px-2.5 py-1 rounded-lg bg-cobalt-600 hover:bg-cobalt-500 text-white font-bold">Xuất JSON</button>
+        <button type="button" onclick="exportJsonBackup()" class="px-2.5 py-1 rounded-lg bg-cobalt-600 hover:bg-cobalt-500 text-white font-bold">Xuất JSON</button>
         <label class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold cursor-pointer">
           Nhập JSON<input type="file" accept=".json" onchange="importJsonBackup(event)" class="hidden" />
         </label>
-        <button onclick="window.print()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">In / PDF</button>
+        <button type="button" onclick="window.print()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">In / PDF</button>
       </div>
     </div>
 
     <!-- 8-TAB NAVIGATION BAR -->
     <nav class="bg-slate-900/95 border-t border-slate-800 px-3 sm:px-6 overflow-x-auto pt-1.5 no-print">
       <div class="max-w-7xl mx-auto flex space-x-1 min-w-max">
-        <button onclick="openTab('tab1')" id="nav-tab1" class="nav-pill calm-tab active px-3 py-2.5 text-xs text-slate-300">1. Triage Tâm Lý &amp; Nguy Cơ</button>
-        <button onclick="openTab('tab2')" id="nav-tab2" class="nav-pill px-3 py-2.5 text-xs text-slate-300">2. 4 Canvas &amp; Ma Trận Quyền Lực</button>
-        <button onclick="openTab('tab3')" id="nav-tab3" class="nav-pill px-3 py-2.5 text-xs text-slate-300">3. Kịch Bản Trao Đổi &amp; Keyword</button>
-        <button onclick="openTab('tab4')" id="nav-tab4" class="nav-pill px-3 py-2.5 text-xs text-slate-300">4. Quyết Định Ở / Chuyển / Layoff</button>
-        <button onclick="openTab('tab5')" id="nav-tab5" class="nav-pill px-3 py-2.5 text-xs text-slate-300">5. Máy Tính Pháp Lý VN 2026–27</button>
-        <button onclick="openTab('tab6')" id="nav-tab6" class="nav-pill calm-tab px-3 py-2.5 text-xs text-slate-300">6. Lộ Trình Trao Đổi Đường Xa</button>
-        <button onclick="openTab('tab7')" id="nav-tab7" class="nav-pill px-3 py-2.5 text-xs text-slate-300">7. Hạ Tầng DC5/DC7 &amp; PIU</button>
-        <button onclick="openTab('tab8')" id="nav-tab8" class="nav-pill px-3 py-2.5 text-xs text-amber-300 font-semibold">8. About, &amp;info=1 &amp; Cập Nhật</button>
+        <button type="button" onclick="openTab('tab1')" id="nav-tab1" class="nav-pill calm-tab active px-3 py-2.5 text-xs text-slate-300">1. Triage Tâm Lý &amp; Nguy Cơ</button>
+        <button type="button" onclick="openTab('tab2')" id="nav-tab2" class="nav-pill px-3 py-2.5 text-xs text-slate-300">2. 4 Canvas &amp; Ma Trận Quyền Lực</button>
+        <button type="button" onclick="openTab('tab3')" id="nav-tab3" class="nav-pill px-3 py-2.5 text-xs text-slate-300">3. Kịch Bản Trao Đổi &amp; Keyword</button>
+        <button type="button" onclick="openTab('tab4')" id="nav-tab4" class="nav-pill px-3 py-2.5 text-xs text-slate-300">4. Quyết Định Ở / Chuyển / Layoff</button>
+        <button type="button" onclick="openTab('tab5')" id="nav-tab5" class="nav-pill px-3 py-2.5 text-xs text-slate-300">5. Máy Tính Pháp Lý VN 2026–27</button>
+        <button type="button" onclick="openTab('tab6')" id="nav-tab6" class="nav-pill calm-tab px-3 py-2.5 text-xs text-slate-300">6. Lộ Trình Trao Đổi Đường Xa</button>
+        <button type="button" onclick="openTab('tab7')" id="nav-tab7" class="nav-pill px-3 py-2.5 text-xs text-slate-300">7. Hạ Tầng DC5/DC7 &amp; PIU</button>
+        <button type="button" onclick="openTab('tab8')" id="nav-tab8" class="nav-pill px-3 py-2.5 text-xs text-amber-300 font-semibold">8. About, &amp;info=1 &amp; Cập Nhật</button>
       </div>
     </nav>
   </header>
@@ -150,8 +153,8 @@
               Nhịp chuẩn: Hít hai lần liên tiếp bằng mũi để làm đầy phổi rồi thở ra thật chậm kéo dài qua miệng (chu kỳ mô phỏng 14 giây).
             </p>
             <div class="flex gap-2">
-              <button onclick="toggleBreathing()" id="btnBreathStart" class="px-4 py-1.5 rounded-lg bg-jade-600 hover:bg-jade-700 text-white text-xs font-bold shadow">Bắt đầu 5 phút</button>
-              <button onclick="resetBreathing()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-ink-700 text-xs font-semibold">Đặt lại</button>
+              <button type="button" onclick="toggleBreathing()" id="btnBreathStart" class="px-4 py-1.5 rounded-lg bg-jade-600 hover:bg-jade-700 text-white text-xs font-bold shadow">Bắt đầu 5 phút</button>
+              <button type="button" onclick="resetBreathing()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-ink-700 text-xs font-semibold">Đặt lại</button>
             </div>
           </div>
           <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-[11px] text-rose-950 leading-relaxed">
@@ -194,10 +197,9 @@
             <span class="text-[11px] font-extrabold uppercase text-cobalt-700">Bước 2: Nhập Liệu 4 Canvas Trước Buổi Review (Tích Hợp Dữ Liệu Hạ Tầng Mới)</span>
             <h2 class="text-base sm:text-lg font-black text-ink-900">Bản Đồ Các Bên Liên Quan, Cây Quyết Định Thoát "Glue Work" &amp; 4 Canvas Chuẩn Bị</h2>
           </div>
-          <button onclick="copyCanvasBrief()" id="btnCopyCanvas" class="px-3.5 py-2 rounded-lg bg-cobalt-600 hover:bg-cobalt-700 text-white text-xs font-bold shrink-0">Sao chép Tóm tắt 4 Canvas</button>
+          <button type="button" onclick="copyCanvasBrief()" id="btnCopyCanvas" class="px-3.5 py-2 rounded-lg bg-cobalt-600 hover:bg-cobalt-700 text-white text-xs font-bold shrink-0">Sao chép Tóm tắt 4 Canvas</button>
         </div>
 
-        <!-- DUAL PROFESSIONAL SVG DIAGRAMS -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="bg-canvas-50 rounded-xl p-4 border border-canvas-200 overflow-x-auto">
             <h4 class="text-xs font-black text-ink-900 mb-2">Sơ Đồ 1: Ma Trận Quyền Lực – Mối Quan Tâm Các Bên Liên Quan</h4>
@@ -296,7 +298,7 @@
     </section>
 
     <!-- =========================================================================
-         TAB 3: TRÌNH TẠO KỊCH BẢN TRAO ĐỔI CHI TIẾT, KEYWORD & 6 Q&A CỰC ĐOAN
+         TAB 3: TRÌNH TẠO KỊCH BẢN TRAO ĐỔI CHI TIẾT, MẪU TIN NHẮN, KEYWORD & Q&A
          ========================================================================= -->
     <section id="tab3" class="tab-section hidden space-y-6">
       <div class="card p-5 space-y-4">
@@ -338,10 +340,19 @@
         <div class="p-4 rounded-xl bg-ink-950 text-white space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-black uppercase text-amber-400">Kịch Bản Chi Tiết (Ghép Trực Tiếp Từ Dữ Liệu Canvas Của Bạn)</span>
-            <button onclick="copyEl('generatedScriptBox','btnCopyScript')" id="btnCopyScript" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-ink-950 text-xs font-black">Sao chép kịch bản</button>
+            <button type="button" onclick="copyEl('generatedScriptBox','btnCopyScript')" id="btnCopyScript" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-ink-950 text-xs font-black">Sao chép kịch bản</button>
           </div>
           <pre id="generatedScriptBox" class="whitespace-pre-wrap font-sans text-xs sm:text-[13px] text-slate-100 leading-relaxed bg-slate-900/80 p-4 rounded-xl border border-slate-800"></pre>
         </div>
+      </div>
+
+      <!-- 4 READY-TO-COPY MESSAGE TEMPLATES -->
+      <div class="card p-5 space-y-3">
+        <div class="border-b border-canvas-200 pb-2">
+          <span class="text-[10px] font-extrabold uppercase text-jade-700">Bộ Tin Nhắn &amp; Báo Cáo Chuẩn (Tổng Hợp Từ Phiên Bản v3.0 &amp; Hạ Tầng Mới)</span>
+          <h3 class="text-sm font-black text-ink-900">4 Mẫu Nhắn Tin Nhanh Tạo Tín Nhiệm (Không Bị Động Trước Sếp &amp; Liên Phòng Ban)</h3>
+        </div>
+        <div id="quickTemplatesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 text-xs"></div>
       </div>
 
       <div class="card p-5 space-y-3">
@@ -398,7 +409,7 @@
         <div class="p-4 rounded-xl bg-jade-50/70 border border-jade-600/30 space-y-2">
           <div class="flex justify-between items-center">
             <strong class="text-xs font-black text-jade-900">Mẫu Đề Nghị Luân Chuyển Nội Bộ Chuyên Nghiệp:</strong>
-            <button onclick="copyEl('transferPitchBox','btnCopyTr')" id="btnCopyTr" class="px-3 py-1 rounded-lg bg-jade-600 text-white text-xs font-bold">Sao chép thư chuyển</button>
+            <button type="button" onclick="copyEl('transferPitchBox','btnCopyTr')" id="btnCopyTr" class="px-3 py-1 rounded-lg bg-jade-600 text-white text-xs font-bold">Sao chép thư chuyển</button>
           </div>
           <pre id="transferPitchBox" class="whitespace-pre-wrap font-sans text-xs text-ink-900 bg-white p-3.5 rounded-xl border border-jade-200 leading-relaxed"></pre>
         </div>
@@ -486,12 +497,11 @@
             <h2 class="text-base sm:text-lg font-black text-ink-900">Đường Đi Xa Rõ Ràng Từng Mốc Gate &amp; Checklist Phối Hợp Hành Động</h2>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <button onclick="setRoadmapView('sprint10')" id="btnView10" class="px-3 py-1.5 rounded-lg font-bold bg-jade-600 text-white">Nước rút 10 ngày</button>
-            <button onclick="setRoadmapView('long2028')" id="btnViewLong" class="px-3 py-1.5 rounded-lg font-semibold bg-slate-200 text-ink-700">Đường xa 2027–2028</button>
+            <button type="button" onclick="setRoadmapView('sprint10')" id="btnView10" class="px-3 py-1.5 rounded-lg font-bold bg-jade-600 text-white">Nước rút 10 ngày</button>
+            <button type="button" onclick="setRoadmapView('long2028')" id="btnViewLong" class="px-3 py-1.5 rounded-lg font-semibold bg-slate-200 text-ink-700">Đường xa 2027–2028</button>
           </div>
         </div>
 
-        <!-- HIGH-DENSITY 6-MILESTONE SVG LONG-TERM ROADMAP -->
         <div class="bg-canvas-50 rounded-xl p-4 border border-canvas-200 overflow-x-auto">
           <svg viewBox="0 0 920 120" class="w-full min-w-[700px] h-auto" role="img" aria-label="Lộ trình trao đổi đường đi xa 6 chặng 2026–2028">
             <line x1="55" y1="36" x2="865" y2="36" stroke="#cbd5e1" stroke-width="3.5"/>
@@ -509,7 +519,7 @@
           <div class="flex items-center gap-3">
             <div class="w-36 h-2.5 bg-slate-200 rounded-full overflow-hidden"><div id="rmBar" class="h-full bg-jade-600 transition-all" style="width:0%"></div></div>
             <span id="rmPct" class="mono font-bold text-jade-700">0%</span>
-            <button onclick="resetRoadmapChecks()" class="text-[10px] underline text-slate-500 hover:text-rose-600">Reset</button>
+            <button type="button" onclick="resetRoadmapChecks()" class="text-[10px] underline text-slate-500 hover:text-rose-600">Reset</button>
           </div>
         </div>
 
@@ -522,7 +532,7 @@
             <span class="text-[10px] font-extrabold uppercase text-cobalt-700">Gửi Trong Vòng 24 Giờ Sau Buổi Review</span>
             <h3 class="text-sm font-black text-ink-900">Biên Bản Khóa Phạm Vi &amp; Phối Hợp Các Bên (Tách Rạch Ròi Bàn Giao &amp; Vai Trò Mới)</h3>
           </div>
-          <button onclick="copyEl('followUpEmailBox','btnCopyMemo')" id="btnCopyMemo" class="px-3.5 py-1.5 rounded-lg bg-ink-900 text-white text-xs font-bold">Sao chép Email biên bản</button>
+          <button type="button" onclick="copyEl('followUpEmailBox','btnCopyMemo')" id="btnCopyMemo" class="px-3.5 py-1.5 rounded-lg bg-ink-900 text-white text-xs font-bold">Sao chép Email biên bản</button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
           <div>
@@ -556,21 +566,21 @@
           <span class="text-[10px] font-black uppercase text-amber-400">Đã kích hoạt chế độ xem thông tin tham chiếu (&amp;info=1 / ?info=1)</span>
           <p class="text-xs text-slate-100 mt-0.5">Hệ thống tự động mở Tab About theo tham số <code class="mono text-emerald-300">info=1</code> trên đường dẫn để hiển thị phả hệ phiên bản, liên kết Gemini gốc và hướng dẫn cập nhật.</p>
         </div>
-        <button onclick="openTab('tab1')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-ink-950 font-black text-xs shrink-0">Vào Công Cụ Chính →</button>
+        <button type="button" onclick="openTab('tab1')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-ink-950 font-black text-xs shrink-0">Vào Công Cụ Chính →</button>
       </div>
 
       <div class="card p-5 sm:p-6 border-l-4 border-l-amber-500 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-canvas-200 pb-3 gap-2">
           <div>
             <span class="text-[11px] font-extrabold uppercase text-ochre-600">Quản Trị Phiên Bản, Thương Mại Hóa &amp; Liên Kết Tham Chiếu</span>
-            <h2 class="text-base sm:text-lg font-black text-ink-900">About: Executive Restructuring &amp; Career Survival Studio — v4.2 (02/12/2026)</h2>
+            <h2 class="text-base sm:text-lg font-black text-ink-900">About: Sự nghiệp - Executive Restructuring &amp; Career Survival Studio v4.2 (2026–2028)</h2>
           </div>
-          <span class="mono text-xs font-bold px-3 py-1 rounded-lg bg-ink-950 text-amber-400">Build: v4.2-20261202-FshareInfra</span>
+          <span class="mono text-xs font-bold px-3 py-1 rounded-lg bg-ink-950 text-amber-400">Build: v4.2-20261202-Final</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
           <div class="p-3 rounded-lg bg-canvas-50 border border-canvas-200"><strong class="block text-ink-500 uppercase text-[10px]">Mục đích sử dụng &amp; bán file</strong><span class="font-bold text-ink-900 mt-0.5 block">Template tư vấn tái cơ cấu (có chế độ White-Label xóa sạch dữ liệu nội bộ)</span></div>
-          <div class="p-3 rounded-lg bg-canvas-50 border border-canvas-200"><strong class="block text-ink-500 uppercase text-[10px]">Nâng cấp nổi bật v4.2</strong><span class="font-bold text-ink-900 mt-0.5 block">Kịch bản 5 bên chi tiết • Lộ trình 6 chặng • Hạ tầng DC5/DC7 &amp; PIU (Bảo)</span></div>
+          <div class="p-3 rounded-lg bg-canvas-50 border border-canvas-200"><strong class="block text-ink-500 uppercase text-[10px]">Nâng cấp nổi bật v4.2</strong><span class="font-bold text-ink-900 mt-0.5 block">Kịch bản 5 bên • 4 Mẫu tin nhắn • Lộ trình 6 chặng • Hạ tầng DC5/DC7 &amp; PIU</span></div>
           <div class="p-3 rounded-lg bg-canvas-50 border border-canvas-200"><strong class="block text-ink-500 uppercase text-[10px]">Bảo mật dữ liệu khách mua</strong><span class="font-bold text-ink-900 mt-0.5 block">100% LocalStorage + Xuất/Nhập JSON cục bộ không gửi máy chủ ngoài</span></div>
           <div class="p-3 rounded-lg bg-canvas-50 border border-canvas-200"><strong class="block text-ink-500 uppercase text-[10px]">Hỗ trợ URL &amp;info=1</strong><span class="font-bold text-ink-900 mt-0.5 block">Tự mở Tab About khi đường dẫn chứa ?info=1, &amp;info=1 hoặc #info=1</span></div>
         </div>
@@ -628,7 +638,7 @@
 
   <footer class="bg-ink-950 text-slate-400 text-[11px] border-t border-slate-800 py-4 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-2">
-      <div>Career Survival &amp; Restructuring Executive Studio v4.2 (02/12/2026)</div>
+      <div>Sự nghiệp - Executive Restructuring &amp; Career Survival Studio v4.2 (2026–2028)</div>
       <div class="text-slate-300">Lưu ý: Các tính toán pháp lý mang tính tham khảo theo văn bản hiện hành 2026–2027; nội dung sức khỏe không thay thế tư vấn y tế chuyên khoa.</div>
     </div>
   </footer>
@@ -638,7 +648,7 @@
   <!-- ===================================================================== -->
   <script>
     const APP_DATA = {
-      defaultMode: 'kd3', // Đổi thành 'blank' trước khi bán file sạch cho khách hàng ngoài
+      defaultMode: 'kd3',
       asOfDate: '2026-12-02',
       defaultMeetingDate: '2026-12-12',
       prevGeminiUrl: 'https://gemini.google.com/app/dcce990b3fd28a5e',
@@ -649,8 +659,8 @@
       },
       presets: {
         kd3: {
-          brandTag: 'CAREER SURVIVAL & RESTRUCTURING STUDIO • FSHARE / KD3',
-          mainTitle: 'Bộ Công Cụ Ứng Phó Phân Rã Đội Ngũ, Trao Đổi Đa Bên & Chuyển Tiếp Đường Dài (2026–2028)',
+          brandTag: 'SỰ NGHIỆP • FSHARE / KD3 RESTRUCTURING STUDIO',
+          mainTitle: 'Sự nghiệp - Executive Restructuring & Career Survival Studio v4.2 (2026–2028)',
           userName: 'Trưởng nhóm / Điều phối Giải pháp & Hạ tầng Fshare',
           orgName: 'Phòng KD3 (ODS) – FTI',
           extraNotes: 'Cập nhật 25–30/11/2026: Bác bỏ đề xuất backup Ngân hàng/Bộ Chính trị (máy 2012–2013 chỉ dùng dev/test). Dung lượng giảm từ ~2,8 PB xuống ~1,2 PB sau khi thu hồi 100% 125 Uploader lớn (02/11/2026). Cụm DC5 trống 32/38 server (~1,3 PB), PIU (Bảo) chọn 6 con nhưng chưa gửi order cho SIS qua Gateway DC5. Cụm DC7 bóp gọn giữ 7–10 server HDD (~700 TB – 1,2 PB) đến 31/12/2028.',
@@ -671,6 +681,12 @@
           trHandover: 'Hoàn tất khóa ví B2C 31/12/2026, thúc chốt order 6 máy PIU và gom cuốn chiếu DC7 xuống 7–10 máy trong Q1/2027',
           fuReceivers: 'Anh Sơn, Anh Chu Thế Anh, Bảo (PIU), Tech SIS (TạiCV), PKD2 & HR',
           fuNextDate: '31/12/2026 (Khóa ví B2C & Order PIU) → 31/03/2027 (Gate 1 Xong gom DC7 & Chốt Điều 33)',
+          quickTemplates: [
+            { id: 'qt1', title: 'Mẫu 1: Nhắn Anh Sơn hẹn 15p tiền trạm (Nháp 60%)', body: 'Anh Sơn ơi, trước buổi review sắp tới em xin phép anh 15 phút trao đổi thẳng với anh một chút ạ.\nSau khi phương án backup Ngân hàng/Bộ Chính trị bị bác vì giới hạn máy 2012–2013 và dung lượng sau thu hồi 125 Uploader đã hạ từ 2,8 PB về 1,2 PB, em hiểu phòng cũ không giữ mô hình độc lập được nữa. Em đã rút gọn thành bản nháp 1 trang gồm kế hoạch gom DC7 xuống 7–10 máy, giải phóng 32 máy trống DC5 (thúc 6 máy PIU của Bảo qua SIS), phương án chuyển anh em và 2 hướng cho vị trí cá nhân em. Em gửi anh góp ý sửa trước để hai anh em đồng thuận trước khi báo cáo anh Thế Anh và BGĐ ạ.' },
+            { id: 'qt2', title: 'Mẫu 2: Báo cáo 5 dòng chiều Thứ Sáu (15h00 gửi Anh Sơn)', body: 'Em gửi anh Sơn cập nhật nhanh tuần [số tuần]:\n1. Đã xong: [VD: Chốt số sau thu hồi 125 Uploader còn ~1,2 PB; gom trống 32 máy DC5 (~1,3 PB)].\n2. Tuần tới: [VD: Gom cuốn chiếu DC7; khóa sổ ví B2C 31/12; gặp thăm dò kênh chuyển nội bộ].\n3. Tiến độ phối hợp: [VD: Bàn giao phễu MS365 anh Tuấn; chuyển tài liệu UI/UX của Châu].\n4. Điểm vướng: [VD: Khối PIU (Bảo) đã chọn 6 máy DC5 nhưng chưa gửi order cấu hình sang SIS qua Gateway DC5].\n5. Đề xuất cần anh hỗ trợ 1 việc: [VD: Nhờ anh chốt mốc hạn chót để PIU/Bảo ra order sang SIS].' },
+            { id: 'qt3', title: 'Mẫu 3: Thúc PIU (Bảo) & SIS chốt order 6 máy DC5', body: 'Chào Bảo (PIU) và anh em Tech SIS,\nCụm DC5 đã gom trống sẵn 32/38 server (~1,3 PB) cho nhu cầu Dev/Test nội bộ, trong đó có 6 server Bảo đã chọn. Tuy nhiên đến cuối T11 SIS vẫn chưa nhận được order cấu hình chi tiết để triển khai qua Gateway DC5.\nNhờ Bảo gửi order chính thức sang SIS trước ngày [chốt ngày] để team bàn giao sạch mặt bằng đúng hạn review. Sau mốc này nếu chưa có order, bên mình xin phép báo cáo BGĐ đưa 6 máy về quỹ tài nguyên trống chung để phân bổ đơn vị khác ạ.' },
+            { id: 'qt4', title: 'Mẫu 4: Email khóa phạm vi gửi Anh Thế Anh & BGĐ sau họp (24h)', body: 'Kính gửi anh Thế Anh, anh Sơn và Ban Giám đốc,\nEm xin tổng hợp ngắn gọn các nội dung thống nhất từ buổi làm việc ngày [ngày họp] để các bên phối hợp:\n1. Dừng hoàn toàn đề xuất backup Ngân hàng/Bộ Chính trị; tập trung duy trì gọn B2C cũ & ân hạn đến 31/12/2028 trên 7–10 server HDD DC7 (~700 TB–1,2 PB), tiếp tục gom cuốn chiếu T12/2026 – Q1/2027.\n2. Bàn giao 32 server trống DC5 (~1,3 PB) cho Dev/Test nội bộ; ấn định hạn [ngày] để PIU (Bảo) gửi order 6 máy cho SIS qua Gateway DC5.\n3. Phối hợp HR sắp xếp đội ngũ (Châu sang SIS, Thủy Admin/BO, sáp nhập phễu MS365) và ấn định lộ trình chuyển vai trò cá nhân em từ Q2/2027 theo Điều 33 (tránh giữ bảo trì vô thời hạn).' }
+          ],
           qas: [
             { q: '1. Phương án backup Ngân hàng/Bộ Chính trị đã bị bác, vậy đội còn lý do gì tồn tại?', a: 'Trả lời thẳng: Đội cũ không còn lý do tồn tại như một phòng kinh doanh độc lập. Nhưng tổ chức vẫn cần giai đoạn chuyển tiếp 3 tháng (T12/2026–Q1/2027) để hoàn tất khóa ví 31/12 (giữ khoản tiết kiệm 6,45 tỷ), gom cuốn chiếu DC7 xuống 7–10 máy và bàn giao sạch 32 máy trống DC5 (gồm 6 máy PIU của Bảo) cho Dev/Test nội bộ.' },
             { q: '2. Vì sao 6 server DC5 đã chọn cho PIU (Bảo) đến cuối tháng 11 vẫn chưa chạy?', a: 'Tách bạch minh bạch: Cụm DC5 đã gom trống sẵn 32 server (~1,3 PB) và PIU (Bảo) đã chọn 6 máy, nhưng đến cuối T11 chưa gửi order cấu hình cụ thể sang SIS để triển khai qua Gateway DC5. Đề xuất ấn định hạn chót trong T12 để Bảo gửi order cho SIS; quá hạn sẽ trả 6 máy về quỹ tài nguyên chung.' },
@@ -706,8 +722,8 @@
           }
         },
         blank: {
-          brandTag: 'CAREER SURVIVAL & RESTRUCTURING STUDIO',
-          mainTitle: 'Bộ Công Cụ Ứng Phó Tái Cấu Trúc, Trao Đổi Đa Bên & Chuyển Tiếp Đường Dài',
+          brandTag: 'SỰ NGHIỆP • EXECUTIVE RESTRUCTURING & CAREER SURVIVAL STUDIO',
+          mainTitle: 'Sự nghiệp - Executive Restructuring & Career Survival Studio v4.2 (2026–2028)',
           userName: '[Họ tên / Chức danh hiện tại của bạn]',
           orgName: '[Tên Phòng ban / Doanh nghiệp]',
           extraNotes: '[Ghi chú tóm tắt các quyết định mới nhất của ban lãnh đạo và hiện trạng dự án/hạ tầng cần bàn giao]',
@@ -728,6 +744,12 @@
           trHandover: '[Cam kết bàn giao dứt điểm các hạng mục tồn đọng trước khi chuyển vị trí]',
           fuReceivers: '[Quản lý trực tiếp, Ban Giám đốc, Đầu mối kỹ thuật, Đơn vị tiếp nhận & HR]',
           fuNextDate: '[Mốc rà soát chuyển tiếp sau 30 ngày, 90 ngày & 6 tháng]',
+          quickTemplates: [
+            { id: 'qt1', title: 'Mẫu 1: Xin gặp riêng Quản lý trực tiếp (Nháp 60%)', body: 'Anh/Chị ơi, trước buổi review sắp tới em xin phép 15 phút trao đổi thẳng với anh/chị.\nEm hiểu cơ cấu hiện tại không tiếp tục độc lập được nữa. Em đã chuẩn bị sẵn bản nháp 1 trang gồm kế hoạch bàn giao sạch tài sản/dữ liệu tồn đọng, phương án sắp xếp đội ngũ và 2 hướng đóng góp tiếp theo cho cá nhân em để anh/chị góp ý trước khi họp chung.' },
+            { id: 'qt2', title: 'Mẫu 2: Báo cáo 5 dòng chiều Thứ Sáu', body: 'Em gửi anh/chị cập nhật tuần [số tuần]:\n1. Đã xong: [...]\n2. Tuần tới: [...]\n3. Tiến độ bàn giao: [...]\n4. Điểm vướng liên phòng ban: [...]\n5. Cần anh/chị hỗ trợ 1 việc: [...]' },
+            { id: 'qt3', title: 'Mẫu 3: Thúc đầu mối phối hợp kỹ thuật / liên phòng ban', body: 'Chào anh/chị [Tên đầu mối],\nCập nhật hiện trạng bàn giao đến ngày [...]: bên mình đã chuẩn bị xong [tài sản/hồ sơ], nhưng hiện còn thiếu [order/xác nhận] từ phía đơn vị mình để hoàn tất bàn giao. Nhờ bên mình xác nhận trước ngày [...] để không ảnh hưởng tiến độ chung.' },
+            { id: 'qt4', title: 'Mẫu 4: Email khóa phạm vi gửi trong 24h sau họp', body: 'Kính gửi Ban Điều Hành & các anh/chị liên quan,\nEm xin tổng hợp lại 4 điểm đã thống nhất tại buổi họp ngày [...]:\n1. Định hướng bàn giao: [...]\n2. Mốc hoàn thành trách nhiệm cũ: [...]\n3. Lộ trình điều chuyển / vai trò mới: [...]\n4. Mốc rà soát tiếp theo: [...]' }
+          ],
           qas: [
             { q: '1. Phương án chính của đội đã bị bác bỏ, vậy bộ phận còn lý do gì giữ lại?', a: 'Thừa nhận thẳng mô hình cũ không tiếp tục độc lập, nhưng chỉ rõ giai đoạn bàn giao ngắn hạn (30–90 ngày) cần người nắm hiện trạng để tránh mất dữ liệu, treo tài sản hoặc khủng hoảng khách hàng.' },
             { q: '2. Nếu yêu cầu bạn tiếp tục trông coi mảng cũ đang thu hẹp thì xử lý thế nào?', a: 'Dùng câu hỏi hiệu chỉnh để chốt mốc thời gian bàn giao dứt điểm việc cũ (tránh bẫy bảo trì vô thời hạn) và gắn điều kiện chuyển sang vai trò mới từ quý sau.' },
@@ -789,7 +811,7 @@
           { t: 'Balban et al. (2023) — Stanford RCT Cyclic Sighing (PubMed 36630953)', u: 'https://pubmed.ncbi.nlm.nih.gov/36630953/' },
           { t: 'ACT Psychological Flexibility & Career Adaptability (PMC12959957)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12959957/' },
           { t: 'Job Stress & Resource Depletion Spiral (PMC13424781)', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13424781/' },
-          { t: 'Chris Voss "That\'s Right" & Tactical Empathy Framework', u: 'https://www.scienceofpeople.com/never-split-difference-summary/' },
+          { t: 'Chris Voss "That’s Right" & Tactical Empathy Framework', u: 'https://www.scienceofpeople.com/never-split-difference-summary/' },
           { t: 'Crucial Conversations AMPP & ARC Framework', u: 'https://blog.tcea.org/tag/coaching/' },
           { t: 'Internal Mobility & Post-Layoff Redeployment (2026)', u: 'https://worldwellbeingmovement.org/wp-content/uploads/2026/04/Work-Wellbeing-Playbook-2.0-Full-Deck.pdf' }
         ]},
@@ -810,7 +832,7 @@
     };
     /* === KẾT THÚC VÙNG CẬP NHẬT DỮ LIỆU === */
 
-    const STORE_KEY = 'cs_studio_v42_state';
+    const STORE_KEY = 'cs_studio_v42_final_state';
     let appState = {};
     let currentRoadmapView = 'sprint10';
     let breathTimer = null;
@@ -819,89 +841,122 @@
     let breathTick = 0;
     let charts = {};
 
-    document.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      hydrateProfileAndCanvas();
-      renderTriageSliders();
-      renderKeywords();
-      renderQAs();
-      renderMcdaSliders();
-      renderHrTable();
-      renderRoadmap();
-      renderTab7();
-      renderAboutSources();
-      initMainCharts();
-      calcMcda();
-      calcLawBenefits();
-      checkArt29();
-      generateMeetingScript();
-      generateTransferPitch();
-      generateFollowUp();
-      updateInfoPermalink();
-      checkUrlInfoParam();
-    });
+    function fb(val, def) {
+      return (val !== undefined && val !== null && val !== '') ? val : def;
+    }
 
-    function checkUrlInfoParam() {
-      const fullUrl = window.location.search + window.location.hash + window.location.href;
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('info') === '1' |
+    function numVal(val, def) {
+      const n = parseFloat(val);
+      return isNaN(n) ? def : n;
+    }
 
-| fullUrl.includes('info=1')) {
-        openTab('tab8');
-        const b = document.getElementById('infoParamBanner');
-        if (b) b.classList.remove('hidden');
-      }
+    function intVal(val, def) {
+      const n = parseInt(val, 10);
+      return isNaN(n) ? def : n;
+    }
+
+    function escAttr(str) {
+      return String(fb(str, '')).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function openTab(tabId) {
-      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
-      document.querySelectorAll('.nav-pill').forEach(el => el.classList.remove('active'));
-      document.getElementById(tabId).classList.remove('hidden');
-      document.getElementById('nav-' + tabId).classList.add('active');
+      const panels = document.querySelectorAll('.tab-section');
+      for (let i = 0; i < panels.length; i++) {
+        panels[i].classList.add('hidden');
+        panels[i].style.display = 'none';
+      }
+      const pills = document.querySelectorAll('.nav-pill');
+      for (let j = 0; j < pills.length; j++) {
+        pills[j].classList.remove('active');
+      }
+      const target = document.getElementById(tabId);
+      if (target) {
+        target.classList.remove('hidden');
+        target.style.display = 'block';
+      }
+      const btn = document.getElementById('nav-' + tabId);
+      if (btn) {
+        btn.classList.add('active');
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(() => { Object.values(charts).forEach(c => { if (c) c.resize(); }); }, 80);
+      setTimeout(function() {
+        const keys = Object.keys(charts);
+        for (let k = 0; k < keys.length; k++) {
+          const ch = charts[keys[k]];
+          if (ch && typeof ch.resize === 'function') {
+            ch.resize();
+          }
+        }
+      }, 80);
+    }
+
+    function hasInfoParam() {
+      const qs = window.location.search;
+      const hs = window.location.hash;
+      const hr = window.location.href;
+      if (new URLSearchParams(qs).get('info') === '1') return true;
+      if (qs.indexOf('info=1') !== -1) return true;
+      if (hs.indexOf('info=1') !== -1) return true;
+      if (hr.indexOf('info=1') !== -1) return true;
+      return false;
+    }
+
+    function checkUrlInfoParam() {
+      if (hasInfoParam()) {
+        openTab('tab8');
+        const b = document.getElementById('infoParamBanner');
+        if (b) {
+          b.classList.remove('hidden');
+          b.style.display = 'flex';
+        }
+      }
     }
 
     function loadState() {
-      const saved = localStorage.getItem(STORE_KEY);
-      if (saved) {
-        try { appState = JSON.parse(saved); return; } catch (e) {}
-      }
-      resetToPreset(APP_DATA.defaultMode |
-
-| 'kd3', false);
+      try {
+        const saved = localStorage.getItem(STORE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') {
+            appState = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+      resetToPreset(fb(APP_DATA.defaultMode, 'kd3'), false);
     }
 
-    function resetToPreset(mode, saveNow = true) {
-      const p = JSON.parse(JSON.stringify(APP_DATA.presets[mode] |
-
-| APP_DATA.presets.kd3));
-      appState = {
-        mode,
+    function resetToPreset(mode, saveNow) {
+      const chosen = APP_DATA.presets[mode] ? APP_DATA.presets[mode] : APP_DATA.presets.kd3;
+      const p = JSON.parse(JSON.stringify(chosen));
+      appState = Object.assign({
+        mode: mode,
         meetingDate: APP_DATA.defaultMeetingDate,
-        ...p,
-        triageVals: APP_DATA.triageCriteria.map(c => c.val),
-        mcda: APP_DATA.mcdaCriteria.map(c => ({ sStay: c.sStay, sTrans: c.sTrans, sExit: c.sExit })),
+        triageVals: APP_DATA.triageCriteria.map(function(c) { return c.val; }),
+        mcda: APP_DATA.mcdaCriteria.map(function(c) { return { sStay: c.sStay, sTrans: c.sTrans, sExit: c.sExit }; }),
         rmChecks: {},
         currentGeminiUrl: APP_DATA.currentGeminiUrl
-      };
+      }, p);
       if (saveNow) persistState();
     }
 
     function persistState() {
-      localStorage.setItem(STORE_KEY, JSON.stringify(appState));
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(appState));
+      } catch (e) {}
     }
 
     function switchPresetMode(mode) {
-      if (mode === 'blank' && !confirm('Chuyển sang Chế độ Bán / White-Label sẽ xóa toàn bộ dữ liệu mẫu nội bộ Fshare/KD3 khỏi trình duyệt để hiện bộ form sạch. Tiếp tục?')) {
-        document.getElementById('presetModeSelect').value = appState.mode |
-
-| 'kd3';
-        return;
+      if (mode === 'blank') {
+        if (!confirm('Chuyển sang Chế độ Bán / White-Label sẽ xóa toàn bộ dữ liệu mẫu nội bộ Fshare/KD3 khỏi trình duyệt để hiện bộ form sạch. Tiếp tục?')) {
+          document.getElementById('presetModeSelect').value = fb(appState.mode, 'kd3');
+          return;
+        }
       }
       resetToPreset(mode, true);
       hydrateProfileAndCanvas();
       renderTriageSliders();
+      renderQuickTemplates();
       renderQAs();
       renderMcdaSliders();
       renderHrTable();
@@ -914,36 +969,19 @@
     }
 
     function hydrateProfileAndCanvas() {
-      document.getElementById('presetModeSelect').value = appState.mode |
-
-| 'kd3';
-      document.getElementById('hdrBrandTag').innerText = appState.brandTag |
-
-| 'CAREER SURVIVAL & RESTRUCTURING STUDIO';
-      document.getElementById('hdrMainTitle').innerText = appState.mainTitle |
-
-| 'Bộ Công Cụ Ứng Phó Tái Cấu Trúc';
-      document.getElementById('inpMeetingDate').value = appState.meetingDate |
-
-| APP_DATA.defaultMeetingDate;
-      document.getElementById('inpUserName').value = appState.userName |
-
-| '';
-      document.getElementById('inpOrgName').value = appState.orgName |
-
-| '';
-      document.getElementById('inpExtraNotes').value = appState.extraNotes |
-
-| '';
-      ['cA_risks', 'cA_assets', 'cA_value', 'cB_boss', 'cB_exec', 'cB_peers', 'cC_accusations', 'cC_facts', 'cC_questions', 'cD_redlines', 'cD_transfer', 'cD_exit', 'trTargetName', 'trStrength', 'trHandover', 'fuReceivers', 'fuNextDate'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = appState[id] |
-
-| '';
-      });
-      document.getElementById('inpCurrentGeminiUrl').value = appState.currentGeminiUrl |
-
-| '';
+      document.getElementById('presetModeSelect').value = fb(appState.mode, 'kd3');
+      document.getElementById('hdrBrandTag').innerText = fb(appState.brandTag, 'SỰ NGHIỆP • RESTRUCTURING STUDIO');
+      document.getElementById('hdrMainTitle').innerText = fb(appState.mainTitle, 'Sự nghiệp - Executive Restructuring & Career Survival Studio v4.2 (2026–2028)');
+      document.getElementById('inpMeetingDate').value = fb(appState.meetingDate, APP_DATA.defaultMeetingDate);
+      document.getElementById('inpUserName').value = fb(appState.userName, '');
+      document.getElementById('inpOrgName').value = fb(appState.orgName, '');
+      document.getElementById('inpExtraNotes').value = fb(appState.extraNotes, '');
+      const ids = ['cA_risks', 'cA_assets', 'cA_value', 'cB_boss', 'cB_exec', 'cB_peers', 'cC_accusations', 'cC_facts', 'cC_questions', 'cD_redlines', 'cD_transfer', 'cD_exit', 'trTargetName', 'trStrength', 'trHandover', 'fuReceivers', 'fuNextDate'];
+      for (let i = 0; i < ids.length; i++) {
+        const el = document.getElementById(ids[i]);
+        if (el) el.value = fb(appState[ids[i]], '');
+      }
+      document.getElementById('inpCurrentGeminiUrl').value = fb(appState.currentGeminiUrl, '');
       updateCountdownBadge();
     }
 
@@ -953,9 +991,7 @@
     }
 
     function saveProfileFields() {
-      appState.meetingDate = document.getElementById('inpMeetingDate').value |
-
-| APP_DATA.defaultMeetingDate;
+      appState.meetingDate = fb(document.getElementById('inpMeetingDate').value, APP_DATA.defaultMeetingDate);
       appState.userName = document.getElementById('inpUserName').value;
       appState.orgName = document.getElementById('inpOrgName').value;
       appState.extraNotes = document.getElementById('inpExtraNotes').value;
@@ -966,47 +1002,59 @@
     }
 
     function updateCountdownBadge() {
-      const mStr = appState.meetingDate |
-
-| APP_DATA.defaultMeetingDate;
+      const mStr = fb(appState.meetingDate, APP_DATA.defaultMeetingDate);
       const now = new Date(APP_DATA.asOfDate + 'T00:00:00');
       const target = new Date(mStr + 'T00:00:00');
       const diff = Math.round((target - now) / (1000 * 60 * 60 * 24));
       const parts = mStr.split('-');
-      const disp = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : mStr;
-      document.getElementById('hdrCountdownBadge').innerText = `${diff >= 0 ? diff : 0} ngày → ${disp}`;
+      const disp = parts.length === 3 ? (parts[2] + '/' + parts[1] + '/' + parts[0]) : mStr;
+      document.getElementById('hdrCountdownBadge').innerText = (diff >= 0 ? diff : 0) + ' ngày → ' + disp;
     }
 
     function saveCanvasFields() {
-      ['cA_risks', 'cA_assets', 'cA_value', 'cB_boss', 'cB_exec', 'cB_peers', 'cC_accusations', 'cC_facts', 'cC_questions', 'cD_redlines', 'cD_transfer', 'cD_exit'].forEach(id => {
-        appState[id] = document.getElementById(id).value;
-      });
+      const ids = ['cA_risks', 'cA_assets', 'cA_value', 'cB_boss', 'cB_exec', 'cB_peers', 'cC_accusations', 'cC_facts', 'cC_questions', 'cD_redlines', 'cD_transfer', 'cD_exit'];
+      for (let i = 0; i < ids.length; i++) {
+        appState[ids[i]] = document.getElementById(ids[i]).value;
+      }
       persistState();
       generateMeetingScript();
+      generateFollowUp();
     }
 
     function saveTransferFields() {
-      ['trTargetName', 'trStrength', 'trHandover'].forEach(id => { appState[id] = document.getElementById(id).value; });
+      const ids = ['trTargetName', 'trStrength', 'trHandover'];
+      for (let i = 0; i < ids.length; i++) {
+        appState[ids[i]] = document.getElementById(ids[i]).value;
+      }
       persistState();
       generateTransferPitch();
+      generateMeetingScript();
     }
 
     function saveFollowUpFields() {
-      ['fuReceivers', 'fuNextDate'].forEach(id => { appState[id] = document.getElementById(id).value; });
+      const ids = ['fuReceivers', 'fuNextDate'];
+      for (let i = 0; i < ids.length; i++) {
+        appState[ids[i]] = document.getElementById(ids[i]).value;
+      }
       persistState();
       generateFollowUp();
     }
 
     function toggleBreathing() {
       if (breathRunning) {
-        clearInterval(breathTimer); breathRunning = false;
+        clearInterval(breathTimer);
+        breathRunning = false;
         document.getElementById('btnBreathStart').innerText = 'Tiếp tục';
         return;
       }
       breathRunning = true;
       document.getElementById('btnBreathStart').innerText = 'Tạm dừng';
-      breathTimer = setInterval(() => {
-        if (breathTotalSec <= 0) { resetBreathing(); document.getElementById('breathPhase').innerText = 'Hoàn tất!'; return; }
+      breathTimer = setInterval(function() {
+        if (breathTotalSec <= 0) {
+          resetBreathing();
+          document.getElementById('breathPhase').innerText = 'Hoàn tất!';
+          return;
+        }
         breathTotalSec--;
         breathTick = (breathTick + 1) % 14;
         const orb = document.getElementById('breathOrb');
@@ -1016,12 +1064,15 @@
         else { phase.innerText = 'Thở ra chậm (Miệng)'; orb.style.transform = 'scale(0.92)'; }
         const m = String(Math.floor(breathTotalSec / 60)).padStart(2, '0');
         const s = String(breathTotalSec % 60).padStart(2, '0');
-        document.getElementById('breathSec').innerText = `${m}:${s}`;
+        document.getElementById('breathSec').innerText = m + ':' + s;
       }, 1000);
     }
 
     function resetBreathing() {
-      clearInterval(breathTimer); breathRunning = false; breathTotalSec = 300; breathTick = 0;
+      clearInterval(breathTimer);
+      breathRunning = false;
+      breathTotalSec = 300;
+      breathTick = 0;
       document.getElementById('breathOrb').style.transform = 'scale(1)';
       document.getElementById('breathPhase').innerText = 'Sẵn sàng';
       document.getElementById('breathSec').innerText = '05:00';
@@ -1029,50 +1080,56 @@
     }
 
     function renderTriageSliders() {
-      document.getElementById('triageSlidersContainer').innerHTML = APP_DATA.triageCriteria.map((item, idx) => {
-        const v = appState.triageVals[idx] ?? item.val;
-        return `<div class="p-2.5 rounded-lg bg-canvas-50 border border-canvas-200">
-          <div class="flex justify-between font-bold text-ink-900 mb-1"><span>${item.label}</span><span id="trVal-${idx}" class="mono text-rose-700">${v}/5</span></div>
-          <input type="range" min="1" max="5" value="${v}" oninput="updateTriage(${idx}, this.value)" class="w-full accent-rose-600" />
-        </div>`;
+      const container = document.getElementById('triageSlidersContainer');
+      container.innerHTML = APP_DATA.triageCriteria.map(function(item, idx) {
+        const v = (appState.triageVals && appState.triageVals[idx] !== undefined) ? appState.triageVals[idx] : item.val;
+        return '<div class="p-2.5 rounded-lg bg-canvas-50 border border-canvas-200">' +
+          '<div class="flex justify-between font-bold text-ink-900 mb-1"><span>' + item.label + '</span><span id="trVal-' + idx + '" class="mono text-rose-700">' + v + '/5</span></div>' +
+          '<input type="range" min="1" max="5" value="' + v + '" oninput="updateTriage(' + idx + ', this.value)" class="w-full accent-rose-600" />' +
+          '</div>';
       }).join('');
       calcTriage();
     }
 
     function updateTriage(idx, val) {
-      appState.triageVals[idx] = parseInt(val);
+      if (!appState.triageVals) appState.triageVals = [];
+      appState.triageVals[idx] = intVal(val, 3);
       document.getElementById('trVal-' + idx).innerText = val + '/5';
       persistState();
       calcTriage();
     }
 
     function calcTriage() {
-      const sum = appState.triageVals.reduce((a, b) => a + b, 0);
+      const vals = appState.triageVals ? appState.triageVals : [];
+      let sum = 0;
+      for (let i = 0; i < vals.length; i++) sum += vals[i];
       const badge = document.getElementById('triageBadge');
       const box = document.getElementById('triageResultBox');
       if (sum >= 23) {
         badge.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800';
-        badge.innerText = `Cảnh báo Đỏ (${sum}/30)`;
+        badge.innerText = 'Cảnh báo Đỏ (' + sum + '/30)';
         box.className = 'p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-xs text-rose-950 leading-relaxed';
-        box.innerHTML = `<strong>Khuyến nghị Triage Ngay (${sum}/30):</strong> Ngừng xin giữ mô hình cũ. Khóa 3 bước: (1) Dùng Canvas A (bàn giao DC5/DC7 & thúc PIU) làm đòn bẩy uy tín; (2) Gặp trước sếp gần bản nháp 60%; (3) Khóa hạn rút khỏi việc bảo trì cũ ở Q1/2027 và không tự viết đơn xin nghỉ ngang.`;
+        box.innerHTML = '<strong>Khuyến nghị Triage Ngay (' + sum + '/30):</strong> Ngừng xin giữ mô hình cũ. Khóa 3 bước: (1) Dùng Canvas A (bàn giao DC5/DC7 & thúc PIU) làm đòn bẩy uy tín; (2) Gặp trước sếp gần bản nháp 60%; (3) Khóa hạn rút khỏi việc bảo trì cũ ở Q1/2027 và không tự viết đơn xin nghỉ ngang.';
       } else if (sum >= 15) {
         badge.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900';
-        badge.innerText = `Nguy cơ Trung bình (${sum}/30)`;
+        badge.innerText = 'Nguy cơ Trung bình (' + sum + '/30)';
         box.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 leading-relaxed';
-        box.innerHTML = `<strong>Khuyến nghị Đàm Phán Chuyển Tiếp (${sum}/30):</strong> Chuẩn bị kỹ kiểm toán cáo buộc và sẵn sàng phương án xin chuyển nội bộ (Tab 4).`;
+        box.innerHTML = '<strong>Khuyến nghị Đàm Phán Chuyển Tiếp (' + sum + '/30):</strong> Chuẩn bị kỹ kiểm toán cáo buộc và sẵn sàng phương án xin chuyển nội bộ (Tab 4).';
       } else {
         badge.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold bg-jade-100 text-jade-900';
-        badge.innerText = `Kiểm soát Tốt (${sum}/30)`;
+        badge.innerText = 'Kiểm soát Tốt (' + sum + '/30)';
         box.className = 'p-3.5 rounded-xl bg-jade-50 border border-jade-600/30 text-xs text-jade-950 leading-relaxed';
-        box.innerHTML = `<strong>Trạng thái Vững Vàng (${sum}/30):</strong> Tiếp tục giữ nhịp báo cáo chủ động và thực hiện đúng mốc lộ trình Tab 6.`;
+        box.innerHTML = '<strong>Trạng thái Vững Vàng (' + sum + '/30):</strong> Tiếp tục giữ nhịp báo cáo chủ động và thực hiện đúng mốc lộ trình Tab 6.';
       }
     }
 
     function copyCanvasBrief() {
-      const txt = `=== TÓM TẮT 4 CANVAS REVIEW (${appState.meetingDate}) ===\n[A. HẠ TẦNG & RỦI RO BÀN GIAO]\n${appState.cA_risks}\n- Tài sản: ${appState.cA_assets}\n- Vai trò mới: ${appState.cA_value}\n\n[B. BÊN LIÊN QUAN]\n- Sếp trực tiếp: ${appState.cB_boss}\n- BGĐ: ${appState.cB_exec}\n- PIU / SIS / Tiếp nhận / HR: ${appState.cB_peers}\n\n[C. KIỂM TOÁN CÁO BUỘC & STATE]\n${appState.cC_accusations}\n- Nhận trách nhiệm: ${appState.cC_facts}\n- Câu hỏi hiệu chỉnh: ${appState.cC_questions}\n\n[D. GIỚI HẠN ĐỎ & 3 ĐƯỜNG LUI]\n- Red lines: ${appState.cD_redlines}\n- Xin chuyển nội bộ: ${appState.cD_transfer}\n- Pháp lý: ${appState.cD_exit}`;
-      navigator.clipboard.writeText(txt).then(() => {
-        const b = document.getElementById('btnCopyCanvas'); b.innerText = 'Đã sao chép 4 Canvas!'; setTimeout(() => { b.innerText = 'Sao chép Tóm tắt 4 Canvas'; }, 2000);
-      });
+      const txt = '=== TÓM TẮT 4 CANVAS REVIEW (' + appState.meetingDate + ') ===\n' +
+        '[A. HẠ TẦNG & RỦI RO BÀN GIAO]\n' + fb(appState.cA_risks, '') + '\n- Tài sản: ' + fb(appState.cA_assets, '') + '\n- Vai trò mới: ' + fb(appState.cA_value, '') + '\n\n' +
+        '[B. BÊN LIÊN QUAN]\n- Sếp trực tiếp: ' + fb(appState.cB_boss, '') + '\n- BGĐ: ' + fb(appState.cB_exec, '') + '\n- PIU / SIS / Tiếp nhận / HR: ' + fb(appState.cB_peers, '') + '\n\n' +
+        '[C. KIỂM TOÁN CÁO BUỘC & STATE]\n' + fb(appState.cC_accusations, '') + '\n- Nhận trách nhiệm: ' + fb(appState.cC_facts, '') + '\n- Câu hỏi hiệu chỉnh: ' + fb(appState.cC_questions, '') + '\n\n' +
+        '[D. GIỚI HẠN ĐỎ & 3 ĐƯỜNG LUI]\n- Red lines: ' + fb(appState.cD_redlines, '') + '\n- Xin chuyển nội bộ: ' + fb(appState.cD_transfer, '') + '\n- Pháp lý: ' + fb(appState.cD_exit, '');
+      copyTextDirect(txt, 'btnCopyCanvas', 'Đã sao chép 4 Canvas!', 'Sao chép Tóm tắt 4 Canvas');
     }
 
     function generateMeetingScript() {
@@ -1081,85 +1138,116 @@
       const tone = document.getElementById('scrTone').value;
 
       if (target === 'piu_sis') {
-        document.getElementById('generatedScriptBox').innerText = `Chào Bảo (PIU) và anh em đội Tech SIS,\n\nCập nhật hiện trạng hạ tầng đến cuối tháng 11/2026: sau khi thu hồi 100% 125 Uploader lớn (02/11/2026), tổng dung lượng sử dụng đã giảm từ ~2,8 PB xuống ~1,2 PB. Tại DC5, nhóm đã gom trống xong 32/38 server (~1,3 PB) cho nhu cầu Dev/Test nội bộ, trong đó có 6 server Bảo (PIU) đã chọn.\n\nTuy nhiên đến nay SIS vẫn chưa nhận được order cấu hình chi tiết cho 6 server này để triển khai qua Gateway DC5. Nhờ Bảo xác nhận và gửi order chính thức sang SIS trước ngày [chốt ngày trong T12] để kịp tiến độ review và bàn giao mặt bằng sạch. Nếu sau mốc này PIU chưa có kế hoạch sử dụng, bên mình xin phép báo cáo BGĐ nhập 6 máy vào quỹ tài nguyên trống chung để điều phối cho đơn vị khác đang cần gấp.\n\nSong song, cụm DC7 đang tiếp tục gom cuốn chiếu trong T12/2026 – đầu 2027 để bóp gọn còn 7–10 server HDD duy trì B2C đến 2028. Cảm ơn các anh em phối hợp!`;
+        document.getElementById('generatedScriptBox').innerText =
+          'Chào Bảo (PIU) và anh em đội Tech SIS,\n\n' +
+          'Cập nhật hiện trạng hạ tầng đến cuối tháng 11/2026: sau khi thu hồi 100% 125 Uploader lớn (02/11/2026), tổng dung lượng sử dụng đã giảm từ ~2,8 PB xuống ~1,2 PB. Tại DC5, nhóm đã gom trống xong 32/38 server (~1,3 PB) cho nhu cầu Dev/Test nội bộ, trong đó có 6 server Bảo (PIU) đã chọn.\n\n' +
+          'Tuy nhiên đến nay SIS vẫn chưa nhận được order cấu hình chi tiết cho 6 server này để triển khai qua Gateway DC5. Nhờ Bảo xác nhận và gửi order chính thức sang SIS trước ngày [chốt ngày trong T12] để kịp tiến độ review và bàn giao mặt bằng sạch. Nếu sau mốc này PIU chưa có kế hoạch sử dụng, bên mình xin phép báo cáo BGĐ nhập 6 máy vào quỹ tài nguyên trống chung để điều phối cho đơn vị khác đang cần gấp.\n\n' +
+          'Song song, cụm DC7 đang tiếp tục gom cuốn chiếu trong T12/2026 – đầu 2027 để bóp gọn còn 7–10 server HDD duy trì B2C đến 2028. Cảm ơn các anh em phối hợp!';
         return;
       }
 
       if (target === 'transfer_unit') {
-        document.getElementById('generatedScriptBox').innerText = `Kính gửi ${appState.trTargetName |
-
-| 'Anh/Chị Lãnh đạo Bộ phận Tiếp nhận'},\n\nTrong bối cảnh tái cơ cấu lại đơn vị cũ sau khi dừng các hướng kinh doanh lưu trữ cũ, em chủ động trao đổi nguyện vọng được đánh giá luân chuyển sang đơn vị mình.\n\nNhững điểm em có thể tạo giá trị ngay mà không tốn thời gian làm quen văn hóa công ty: ${appState.trStrength}.\n\nVề trách nhiệm dọn dẹp đơn vị cũ, em cam kết: ${appState.trHandover}, tuyệt đối không để tồn đọng rủi ro hay kéo việc sang bộ phận mới. Kính mong anh/chị dành 15 phút trao đổi về đầu việc mở phù hợp và quy trình chuyển theo Điều 33 cùng HR.`;
+        document.getElementById('generatedScriptBox').innerText =
+          'Kính gửi ' + fb(appState.trTargetName, 'Anh/Chị Lãnh đạo Bộ phận Tiếp nhận') + ',\n\n' +
+          'Trong bối cảnh tái cơ cấu lại đơn vị cũ sau khi dừng các hướng kinh doanh lưu trữ cũ, em chủ động trao đổi nguyện vọng được đánh giá luân chuyển sang đơn vị mình.\n\n' +
+          'Những điểm em có thể tạo giá trị ngay mà không tốn thời gian làm quen văn hóa công ty: ' + fb(appState.trStrength, '') + '.\n\n' +
+          'Về trách nhiệm dọn dẹp đơn vị cũ, em cam kết: ' + fb(appState.trHandover, '') + ', tuyệt đối không để tồn đọng rủi ro hay kéo việc sang bộ phận mới. Kính mong anh/chị dành 15 phút trao đổi về đầu việc mở phù hợp và quy trình chuyển theo Điều 33 cùng HR.';
         return;
       }
 
-      const greeting = target === 'direct' ? 'Anh Sơn ơi (em xin trao đổi nhanh 15 phút bản nháp 60% trước buổi review),' : (target === 'hr' ? 'Thưa anh/chị Nhân sự (HR) và Ban Điều Hành,' : 'Thưa anh Thế Anh và các anh trong Ban Điều Hành,');
-      let openBlock = '';
+      let greeting = 'Thưa anh Thế Anh và các anh trong Ban Điều Hành,';
+      if (target === 'direct') greeting = 'Anh Sơn ơi (em xin trao đổi nhanh 15 phút bản nháp 60% trước buổi review),';
+      else if (target === 'hr') greeting = 'Thưa anh/chị Nhân sự (HR) và Ban Điều Hành,';
+
+      let openBlock = fb(appState.cC_facts, '');
       if (tone === 'empathy') {
-        openBlock = `Trước khi nói về bước tiếp theo, em muốn gọi tên thẳng những điểm mà em hiểu các anh đang rất sốt ruột và không hài lòng:\n${appState.cC_accusations}\n\nCó đúng là trọng tâm lớn nhất của các anh lúc này là phải chấm dứt ngay việc duy trì một cơ cấu phòng không còn phương án thương mại, đồng thời khóa an toàn phần dữ liệu tồn đọng và giải phóng hạ tầng trống về đúng chỗ hữu ích không ạ? (Chờ xác nhận "Đúng rồi")`;
+        openBlock = 'Trước khi nói về bước tiếp theo, em muốn gọi tên thẳng những điểm mà em hiểu các anh đang rất sốt ruột và không hài lòng:\n' +
+          fb(appState.cC_accusations, '') +
+          '\n\nCó đúng là trọng tâm lớn nhất của các anh lúc này là phải chấm dứt ngay việc duy trì một cơ cấu phòng không còn phương án thương mại, đồng thời khóa an toàn phần dữ liệu tồn đọng và giải phóng hạ tầng trống về đúng chỗ hữu ích không ạ? (Chờ xác nhận "Đúng rồi")';
       } else if (tone === 'ampp') {
-        openBlock = `[A-Acknowledge & Paraphrase]: Em hiểu áp lực tinh gọn bộ máy và yêu cầu hiệu quả B2B lúc này rất gắt. ${appState.cC_facts}\n[R-Reframe]: Thay vì bàn chuyện giữ phòng cũ, em xin đưa toàn bộ cuộc trao đổi sang bài toán làm sao bàn giao sạch hai cụm DC5/DC7 và đặt đúng người vào đúng đầu việc mới.`;
-      } else {
-        openBlock = `${appState.cC_facts}`;
+        openBlock = '[A-Acknowledge & Paraphrase]: Em hiểu áp lực tinh gọn bộ máy và yêu cầu hiệu quả B2B lúc này rất gắt. ' + fb(appState.cC_facts, '') +
+          '\n[R-Reframe]: Thay vì bàn chuyện giữ phòng cũ, em xin đưa toàn bộ cuộc trao đổi sang bài toán làm sao bàn giao sạch hai cụm DC5/DC7 và đặt đúng người vào đúng đầu việc mới.';
       }
 
       let bodyBlock = '';
       if (goal === 'reposition') {
-        bodyBlock = `Hôm nay em không xin giữ mô hình phòng cũ. Em đề xuất gói hành động 3 phần:\n${appState.cA_risks}\n\nĐịnh hướng cá nhân tránh rơi vào bẫy bảo trì đến 2028: ${appState.cA_value}\n\nCâu hỏi hiệu chỉnh cùng các anh:\n${appState.cC_questions}`;
+        bodyBlock = 'Hôm nay em không xin giữ mô hình phòng cũ. Em đề xuất gói hành động 3 phần:\n' +
+          fb(appState.cA_risks, '') +
+          '\n\nĐịnh hướng cá nhân tránh rơi vào bẫy bảo trì đến 2028: ' + fb(appState.cA_value, '') +
+          '\n\nCâu hỏi hiệu chỉnh cùng các anh:\n' + fb(appState.cC_questions, '');
       } else if (goal === 'transfer') {
-        bodyBlock = `Khi phòng cũ giải thể đầu mối độc lập, để giữ nguồn lực đã am hiểu hệ thống, em đề xuất lộ trình 2 chặng: (1) Hoàn tất gom cuốn chiếu DC7 và chốt bàn giao DC5 trong Q1/2027; (2) Thực hiện điều chuyển nội bộ chính thức sang:\n${appState.cD_transfer}\n\nTheo các anh, thời điểm và đầu mối bàn giao nào giúp đơn vị tiếp nhận đón người êm nhất?`;
+        bodyBlock = 'Khi phòng cũ giải thể đầu mối độc lập, để giữ nguồn lực đã am hiểu hệ thống, em đề xuất lộ trình 2 chặng: (1) Hoàn tất gom cuốn chiếu DC7 và chốt bàn giao DC5 trong Q1/2027; (2) Thực hiện điều chuyển nội bộ chính thức sang:\n' +
+          fb(appState.cD_transfer, '') +
+          '\n\nTheo các anh, thời điểm và đầu mối bàn giao nào giúp đơn vị tiếp nhận đón người êm nhất?';
       } else if (goal === 'unblock_piu') {
-        bodyBlock = `Điểm cần BGĐ hỗ trợ bấm nút ngay trong buổi làm việc: ấn định hạn chót để PIU (Bảo) gửi order cấu hình 6 server DC5 sang SIS triển khai qua Gateway DC5, tách bạch dứt điểm trách nhiệm của nhóm vận hành cũ trước 31/12/2026.`;
+        bodyBlock = 'Điểm cần BGĐ hỗ trợ bấm nút ngay trong buổi làm việc: ấn định hạn chót để PIU (Bảo) gửi order cấu hình 6 server DC5 sang SIS triển khai qua Gateway DC5, tách bạch dứt điểm trách nhiệm của nhóm vận hành cũ trước 31/12/2026.';
       } else {
-        bodyBlock = `Em hoàn toàn tôn trọng quyết định cơ cấu tổng thể của công ty. Nếu phương án mới không còn vị trí phù hợp, em cam kết bàn giao 100% tài liệu, dữ liệu ~1,2 PB và mặt bằng DC5/DC7 an toàn. Về thủ tục, nhờ các anh và HR trao đổi rõ lộ trình thông báo và chính sách áp dụng theo đúng quy chế công ty (Điều 42/47 BLLĐ nếu thuộc diện thay đổi cơ cấu) để hai bên phối hợp trọn vẹn nhất.`;
+        bodyBlock = 'Em hoàn toàn tôn trọng quyết định cơ cấu tổng thể của công ty. Nếu phương án mới không còn vị trí phù hợp, em cam kết bàn giao 100% tài liệu, dữ liệu ~1,2 PB và mặt bằng DC5/DC7 an toàn. Về thủ tục, nhờ các anh và HR trao đổi rõ lộ trình thông báo và chính sách áp dụng theo đúng quy chế công ty (Điều 42/47 BLLĐ nếu thuộc diện thay đổi cơ cấu) để hai bên phối hợp trọn vẹn nhất.';
       }
-      document.getElementById('generatedScriptBox').innerText = `${greeting}\n\n${openBlock}\n\n${bodyBlock}`;
+      document.getElementById('generatedScriptBox').innerText = greeting + '\n\n' + openBlock + '\n\n' + bodyBlock;
+    }
+
+    function renderQuickTemplates() {
+      const list = fb(appState.quickTemplates, []);
+      document.getElementById('quickTemplatesGrid').innerHTML = list.map(function(t) {
+        return '<div class="p-3.5 rounded-xl bg-canvas-50 border border-canvas-200 space-y-2">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<strong class="text-ink-900 font-extrabold">' + t.title + '</strong>' +
+            '<button type="button" id="btn-' + t.id + '" onclick="copyEl(\'' + t.id + '\',\'btn-' + t.id + '\')" class="px-2.5 py-1 rounded-md bg-cobalt-600 text-white text-[11px] font-bold shrink-0">Sao chép</button>' +
+          '</div>' +
+          '<pre id="' + t.id + '" class="whitespace-pre-wrap font-sans text-[11.5px] text-ink-800 bg-white p-3 rounded-lg border border-canvas-200 leading-relaxed">' + escAttr(t.body) + '</pre>' +
+        '</div>';
+      }).join('');
     }
 
     function renderKeywords() {
-      const q = (document.getElementById('kwFilter').value |
-
-| '').toLowerCase();
-      const rows = APP_DATA.keywords.filter(k => !q |
-
-| k.bad.toLowerCase().includes(q) |
-| k.good.toLowerCase().includes(q) |
-| k.note.toLowerCase().includes(q));
-      document.getElementById('keywordsGrid').innerHTML = rows.map(k => `<div class="p-3.5 rounded-xl bg-canvas-50 border border-canvas-200 space-y-1.5">
-        <div class="text-rose-700 font-semibold">✕ Tránh nói: ${k.bad}</div>
-        <div class="text-jade-800 font-extrabold">✓ Nên nói: ${k.good}</div>
-        <div class="text-[11px] text-ink-600 pt-1 border-t border-canvas-200">${k.note}</div>
-      </div>`).join('');
+      const inp = document.getElementById('kwFilter');
+      const q = (inp && inp.value) ? inp.value.toLowerCase() : '';
+      const rows = APP_DATA.keywords.filter(function(k) {
+        if (!q) return true;
+        if (k.bad.toLowerCase().indexOf(q) !== -1) return true;
+        if (k.good.toLowerCase().indexOf(q) !== -1) return true;
+        if (k.note.toLowerCase().indexOf(q) !== -1) return true;
+        return false;
+      });
+      document.getElementById('keywordsGrid').innerHTML = rows.map(function(k) {
+        return '<div class="p-3.5 rounded-xl bg-canvas-50 border border-canvas-200 space-y-1.5">' +
+          '<div class="text-rose-700 font-semibold">✕ Tránh nói: ' + k.bad + '</div>' +
+          '<div class="text-jade-800 font-extrabold">✓ Nên nói: ' + k.good + '</div>' +
+          '<div class="text-[11px] text-ink-600 pt-1 border-t border-canvas-200">' + k.note + '</div>' +
+          '</div>';
+      }).join('');
     }
 
     function renderQAs() {
-      const qas = appState.qas |
-
-| [];
-      document.getElementById('qaList').innerHTML = qas.map((it, i) => `<details class="group rounded-xl border border-canvas-200 bg-canvas-50 open:bg-white open:border-cobalt-300" ${i === 0 ? 'open' : ''}>
-        <summary class="cursor-pointer p-3 text-xs sm:text-sm font-extrabold text-ink-900 flex justify-between list-none"><span>${it.q}</span><span class="text-cobalt-600 font-black ml-2">▾</span></summary>
-        <div class="px-3.5 pb-3 pt-1 text-xs text-ink-700 leading-relaxed border-t border-canvas-200/70">${it.a}</div>
-      </details>`).join('');
+      const qas = fb(appState.qas, []);
+      document.getElementById('qaList').innerHTML = qas.map(function(it, i) {
+        return '<details class="group rounded-xl border border-canvas-200 bg-canvas-50 open:bg-white open:border-cobalt-300"' + (i === 0 ? ' open' : '') + '>' +
+          '<summary class="cursor-pointer p-3 text-xs sm:text-sm font-extrabold text-ink-900 flex justify-between list-none"><span>' + it.q + '</span><span class="text-cobalt-600 font-black ml-2">▾</span></summary>' +
+          '<div class="px-3.5 pb-3 pt-1 text-xs text-ink-700 leading-relaxed border-t border-canvas-200/70">' + it.a + '</div>' +
+          '</details>';
+      }).join('');
     }
 
     function renderMcdaSliders() {
-      document.getElementById('mcdaSliders').innerHTML = APP_DATA.mcdaCriteria.map((c, idx) => {
-        const cur = appState.mcda[idx] |
-
-| { sStay: c.sStay, sTrans: c.sTrans, sExit: c.sExit };
-        return `<div class="p-3 rounded-xl bg-canvas-50 border border-canvas-200 space-y-2">
-          <div class="flex justify-between font-bold text-ink-900"><span>${c.name}</span><span class="mono text-cobalt-700">Trọng số ${c.w}%</span></div>
-          <div class="grid grid-cols-3 gap-2 text-[11px]">
-            <div><span class="block text-ink-600">Ở lại: <strong id="mcS-${idx}">${cur.sStay}</strong></span><input type="range" min="1" max="10" value="${cur.sStay}" oninput="updateMcda(${idx},'sStay',this.value)" class="w-full accent-cobalt-600" /></div>
-            <div><span class="block text-jade-800">Xin chuyển: <strong id="mcT-${idx}">${cur.sTrans}</strong></span><input type="range" min="1" max="10" value="${cur.sTrans}" oninput="updateMcda(${idx},'sTrans',this.value)" class="w-full accent-jade-600" /></div>
-            <div><span class="block text-ochre-800">Layoff/Ngoài: <strong id="mcE-${idx}">${cur.sExit}</strong></span><input type="range" min="1" max="10" value="${cur.sExit}" oninput="updateMcda(${idx},'sExit',this.value)" class="w-full accent-ochre-600" /></div>
-          </div>
-        </div>`;
+      document.getElementById('mcdaSliders').innerHTML = APP_DATA.mcdaCriteria.map(function(c, idx) {
+        const cur = (appState.mcda && appState.mcda[idx]) ? appState.mcda[idx] : { sStay: c.sStay, sTrans: c.sTrans, sExit: c.sExit };
+        return '<div class="p-3 rounded-xl bg-canvas-50 border border-canvas-200 space-y-2">' +
+          '<div class="flex justify-between font-bold text-ink-900"><span>' + c.name + '</span><span class="mono text-cobalt-700">Trọng số ' + c.w + '%</span></div>' +
+          '<div class="grid grid-cols-3 gap-2 text-[11px]">' +
+            '<div><span class="block text-ink-600">Ở lại: <strong id="mcS-' + idx + '">' + cur.sStay + '</strong></span><input type="range" min="1" max="10" value="' + cur.sStay + '" oninput="updateMcda(' + idx + ',\'sStay\',this.value)" class="w-full accent-cobalt-600" /></div>' +
+            '<div><span class="block text-jade-800">Xin chuyển: <strong id="mcT-' + idx + '">' + cur.sTrans + '</strong></span><input type="range" min="1" max="10" value="' + cur.sTrans + '" oninput="updateMcda(' + idx + ',\'sTrans\',this.value)" class="w-full accent-jade-600" /></div>' +
+            '<div><span class="block text-ochre-800">Layoff/Ngoài: <strong id="mcE-' + idx + '">' + cur.sExit + '</strong></span><input type="range" min="1" max="10" value="' + cur.sExit + '" oninput="updateMcda(' + idx + ',\'sExit\',this.value)" class="w-full accent-ochre-600" /></div>' +
+          '</div>' +
+        '</div>';
       }).join('');
       calcMcda();
     }
 
     function updateMcda(idx, key, val) {
-      appState.mcda[idx][key] = parseInt(val);
+      if (!appState.mcda) appState.mcda = [];
+      if (!appState.mcda[idx]) appState.mcda[idx] = { sStay: 5, sTrans: 5, sExit: 5 };
+      appState.mcda[idx][key] = intVal(val, 5);
       const map = { sStay: 'mcS-', sTrans: 'mcT-', sExit: 'mcE-' };
       document.getElementById(map[key] + idx).innerText = val;
       persistState();
@@ -1168,16 +1256,19 @@
 
     function calcMcda() {
       let s1 = 0, s2 = 0, s3 = 0;
-      APP_DATA.mcdaCriteria.forEach((c, i) => {
-        const cur = appState.mcda[i] |
-
-| c;
+      for (let i = 0; i < APP_DATA.mcdaCriteria.length; i++) {
+        const c = APP_DATA.mcdaCriteria[i];
+        const cur = (appState.mcda && appState.mcda[i]) ? appState.mcda[i] : c;
         s1 += (c.w / 100) * cur.sStay;
         s2 += (c.w / 100) * cur.sTrans;
         s3 += (c.w / 100) * cur.sExit;
-      });
-      const arr = [{ n: 'Ở lại tái định vị', v: s1 }, { n: 'Xin chuyển nội bộ', v: s2 }, { n: 'Layoff (Điều 42) / Việc ngoài', v: s3 }].sort((a, b) => b.v - a.v);
-      document.getElementById('mcdaWinnerBox').innerHTML = `Phương án tối ưu hiện tại theo điểm của bạn: <strong class="text-jade-800">${arr[0].n} (${arr[0].v.toFixed(2)}/10)</strong> → Tiếp theo: ${arr[1].n} (${arr[1].v.toFixed(2)}/10) → ${arr[2].n} (${arr[2].v.toFixed(2)}/10).`;
+      }
+      const arr = [
+        { n: 'Ở lại tái định vị', v: s1 },
+        { n: 'Xin chuyển nội bộ', v: s2 },
+        { n: 'Layoff (Điều 42) / Việc ngoài', v: s3 }
+      ].sort(function(a, b) { return b.v - a.v; });
+      document.getElementById('mcdaWinnerBox').innerHTML = 'Phương án tối ưu hiện tại theo điểm của bạn: <strong class="text-jade-800">' + arr[0].n + ' (' + arr[0].v.toFixed(2) + '/10)</strong> → Tiếp theo: ' + arr[1].n + ' (' + arr[1].v.toFixed(2) + '/10) → ' + arr[2].n + ' (' + arr[2].v.toFixed(2) + '/10).';
       if (charts.mcda) {
         charts.mcda.data.datasets[0].data = [Number(s1.toFixed(2)), Number(s2.toFixed(2)), Number(s3.toFixed(2))];
         charts.mcda.update();
@@ -1185,51 +1276,38 @@
     }
 
     function generateTransferPitch() {
-      const target = appState.trTargetName |
-
-| '[Ban Lãnh Đạo Bộ Phận Tiếp Nhận]';
-      const str = appState.trStrength |
-
-| '';
-      const hnd = appState.trHandover |
-
-| '';
-      document.getElementById('transferPitchBox').innerText = `Kính gửi ${target},\n\nTrong bối cảnh tái cấu trúc mô hình hoạt động phòng ban cũ tại ${appState.orgName}, em chủ động trao đổi nguyện vọng được đánh giá luân chuyển sang đơn vị mình.\n\nĐiểm em tự tin có thể đóng góp ngay cho team (không mất thời gian làm quen văn hóa nội bộ): ${str}.\n\nVề trách nhiệm hiện tại, em cam kết: ${hnd}, tuyệt đối không để tồn đọng rủi ro trước khi chuyển giao.\n\nKính mong anh/chị dành 15 phút trao đổi để xem xét mức độ phù hợp với vị trí đang mở và phối hợp HR lập phụ lục chuyển vị trí theo Điều 33. Em xin chân thành cảm ơn!`;
+      const target = fb(appState.trTargetName, '[Ban Lãnh Đạo Bộ Phận Tiếp Nhận]');
+      const str = fb(appState.trStrength, '');
+      const hnd = fb(appState.trHandover, '');
+      document.getElementById('transferPitchBox').innerText =
+        'Kính gửi ' + target + ',\n\n' +
+        'Trong bối cảnh tái cấu trúc mô hình hoạt động phòng ban cũ tại ' + fb(appState.orgName, 'công ty') + ', em chủ động trao đổi nguyện vọng được đánh giá luân chuyển sang đơn vị mình.\n\n' +
+        'Điểm em tự tin có thể đóng góp ngay cho team (không mất thời gian làm quen văn hóa nội bộ): ' + str + '.\n\n' +
+        'Về trách nhiệm hiện tại, em cam kết: ' + hnd + ', tuyệt đối không để tồn đọng rủi ro trước khi chuyển giao.\n\n' +
+        'Kính mong anh/chị dành 15 phút trao đổi để xem xét mức độ phù hợp với vị trí đang mở và phối hợp HR lập phụ lục chuyển vị trí theo Điều 33. Em xin chân thành cảm ơn!';
     }
 
     function renderHrTable() {
-      const hr = appState.hrTeam |
-
-| [];
-      document.getElementById('hrTableBody').innerHTML = hr.map(h => `<tr class="hover:bg-canvas-50">
-        <td class="p-3 align-top"><strong class="text-ink-900 block">${h.name}</strong><span class="inline-block mt-1 px-2 py-0.5 rounded bg-jade-100 text-jade-900 font-bold text-[10px]">${h.kpi}</span></td>
-        <td class="p-3 align-top text-ink-700">${h.core}</td>
-        <td class="p-3 align-top font-bold text-cobalt-800">${h.dest}</td>
-        <td class="p-3 align-top text-ink-700">${h.talk}</td>
-      </tr>`).join('');
+      const hr = fb(appState.hrTeam, []);
+      document.getElementById('hrTableBody').innerHTML = hr.map(function(h) {
+        return '<tr class="hover:bg-canvas-50">' +
+          '<td class="p-3 align-top"><strong class="text-ink-900 block">' + h.name + '</strong><span class="inline-block mt-1 px-2 py-0.5 rounded bg-jade-100 text-jade-900 font-bold text-[10px]">' + h.kpi + '</span></td>' +
+          '<td class="p-3 align-top text-ink-700">' + h.core + '</td>' +
+          '<td class="p-3 align-top font-bold text-cobalt-800">' + h.dest + '</td>' +
+          '<td class="p-3 align-top text-ink-700">' + h.talk + '</td>' +
+        '</tr>';
+      }).join('');
     }
 
     function calcLawBenefits() {
-      const sal = parseFloat(document.getElementById('lawSalary').value) |
-
-| 0;
-      const bhtnSal = parseFloat(document.getElementById('lawBhtnSal').value) |
-
-| 0;
-      const totY = parseFloat(document.getElementById('lawTotalYrs').value) |
-
-| 0;
-      const paidY = parseFloat(document.getElementById('lawPaidYrs').value) |
-
-| 0;
-      const reg = parseInt(document.getElementById('lawRegion').value);
-      const yr = parseInt(document.getElementById('lawYear').value);
-      const bhtnMo = parseInt(document.getElementById('lawBhtnMonths').value) |
-
-| 0;
-      const extraMo = parseFloat(document.getElementById('lawExtraMo').value) |
-
-| 0;
+      const sal = numVal(document.getElementById('lawSalary').value, 0);
+      const bhtnSal = numVal(document.getElementById('lawBhtnSal').value, 0);
+      const totY = numVal(document.getElementById('lawTotalYrs').value, 0);
+      const paidY = numVal(document.getElementById('lawPaidYrs').value, 0);
+      const reg = intVal(document.getElementById('lawRegion').value, 1);
+      const yr = intVal(document.getElementById('lawYear').value, 2027);
+      const bhtnMo = intVal(document.getElementById('lawBhtnMonths').value, 0);
+      const extraMo = numVal(document.getElementById('lawExtraMo').value, 0);
       const inPol = document.getElementById('lawInPolicy').checked;
 
       const minW = APP_DATA.minWages[yr][reg];
@@ -1237,17 +1315,18 @@
       const uncovRaw = Math.max(0, totY - paidY);
       const whole = Math.floor(uncovRaw);
       const frac = uncovRaw - whole;
-      const uncov = frac === 0 ? whole : (frac <= 0.5 ? whole + 0.5 : whole + 1);
+      let uncov = whole;
+      if (frac > 0) uncov = (frac <= 0.5) ? (whole + 0.5) : (whole + 1);
 
       const statArt47 = totY >= 1 ? Math.max(2 * sal, uncov * sal) : 0;
-      const statArt46 = totY >= 1 ? 0.5 * uncov * sal : 0;
+      const statArt46 = totY >= 1 ? (0.5 * uncov * sal) : 0;
       const extraGross = extraMo * sal;
-      const extraNet = inPol ? extraGross : extraGross * 0.90;
+      const extraNet = inPol ? extraGross : (extraGross * 0.90);
 
       const bhtnMonthly = Math.min(0.6 * bhtnSal, capMonthly);
       let bhtnDur = 0;
       if (bhtnMo >= 12) {
-        bhtnDur = bhtnMo <= 36 ? 3 : Math.min(12, 3 + Math.floor((bhtnMo - 36) / 12));
+        bhtnDur = (bhtnMo <= 36) ? 3 : Math.min(12, 3 + Math.floor((bhtnMo - 36) / 12));
       }
       const bhtnTotal = bhtnMonthly * bhtnDur;
 
@@ -1255,11 +1334,10 @@
       const tMutual = statArt46 + extraNet + bhtnTotal;
       const tResign = statArt46 + bhtnTotal;
 
-      document.getElementById('lawSummaryCards').innerHTML = `
-        <div class="p-3 rounded-xl bg-jade-50 border border-jade-600/30"><span class="text-[10px] font-bold uppercase text-jade-800 block">Layoff Điều 42/47</span><strong class="text-base font-black text-jade-900 block mt-0.5">${tLayoff.toFixed(1)} Tr</strong><span class="text-[10px] text-ink-600">Sàn ${statArt47.toFixed(1)}T + BHTN ${bhtnTotal.toFixed(1)}T</span></div>
-        <div class="p-3 rounded-xl bg-cobalt-50 border border-cobalt-200"><span class="text-[10px] font-bold uppercase text-cobalt-800 block">Thỏa thuận Đ34(3)</span><strong class="text-base font-black text-cobalt-900 block mt-0.5">${tMutual.toFixed(1)} Tr</strong><span class="text-[10px] text-ink-600">Thêm net ${extraNet.toFixed(1)}T</span></div>
-        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><span class="text-[10px] font-bold uppercase text-rose-800 block">Tự xin nghỉ Đ35</span><strong class="text-base font-black text-rose-800 block mt-0.5">${tResign.toFixed(1)} Tr</strong><span class="text-[10px] text-rose-700">Trần ${capMonthly.toFixed(2)}T/th (${bhtnDur}T)</span></div>
-      `;
+      document.getElementById('lawSummaryCards').innerHTML =
+        '<div class="p-3 rounded-xl bg-jade-50 border border-jade-600/30"><span class="text-[10px] font-bold uppercase text-jade-800 block">Layoff Điều 42/47</span><strong class="text-base font-black text-jade-900 block mt-0.5">' + tLayoff.toFixed(1) + ' Tr</strong><span class="text-[10px] text-ink-600">Sàn ' + statArt47.toFixed(1) + 'T + BHTN ' + bhtnTotal.toFixed(1) + 'T</span></div>' +
+        '<div class="p-3 rounded-xl bg-cobalt-50 border border-cobalt-200"><span class="text-[10px] font-bold uppercase text-cobalt-800 block">Thỏa thuận Đ34(3)</span><strong class="text-base font-black text-cobalt-900 block mt-0.5">' + tMutual.toFixed(1) + ' Tr</strong><span class="text-[10px] text-ink-600">Thêm net ' + extraNet.toFixed(1) + 'T</span></div>' +
+        '<div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><span class="text-[10px] font-bold uppercase text-rose-800 block">Tự xin nghỉ Đ35</span><strong class="text-base font-black text-rose-800 block mt-0.5">' + tResign.toFixed(1) + ' Tr</strong><span class="text-[10px] text-rose-700">Trần ' + capMonthly.toFixed(2) + 'T/th (' + bhtnDur + 'T)</span></div>';
 
       if (charts.law) {
         charts.law.data.datasets[0].data = [Number(statArt47.toFixed(1)), Number((statArt46 + extraNet).toFixed(1)), Number(statArt46.toFixed(1))];
@@ -1269,67 +1347,79 @@
     }
 
     function checkArt29() {
-      const days = parseInt(document.getElementById('art29Days').value) |
-
-| 0;
-      const pct = parseInt(document.getElementById('art29Pct').value) |
-
-| 100;
+      const days = intVal(document.getElementById('art29Days').value, 0);
+      const pct = intVal(document.getElementById('art29Pct').value, 100);
       const out = document.getElementById('art29Result');
       if (days > 60) {
-        out.innerHTML = `<strong class="text-rose-700">Vượt trần 60 ngày Điều 29:</strong> Điều chuyển quá 60 ngày làm việc cộng dồn/năm BẮT BUỘC có văn bản đồng ý của bạn hoặc phải ký Phụ lục sửa đổi HĐLĐ lâu dài theo <strong>Điều 33 BLLĐ 2019</strong>. Bạn có quyền từ chối bằng văn bản nếu bị ép giữ tạm vô thời hạn.`;
+        out.innerHTML = '<strong class="text-rose-700">Vượt trần 60 ngày Điều 29:</strong> Điều chuyển quá 60 ngày làm việc cộng dồn/năm BẮT BUỘC có văn bản đồng ý của bạn hoặc phải ký Phụ lục sửa đổi HĐLĐ lâu dài theo <strong>Điều 33 BLLĐ 2019</strong>. Bạn có quyền từ chối bằng văn bản nếu bị ép giữ tạm vô thời hạn.';
       } else if (pct < 85) {
-        out.innerHTML = `<strong class="text-rose-700">Vi phạm sàn lương Điều 29:</strong> Trong 30 ngày làm việc đầu phải giữ 100% lương cũ; sau 30 ngày tối thiểu phải đạt <strong>85% lương cũ</strong> và không dưới lương tối thiểu vùng.`;
+        out.innerHTML = '<strong class="text-rose-700">Vi phạm sàn lương Điều 29:</strong> Trong 30 ngày làm việc đầu phải giữ 100% lương cũ; sau 30 ngày tối thiểu phải đạt <strong>85% lương cũ</strong> và không dưới lương tối thiểu vùng.';
       } else {
-        out.innerHTML = `<strong class="text-jade-800">Trong khung Điều 29 (${days}/60 ngày):</strong> Cần thông báo trước ít nhất 3 ngày làm việc và ghi rõ thời hạn kết thúc để tránh thành tạm chuyển kéo dài.`;
+        out.innerHTML = '<strong class="text-jade-800">Trong khung Điều 29 (' + days + '/60 ngày):</strong> Cần thông báo trước ít nhất 3 ngày làm việc và ghi rõ thời hạn kết thúc để tránh thành tạm chuyển kéo dài.';
       }
     }
 
     function setRoadmapView(v) {
       currentRoadmapView = v;
-      document.getElementById('btnView10').className = v === 'sprint10' ? 'px-3 py-1.5 rounded-lg font-bold bg-jade-600 text-white' : 'px-3 py-1.5 rounded-lg font-semibold bg-slate-200 text-ink-700';
-      document.getElementById('btnViewLong').className = v === 'long2028' ? 'px-3 py-1.5 rounded-lg font-bold bg-cobalt-600 text-white' : 'px-3 py-1.5 rounded-lg font-semibold bg-slate-200 text-ink-700';
+      document.getElementById('btnView10').className = (v === 'sprint10') ? 'px-3 py-1.5 rounded-lg font-bold bg-jade-600 text-white' : 'px-3 py-1.5 rounded-lg font-semibold bg-slate-200 text-ink-700';
+      document.getElementById('btnViewLong').className = (v === 'long2028') ? 'px-3 py-1.5 rounded-lg font-bold bg-cobalt-600 text-white' : 'px-3 py-1.5 rounded-lg font-semibold bg-slate-200 text-ink-700';
       renderRoadmap();
     }
 
     function renderRoadmap() {
-      const rm = appState.roadmap |
-
-| APP_DATA.presets.blank.roadmap;
-      const list = rm[currentRoadmapView] |
-
-| [];
-      const done = list.filter(x => appState.rmChecks[x.id]).length;
+      const rm = fb(appState.roadmap, APP_DATA.presets.blank.roadmap);
+      const list = fb(rm[currentRoadmapView], []);
+      const checks = fb(appState.rmChecks, {});
+      let done = 0;
+      for (let i = 0; i < list.length; i++) {
+        if (checks[list[i].id]) done++;
+      }
       const pct = list.length ? Math.round((done / list.length) * 100) : 0;
       document.getElementById('rmBar').style.width = pct + '%';
-      document.getElementById('rmPct').innerText = `${pct}% (${done}/${list.length})`;
-      document.getElementById('roadmapGrid').innerHTML = list.map(x => `<label class="p-4 rounded-xl border cursor-pointer transition flex items-start gap-2.5 ${appState.rmChecks[x.id] ? 'bg-jade-50/70 border-jade-600/40' : 'bg-canvas-50 border-canvas-200'}">
-        <input type="checkbox" onchange="toggleRm('${x.id}')" ${appState.rmChecks[x.id] ? 'checked' : ''} class="mt-1 accent-jade-600 shrink-0" />
-        <div class="text-xs space-y-1">
-          <span class="mono text-[10px] font-black px-2 py-0.5 rounded bg-ink-900 text-amber-400 inline-block">${x.day}</span>
-          <strong class="block text-ink-900 font-extrabold ${appState.rmChecks[x.id] ? 'line-through text-slate-400' : ''}">${x.title}</strong>
-          <p class="text-ink-700 leading-relaxed">${x.desc}</p>
-        </div>
-      </label>`).join('');
+      document.getElementById('rmPct').innerText = pct + '% (' + done + '/' + list.length + ')';
+      document.getElementById('roadmapGrid').innerHTML = list.map(function(x) {
+        const isDone = !!checks[x.id];
+        return '<label class="p-4 rounded-xl border cursor-pointer transition flex items-start gap-2.5 ' + (isDone ? 'bg-jade-50/70 border-jade-600/40' : 'bg-canvas-50 border-canvas-200') + '">' +
+          '<input type="checkbox" onchange="toggleRm(\'' + x.id + '\')" ' + (isDone ? 'checked' : '') + ' class="mt-1 accent-jade-600 shrink-0" />' +
+          '<div class="text-xs space-y-1">' +
+            '<span class="mono text-[10px] font-black px-2 py-0.5 rounded bg-ink-900 text-amber-400 inline-block">' + x.day + '</span>' +
+            '<strong class="block text-ink-900 font-extrabold ' + (isDone ? 'line-through text-slate-400' : '') + '">' + x.title + '</strong>' +
+            '<p class="text-ink-700 leading-relaxed">' + x.desc + '</p>' +
+          '</div>' +
+        '</label>';
+      }).join('');
     }
 
-    function toggleRm(id) { appState.rmChecks[id] = !appState.rmChecks[id]; persistState(); renderRoadmap(); }
-    function resetRoadmapChecks() { appState.rmChecks = {}; persistState(); renderRoadmap(); }
+    function toggleRm(id) {
+      if (!appState.rmChecks) appState.rmChecks = {};
+      appState.rmChecks[id] = !appState.rmChecks[id];
+      persistState();
+      renderRoadmap();
+    }
+
+    function resetRoadmapChecks() {
+      appState.rmChecks = {};
+      persistState();
+      renderRoadmap();
+    }
 
     function generateFollowUp() {
       const out = document.getElementById('fuOutcome').value;
-      const rec = appState.fuReceivers |
-
-| '';
-      const nxt = appState.fuNextDate |
-
-| '';
+      const rec = fb(appState.fuReceivers, '');
+      const nxt = fb(appState.fuNextDate, '');
       const mapOut = {
         transition: 'Thống nhất dừng cơ cấu phòng cũ; hoàn tất khóa ví B2C 31/12/2026, gom cuốn chiếu DC7 còn 7–10 máy và bàn giao sạch 32 máy trống DC5 (gồm 6 máy PIU) trong Q1/2027 để chuyển sang vai trò mới từ Q2/2027.',
         transfer: 'Thống nhất hoàn tất bàn giao các hạng mục hạ tầng DC5/DC7 tồn đọng trước khi thực hiện thủ tục luân chuyển sang đơn vị nội bộ phù hợp theo Điều 33.',
         restructure: 'Thống nhất phối hợp cùng HR rà soát phương án sắp xếp nhân sự minh bạch theo quy chế công ty và Điều 42/44/47 Bộ luật Lao động 2019.'
       };
-      document.getElementById('followUpEmailBox').innerText = `Kính gửi Ban Điều Hành & các anh/chị liên quan (${rec}),\n\nEm xin tổng hợp lại 4 điểm đã trao đổi thống nhất tại buổi làm việc ngày ${appState.meetingDate} để các bên cùng phối hợp triển khai:\n\n1. Định hướng thống nhất: ${mapOut[out]}\n2. Các đầu việc chuyển giao ưu tiên khóa rủi ro (từ Canvas A):\n${appState.cA_risks}\n3. Giới hạn phạm vi KHÔNG triển khai nhằm tránh rủi ro (từ Canvas D): ${appState.cD_redlines}\n4. Mốc rà soát kế tiếp: ${nxt}.\n\nNếu trong vòng 24 giờ tới không có nội dung điều chỉnh khác, em xin phép triển khai theo các đầu mối đã thống nhất ở trên.\nTrân trọng!`;
+      document.getElementById('followUpEmailBox').innerText =
+        'Kính gửi Ban Điều Hành & các anh/chị liên quan (' + rec + '),\n\n' +
+        'Em xin tổng hợp lại 4 điểm đã trao đổi thống nhất tại buổi làm việc ngày ' + fb(appState.meetingDate, '') + ' để các bên cùng phối hợp triển khai:\n\n' +
+        '1. Định hướng thống nhất: ' + mapOut[out] + '\n' +
+        '2. Các đầu việc chuyển giao ưu tiên khóa rủi ro (từ Canvas A):\n' + fb(appState.cA_risks, '') + '\n' +
+        '3. Giới hạn phạm vi KHÔNG triển khai nhằm tránh rủi ro (từ Canvas D): ' + fb(appState.cD_redlines, '') + '\n' +
+        '4. Mốc rà soát kế tiếp: ' + nxt + '.\n\n' +
+        'Nếu trong vòng 24 giờ tới không có nội dung điều chỉnh khác, em xin phép triển khai theo các đầu mối đã thống nhất ở trên.\nTrân trọng!';
     }
 
     function renderTab7() {
@@ -1338,91 +1428,86 @@
       if (charts.debtRef) { charts.debtRef.destroy(); charts.debtRef = null; }
 
       if (appState.mode === 'blank') {
-        const rows = appState.customAssets |
-
-| APP_DATA.presets.blank.customAssets;
-        c.innerHTML = `
-          <div class="border-b border-canvas-200 pb-2.5">
-            <span class="text-[11px] font-extrabold uppercase text-jade-700">Chế độ White-Label • Bảng Tự Nhập Hạ Tầng &amp; Tài Sản</span>
-            <h2 class="text-base sm:text-lg font-black text-ink-900">Kho Chứng Cứ Tài Sản &amp; Kế Hoạch Bàn Giao (Tự Điền Cho Hồ Sơ Mới)</h2>
-          </div>
-          <p class="text-xs text-ink-600">Nhập trực tiếp các cụm tài sản, dự án hoặc hạ tầng bộ phận bạn đang quản lý để làm chứng cứ minh bạch trước buổi review (tự động lưu).</p>
-          <div class="overflow-x-auto"><table class="w-full text-left text-xs border-collapse border border-canvas-200">
-            <thead class="bg-slate-100 text-ink-800 uppercase font-bold"><tr><th class="p-2.5">Cụm / Vị trí</th><th class="p-2.5">Số lượng &amp; Cấu hình</th><th class="p-2.5">Dung lượng / Quy mô</th><th class="p-2.5">Trạng thái hiện tại</th><th class="p-2.5">Định hướng khai thác</th></tr></thead>
-            <tbody class="divide-y divide-canvas-200">${rows.map((r, i) => `<tr>
-              <td class="p-2"><input class="field" value="${r.cluster}" oninput="updateCustomAsset(${i},'cluster',this.value)"/></td>
-              <td class="p-2"><input class="field" value="${r.config}" oninput="updateCustomAsset(${i},'config',this.value)"/></td>
-              <td class="p-2"><input class="field" value="${r.cap}" oninput="updateCustomAsset(${i},'cap',this.value)"/></td>
-              <td class="p-2"><input class="field" value="${r.status}" oninput="updateCustomAsset(${i},'status',this.value)"/></td>
-              <td class="p-2"><input class="field" value="${r.plan}" oninput="updateCustomAsset(${i},'plan',this.value)"/></td>
-            </tr>`).join('')}</tbody>
-          </table></div>`;
+        const rows = fb(appState.customAssets, APP_DATA.presets.blank.customAssets);
+        c.innerHTML =
+          '<div class="border-b border-canvas-200 pb-2.5">' +
+            '<span class="text-[11px] font-extrabold uppercase text-jade-700">Chế độ White-Label • Bảng Tự Nhập Hạ Tầng &amp; Tài Sản</span>' +
+            '<h2 class="text-base sm:text-lg font-black text-ink-900">Kho Chứng Cứ Tài Sản &amp; Kế Hoạch Bàn Giao (Tự Điền Cho Hồ Sơ Mới)</h2>' +
+          '</div>' +
+          '<p class="text-xs text-ink-600">Nhập trực tiếp các cụm tài sản, dự án hoặc hạ tầng bộ phận bạn đang quản lý để làm chứng cứ minh bạch trước buổi review (tự động lưu).</p>' +
+          '<div class="overflow-x-auto"><table class="w-full text-left text-xs border-collapse border border-canvas-200">' +
+            '<thead class="bg-slate-100 text-ink-800 uppercase font-bold"><tr><th class="p-2.5">Cụm / Vị trí</th><th class="p-2.5">Số lượng &amp; Cấu hình</th><th class="p-2.5">Dung lượng / Quy mô</th><th class="p-2.5">Trạng thái hiện tại</th><th class="p-2.5">Định hướng khai thác</th></tr></thead>' +
+            '<tbody class="divide-y divide-canvas-200">' + rows.map(function(r, i) {
+              return '<tr>' +
+                '<td class="p-2"><input class="field" value="' + escAttr(r.cluster) + '" oninput="updateCustomAsset(' + i + ',\'cluster\',this.value)"/></td>' +
+                '<td class="p-2"><input class="field" value="' + escAttr(r.config) + '" oninput="updateCustomAsset(' + i + ',\'config\',this.value)"/></td>' +
+                '<td class="p-2"><input class="field" value="' + escAttr(r.cap) + '" oninput="updateCustomAsset(' + i + ',\'cap\',this.value)"/></td>' +
+                '<td class="p-2"><input class="field" value="' + escAttr(r.status) + '" oninput="updateCustomAsset(' + i + ',\'status\',this.value)"/></td>' +
+                '<td class="p-2"><input class="field" value="' + escAttr(r.plan) + '" oninput="updateCustomAsset(' + i + ',\'plan\',this.value)"/></td>' +
+              '</tr>';
+            }).join('') + '</tbody>' +
+          '</table></div>';
         return;
       }
 
-      c.innerHTML = `
-        <div class="border-b border-canvas-200 pb-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2">
-          <div>
-            <span class="text-[11px] font-extrabold uppercase text-ochre-600">Cập Nhật Hạ Tầng &amp; Bảo Toàn Dữ Liệu (25–30/11/2026)</span>
-            <h2 class="text-base sm:text-lg font-black text-ink-900">Thực Trạng Cụm Server Fshare DC5/DC7 Sau Thu Hồi 125 Uploader (02/11/2026)</h2>
-          </div>
-          <span class="px-3 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">Đã bác đề xuất backup Ngân hàng / Bộ Chính trị</span>
-        </div>
+      c.innerHTML =
+        '<div class="border-b border-canvas-200 pb-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2">' +
+          '<div>' +
+            '<span class="text-[11px] font-extrabold uppercase text-ochre-600">Cập Nhật Hạ Tầng &amp; Bảo Toàn Dữ Liệu (25–30/11/2026)</span>' +
+            '<h2 class="text-base sm:text-lg font-black text-ink-900">Thực Trạng Cụm Server Fshare DC5/DC7 Sau Thu Hồi 125 Uploader (02/11/2026)</h2>' +
+          '</div>' +
+          '<span class="px-3 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">Đã bác đề xuất backup Ngân hàng / Bộ Chính trị</span>' +
+        '</div>' +
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <div class="p-3.5 rounded-xl bg-jade-50 border border-jade-600/30"><span class="text-[10px] font-bold uppercase text-jade-800 block">Dung lượng sử dụng</span><strong class="text-xl font-black text-jade-900">~2,8 → ~1,2 PB</strong><span class="block text-[11px] text-ink-600 mt-0.5">Sau thu hồi 100% 125 Uploader (02/11)</span></div>
-          <div class="p-3.5 rounded-xl bg-cobalt-50 border border-cobalt-200"><span class="text-[10px] font-bold uppercase text-cobalt-900 block">Cụm DC5 Dev/Test</span><strong class="text-xl font-black text-cobalt-800">32/38 máy trống</strong><span class="block text-[11px] text-ink-600 mt-0.5">~1,3 PB trống; PIU (Bảo) chọn 6 con chưa gửi order</span></div>
-          <div class="p-3.5 rounded-xl bg-ochre-50 border border-ochre-500/30"><span class="text-[10px] font-bold uppercase text-ochre-900 block">Duy trì B2C (DC7)</span><strong class="text-xl font-black text-ochre-700">7–10 server HDD</strong><span class="block text-[11px] text-ink-600 mt-0.5">~700 TB – 1,2 PB ân hạn đến 31/12/2028</span></div>
-          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200"><span class="text-[10px] font-bold uppercase text-rose-800 block">Bảo toàn bồi hoàn B2C</span><strong class="text-xl font-black text-rose-700">Tiết kiệm 6,45 Tỷ</strong><span class="block text-[11px] text-ink-600 mt-0.5">7,15T → 2,8T (27) → 0,7T (28) → 0đ</span></div>
-        </div>
+        '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">' +
+          '<div class="p-3.5 rounded-xl bg-jade-50 border border-jade-600/30"><span class="text-[10px] font-bold uppercase text-jade-800 block">Dung lượng sử dụng</span><strong class="text-xl font-black text-jade-900">~2,8 → ~1,2 PB</strong><span class="block text-[11px] text-ink-600 mt-0.5">Sau thu hồi 100% 125 Uploader (02/11)</span></div>' +
+          '<div class="p-3.5 rounded-xl bg-cobalt-50 border border-cobalt-200"><span class="text-[10px] font-bold uppercase text-cobalt-900 block">Cụm DC5 Dev/Test</span><strong class="text-xl font-black text-cobalt-800">32/38 máy trống</strong><span class="block text-[11px] text-ink-600 mt-0.5">~1,3 PB trống; PIU (Bảo) chọn 6 con chưa gửi order</span></div>' +
+          '<div class="p-3.5 rounded-xl bg-ochre-50 border border-ochre-500/30"><span class="text-[10px] font-bold uppercase text-ochre-900 block">Duy trì B2C (DC7)</span><strong class="text-xl font-black text-ochre-700">7–10 server HDD</strong><span class="block text-[11px] text-ink-600 mt-0.5">~700 TB – 1,2 PB ân hạn đến 31/12/2028</span></div>' +
+          '<div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200"><span class="text-[10px] font-bold uppercase text-rose-800 block">Bảo toàn bồi hoàn B2C</span><strong class="text-xl font-black text-rose-700">Tiết kiệm 6,45 Tỷ</strong><span class="block text-[11px] text-ink-600 mt-0.5">7,15T → 2,8T (27) → 0,7T (28) → 0đ</span></div>' +
+        '</div>' +
 
-        <!-- SVG INFRASTRUCTURE TRANSITION DIAGRAM -->
-        <div class="bg-canvas-50 rounded-xl p-4 border border-canvas-200 overflow-x-auto">
-          <h4 class="text-xs font-black text-ink-900 mb-2">Sơ Đồ Quy Hoạch Hạ Tầng Fshare Cập Nhật 30/11/2026</h4>
-          <svg viewBox="0 0 880 185" class="w-full min-w-[680px] h-auto" role="img" aria-label="Sơ đồ hạ tầng DC5 và DC7">
-            <rect x="8" y="45" width="185" height="92" rx="10" fill="#0b1120"/>
-            <text x="100" y="70" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="800">THU HỒI 02/11/2026</text>
-            <text x="100" y="90" text-anchor="middle" fill="#e2e8f0" font-size="9.5">100% 125 Uploader lớn</text>
-            <text x="100" y="108" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="800">~2,8 PB → ~1,2 PB</text>
-            <text x="100" y="124" text-anchor="middle" fill="#94a3b8" font-size="8.5">Hạ tầng 2012–2013/2018</text>
+        '<div class="bg-canvas-50 rounded-xl p-4 border border-canvas-200 overflow-x-auto">' +
+          '<h4 class="text-xs font-black text-ink-900 mb-2">Sơ Đồ Quy Hoạch Hạ Tầng Fshare Cập Nhật 30/11/2026</h4>' +
+          '<svg viewBox="0 0 880 185" class="w-full min-w-[680px] h-auto" role="img" aria-label="Sơ đồ hạ tầng DC5 và DC7">' +
+            '<rect x="8" y="45" width="185" height="92" rx="10" fill="#0b1120"/>' +
+            '<text x="100" y="70" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="800">THU HỒI 02/11/2026</text>' +
+            '<text x="100" y="90" text-anchor="middle" fill="#e2e8f0" font-size="9.5">100% 125 Uploader lớn</text>' +
+            '<text x="100" y="108" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="800">~2,8 PB → ~1,2 PB</text>' +
+            '<text x="100" y="124" text-anchor="middle" fill="#94a3b8" font-size="8.5">Hạ tầng 2012–2013/2018</text>' +
+            '<path d="M 193 91 L 235 42" stroke="#2563eb" stroke-width="2" fill="none"/>' +
+            '<path d="M 193 91 L 235 140" stroke="#d97706" stroke-width="2" fill="none"/>' +
+            '<rect x="235" y="8" width="380" height="76" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>' +
+            '<text x="248" y="27" fill="#1e3a8a" font-size="10.5" font-weight="800">CỤM DC5: 38 Server (4U, 24 HDD 2TB = 1.558 TB)</text>' +
+            '<text x="248" y="44" fill="#1e293b" font-size="9.5">• Đã gom trống 32 server (~1,3 PB) → Chỉ dùng Dev/Test nội bộ.</text>' +
+            '<text x="248" y="60" fill="#b91c1c" font-size="9.5" font-weight="700">• PIU (Bảo) đã chọn 6 máy nhưng cuối T11 chưa gửi order cho SIS (Gateway DC5).</text>' +
+            '<text x="248" y="75" fill="#475569" font-size="8.5">• Rào chắn: Bác bỏ dùng làm backup Ngân hàng / Bộ Chính trị (không đạt chuẩn 15–20 năm).</text>' +
+            '<rect x="235" y="98" width="380" height="76" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>' +
+            '<text x="248" y="117" fill="#78350f" font-size="10.5" font-weight="800">CỤM DC7: 4 Server (24 HDD 6TB + 12 SSD 480GB) + Cụm duy trì</text>' +
+            '<text x="248" y="134" fill="#1e293b" font-size="9.5">• Dung lượng: 480 TB HDD + 19,2 TB SSD + Cụm HDD B2C hiện hữu.</text>' +
+            '<text x="248" y="150" fill="#047857" font-size="9.5" font-weight="700">• Duy trì B2C cũ &amp; ân hạn đến 31/12/2028: bóp gọn giữ 7–10 server HDD (~700TB–1,2PB).</text>' +
+            '<text x="248" y="165" fill="#475569" font-size="8.5">• Tiếp tục gom cuốn chiếu trong T12/2026 – đầu 2027.</text>' +
+            '<rect x="635" y="25" width="235" height="132" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>' +
+            '<text x="752" y="48" text-anchor="middle" fill="#991b1b" font-size="10.5" font-weight="800">CÁC HƯỚNG ĐÃ BỊ BÁC</text>' +
+            '<text x="648" y="70" fill="#7f1d1d" font-size="9.5">✕ Backup Ngân hàng (15–20 năm)</text>' +
+            '<text x="648" y="88" fill="#7f1d1d" font-size="9.5">✕ Backup Bộ Chính trị</text>' +
+            '<text x="648" y="106" fill="#475569" font-size="9">Lý do: Máy 2012–2013, 1GbE,</text>' +
+            '<text x="648" y="120" fill="#475569" font-size="9">không đạt chuẩn kỹ thuật/bảo mật.</text>' +
+            '<text x="648" y="142" fill="#047857" font-size="9.5" font-weight="800">✓ Chốt hướng: Dev/Test nội bộ</text>' +
+          '</svg>' +
+        '</div>' +
 
-            <path d="M 193 91 L 235 42" stroke="#2563eb" stroke-width="2" fill="none"/>
-            <path d="M 193 91 L 235 140" stroke="#d97706" stroke-width="2" fill="none"/>
+        '<div class="overflow-x-auto"><table class="w-full text-left text-xs border-collapse border border-canvas-200">' +
+          '<thead class="bg-slate-100 text-ink-800 uppercase font-bold"><tr><th class="p-2.5">Cụm / Vị trí</th><th class="p-2.5">Số lượng &amp; Cấu hình</th><th class="p-2.5">Dung lượng</th><th class="p-2.5">Trạng thái Hiện tại</th><th class="p-2.5">Định hướng Khai thác &amp; Việc Cần Thúc</th></tr></thead>' +
+          '<tbody class="divide-y divide-canvas-200 text-ink-700">' +
+            '<tr><td class="p-2.5 font-bold text-ink-900">Cụm DC5</td><td class="p-2.5">38 server (4U, 24 HDD 2TB)</td><td class="p-2.5 font-bold">1.558 TB (~1,5 PB)</td><td class="p-2.5 text-cobalt-800 font-semibold">Đã gom trống 32 server (~1,3 PB)</td><td class="p-2.5">Ưu tiên Dev/Test nội bộ. Thúc PIU (Bảo) gửi order 6 con sang SIS qua Gateway DC5.</td></tr>' +
+            '<tr><td class="p-2.5 font-bold text-ink-900">Cụm DC7</td><td class="p-2.5">4 server (24 HDD 6TB + 12 SSD 480GB) + cụm duy trì</td><td class="p-2.5 font-bold">480 TB HDD + 19,2 TB SSD</td><td class="p-2.5 text-ochre-800 font-semibold">Đang chạy lưu trữ Fshare hiện hữu</td><td class="p-2.5">Bóp gọn 7–10 server HDD (~700 TB–1,2 PB) duy trì B2C cũ &amp; ân hạn đến 31/12/2028; gom cuốn chiếu T12/2026 – đầu 2027.</td></tr>' +
+          '</tbody>' +
+        '</table></div>' +
 
-            <rect x="235" y="8" width="380" height="76" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-            <text x="248" y="27" fill="#1e3a8a" font-size="10.5" font-weight="800">CỤM DC5: 38 Server (4U, 24 HDD 2TB = 1.558 TB)</text>
-            <text x="248" y="44" fill="#1e293b" font-size="9.5">• Đã gom trống 32 server (~1,3 PB) → Chỉ dùng Dev/Test nội bộ.</text>
-            <text x="248" y="60" fill="#b91c1c" font-size="9.5" font-weight="700">• PIU (Bảo) đã chọn 6 máy nhưng cuối T11 chưa gửi order cho SIS (Gateway DC5).</text>
-            <text x="248" y="75" fill="#475569" font-size="8.5">• Rào chắn: Bác bỏ dùng làm backup Ngân hàng / Bộ Chính trị (không đạt chuẩn 15–20 năm).</text>
-
-            <rect x="235" y="98" width="380" height="76" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-            <text x="248" y="117" fill="#78350f" font-size="10.5" font-weight="800">CỤM DC7: 4 Server (24 HDD 6TB + 12 SSD 480GB) + Cụm duy trì</text>
-            <text x="248" y="134" fill="#1e293b" font-size="9.5">• Dung lượng: 480 TB HDD + 19,2 TB SSD + Cụm HDD B2C hiện hữu.</text>
-            <text x="248" y="150" fill="#047857" font-size="9.5" font-weight="700">• Duy trì B2C cũ &amp; ân hạn đến 31/12/2028: bóp gọn giữ 7–10 server HDD (~700TB–1,2PB).</text>
-            <text x="248" y="165" fill="#475569" font-size="8.5">• Tiếp tục gom cuốn chiếu trong T12/2026 – đầu 2027.</text>
-
-            <rect x="635" y="25" width="235" height="132" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
-            <text x="752" y="48" text-anchor="middle" fill="#991b1b" font-size="10.5" font-weight="800">CÁC HƯỚNG ĐÃ BỊ BÁC</text>
-            <text x="648" y="70" fill="#7f1d1d" font-size="9.5">✕ Backup Ngân hàng (15–20 năm)</text>
-            <text x="648" y="88" fill="#7f1d1d" font-size="9.5">✕ Backup Bộ Chính trị</text>
-            <text x="648" y="106" fill="#475569" font-size="9">Lý do: Máy 2012–2013, 1GbE,</text>
-            <text x="648" y="120" fill="#475569" font-size="9">không đạt chuẩn kỹ thuật/bảo mật.</text>
-            <text x="648" y="142" fill="#047857" font-size="9.5" font-weight="800">✓ Chốt hướng: Dev/Test nội bộ</text>
-          </svg>
-        </div>
-
-        <div class="overflow-x-auto"><table class="w-full text-left text-xs border-collapse border border-canvas-200">
-          <thead class="bg-slate-100 text-ink-800 uppercase font-bold"><tr><th class="p-2.5">Cụm / Vị trí</th><th class="p-2.5">Số lượng &amp; Cấu hình</th><th class="p-2.5">Dung lượng</th><th class="p-2.5">Trạng thái Hiện tại</th><th class="p-2.5">Định hướng Khai thác &amp; Việc Cần Thúc</th></tr></thead>
-          <tbody class="divide-y divide-canvas-200 text-ink-700">
-            <tr><td class="p-2.5 font-bold text-ink-900">Cụm DC5</td><td class="p-2.5">38 server (4U, 24 HDD 2TB)</td><td class="p-2.5 font-bold">1.558 TB (~1,5 PB)</td><td class="p-2.5 text-cobalt-800 font-semibold">Đã gom trống 32 server (~1,3 PB)</td><td class="p-2.5">Ưu tiên Dev/Test nội bộ. Thúc PIU (Bảo) gửi order 6 con sang SIS qua Gateway DC5.</td></tr>
-            <tr><td class="p-2.5 font-bold text-ink-900">Cụm DC7</td><td class="p-2.5">4 server (24 HDD 6TB + 12 SSD 480GB) + cụm duy trì</td><td class="p-2.5 font-bold">480 TB HDD + 19,2 TB SSD</td><td class="p-2.5 text-ochre-800 font-semibold">Đang chạy lưu trữ Fshare hiện hữu</td><td class="p-2.5">Bóp gọn 7–10 server HDD (~700 TB–1,2 PB) duy trì B2C cũ &amp; ân hạn đến 31/12/2028; gom cuốn chiếu T12/2026 – đầu 2027.</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="p-3 rounded-xl bg-white border border-canvas-200"><h4 class="text-xs font-black text-ink-900 mb-2">Biểu Đồ Thu Hẹp Dung Lượng &amp; Giải Phóng DC5 (PB)</h4><div class="chart-wrap"><canvas id="chartCapMix"></canvas></div></div>
-          <div class="p-3 rounded-xl bg-white border border-canvas-200"><h4 class="text-xs font-black text-ink-900 mb-2">Lộ Trình Giảm Dư Nợ Bồi Hoàn B2C Đến 2029 (Tỷ VNĐ)</h4><div class="chart-wrap"><canvas id="chartDebtRef"></canvas></div></div>
-        </div>`;
+        '<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">' +
+          '<div class="p-3 rounded-xl bg-white border border-canvas-200"><h4 class="text-xs font-black text-ink-900 mb-2">Biểu Đồ Thu Hẹp Dung Lượng &amp; Giải Phóng DC5 (PB)</h4><div class="chart-wrap"><canvas id="chartCapMix"></canvas></div></div>' +
+          '<div class="p-3 rounded-xl bg-white border border-canvas-200"><h4 class="text-xs font-black text-ink-900 mb-2">Lộ Trình Giảm Dư Nợ Bồi Hoàn B2C Đến 2029 (Tỷ VNĐ)</h4><div class="chart-wrap"><canvas id="chartDebtRef"></canvas></div></div>' +
+        '</div>';
       initTab7Charts();
     }
 
@@ -1433,18 +1518,21 @@
     }
 
     function renderAboutSources() {
-      document.getElementById('aboutSourcesGrid').innerHTML = APP_DATA.sources.map(g => `<div class="p-4 rounded-xl bg-canvas-50 border border-canvas-200 space-y-2">
-        <strong class="text-ink-900 font-extrabold block border-b border-canvas-200 pb-1.5">${g.cat}</strong>
-        <ul class="space-y-1.5 text-[11px]">${g.items.map(s => `<li><a href="${s.u}" target="_blank" rel="noopener noreferrer" class="text-cobalt-700 hover:underline font-medium">↗ ${s.t}</a></li>`).join('')}</ul>
-      </div>`).join('');
+      document.getElementById('aboutSourcesGrid').innerHTML = APP_DATA.sources.map(function(g) {
+        return '<div class="p-4 rounded-xl bg-canvas-50 border border-canvas-200 space-y-2">' +
+          '<strong class="text-ink-900 font-extrabold block border-b border-canvas-200 pb-1.5">' + g.cat + '</strong>' +
+          '<ul class="space-y-1.5 text-[11px]">' + g.items.map(function(s) {
+            return '<li><a href="' + s.u + '" target="_blank" rel="noopener noreferrer" class="text-cobalt-700 hover:underline font-medium">↗ ' + s.t + '</a></li>';
+          }).join('') + '</ul>' +
+        '</div>';
+      }).join('');
     }
 
     function updateInfoPermalink() {
       const inp = document.getElementById('inpCurrentGeminiUrl');
-      const val = (inp ? inp.value.trim() : '') |
-
-| APP_DATA.prevGeminiUrl;
-      appState.currentGeminiUrl = inp ? inp.value.trim() : '';
+      const raw = inp ? inp.value.trim() : '';
+      const val = fb(raw, APP_DATA.prevGeminiUrl);
+      appState.currentGeminiUrl = raw;
       persistState();
       document.getElementById('outInfoPermalink').innerText = val + '&info=1';
     }
@@ -1454,9 +1542,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Career_Survival_v42_Backup_${appState.meetingDate |
-
-| 'export'}.json`;
+      a.download = 'Career_Survival_v42_Backup_' + fb(appState.meetingDate, 'export') + '.json';
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -1465,12 +1551,13 @@
       const file = ev.target.files[0];
       if (!file) return;
       const r = new FileReader();
-      r.onload = (e) => {
+      r.onload = function(e) {
         try {
           appState = JSON.parse(e.target.result);
           persistState();
           hydrateProfileAndCanvas();
           renderTriageSliders();
+          renderQuickTemplates();
           renderQAs();
           renderMcdaSliders();
           renderHrTable();
@@ -1481,44 +1568,83 @@
           generateTransferPitch();
           generateFollowUp();
           alert('Đã khôi phục dữ liệu JSON thành công!');
-        } catch (err) { alert('Tệp JSON không hợp lệ.'); }
+        } catch (err) {
+          alert('Tệp JSON không hợp lệ.');
+        }
       };
       r.readAsText(file);
     }
 
+    function copyTextDirect(text, btnId, okText, oldText) {
+      const b = document.getElementById(btnId);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          if (b) { b.innerText = okText; setTimeout(function() { b.innerText = oldText; }, 2000); }
+        }).catch(function() {
+          fallbackCopy(text, b, okText, oldText);
+        });
+      } else {
+        fallbackCopy(text, b, okText, oldText);
+      }
+    }
+
+    function fallbackCopy(text, btn, okText, oldText) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) { btn.innerText = okText; setTimeout(function() { btn.innerText = oldText; }, 2000); }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
     function copyEl(elId, btnId) {
-      navigator.clipboard.writeText(document.getElementById(elId).innerText).then(() => {
-        const b = document.getElementById(btnId); const old = b.innerText; b.innerText = 'Đã sao chép!'; setTimeout(() => { b.innerText = old; }, 2000);
-      });
+      const el = document.getElementById(elId);
+      const b = document.getElementById(btnId);
+      if (!el) return;
+      const oldText = b ? b.innerText : 'Sao chép';
+      copyTextDirect(el.innerText, btnId, 'Đã sao chép!', oldText);
     }
 
     function initMainCharts() {
+      if (typeof Chart === 'undefined') return;
       Chart.defaults.font.family = '"Be Vietnam Pro", sans-serif';
       Chart.defaults.font.size = 11;
 
-      charts.mcda = new Chart(document.getElementById('chartMcda'), {
-        type: 'bar',
-        data: {
-          labels: ['Ở lại Tái định vị', 'Xin Chuyển Nội Bộ', 'Layoff (Điều 42) / Ngoài'],
-          datasets: [{ label: 'Điểm Tổng Hợp (/10)', data: [4.5, 7.85, 7.3], backgroundColor: ['#1d4ed8', '#059669', '#d97706'], borderRadius: 6 }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 10 } } }
-      });
+      const elMcda = document.getElementById('chartMcda');
+      if (elMcda) {
+        charts.mcda = new Chart(elMcda, {
+          type: 'bar',
+          data: {
+            labels: ['Ở lại Tái định vị', 'Xin Chuyển Nội Bộ', 'Layoff (Điều 42) / Ngoài'],
+            datasets: [{ label: 'Điểm Tổng Hợp (/10)', data: [4.5, 7.85, 7.3], backgroundColor: ['#1d4ed8', '#059669', '#d97706'], borderRadius: 6 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 10 } } }
+        });
+      }
 
-      charts.law = new Chart(document.getElementById('chartLawCompare'), {
-        type: 'bar',
-        data: {
-          labels: ['Layoff Đ42/47', 'Thỏa thuận Đ34(3)', 'Tự xin nghỉ Đ35'],
-          datasets: [
-            { label: 'Trợ cấp từ Công ty (Triệu)', data: [70, 0, 0], backgroundColor: '#059669', stack: 'l', borderRadius: 4 },
-            { label: 'Bảo hiểm Thất nghiệp (Triệu)', data: [126, 126, 126], backgroundColor: '#1d4ed8', stack: 'l', borderRadius: 4 }
-          ]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, title: { display: true, text: 'Triệu VNĐ' } } } }
-      });
+      const elLaw = document.getElementById('chartLawCompare');
+      if (elLaw) {
+        charts.law = new Chart(elLaw, {
+          type: 'bar',
+          data: {
+            labels: ['Layoff Đ42/47', 'Thỏa thuận Đ34(3)', 'Tự xin nghỉ Đ35'],
+            datasets: [
+              { label: 'Trợ cấp từ Công ty (Triệu)', data: [70, 0, 0], backgroundColor: '#059669', stack: 'l', borderRadius: 4 },
+              { label: 'Bảo hiểm Thất nghiệp (Triệu)', data: [126, 126, 126], backgroundColor: '#1d4ed8', stack: 'l', borderRadius: 4 }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, title: { display: true, text: 'Triệu VNĐ' } } } }
+        });
+      }
     }
 
     function initTab7Charts() {
+      if (typeof Chart === 'undefined') return;
       const elCap = document.getElementById('chartCapMix');
       const elDebt = document.getElementById('chartDebtRef');
       if (elCap) {
@@ -1542,6 +1668,33 @@
         });
       }
     }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      try {
+        loadState();
+        hydrateProfileAndCanvas();
+        renderTriageSliders();
+        renderQuickTemplates();
+        renderKeywords();
+        renderQAs();
+        renderMcdaSliders();
+        renderHrTable();
+        renderRoadmap();
+        renderTab7();
+        renderAboutSources();
+        initMainCharts();
+        calcMcda();
+        calcLawBenefits();
+        checkArt29();
+        generateMeetingScript();
+        generateTransferPitch();
+        generateFollowUp();
+        updateInfoPermalink();
+        checkUrlInfoParam();
+      } catch (err) {
+        console.error('Initialization warning:', err);
+      }
+    });
   </script>
 </body>
 </html>
