@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FshareStorage &amp; Kế Hoạch Phát Triển Kinh Doanh – Nhân Sự 2027–2029 | FTI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            navy: { 950: '#08101f', 900: '#0f172a', 800: '#1e293b', 700: '#334155' },
+            cobalt: { 50: '#eff6ff', 100: '#dbeafe', 500: '#2563eb', 600: '#1d4ed8', 700: '#1e40af', 900: '#1e3a8a' },
+            emerald: { 50: '#ecfdf5', 100: '#d1fae5', 600: '#059669', 700: '#047857', 900: '#064e3b' },
+            amber: { 50: '#fffbeb', 100: '#fef3c7', 500: '#f59e0b', 600: '#d97706', 800: '#92400e' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #f8fafc; color: #0f172a; font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
+    .tab-btn {
+      white-space: nowrap;
+      border-top: 3px solid transparent;
+      border-top-left-radius: 0.55rem;
+      border-top-right-radius: 0.55rem;
+      transition: all 0.16s ease;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .tab-btn:hover:not(.active) { background: rgba(255,255,255,0.08); color: #93c5fd; }
+    .tab-btn.active { background: #f8fafc; color: #1e40af; font-weight: 800; border-top-color: #f59e0b; }
+    .tab-btn.ext-tab { color: #fde68a; }
+    .tab-btn.ext-tab.active { color: #b45309; border-top-color: #ef4444; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.9rem;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.04), 0 4px 12px rgba(15,23,42,0.02);
+    }
+    .chart-box { position: relative; width: 100%; height: 290px; }
+    .chart-box-tall { position: relative; width: 100%; height: 370px; }
+    .seg-btn.active { background-color: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+    .info-level-1, .info-level-2 { display: none; }
+    body.show-info-1 .info-level-1 { display: inline-flex; }
+    body.show-info-1 section.info-level-1 { display: block; }
+    body.show-info-1 section.info-level-1.hidden { display: none; }
+    body.show-info-2 .info-level-1, body.show-info-2 .info-level-2 { display: inline-flex; }
+    body.show-info-2 section.info-level-1, body.show-info-2 section.info-level-2 { display: block; }
+    body.show-info-2 section.info-level-1.hidden, body.show-info-2 section.info-level-2.hidden { display: none; }
+    @media print {
+      header nav, .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .tab-panel { display: block !important; page-break-after: always; }
+      .info-level-1, .info-level-2 { display: none !important; }
+      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- TOP EXECUTIVE HEADER -->
+  <header class="bg-navy-950 text-white sticky top-0 z-50 shadow-xl border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5">
+      <div class="flex items-start sm:items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-400 via-cobalt-500 to-amber-500 text-navy-950 font-black text-sm flex flex-col items-center justify-center shrink-0 shadow-lg leading-tight">
+          <span>FTI</span><span class="text-[9px] font-extrabold">2027</span>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
+            <span class="text-sky-400">FPT TELECOM INTERNATIONAL • TRUNG TÂM ODS (PHÒNG KD3)</span>
+            <span class="text-slate-600">|</span>
+            <span class="text-amber-300">Báo Cáo Định Hướng Chiến Lược &amp; Kế Hoạch 2027–2029</span>
+            <span id="infoModeBadge" class="hidden px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-mono"></span>
+          </div>
+          <h1 class="text-sm sm:text-base md:text-lg font-extrabold text-white tracking-tight mt-0.5">
+            Đánh Giá Giải Pháp FshareStorage, Kiến Trúc Lưu Trữ An Toàn &amp; Kế Hoạch Kinh Doanh – Nhân Sự 2027
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-[11px] no-print">
+        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-300 border border-emerald-500/30 font-semibold">
+          Soft Close GĐ 1–3: 100% • Beta 01/12/2026
+        </span>
+        <button type="button" onclick="openTab('tab7')" class="px-3 py-1.5 rounded-lg bg-cobalt-600 hover:bg-cobalt-500 text-white font-bold shadow">
+          Trình Chiếu (10 Slides)
+        </button>
+        <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold">
+          In / PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- NAVIGATION BAR (7 EXECUTIVE TABS + 2 URL-UNLOCKED TABS) -->
+    <nav class="bg-navy-900 border-t border-slate-800 px-3 sm:px-6 pt-1.5 overflow-x-auto no-print">
+      <div class="max-w-7xl mx-auto flex space-x-1 min-w-max">
+        <button type="button" onclick="openTab('tab1')" id="nav-tab1" class="tab-btn active px-3.5 py-2.5 text-xs">
+          1. Hiện Trạng &amp; Lộ Trình Xử Lý
+        </button>
+        <button type="button" onclick="openTab('tab2')" id="nav-tab2" class="tab-btn px-3.5 py-2.5 text-xs">
+          2. Thị Trường &amp; Lợi Thế Cạnh Tranh
+        </button>
+        <button type="button" onclick="openTab('tab3')" id="nav-tab3" class="tab-btn px-3.5 py-2.5 text-xs">
+          3. Kiến Trúc An Toàn &amp; Nguồn Lực
+        </button>
+        <button type="button" onclick="openTab('tab4')" id="nav-tab4" class="tab-btn px-3.5 py-2.5 text-xs">
+          4. Kế Hoạch Chân 1 (Storage)
+        </button>
+        <button type="button" onclick="openTab('tab5')" id="nav-tab5" class="tab-btn px-3.5 py-2.5 text-xs">
+          5. Kế Hoạch Chân 2 (B2B FTI)
+        </button>
+        <button type="button" onclick="openTab('tab6')" id="nav-tab6" class="tab-btn px-3.5 py-2.5 text-xs">
+          6. Tổ Chức &amp; Nhân Sự 2027
+        </button>
+        <button type="button" onclick="openTab('tab7')" id="nav-tab7" class="tab-btn px-3.5 py-2.5 text-xs">
+          7. Slide Trình Chiếu (10)
+        </button>
+        <button type="button" onclick="openTab('tab8')" id="nav-tab8" class="tab-btn ext-tab info-level-1 px-3.5 py-2.5 text-xs font-semibold">
+          8. [info=1] Stress-Test &amp; Nguồn
+        </button>
+        <button type="button" onclick="openTab('tab9')" id="nav-tab9" class="tab-btn ext-tab info-level-2 px-3.5 py-2.5 text-xs font-semibold">
+          9. [info=2] Chiến Lược &amp; Hồ Sơ Full
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: HIỆN TRẠNG & LỘ TRÌNH CHI TIẾT ĐANG XỬ LÝ (FSHARESTORAGE)      -->
+    <!-- ===================================================================== -->
+    <section id="tab1" class="tab-panel space-y-6">
+      <div class="card p-5 sm:p-6 border-l-4 border-l-cobalt-600 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-cobalt-700">Tổng Quan Thực Thi Chuyển Đổi Fshare B2C &#8594; FshareStorage B2B (Cập Nhật 04/12/2026)</span>
+            <h2 class="text-lg sm:text-xl font-black text-navy-900 mt-0.5">
+              Hoàn Thành 100% GĐ 1–3, Đã Mở Beta Public 01/12/2026 &amp; Khóa Chặt Mốc Cut-Off 31/12/2026
+            </h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold shrink-0">
+            0% Khủng Hoảng Truyền Thông • Ticket: 17 ca/tuần
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+          <div class="p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-1">
+            <span class="text-[10px] font-extrabold uppercase text-emerald-800">Hiệu Quả Soft Close (6 GĐ)</span>
+            <div class="text-2xl font-black text-emerald-700">Giảm 90% Bồi Hoàn</div>
+            <p class="text-slate-600 leading-relaxed">Kéo nghĩa vụ bồi hoàn ~92.000 KH từ 7,15 tỷ xuống ~4 tỷ (cuối 2026) &#8594; ~1,3 tỷ (2027) &#8594; ~700 triệu (cuối 2028), tiết kiệm ~6,45 tỷ VNĐ.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-cobalt-50/80 border border-cobalt-200 space-y-1">
+            <span class="text-[10px] font-extrabold uppercase text-cobalt-800">Mở Beta &amp; 108 Tính Năng</span>
+            <div class="text-2xl font-black text-cobalt-700">~600 User (3 Ngày)</div>
+            <p class="text-slate-600 leading-relaxed">01/12 mở `storage-beta.fshare.vn` &amp; cắt thanh toán VIP/Storage. Tinh giản 108 tính năng: giữ 46, điều chỉnh 9, bỏ 48 tính năng Public.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200 space-y-1">
+            <span class="text-[10px] font-extrabold uppercase text-amber-800">E-Consent &amp; Bảo Mật</span>
+            <div class="text-2xl font-black text-amber-700">64,6% Đồng Thuận</div>
+            <p class="text-slate-600 leading-relaxed">Hoàn tất 4 đợt Email MKT; xóa &gt;1,5 PB vi phạm; nâng cấp Production lên PHP 8.3.36 &amp; MongoDB 3.6 sau lỗ hổng 9.2/10.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-sky-50/80 border border-sky-200 space-y-1">
+            <span class="text-[10px] font-extrabold uppercase text-sky-800">Thu Hồi Hạ Tầng 48 Server</span>
+            <div class="text-2xl font-black text-sky-700">Trống 32/38 Máy DC5</div>
+            <p class="text-slate-600 leading-relaxed">Sau thu hồi 100% 125 Uploader (02/11), dung lượng giảm 2,8 PB &#8594; 1,2 PB; dồn trống ~1,3 PB (~4–5 tủ Rack) tại DC5.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIMELINE CHI TIẾT P4.1 - P6.2 & BIỂU ĐỒ -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 card p-5 space-y-3">
+          <div class="border-b border-slate-100 pb-2 flex items-center justify-between">
+            <h3 class="text-sm font-black text-navy-900">Lộ Trình Thực Hiện Chi Tiết Giai Đoạn 4 – 6 (01/12/2026 – 31/12/2028)</h3>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-cobalt-50 text-cobalt-700">Gantt P4.1 – P6.2</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-100 text-navy-800 uppercase font-bold border-b border-slate-200">
+                <tr>
+                  <th class="p-2.5 w-[22%]">Mốc Thời Gian</th>
+                  <th class="p-2.5 w-[58%]">Đầu Việc Trọng Tâm Đang Triển Khai</th>
+                  <th class="p-2.5 w-[20%]">Đơn Vị Phối Hợp</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700">
+                <tr class="bg-emerald-50/40">
+                  <td class="p-2.5 font-mono font-bold text-emerald-800">01–04/12/2026<br><span class="text-[10px] font-sans">(P4.1–P4.2)</span></td>
+                  <td class="p-2.5">Mở Beta Public `storage-beta.fshare.vn` (4.622 views pop-up 24h đầu, 10 tickets/5 users, 0 lỗi nghiêm trọng); tắt mua gói VIP/Storage Production; chốt kế hoạch thanh lý 07 HĐ đối tác.</td>
+                  <td class="p-2.5 font-semibold">ODS, SIS, LQA</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-mono font-bold text-cobalt-800">07–15/12/2026<br><span class="text-[10px] font-sans">(P4.3–P4.5)</span></td>
+                  <td class="p-2.5">Phát hành 04 Bộ Công văn thanh lý 07 HĐ cổng TT; gửi Email TEST (11/12) &amp; Đợt 3 cho ~2.200 VIP Bundle FTEL (14–15/12); đưa Thỏa thuận người dùng gộp chuẩn FTEL + <strong>4 yêu cầu LQA</strong> (Checkbox 4 trường, Cookie Banner 3 nhóm, cổng khiếu nại SHTT đa tệp) lên site giữa T12.</td>
+                  <td class="p-2.5 font-semibold">ODS, LQA, TCKT FTEL, FTQ, MRK</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-mono font-bold text-cobalt-800">25–30/12/2026<br><span class="text-[10px] font-sans">(P4.6)</span></td>
+                  <td class="p-2.5">Fix dứt điểm 5 bug test (share private, upload folder) + 10 góp ý Beta (503 css/js, nút bật 2FA, hiển thị Free 50GB); chạy <strong>dry-run batch quy đổi</strong> nhóm "Để sau" &amp; bàn giao tool tra cứu log DB Fxu cho CSKH.</td>
+                  <td class="p-2.5 font-semibold">SIS, ODS (CSKH)</td>
+                </tr>
+                <tr class="bg-amber-50/60">
+                  <td class="p-2.5 font-mono font-bold text-amber-900">31/12 – 04/01/27<br><span class="text-[10px] font-sans">(P4.7–P4.10 • Lễ)</span></td>
+                  <td class="p-2.5"><strong>Quản trị điểm nghẽn Tết Dương lịch:</strong> 31/12 dừng Public B2C, tắt Fcode/QR, ngắt API/Webhook thanh toán. 01/01 Go-Live `fshare.vn` giao diện FshareStorage (100% Private, Backup 1-1), chỉ bật Read-only &amp; <strong>giữ ngầm file vật lý +15 ngày</strong>. <strong>04/01/2027:</strong> Dời thu hồi hàng loạt ~2.200 VIP Bundle FTEL &amp; quét xóa vật lý để tránh khiếu nại chéo ngày nghỉ.</td>
+                  <td class="p-2.5 font-semibold">ODS, SIS, FTQ, DVKH HO</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-mono font-bold text-navy-800">Q1/2027<br><span class="text-[10px] font-sans">(P4.11–P4.13)</span></td>
+                  <td class="p-2.5">Hoàn tất đối soát thanh lý 13 cổng thanh toán (<strong>hạn cứng xuất HĐ VAT đầu số 8700 là 28/02/2027</strong>); vận hành Form Lead Capture B2B (SLA &lt;24h) &amp; chuyển đổi tệp 1.649 VIP cũ; hoàn tất gom cuốn chiếu 16 server DC7.</td>
+                  <td class="p-2.5 font-semibold">ODS, TCKT, SIS</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-mono font-bold text-slate-600">Q2/2027 – 31/12/28<br><span class="text-[10px] font-sans">(GĐ 5 &amp; GĐ 6)</span></td>
+                  <td class="p-2.5">Hậu kiểm dữ liệu, hậu kiểm Chargeback 18 tháng (đến 30/06/2028), duy trì Whitelist (Tổng cục Thuế đến 24/08/2028, Việt Ba, Vinama), duy trì ân hạn ~800 VIP vĩnh viễn đến 31/12/2028 (lưu chứng từ kế toán đến 31/12/2036).</td>
+                  <td class="p-2.5 font-semibold">ODS, SIS, TCKT</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 card p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <h3 class="text-sm font-black text-navy-900 border-b border-slate-100 pb-2">Lộ Trình Kéo Giảm Nghĩa Vụ Bồi Hoàn B2C (Tỷ VNĐ)</h3>
+            <p class="text-[11px] text-slate-500 mt-1">Soft Close kéo giảm 90% áp lực tiền mặt so với dừng đột ngột (Hard Close)</p>
+          </div>
+          <div class="chart-box">
+            <canvas id="chartDebtDrop"></canvas>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs space-y-1.5">
+            <strong class="text-navy-900 block">Phân Bổ Hiện Trạng 48 Máy Chủ (DC5 &amp; DC7):</strong>
+            <p class="text-slate-700 leading-relaxed">• <strong>Cụm DC5 (38 server 4U 24×2TB = 1.558 TB + 2 Web/API/DB):</strong> Đã dồn trống <strong>32 máy (~1,3 PB)</strong>. Khối PIU chọn 6 máy dev/test (cần chốt hạn gửi order cấu hình sang SIS qua Gateway DC5 tránh NOC-NET thu hồi mạng); đề xuất khoanh 7–10 máy (~240–250 TB) làm quỹ Promo/Bundle B2B có kiểm soát; phần còn lại bàn giao thu hồi.</p>
+            <p class="text-slate-700 leading-relaxed">• <strong>Cụm DC7 (16 server = 10×120TB + 6×41TB):</strong> Đang chứa ~1,2 PB dữ liệu hiện hữu; tiếp tục gom cuốn chiếu về <strong>7–8 máy (~700 TB–1,2 PB)</strong> duy trì Read-only đến 31/12/2028.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BẢNG THANH LÝ 07 HỢP ĐỒNG CỔNG THANH TOÁN -->
+      <div class="card overflow-hidden">
+        <div class="p-4 bg-navy-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase text-amber-400">Rà Soát Pháp Lý Cổng Thanh Toán &amp; Đối Tác (Cập Nhật 03/12/2026)</span>
+            <h3 class="text-sm font-black text-white">Kế Hoạch Chấm Dứt &amp; Thanh Lý 07 Hợp Đồng Trước Cut-Off 31/12/2026</h3>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold">Thẩm quyền ký: FTEL Hội sở &amp; CN FTEL TP.HCM</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-100 text-navy-800 uppercase font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3 w-[18%]">Đối Tác &amp; Chủ Thể</th>
+                <th class="p-3 w-[20%]">Số Hợp Đồng</th>
+                <th class="p-3 w-[32%]">Rủi Ro Pháp Lý &amp; Tài Chính Trọng Yếu</th>
+                <th class="p-3 w-[30%]">Phương Án Xử Lý (07–15/12/2026)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 font-bold text-navy-900">Ví MoMo (M_Service)<br><span class="text-[10px] font-normal text-slate-500">CN FTEL TP.HCM</span></td>
+                <td class="p-3 font-mono text-[11px]">234/2014/HĐ/PTKD</td>
+                <td class="p-3"><strong class="text-rose-700">Bẫy Điều 11.2(c):</strong> Vừa tự gia hạn 18/11/2026; <strong>CẤM ghi "đơn phương"</strong> vì phải bồi thường mọi thiệt hại không giới hạn; cấm ra thông cáo báo chí (Đ.13.7).</td>
+                <td class="p-3">Phát hành <strong>Mẫu A:</strong> Đề nghị Thỏa thuận chấm dứt (Đ.11.1.a) kèm điều khoản miễn trừ bồi thường &amp; bảo mật 3 năm.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 font-bold text-navy-900">ShopeePay &amp; Yomedia<br><span class="text-[10px] font-normal text-slate-500">CN FTEL TP.HCM</span></td>
+                <td class="p-3 font-mono text-[11px]">54-2018/VED-FSHARE<br>2912/HAKT/2023</td>
+                <td class="p-3">Trễ hạn báo trước 30 ngày (30/11–01/12). Tự ngắt cổng/gỡ code chịu <strong>phạt 8% + bồi thường</strong>.</td>
+                <td class="p-3">Gửi ngay <strong>Mẫu A / Phụ lục thỏa thuận chấm dứt</strong> qua Email + Thư bảo đảm; kiểm tra doanh thu Yomedia 09–11/2026.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 font-bold text-navy-900">VCB SGD &amp; NAPAS<br><span class="text-[10px] font-normal text-cobalt-700 font-semibold">FTEL Hội Sở</span></td>
+                <td class="p-3 font-mono text-[11px]">12.28/2017/.../QT</td>
+                <td class="p-3">HĐ khung toàn FTEL, không hủy HĐ tổng. Phí duy trì 650k/tháng/MID. Hậu kiểm Chargeback 18 tháng.</td>
+                <td class="p-3">FTEL Hội sở gửi <strong>Mẫu C</strong> đóng riêng mã MID Fshare &amp; hủy toàn bộ Token (PL 3); trích lập TK 352 dự phòng.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 font-bold text-navy-900">VNPAY-QR &amp; FTI 8x00<br><span class="text-[10px] font-normal text-slate-500">CN FTEL TP.HCM</span></td>
+                <td class="p-3 font-mono text-[11px]">607282/VNPAY/2023<br>SGME00506 (8x00)</td>
+                <td class="p-3">VNPAY: Đ.12.3(b) cho đơn phương báo trước 30 ngày không phạt. Đầu số 8700: <strong>trễ xuất HĐ VAT quá 28/02/2027 mất tiền</strong> (cần chốt giữ/bỏ 8100 MKFSUB).</td>
+                <td class="p-3">Gửi <strong>Mẫu B</strong> (07–08/12) xin cut-off 31/12/2026; rút số dư &amp; đóng Ví ĐVCNTT VNPAY; khóa lịch xuất HĐ VAT 8700 trước 28/02/2027.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 font-bold text-navy-900">Viettel BankPlus<br><span class="text-[10px] font-normal text-slate-500">CN FTEL TP.HCM</span></td>
+                <td class="p-3 font-mono text-[11px]">001/2017/VIETTEL-FPT</td>
+                <td class="p-3">Không có điều khoản tự gia hạn &#8594; đã hết hiệu lực từ 11/2018; rà soát xem có HĐ Viettel Money phát sinh ngoài bộ hồ sơ không.</td>
+                <td class="p-3">Gửi <strong>Mẫu D</strong> xác nhận hết hiệu lực &amp; biên bản thanh lý 0đ; lưu kho chứng từ 10 năm đến 31/12/2036 (NĐ 174/2016).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: TRỌNG TÂM 1 — THỊ TRƯỜNG, ĐỐI THỦ & LỢI THẾ CẠNH TRANH         -->
+    <!-- ===================================================================== -->
+    <section id="tab2" class="tab-panel hidden space-y-6">
+      <div class="card p-5 sm:p-6 border-l-4 border-l-amber-500 space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">Trọng Tâm Đánh Giá 1 • Thị Trường Mục Tiêu, Quy Mô Tiềm Năng &amp; Lợi Thế Cạnh Tranh</span>
+          <h2 class="text-lg sm:text-xl font-black text-navy-900 mt-0.5">
+            Thị Trường Lưu Trữ Nội Địa Tăng Trưởng 21,6%/Năm — Cần Tách Bạch Rõ Ngách Khởi Động &amp; Phân Khúc Đột Phá
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Động lực chi tiêu lưu trữ doanh nghiệp tại Việt Nam giai đoạn 2026–2030 không còn là tiện ích cá nhân mà là <strong>nghĩa vụ tuân thủ pháp luật và phòng thủ ransomware bắt buộc</strong>. Phân tích đối thủ cho thấy: ở phân khúc lưu trữ file phổ thông (200k–300k/TB), FshareStorage phù hợp làm sản phẩm mở phễu &amp; Bundle; còn động cơ đột phá biên lợi nhuận cao nằm ở phân khúc <strong>Sovereign Immutable Backup-as-a-Service (VaultBaaS) &amp; Cold Compliance Archive 10–30 năm (450k–850k/TB)</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+          <div class="p-4 rounded-xl bg-cobalt-50/70 border border-cobalt-200 space-y-1">
+            <span class="text-[10px] font-extrabold uppercase text-cobalt-800">Cloud Storage Việt Nam</span>
+            <div class="text-2xl font-black text-cobalt-700">$650,3M (2030)</div>
+            <p class="text-slate-600">Tăng từ $198,9M (2024) với <strong>CAGR 21,6%</strong> (Research and Markets); thị phần nội địa dự báo tăng từ 23% lên 31% vào 2031 (Ken Research).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1">
+            <span class="text-[10px] font-extrabold uppercase text-emerald-800">Luật 91/2025/QH15</span>
+            <div class="text-2xl font-black text-emerald-700">Phạt Đến 5% DT</div>
+            <p class="text-slate-600">Hiệu lực 01/01/2026: vi phạm chuyển dữ liệu cá nhân xuyên biên giới phạt tối đa 5% doanh thu năm trước liền kề (hoặc 3 tỷ VNĐ).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1">
+            <span class="text-[10px] font-extrabold uppercase text-amber-800">Quy Định BFSI &amp; Khối Công</span>
+            <div class="text-2xl font-black text-amber-700">5 – 20 Năm / VV</div>
+            <p class="text-slate-600">TT 09/2020 (backup tách biệt 24h), TT 50/2024, TT 04/2025 &amp; TT 37/2026/TT-NHNN (lưu hồ sơ tín dụng, ví điện tử, eKYC); Luật Lưu trữ 2024.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200 space-y-1">
+            <span class="text-[10px] font-extrabold uppercase text-rose-800">Áp Lực An Ninh Mạng VN</span>
+            <div class="text-2xl font-black text-rose-700">57 Giây / Vụ BFSI</div>
+            <p class="text-slate-600">552.000 vụ tấn công mạng (2025), 41,3% DN bị ransomware/malware, 481,4 triệu bản ghi rò rỉ Q3/2026; BaaS APAC tăng 32,4%–36,6%/năm.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BIỂU ĐỒ TCO 100TB 3 NĂM + 1X FULL RESTORE -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-8 card p-5 space-y-3">
+          <div class="border-b border-slate-100 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <h3 class="text-sm font-black text-navy-900">Đối Chiếu Tổng Chi Phí 3 Năm Cho 100 TB + 01 Lần Full Restore DR / Thanh Tra</h3>
+              <p class="text-[11px] text-slate-500">Đơn vị: Triệu VNĐ (quy đổi 25.500 VNĐ/USD) • Thanh đỏ thể hiện bẫy phí khôi phục &amp; băng thông Egress</p>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-cobalt-50 text-cobalt-800 border border-cobalt-200">Khoảng trống giá trị: 450k–650k/TB</span>
+          </div>
+          <div class="chart-box-tall">
+            <canvas id="chartTco100"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 card p-5 space-y-3 text-xs flex flex-col justify-between">
+          <div class="space-y-3">
+            <h3 class="text-sm font-black text-navy-900 border-b border-slate-100 pb-2">Phân Tách Trung Thực Lợi Thế &amp; Khoảng Trống</h3>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+              <strong class="text-emerald-900 block">1. Lợi thế thực có của hệ sinh thái FTI:</strong>
+              <p class="text-slate-700 leading-relaxed">• <strong>100% Chủ quyền dữ liệu tại Việt Nam</strong> (chuẩn Luật 91/2025 &amp; NĐ 53).<br>• <strong>0 VNĐ phí rút Egress/Retrieval</strong> (AWS Glacier phạt rút khẩn cấp 2,87 triệu/TB — 1 PB tốn gần 1,9 tỷ VNĐ).<br>• <strong>CDN nội địa &gt;3 PB/tháng</strong> tốc độ LAN &amp; hệ sinh thái Bundle sẵn có (Leased Line, Cloud, Camera, MS365).</p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
+              <strong class="text-amber-900 block">2. Thách thức của FshareStorage bản cơ bản:</strong>
+              <p class="text-slate-700 leading-relaxed">• Thua <strong>MS365 / Google Workspace</strong> về tính năng cộng tác văn phòng.<br>• Đối thủ nội địa như <strong>Cloudzone S3</strong> đã bán từ 290k/TB (trả năm ~242k/TB) chuẩn S3; <strong>VNG Cloud vStorage</strong> hỗ trợ đủ 4 lớp Gold/Archive &amp; 3 bản sao.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-cobalt-50 border border-cobalt-200 space-y-1">
+              <strong class="text-cobalt-900 block">3. Định vị phân khúc mục tiêu 2 tầng:</strong>
+              <p class="text-slate-700 leading-relaxed">• <strong>Phân khúc Quick-Win (200k–300k/TB):</strong> Chuyển đổi 1.649 VIP cũ, Whitelist (Thuế/Việt Ba/Vinama), SME Media/AEC &amp; Bundle.<br>• <strong>Phân khúc Đột phá (450k–850k/TB):</strong> Ngân hàng/Fintech (TT 09/2020, 04/2025), Y tế (PACS/DICOM), Khối Công — rẻ hơn 20%–55% so với S3 nóng nội địa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BẢNG ĐỐI CHIẾU 4 NHÓM NGÀNH DỌC & KHUNG PHÁP LÝ -->
+      <div class="card overflow-hidden">
+        <div class="p-4 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="text-sm font-black text-navy-900">Bản Đồ Phân Khúc Thị Trường Mục Tiêu, Khung Pháp Lý &amp; Yêu Cầu Kỹ Thuật (2026–2030)</h3>
+          <span class="text-xs font-semibold text-slate-600">Target Verticals &amp; Compliance Drivers</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 text-navy-800 uppercase font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3 w-[18%]">Phân Khúc Mục Tiêu</th>
+                <th class="p-3 w-[22%]">Loại Dữ Liệu Chủ Đạo</th>
+                <th class="p-3 w-[22%]">Quy Định Pháp Lý Bắt Buộc</th>
+                <th class="p-3 w-[14%]">Thời Hạn Lưu</th>
+                <th class="p-3 w-[24%]">Giải Pháp Đáp Ứng &amp; Mức Giá</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="bg-cobalt-50/40">
+                <td class="p-3 font-bold text-cobalt-900">1. Ngân hàng, Fintech &amp; Bảo hiểm (BFSI)</td>
+                <td class="p-3">Backup Core Cấp độ 3+, Log SIEM/Firewall, Video eKYC/Sinh trắc học, Hồ sơ tín dụng, CCTV kho quỹ/ATM.</td>
+                <td class="p-3">TT 09/2020 (Đ.18, 21, 22), TT 50/2024, TT 04/2025 &amp; TT 37/2026/TT-NHNN, Luật 91/2025.</td>
+                <td class="p-3 font-bold text-cobalt-800">1 năm (Log)<br>5–20 năm / Vĩnh viễn</td>
+                <td class="p-3"><strong>FTI VaultBaaS &amp; DeepArchive 15Y+</strong> (450k–850k/TB): Veeam XFS, S3 Object Lock Compliance Mode, 100% DC VN.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 font-bold text-navy-900">2. Y tế, Bệnh viện &amp; Hành chính Công</td>
+                <td class="p-3">Ảnh chẩn đoán PACS/DICOM (CT, MRI, X-Quang), Bệnh án điện tử EMR, Hồ sơ số hóa hành chính công.</td>
+                <td class="p-3">Luật Lưu trữ 33/2024/QH15, Nghị định 53/2022/NĐ-CP, Luật 91/2025, Quy định Bộ Y tế.</td>
+                <td class="p-3 font-bold">10 – 30 năm / Vĩnh viễn</td>
+                <td class="p-3"><strong>FTI DeepArchive 15Y+</strong> (350k–500k/TB, RCS 1–5 năm): Cold Tiering, Metadata Tagging, 0đ phí tải ảnh DICOM nội địa.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 font-bold text-navy-900">3. Kế toán, Kiểm toán &amp; Doanh nghiệp lớn</td>
+                <td class="p-3">Hóa đơn điện tử, Chứng từ ghi sổ, BCTC, Hồ sơ thanh tra thuế, Backup dữ liệu SharePoint/FDrive.</td>
+                <td class="p-3">Luật Kế toán 88/2015/QH13, Nghị định 174/2016/NĐ-CP (Đ.12, 13, 14).</td>
+                <td class="p-3 font-bold">5 – 10 năm / Vĩnh viễn</td>
+                <td class="p-3"><strong>FDrive Backup Add-on &amp; VaultBaaS:</strong> Physical Backup 1-1 tách biệt cho 66 KH FDrive &amp; DN dùng MS365/HiGIO.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 font-bold text-navy-900">4. Media, Quảng cáo, Xây dựng (AEC) &amp; SME</td>
+                <td class="p-3">Source 4K/8K RAW, Bản vẽ BIM/CAD/Revit, Dữ liệu Camera chuỗi cửa hàng/nhà xưởng, Tệp 1.649 VIP cũ.</td>
+                <td class="p-3">Quy chuẩn an ninh/PCCC nội bộ, HĐ bảo hành công trình, tuân thủ NĐ 13/53.</td>
+                <td class="p-3 font-bold">30–365 ngày (CCTV)<br>1–5 năm (BIM/File)</td>
+                <td class="p-3"><strong>FshareStorage B2B Standard/Pro</strong> (200k–300k/TB): Private Share theo Email, băng thông LAN nội địa, Bundle Leased Line/Camera.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: TRỌNG TÂM 2 — KIẾN TRÚC AN TOÀN & BÀI TOÁN NGUỒN LỰC ĐỘT PHÁ  -->
+    <!-- ===================================================================== -->
+    <section id="tab3" class="tab-panel hidden space-y-6">
+      <div class="card p-5 sm:p-6 border-l-4 border-l-emerald-600 space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Trọng Tâm Đánh Giá 2 • Loại Bỏ Tư Duy Chỉ Dùng Đồ Cũ &amp; Đảm Bảo "Storage Phải Thực Sự An Toàn"</span>
+          <h2 class="text-lg sm:text-xl font-black text-navy-900 mt-0.5">
+            Kiến Trúc 3 Tầng Phân Biệt Rõ Phạm Vi Tái Sử Dụng Giai Đoạn Đầu vs. Đầu Tư Mới Chuẩn Enterprise
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Nhất quán tuyệt đối với nguyên tắc an toàn dữ liệu (Data Liability): <strong>không bán cam kết SLA Ngân hàng/Enterprise trên cụm phần cứng đời 2012–2015</strong>. Đồ cũ chỉ được tái sử dụng có kiểm soát cho các module phù hợp ở giai đoạn đầu (ân hạn B2C, Dev/Test, lưu trữ thứ cấp có Erasure Coding EC 8+4 + Backup 1-1); còn phân khúc sản phẩm đột phá được thiết kế theo mô hình <strong>Đầu tư phần cứng mới chuẩn hãng (Back-to-Back CAPEX) phối hợp đồng bộ cùng hệ sinh thái Cloud/Tech của FTI</strong> để vừa đạt chuẩn an toàn cao nhất vừa tránh rủi ro đầu tư tồn kho.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
+            <span class="text-[10px] font-extrabold uppercase text-rose-800">Kiểm Toán Đồ Cũ (2012–2015)</span>
+            <div class="text-2xl font-black text-rose-700">AFR 6,58% / Năm</div>
+            <p class="text-slate-600">38 máy 1GbE (912 ổ 2TB) hỏng ~5 ổ/tháng, chưa thay RAID spare; từng xảy ra sự cố Server 034 (T4/2025) mất 40 TB.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+            <span class="text-[10px] font-extrabold uppercase text-emerald-800">Chuẩn Ổ Đĩa Mới (Backblaze 2026)</span>
+            <div class="text-2xl font-black text-emerald-700">AFR 0,85% (20TB+)</div>
+            <p class="text-slate-600">Đội đĩa hiện đại Q1/2026 đạt 1,24%, Q2/2026 đạt 1,73% (2025: 1,36%); ổ Enterprise 20TB+ chỉ 0,85% &amp; mật độ cao gấp 10 lần/U.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-purple-50 border border-purple-200 space-y-1">
+            <span class="text-[10px] font-extrabold uppercase text-purple-800">Cảnh Báo MinIO OSS 2026</span>
+            <div class="text-2xl font-black text-purple-700">Archived 25/04/26</div>
+            <p class="text-slate-600">MinIO bản cộng đồng đã ngừng bảo trì &amp; ngừng cấp binary; Production an toàn cần MinIO AIStor Enterprise hoặc Ceph + đội SRE.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
+            <span class="text-[10px] font-extrabold uppercase text-amber-800">Giá Trị Cơ Hội Tủ Rack DC</span>
+            <div class="text-2xl font-black text-amber-700">~1,31 Tỷ / Năm</div>
+            <p class="text-slate-600">Thu hồi 32 máy trống DC5 (~4 tủ Rack 42U) trả lại giá trị colocation thị trường ~1,31 tỷ/năm (TDCloud Tier III ~27,3tr/tủ/tháng).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SƠ ĐỒ KIẾN TRÚC 3 TẦNG + BIỂU ĐỒ ĐẦU TƯ -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 card p-5 space-y-3">
+          <div class="border-b border-slate-100 pb-2">
+            <h3 class="text-sm font-black text-navy-900">Sơ Đồ Quy Hoạch Kiến Trúc Storage An Toàn 3 Tầng (Đáp Ứng Đúng 2 Nguyên Tắc)</h3>
+            <p class="text-[11px] text-slate-500">Tận dụng tối đa giai đoạn đầu cho module phù hợp • Đầu tư chuẩn hãng cho phân khúc Enterprise đột phá</p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 overflow-x-auto">
+            <svg viewBox="0 0 600 345" class="w-full min-w-[480px] h-auto" role="img" aria-label="Sơ đồ kiến trúc lưu trữ an toàn 3 tầng">
+              <!-- Tầng 1 -->
+              <rect x="10" y="10" width="580" height="96" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+              <text x="24" y="31" font-size="11.5" font-weight="800" fill="#92400e">TẦNG 1 — TÁI SỬ DỤNG CÓ KIỂM SOÁT GĐ ĐẦU (CAPEX = 0 Đ • GIẢM COST)</text>
+              <text x="24" y="50" font-size="10" fill="#334155">• <tspan font-weight="700">7–10 máy DC7 (~700 TB–1,2 PB):</tspan> Chạy Read-only duy trì ân hạn B2C đến 31/12/2028 &amp; HĐ Whitelist (Thuế 08/2028).</text>
+              <text x="24" y="66" font-size="10" fill="#334155">• <tspan font-weight="700">32 máy trống DC5 (~1,3 PB):</tspan> 6 máy Dev/Test PIU; 7–10 máy (~240–250 TB) quỹ Promo/Bundle &amp; Backup phụ trợ 66 KH FDrive.</text>
+              <text x="24" y="83" font-size="10" font-weight="700" fill="#b45309">• Lớp bảo vệ bắt buộc: Bỏ RAID đơn lẻ &#8594; gom Erasure Coding (EC 8+4) + Auto Backup 1-1; không cam kết SLA Ngân hàng.</text>
+              <text x="24" y="98" font-size="9.5" fill="#64748b">• Thu hồi phần còn lại (~3–4 tủ Rack) trả lại giá trị cơ hội colocation ~1,0–1,31 Tỷ VNĐ/năm.</text>
+
+              <!-- Tầng 2 -->
+              <rect x="10" y="120" width="580" height="94" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="24" y="141" font-size="11.5" font-weight="800" fill="#1e40af">TẦNG 2 — CỤM PILOT / PoC 10GbE HIỆU NĂNG CAO (NGÂN SÁCH KHỞI TẠO ~150 TRIỆU)</text>
+              <text x="24" y="160" font-size="10" fill="#334155">• <tspan font-weight="700">Phần cứng chọn lọc DC7 (đời 2017–2018, ổ mới 2021):</tspan> 4 máy (24×6TB HDD + 12×480GB SSD) + 1 máy STT 35 (70×8TB HDD).</text>
+              <text x="24" y="176" font-size="10" fill="#334155">• <tspan font-weight="700">Kiến trúc an toàn:</tspan> Mạng Dual 10GbE, Linux XFS Fast Clone (Veeam Hardened Repository v13) &amp; S3 Object Lock Compliance.</text>
+              <text x="24" y="193" font-size="10" font-weight="700" fill="#1d4ed8">• Mục tiêu: Dựng Lab PoC, kiểm thử DR &amp; chốt 3–5 hợp đồng Pilot đầu tiên (Fintech, Bệnh viện, SME lớn) trong Q1–Q2/2027.</text>
+              <text x="24" y="207" font-size="9.5" fill="#64748b">• Vốn 150 triệu: 75tr ổ 6TB/8TB/SSD spare + 45tr 6 card HBA/RAID + 30tr Lab PoC &amp; Pentest.</text>
+
+              <!-- Tầng 3 -->
+              <rect x="10" y="228" width="580" height="106" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+              <text x="24" y="249" font-size="11.5" font-weight="800" fill="#065f46">TẦNG 3 — ĐẦU TƯ MỚI ĐỘT PHÁ CHUẨN ENTERPRISE / BFSI (LOẠI BỎ 100% ĐỒ CŨ)</text>
+              <text x="24" y="268" font-size="10" fill="#334155">• <tspan font-weight="700">Phần cứng chính hãng mới:</tspan> Node Enterprise (20–24TB HDD AFR 0,85% + Dual NVMe DB/WAL + Dual 25GbE HA, Dell/Supermicro/LTO).</text>
+              <text x="24" y="284" font-size="10" fill="#334155">• <tspan font-weight="700">Chuẩn bảo mật &amp; pháp lý:</tspan> Phối hợp đồng bộ FPT Smart Cloud / SIS kế thừa sẵn PCI DSS v4.0.1 L1, ISO 27001/27017/27018, SOC 2.</text>
+              <text x="24" y="301" font-size="10" font-weight="700" fill="#047857">• Cơ chế vốn tối ưu (Back-to-Back CAPEX): Đầu tư theo HĐ đã ký (~1,8 Tỷ HW cho deal 200TB×3 năm = 4,68 Tỷ DT &#8594; ROI ~110%).</text>
+              <text x="24" y="317" font-size="9.5" fill="#065f46">• Tránh rủi ro đầu tư tồn kho cụm 1 PB độc lập (~7,7 Tỷ CAPEX + ~8,0 Tỷ/năm chi phí đầy đủ đòi hỏi lấp đầy 102,4% mới hòa vốn).</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 card p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <h3 class="text-sm font-black text-navy-900 border-b border-slate-100 pb-2">Bài Toán Hòa Vốn Cụm Mới 1 PB Độc Lập vs. Đầu Tư Theo HĐ</h3>
+            <p class="text-[11px] text-slate-500 mt-1">So sánh chi phí quy năm (Tỷ VNĐ/năm) để lựa chọn mô hình đầu tư nguồn lực hiệu quả nhất</p>
+          </div>
+          <div class="chart-box">
+            <canvas id="chartSafetyInvest"></canvas>
+          </div>
+          <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed">
+            <strong>Khuyến nghị tối ưu vốn cho FTI:</strong> Sử dụng <strong>Tầng 1 + Tầng 2 (150 triệu)</strong> để chứng minh nhu cầu thực địa trong Q1–Q2/2027, và áp dụng <strong>Tầng 3 (Back-to-Back CAPEX phối hợp FPT Smart Cloud / SIS)</strong> khi ký hợp đồng BFSI/Enterprise. Cách này đảm bảo 100% an toàn dữ liệu mà không chôn 7,7 tỷ CAPEX trước khi có khách hàng.
+          </div>
+        </div>
+      </div>
+
+      <!-- BẢNG SO SÁNH 3 MÔ HÌNH ĐẦU TƯ NGUỒN LỰC -->
+      <div class="card overflow-hidden">
+        <div class="p-4 bg-navy-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="text-sm font-black text-amber-400">So Sánh 3 Mô Hình Đầu Tư Nguồn Lực Để Đạt Mục Tiêu "Storage Đột Phá &amp; An Toàn"</h3>
+          <span class="text-xs text-slate-300">Cơ sở để Ban Điều hành quyết định quy mô giải ngân CAPEX/OPEX</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-100 text-navy-800 uppercase font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3 w-[18%]">Tiêu Chí</th>
+                <th class="p-3 w-[27%]">Mô Hình 1: Tận Dụng + Nâng Cấp Nhẹ (GĐ Khởi Động)</th>
+                <th class="p-3 w-[27%]">Mô Hình 2: Đầu Tư Mới Độc Lập Cụm 1 PB Tại KD3</th>
+                <th class="p-3 w-[28%] bg-emerald-50 text-emerald-900">Mô Hình 3 (Khuyến Nghị): Phân Kỳ + Back-to-Back Với Cloud/SIS</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr>
+                <td class="p-3 font-bold text-navy-900">CAPEX Đầu Tư Ban Đầu</td>
+                <td class="p-3 font-mono font-bold text-emerald-700">~150 Triệu VNĐ<br><span class="font-sans font-normal text-slate-500">(Ổ spare 6TB/8TB/SSD, 6 card HBA, PoC)</span></td>
+                <td class="p-3 font-mono font-bold text-rose-700">~7,70 Tỷ VNĐ<br><span class="font-sans font-normal text-slate-500">(8 node 24×20TB: 6T + 4 Switch 25GbE: 1,2T + ISO/ATTT C3: 0,5T)</span></td>
+                <td class="p-3 font-mono font-bold text-cobalt-700 bg-emerald-50/40">150 Tr (GĐ1) + ~1,8 Tỷ/Deal<br><span class="font-sans font-normal text-slate-600">(Chỉ giải ngân phần cứng mới khi đã ký HĐ BFSI)</span></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-navy-900">OPEX &amp; Nhân Lực Kỹ Thuật</td>
+                <td class="p-3">OPEX 5 tủ Rack nội bộ (~480 Tr/năm); phối hợp nhân lực SIS hiện hữu.</td>
+                <td class="p-3">OPEX ~6,45 Tỷ/năm (cần tuyển 6 SRE/Architect/Dev/SecOps ~4,05T + License AIStor/Veeam 1,2T + DC/GTM 1,2T) + KH 1,54T = <strong>7,99 Tỷ/năm</strong>.</td>
+                <td class="p-3 bg-emerald-50/40">Kế thừa sẵn đội SRE 24/7 và chứng chỉ <strong>PCI DSS v4.0.1 L1, ISO 27001/27017/27018, SOC 2</strong> của FPT Smart Cloud; OPEX tăng thêm ~300 Tr/năm/deal.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-navy-900">Mức Độ An Toàn &amp; SLA</td>
+                <td class="p-3">An toàn cho SME/Media/Backup phụ trợ (EC 8+4 + Backup 1-1); <strong>không đủ chuẩn đấu thầu Ngân hàng 15–30 năm</strong>.</td>
+                <td class="p-3">Đạt chuẩn BFSI 99,99%, S3 Object Lock WORM; nhưng mất 6–9 tháng xây dựng &amp; đánh giá chứng nhận từ đầu.</td>
+                <td class="p-3 bg-emerald-50/40"><strong>Đạt chuẩn BFSI ngay lập tức</strong>, rút ngắn thời gian ra thị trường xuống 1–2 tháng nhờ chứng chỉ sẵn có của Tập đoàn.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-navy-900">Điểm Hòa Vốn &amp; Rủi Ro</td>
+                <td class="p-3">Hòa vốn OPEX tại ~90 TB (~42 Tr/tháng); rủi ro tài chính rất thấp.</td>
+                <td class="p-3 text-rose-700 font-semibold">Hòa vốn 1.024 TB (102,4% công suất) ở giá 650k/TB; rủi ro chôn vốn &amp; trùng lặp FPT Smart Cloud rất cao.</td>
+                <td class="p-3 bg-emerald-50/40 text-emerald-900 font-semibold">1 HĐ BFSI 200 TB × 3 năm (@650k/TB = 4,68 Tỷ DT) tạo lãi ròng dự phóng <strong>+1,98 Tỷ (ROI 110%)</strong>; rủi ro tồn kho 0%.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: KẾ HOẠCH CHI TIẾT CHÂN 1 (FSHARESTORAGE & SOLUTION STORAGE)   -->
+    <!-- ===================================================================== -->
+    <section id="tab4" class="tab-panel hidden space-y-6">
+      <div class="card p-5 sm:p-6 border-l-4 border-l-cobalt-600 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-cobalt-700">Kế Hoạch Kinh Doanh Chân 1 (2027–2029) • Danh Mục 3 Dòng Sản Phẩm Storage</span>
+            <h2 class="text-lg sm:text-xl font-black text-navy-900 mt-0.5">
+              Từ FshareStorage B2B Standard (Quick-Win) Đến FTI VaultBaaS &amp; DeepArchive 15Y+ (Đột Phá)
+            </h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-extrabold shrink-0">
+            Mục tiêu Chân 1: 0,5 Tỷ (2027) &#8594; 3,5 Tỷ (2028) &#8594; 8,0 Tỷ (2029)
+          </span>
+        </div>
+
+        <!-- 3 DÒNG SẢN PHẨM CHÂN 1 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-300 space-y-2 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center">
+                <span class="px-2 py-0.5 rounded bg-amber-600 text-white font-bold text-[10px]">DÒNG 1 • QUICK-WIN DAY 1</span>
+                <span class="font-mono font-black text-amber-900">200k–300k/TB/th</span>
+              </div>
+              <h3 class="text-sm font-black text-navy-900">FshareStorage B2B Standard/Pro &amp; FDrive Backup</h3>
+              <p class="text-slate-700 leading-relaxed">• <strong>Định vị:</strong> "Két sắt dữ liệu doanh nghiệp" 100% Private theo Email (0% DMCA), băng thông LAN-speed nội địa (&gt;3 PB/tháng), Auto Backup 1-1 &amp; EC 8+4.<br>• <strong>Gói cước:</strong> Min 100 GB/user; gói 1 TB – 10 TB (200k cho Standard/HĐ 12th/Bundle; 300k cho Pro/Media/Whitelist).<br>• <strong>Khách hàng:</strong> 1.649 VIP cũ (&gt;10GB), 66 KH Enterprise FDrive (đang 0% backup vật lý), HĐ Whitelist (Thuế/Việt Ba/Vinama), SME Media/AEC.</p>
+            </div>
+            <div class="pt-2 border-t border-amber-200 text-[11px] font-bold text-amber-900">
+              Khung chiết khấu: AM 5% • TP 10% • BGĐ 15%
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-cobalt-50/70 border border-cobalt-300 space-y-2 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center">
+                <span class="px-2 py-0.5 rounded bg-cobalt-600 text-white font-bold text-[10px]">DÒNG 2 • COLD ARCHIVE</span>
+                <span class="font-mono font-black text-cobalt-900">350k–500k/TB/th</span>
+              </div>
+              <h3 class="text-sm font-black text-navy-900">FTI DeepArchive 15Y+ (Lưu Trữ Pháp Lý 10–30 Năm)</h3>
+              <p class="text-slate-700 leading-relaxed">• <strong>Định vị:</strong> Kho lưu trữ lạnh tuân thủ thời hạn 5–30 năm (TT 04/2025, NĐ 174/2016, Luật Lưu trữ 2024).<br>• <strong>Công nghệ:</strong> Cổng S3 API &amp; SFTP, Automated Lifecycle Management (tự động nén, mã hóa AES-256/Zero-Knowledge, SHA-256 Bit-Rot Scrubbing), Metadata Tagging tự động gia hạn/tiêu hủy đúng hạn.<br>• <strong>Thương mại:</strong> Cam kết dung lượng dài hạn (RCS 1, 3, 5 năm) gói từ 20 TB đến &gt;500 TB, 0đ phí rút Egress.</p>
+            </div>
+            <div class="pt-2 border-t border-cobalt-200 text-[11px] font-bold text-cobalt-900">
+              Triển khai: Q2/2027 (Pilot) &#8594; 2028–2029 (Back-to-Back)
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-300 space-y-2 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center">
+                <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px]">DÒNG 3 • ENTERPRISE BaaS</span>
+                <span class="font-mono font-black text-emerald-900">550k–850k/TB/th</span>
+              </div>
+              <h3 class="text-sm font-black text-navy-900">FTI VaultBaaS (Sao Lưu Bất Biến Chống Ransomware)</h3>
+              <p class="text-slate-700 leading-relaxed">• <strong>Định vị:</strong> Kho sao lưu bất biến chuẩn 3-2-1-1-0 đáp ứng Điều 22 TT 09/2020/TT-NHNN (tách biệt hệ thống nguồn trong 24h).<br>• <strong>Công nghệ:</strong> Hỗ trợ <strong>Veeam Hardened Repository v13</strong> (Linux XFS Fast Clone tiết kiệm 50–70% dung lượng, khóa `chattr +i`) và <strong>S3 Object Lock Compliance Mode</strong> (ngay cả Root/Admin không thể xóa trước hạn).<br>• <strong>Kết nối:</strong> Đóng gói kèm kênh truyền riêng Point-to-Point Leased Line / MetroWAN về FPT DC.</p>
+            </div>
+            <div class="pt-2 border-t border-emerald-200 text-[11px] font-bold text-emerald-900">
+              Phối hợp hệ sinh thái FPT Smart Cloud (PCI DSS/ISO)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÔ PHỎNG TỆP 1.649 VIP CŨ (200K VS 300K) -->
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-100 pb-3 gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-black text-navy-900">Mô Phỏng Doanh Thu Chuyển Đổi Tệp 1.649 KH VIP Cũ (&gt;10 GB) Theo 2 Phương Án Giá</h3>
+            <p class="text-xs text-slate-500">Cơ cấu giả định: 30% Gói 100GB • 50% Gói 1TB • 15% Gói 5TB • 5% Gói 10TB (Trung bình 1,78 TB/KH) | SLA Lead Web &lt;24h • SLA CSKH &lt;4h</p>
+          </div>
+          <div class="flex gap-1.5 text-xs">
+            <button type="button" onclick="setVipPriceMode('BOTH')" id="vbtn-BOTH" class="seg-btn active px-3 py-1.5 rounded-lg border border-slate-300 font-bold">Cả 2 PA</button>
+            <button type="button" onclick="setVipPriceMode('PA1')" id="vbtn-PA1" class="seg-btn px-3 py-1.5 rounded-lg border border-slate-300 font-semibold bg-white text-slate-700">PA1: 200k/TB</button>
+            <button type="button" onclick="setVipPriceMode('PA2')" id="vbtn-PA2" class="seg-btn px-3 py-1.5 rounded-lg border border-slate-300 font-semibold bg-white text-slate-700">PA2: 300k/TB</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse border border-slate-200">
+              <thead class="bg-slate-100 text-navy-800 font-bold uppercase">
+                <tr>
+                  <th class="p-2.5 border-b">Kịch Bản Chuyển Đổi</th>
+                  <th class="p-2.5 border-b text-center">Số KH Ký PO</th>
+                  <th class="p-2.5 border-b text-right">Dung Lượng</th>
+                  <th class="p-2.5 border-b text-right text-cobalt-800">DT Năm PA1 (200k)</th>
+                  <th class="p-2.5 border-b text-right text-amber-800">DT Năm PA2 (300k)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-semibold">Thận trọng (5%)</td>
+                  <td class="p-2.5 text-center font-bold">82 KH</td>
+                  <td class="p-2.5 text-right font-mono">146,0 TB</td>
+                  <td class="p-2.5 text-right font-mono font-bold text-cobalt-700">354,7 Tr (29,6Tr/th)</td>
+                  <td class="p-2.5 text-right font-mono font-bold text-amber-700">531,4 Tr (44,3Tr/th)</td>
+                </tr>
+                <tr class="bg-cobalt-50/70 font-bold">
+                  <td class="p-2.5 text-cobalt-900">Mục tiêu Cơ sở (10%) ★</td>
+                  <td class="p-2.5 text-center text-cobalt-900">165 KH</td>
+                  <td class="p-2.5 text-right font-mono text-cobalt-900">293,7 TB</td>
+                  <td class="p-2.5 text-right font-mono text-cobalt-700">713,8 Tr (59,5Tr/th)</td>
+                  <td class="p-2.5 text-right font-mono text-amber-700">1.069,2 Tr (89,1Tr/th)</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-semibold">Tích cực (15%)</td>
+                  <td class="p-2.5 text-center font-bold">247 KH</td>
+                  <td class="p-2.5 text-right font-mono">439,7 TB</td>
+                  <td class="p-2.5 text-right font-mono font-bold text-cobalt-700">1.068,5 Tr (89,0Tr/th)</td>
+                  <td class="p-2.5 text-right font-mono font-bold text-amber-700">1.600,6 Tr (133,4Tr/th)</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-semibold">Đột phá (20%)</td>
+                  <td class="p-2.5 text-center font-bold">330 KH</td>
+                  <td class="p-2.5 text-right font-mono">587,4 TB</td>
+                  <td class="p-2.5 text-right font-mono font-bold text-cobalt-700">1.427,6 Tr (119,0Tr/th)</td>
+                  <td class="p-2.5 text-right font-mono font-bold text-amber-700">2.138,4 Tr (178,2Tr/th)</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[11px] text-slate-600 mt-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+              <strong>Lưu ý áp dụng linh hoạt:</strong> Áp dụng <strong>200k/TB</strong> cho HĐ 12 tháng, tệp chuyển đổi VIP cũ &amp; gia hạn sau Bundle; áp dụng <strong>300k/TB</strong> cho gói Pro (băng thông Media/AEC, HĐ ngắn hạn, yêu cầu Whitelist riêng). Điểm hòa vốn OPEX cụm lưu trữ (~42 triệu/tháng) đạt tại mốc ~90 TB.
+            </p>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="chart-box">
+              <canvas id="chartVip1649"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MA TRẬN BUNDLE 4 LUỒNG + LỘ TRÌNH VER 2/3 & BMC CHÂN 1 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
+        <div class="lg:col-span-7 card p-5 space-y-3">
+          <h3 class="text-sm font-black text-navy-900 border-b border-slate-100 pb-2">Ma Trận Bundle 4 Luồng Hệ Sinh Thái FTI (Không Cấp Free Đại Trà — Gắn Chặt HĐ Chính)</h3>
+          <div class="space-y-2.5">
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <strong class="text-cobalt-800 block">1. Bundle Kênh Truyền Leased Line / Internet B2B (Toàn khối PKD):</strong>
+              Tặng kèm có kiểm soát 100 GB – 1 TB tối đa 12 tháng cho HĐ &gt;100 triệu/năm từ quỹ Promo 240–250 TB; từ năm 2 tự động chuyển thu phí 200k–300k/TB.
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <strong class="text-emerald-800 block">2. Giải Cứu Backup Vật Lý 1-1 Cho 66 KH Enterprise FDrive &amp; HiGIO Cloud:</strong>
+              Cung cấp kho Physical Backup tách biệt tầng ứng dụng Cloud (xử lý rủi ro 0% backup của FDrive với CAPEX bổ sung = 0đ, rẻ hơn 35%–50% so với thuê S3 nóng).
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <strong class="text-amber-800 block">3. Đính Kèm Hợp Đồng Microsoft 365 (100–1.000 License):</strong>
+              Bổ sung kho gửi file lớn nội địa &amp; sao lưu dữ liệu SharePoint/Mail về Việt Nam (đáp ứng Luật 91/2025), tạo vũ khí thắng thầu trước đại lý thuần license.
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <strong class="text-purple-800 block">4. Storage Retention Add-on Cho FPT Camera AI &amp; Starlink B2B:</strong>
+              Mở rộng lưu trữ video giám sát dài hạn 30–365 ngày cho chuỗi bán lẻ, nhà xưởng KCN, phòng giao dịch Ngân hàng (Điều 18 TT 09/2020) rẻ hơn 40% so với Cloud Camera thường.
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 card p-5 space-y-3">
+          <h3 class="text-sm font-black text-navy-900 border-b border-slate-100 pb-2">Lộ Trình Nâng Cấp Sản Phẩm (Ver 1 &#8594; Ver 3) &amp; BMC Tóm Lược Chân 1</h3>
+          <div class="space-y-2.5">
+            <div class="p-3 rounded-lg bg-cobalt-50/60 border border-cobalt-200">
+              <strong class="text-cobalt-900 block">Ver 1 (Q4/2026 – Q1/2027): Chuẩn Hóa B2B &amp; Dựng Cụm SDS</strong>
+              Go-Live `fshare.vn` (Private 100%, Backup 1-1), bật Form Lead Capture (SLA &lt;24h), chạy EC 8+4 trên cụm DC5 &amp; dựng Lab PoC VaultBaaS trên 5 máy 10GbE DC7.
+            </div>
+            <div class="p-3 rounded-lg bg-emerald-50/60 border border-emerald-200">
+              <strong class="text-emerald-900 block">Ver 2 (Q2–Q4/2027): Chiếm Thị Phần &amp; Chốt Deal VaultBaaS Đầu Tiên</strong>
+              Chuyển đổi 10% tệp 1.649 VIP, phủ Bundle toàn FTI, chốt 3–5 HĐ VaultBaaS Pilot (Fintech/Chứng khoán/Y tế) đạt mốc doanh thu 0,5 Tỷ năm 2027.
+            </div>
+            <div class="p-3 rounded-lg bg-amber-50/60 border border-amber-200">
+              <strong class="text-amber-900 block">Ver 3 (2028 – 2029): Zero-Knowledge, S3 API &amp; DeepArchive 15Y+</strong>
+              Bổ sung Zero-Knowledge Encryption, Smart Sync, S3 API chuẩn hóa; chuyển đổi gói Bundle sang thu phí định kỳ &amp; đánh thầu BFSI theo cơ chế Back-to-Back CAPEX hướng tới 3,5 Tỷ (2028) &#8594; 8,0 Tỷ (2029).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: KẾ HOẠCH CHI TIẾT CHÂN 2 (KINH DOANH B2B CHỦ LỰC FTI)          -->
+    <!-- ===================================================================== -->
+    <section id="tab5" class="tab-panel hidden space-y-6">
+      <div class="card p-5 sm:p-6 border-l-4 border-l-sky-600 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">Kế Hoạch Kinh Doanh Chân 2 (2027–2029) • Động Cơ Tăng Trưởng Chủ Lực</span>
+            <h2 class="text-lg sm:text-xl font-black text-navy-900 mt-0.5">
+              Tập Trung Mũi Nhọn Microsoft 365 &amp; HiGIO Cloud — Mở Rộng Co-Sale Hệ Sinh Thái B2B FTI
+            </h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-cobalt-50 text-cobalt-800 border border-cobalt-200 text-xs font-extrabold shrink-0">
+            Lộ Trình Mục Tiêu 2 Chân: 10 Tỷ (2027) &#8594; 30 Tỷ (2028) &#8594; 50 Tỷ (2029)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 space-y-2.5 text-xs">
+            <div class="p-3.5 rounded-xl bg-cobalt-50 border border-cobalt-200 space-y-1">
+              <strong class="text-cobalt-900 text-sm block">Trọng Tâm Ưu Tiên Số 1: Microsoft 365 &amp; HiGIO Cloud</strong>
+              <p class="text-slate-700 leading-relaxed">Đây là 02 dòng sản phẩm có nhu cầu doanh nghiệp hỏi mua thực tế cao nhất tại ODS, quy mô hợp đồng lớn (250 triệu – 1,5 tỷ VNĐ/HĐ), tỷ lệ gia hạn (Renewal) &gt;95%/năm và đội ngũ Pre-sales của FTI đã chuẩn hóa đầy đủ quy trình tư vấn, demo.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
+              <strong class="text-amber-900 text-sm block">Cập Nhật Thị Trường 2026 &amp; Giải Pháp Bảo Vệ Biên Lợi Nhuận CSP</strong>
+              <p class="text-slate-700 leading-relaxed">Từ 07–10/2026, Microsoft đã điều chỉnh chính sách đối tác CSP (chấm dứt 3,75% Core Rebate và giảm ~5 điểm % biên cơ bản trên 18 mã SKU M365/O365). Để giữ biên lợi nhuận bền vững, Chân 2 <strong>không bán thuần license giá rẻ</strong> mà đóng gói <strong>Giải pháp trọn gói: MS365 + Dịch vụ Migration/Managed Support + Bundle FshareStorage/VaultBaaS</strong> và bán chéo HiGIO Cloud, Leased Line.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+              <strong class="text-emerald-900 text-sm block">Đòn Bẩy Co-Sale Liên Trung Tâm (Starlink, Leased Line, Camera, Voice)</strong>
+              <p class="text-slate-700 leading-relaxed">Phối hợp chặt với Trung tâm Giải pháp Phi mặt đất (Starlink B2B LEO 550km — FTI đã nghiệm thu 10 trạm Cát Hải 10/2026), Khối FPT Camera AI, Voice Center và các PKD1/PKD2 để tối đa hóa giá trị trên mỗi khách hàng (Account Expansion).</p>
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex justify-between items-center text-xs">
+                <strong class="text-navy-900">Biểu Đồ Lộ Trình Doanh Thu Mục Tiêu 2 Chân (2027–2029)</strong>
+                <span class="font-mono text-[11px] text-cobalt-700 font-bold">Chân 2 chiếm 84%–95%</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartRevPlan2729"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MA TRẬN 5 NHÓM SẢN PHẨM CHÂN 2 -->
+      <div class="card overflow-hidden">
+        <div class="p-4 bg-navy-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="text-sm font-black text-amber-400">Danh Mục 5 Nhóm Sản Phẩm B2B Chân 2 &amp; Chiến Lược Tiếp Cận Thị Trường 2027</h3>
+          <span class="text-xs text-slate-300">Mục tiêu Chân 2: 9,5 Tỷ (2027) &#8594; 26,5 Tỷ (2028) &#8594; 42,0 Tỷ (2029)</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-100 text-navy-800 uppercase font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3 w-[18%]">Dòng Sản Phẩm &amp; Ưu Tiên</th>
+                <th class="p-3 w-[16%]">Quy Mô Deal &amp; Chu Kỳ</th>
+                <th class="p-3 w-[24%]">Đối Tượng Khách Hàng Trọng Tâm</th>
+                <th class="p-3 w-[24%]">Lợi Thế Cạnh Tranh (USP) Khi Đóng Gói</th>
+                <th class="p-3 w-[18%]">Đơn Vị Phối Hợp</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="bg-cobalt-50/40">
+                <td class="p-3"><strong class="text-cobalt-900 block">1. Microsoft 365 &amp; Copilot</strong><span class="inline-block mt-1 px-2 py-0.5 rounded bg-cobalt-600 text-white text-[10px] font-bold">Ưu tiên 1 • Chủ đạo</span></td>
+                <td class="p-3">100–1.000+ license<br><strong>250 Tr – 1,5 Tỷ/HĐ</strong><br>Chu kỳ: 2–5 tuần<br>Renewal &gt;95%</td>
+                <td class="p-3">DN Sản xuất, Thương mại, Dược phẩm, Xây dựng (200–1.500 nhân sự) đang dùng mail nguồn mở (Zimbra, MDaemon) hoặc Office lẻ.</td>
+                <td class="p-3">Đóng gói dịch vụ Migration trọn gói + Tặng kho sao lưu nội địa FshareStorage đáp ứng Luật 91/2025 để bù biên CSP &amp; thắng thầu.</td>
+                <td class="p-3 font-semibold">ODS, PKD2, Pre-sales FTI</td>
+              </tr>
+              <tr class="bg-cobalt-50/40">
+                <td class="p-3"><strong class="text-cobalt-900 block">2. HiGIO Cloud (IaaS / Private Cloud / K8s)</strong><span class="inline-block mt-1 px-2 py-0.5 rounded bg-cobalt-600 text-white text-[10px] font-bold">Ưu tiên 1 • Chủ đạo</span></td>
+                <td class="p-3">Thuê bao MRR đều<br><strong>150 Tr – &gt;1,0 Tỷ/năm</strong><br>Chu kỳ: 3–6 tuần</td>
+                <td class="p-3">DN chạy server vật lý cũ cần đưa ERP/SAP/Kế toán lên Cloud; Fintech, Chứng khoán, TMĐT, Bệnh viện tư.</td>
+                <td class="p-3">Hạ tầng Tier III tại VN (100% NĐ 53 &amp; Luật 91/2025); ghép nhánh Backup bất biến VaultBaaS giúp giảm 35%–45% TCO cho khách hàng.</td>
+                <td class="p-3 font-semibold">FPT Smart Cloud, ODS, SIS</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3"><strong class="text-navy-900 block">3. Leased Line / MPLS / MetroWAN</strong><span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">Ưu tiên 2 • Mở rộng</span></td>
+                <td class="p-3"><strong>100 – 350 Tr/tuyến/năm</strong><br>Chu kỳ: 3–6 tuần<br>Giữ khách &gt;90%</td>
+                <td class="p-3">Nhà máy KCN FDI (VSIP, Amata, Kinh Bắc, Hiệp Phước), Ngân hàng, Tòa nhà văn phòng, Media/AEC.</td>
+                <td class="p-3">Bán kèm tự nhiên sau khi KH mua MS365/HiGIO (cần kênh ổn định họp Teams &amp; kết nối Cloud); khảo sát nhanh 2h, tặng dải IP tĩnh.</td>
+                <td class="p-3 font-semibold">Khối Kênh truyền FTI, PKD1/2</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3"><strong class="text-navy-900 block">4. Internet Vệ Tinh Starlink B2B (LEO 550km)</strong><span class="inline-block mt-1 px-2 py-0.5 rounded bg-purple-600 text-white text-[10px] font-bold">Ưu tiên 2 • Đại dương xanh</span></td>
+                <td class="p-3"><strong>200 – 600 Tr/điểm</strong> hoặc đội tàu<br>Chu kỳ: 4–8 tuần</td>
+                <td class="p-3">Đội tàu biển/Cảng biển, Giàn khoan dầu khí, Nhà máy thủy điện/điện gió vùng sâu, Kênh dự phòng DR Link cho Ngân hàng.</td>
+                <td class="p-3">Độ trễ thấp ~30–50ms (vs 600–800ms GEO); FTI đã nghiệm thu 10 trạm Cát Hải (10/2026); không đụng chạm địa bàn cáp quang cũ.</td>
+                <td class="p-3 font-semibold">TT Giải pháp Phi mặt đất FTI</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3"><strong class="text-navy-900 block">5. FPT Camera AI &amp; Voice Center (1900/PBX/ZNS)</strong><span class="inline-block mt-1 px-2 py-0.5 rounded bg-amber-600 text-white text-[10px] font-bold">Ưu tiên 2 • Đánh nhanh</span></td>
+                <td class="p-3"><strong>40 – 250 Tr/HĐ</strong><br>Chu kỳ: 1–3 tuần<br>Triển khai 48h</td>
+                <td class="p-3">Chuỗi bán lẻ, Dược phẩm, F&amp;B, Phòng khám, Kho vận Logistics &amp; Phòng giao dịch Ngân hàng (Đ.18 TT 09/2020).</td>
+                <td class="p-3">Mở mã khách hàng SCM nhanh ngay tháng đầu; Camera AI ghép lưu trữ dài hạn 90–365 ngày rẻ hơn 40% so với gói Cloud thông thường.</td>
+                <td class="p-3 font-semibold">FPT Camera, FTI Voice Center</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- LỘ TRÌNH Q1-Q4/2027 & BMC CHÂN 2 -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3.5 text-xs">
+        <div class="card p-4 border-t-4 border-t-cobalt-600 space-y-1.5">
+          <span class="font-mono font-bold text-cobalt-700">QUÝ I / 2027 • KHỞI ĐỘNG</span>
+          <strong class="block text-navy-900 text-sm">Mục tiêu: ~1,36 Tỷ VNĐ</strong>
+          <p class="text-slate-600 leading-relaxed">Hoàn thiện nhận bàn giao đào tạo sản phẩm (MS365, HiGIO, Starlink), mở phễu Lead Web `fshare.vn`, chốt các hợp đồng MS365/Voice/FshareStorage đầu tiên &amp; hoàn tất PoC VaultBaaS.</p>
+        </div>
+        <div class="card p-4 border-t-4 border-t-sky-500 space-y-1.5">
+          <span class="font-mono font-bold text-sky-700">QUÝ II / 2027 • TĂNG TỐC</span>
+          <strong class="block text-navy-900 text-sm">Hòa Vốn OPEX Chân 1 (~90 TB)</strong>
+          <p class="text-slate-600 leading-relaxed">Thương mại hóa VaultBaaS Pilot (chốt 2–4 HĐ Fintech/Y tế đầu tiên); mở rộng quy mô bán MS365 &amp; HiGIO Cloud; hoàn tất ổn định cơ cấu nhân sự theo phương án Ban Điều hành duyệt.</p>
+        </div>
+        <div class="card p-4 border-t-4 border-t-emerald-600 space-y-1.5">
+          <span class="font-mono font-bold text-emerald-700">QUÝ III / 2027 • CO-SALE</span>
+          <strong class="block text-navy-900 text-sm">Bán Chéo Hệ Sinh Thái</strong>
+          <p class="text-slate-600 leading-relaxed">Đẩy mạnh Co-selling Starlink, Camera AI, Leased Line &amp; VaultBaaS trên tệp khách hàng sẵn có của các PKD; tăng tốc chốt các deal MS365 quy mô 200–1.000 license.</p>
+        </div>
+        <div class="card p-4 border-t-4 border-t-amber-500 space-y-1.5">
+          <span class="font-mono font-bold text-amber-700">QUÝ IV / 2027 • VỀ ĐÍCH</span>
+          <strong class="block text-navy-900 text-sm">Mục tiêu Năm: 10,0 Tỷ VNĐ</strong>
+          <p class="text-slate-600 leading-relaxed">Nghiệm thu các dự án trọng điểm, khóa dư nợ bồi hoàn B2C xuống mốc ~1,3–2,8 tỷ, xây nền doanh thu gia hạn (Renewal) tạo đà tăng trưởng lên 30 tỷ (2028) và 50 tỷ (2029).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 6: ĐỊNH HƯỚNG TỔ CHỨC & NHÂN SỰ 2027 (KHÁCH QUAN LIÊN TRUNG TÂM)  -->
+    <!-- ===================================================================== -->
+    <section id="tab6" class="tab-panel hidden space-y-6">
+      <div class="card p-5 sm:p-6 border-l-4 border-l-cobalt-600 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-cobalt-700">Quy Hoạch Tổ Chức &amp; Nguồn Nhân Lực 2027 • Đúng Sở Trường – Tối Ưu Định Biên Toàn FTI</span>
+            <h2 class="text-lg sm:text-xl font-black text-navy-900 mt-0.5">
+              Hai Mô Hình Tổ Chức Bộ Máy Khả Thi Cho Giai Đoạn Sau Khi Khóa Sổ B2C (01/04/2027)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+              Từ năm 2027, khối lượng vận hành B2C cũ giảm khoảng <strong>80%</strong>. Để bảo đảm công việc thực chất, phát huy đúng năng lực lõi của 06 vị trí hiện hữu và đáp ứng quy chuẩn hiệu quả của FTI, kính trình Ban Điều hành và lãnh đạo các Trung tâm xem xét lựa chọn một trong hai phương án tổ chức dưới đây:
+            </p>
+          </div>
+          <div class="flex gap-1.5 text-xs shrink-0">
+            <button type="button" onclick="selectOrgModel('A')" id="obtn-A" class="seg-btn active px-3.5 py-2 rounded-lg border border-slate-300 font-bold">Phương Án A: Mô Hình KD3 "2 Chân"</button>
+            <button type="button" onclick="selectOrgModel('B')" id="obtn-B" class="seg-btn px-3.5 py-2 rounded-lg border border-slate-300 font-semibold bg-white text-slate-700">Phương Án B: Tối Ưu Liên Trung Tâm</button>
+          </div>
+        </div>
+
+        <div id="orgModelBanner" class="p-4 rounded-xl bg-cobalt-50 border border-cobalt-200 text-xs text-cobalt-950 leading-relaxed"></div>
+        <div id="orgCanvasGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs"></div>
+      </div>
+
+      <!-- BẢNG QUY HOẠCH 6 VỊ TRÍ CHỨC NĂNG (KHÔNG NÊU TÊN NHẠY CẢM) -->
+      <div class="card overflow-hidden">
+        <div class="p-4 bg-navy-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="text-sm font-black text-amber-400">Bản Đồ Năng Lực Lõi &amp; Phân Bổ 06 Vị Trí Hiện Hữu Theo Hai Phương Án (Hiệu Lực Sau Q1/2027)</h3>
+          <span class="text-xs text-slate-300">Hoàn tất bàn giao GĐ 4 trong Q1/2027 trước khi điều chuyển chính thức</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-100 text-navy-800 uppercase font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3 w-[19%]">Vị Trí Chức Năng &amp; Kết Quả 2025</th>
+                <th class="p-3 w-[23%]">Năng Lực Lõi Đã Chứng Minh</th>
+                <th class="p-3 w-[29%]">Phương Án A (Duy Trì KD3 "2 Chân")</th>
+                <th class="p-3 w-[29%]">Phương Án B (Tối Ưu Liên Trung Tâm)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 align-top"><strong class="text-navy-900 block">1. Quản lý Điều phối &amp; Giải pháp</strong><span class="text-[10px] text-cobalt-700 font-semibold">Host chuyển đổi B2C &#8594; B2B</span></td>
+                <td class="p-3 align-top">Điều phối liên phòng ban (SIS, LQA, FTEL, MRK), hoạch định sản phẩm, quản trị rủi ro &amp; hạ tầng lưu trữ.</td>
+                <td class="p-3 align-top">Chủ trì giải pháp kỹ thuật Chân 1 (VaultBaaS/PoC), Pre-sales HiGIO Cloud &amp; Starlink, gánh KPI giải pháp B2B.</td>
+                <td class="p-3 align-top bg-emerald-50/40">Điều chuyển hỗ trợ <strong>Vận hành Kỹ thuật / PMO Hạ tầng tại Khối Kỹ thuật (SIS)</strong>; kiêm giám sát cuối cụm ân hạn B2C đến 2028.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 align-top"><strong class="text-navy-900 block">2. Quản lý Kế hoạch &amp; Thương mại</strong><span class="text-[10px] text-emerald-700 font-semibold">Host Gantt &amp; Lead B2B</span></td>
+                <td class="p-3 align-top">Quản trị quy trình thương mại, thanh lý hợp đồng, triển khai CRM &amp; khai thác luồng cơ hội MS365/HiGIO Cloud.</td>
+                <td class="p-3 align-top">Chủ trì Kế hoạch Kinh doanh Chân 2 (MS365, HiGIO, Leased Line), quản trị đội Sales tuyển mới &amp; Co-sale PKD.</td>
+                <td class="p-3 align-top bg-emerald-50/40">Tập trung 100% mũi nhọn Chân 2 (MS365/HiGIO) <strong>hợp nhất trực tiếp vào Khối Kinh doanh B2B (PKD/ODS)</strong>, tận dụng quy mô sẵn có.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 align-top"><strong class="text-navy-900 block">3. Chuyên viên Product &amp; UI/UX</strong><span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">KPI 2025: 82,25%</span></td>
+                <td class="p-3 align-top">Thiết kế Figma UI/UX, viết Order Docs, lập 140+ Testcase Beta, phân tích hành vi GA (tối ưu UX tăng +21,6% DT).</td>
+                <td class="p-3 align-top">Hoàn tất UI/UX Beta trong Q1/2027 &#8594; Đề xuất luân chuyển sang <strong>Khối Kỹ thuật (SIS)</strong> làm UI/UX Designer.</td>
+                <td class="p-3 align-top bg-emerald-50/40">Luân chuyển chính thức sang <strong>Khối Kỹ thuật (SIS)</strong> phụ trách Product / UI-UX cho các sản phẩm phần mềm B2B.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 align-top"><strong class="text-navy-900 block">4. Chuyên viên CSKH &amp; Kênh Số</strong><span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">KPI 2025: 84,5%</span></td>
+                <td class="p-3 align-top">Trực hỗ trợ đa kênh ổn định, kiểm soát 0% khủng hoảng truyền thông kỳ Soft Close, hỗ trợ nhóm Uploader lớn.</td>
+                <td class="p-3 align-top">Giữ tại phòng làm CSKH FshareStorage B2B (cam kết SLA &lt;4h) &amp; hỗ trợ hậu kỳ Soft Close.</td>
+                <td class="p-3 align-top bg-emerald-50/40">Đào tạo nâng cấp chuyển sang <strong>Helpdesk L1 Support (Khối Kỹ thuật)</strong> hoặc <strong>Trung tâm CSKH B2B tập trung FTI</strong>.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 align-top"><strong class="text-navy-900 block">5. Chuyên viên HĐ B2B &amp; Đối Soát</strong><span class="inline-block mt-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">KPI 2025: 73,6%</span></td>
+                <td class="p-3 align-top">Hoàn thành 100% gia hạn HĐ B2B hiện hữu, quản trị cộng đồng lớn (6,35 tỷ năm 2025), đối soát 13 cổng thanh toán.</td>
+                <td class="p-3 align-top">Giữ tại phòng làm Sales B2B FshareStorage (chăm sóc HĐ Whitelist &amp; chuyển đổi tệp 1.649 VIP cũ).</td>
+                <td class="p-3 align-top bg-emerald-50/40">Hoàn tất đối soát cổng B2C &#8594; Chuyển sang <strong>Sales Admin B2B / CRM Back-Office (PKD)</strong> hoặc <strong>Khối Tài chính – Kế toán</strong>.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 align-top"><strong class="text-navy-900 block">6. Chuyên viên Đối Soát &amp; Admin PO</strong><span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">KPI 2025: 90,0%</span></td>
+                <td class="p-3 align-top">Đối soát 100% cổng TT, tạo 30–35 mã SCM/tháng, xuất hóa đơn PO, xử lý 350–400 case/tháng (trở lại T4/2027 sau thai sản).</td>
+                <td class="p-3 align-top">Bố trí làm Sales Admin PO của phòng hoặc phối hợp HR chuyển sang <strong>Khối BO Kế toán FTI</strong> từ T4/2027.</td>
+                <td class="p-3 align-top bg-emerald-50/40">Bố trí ngay khi quay lại T4/2027 vào <strong>Khối Back-Office Kế toán / Đối soát hoặc Admin PO tập trung FTI</strong>.</td>
+              </tr>
+              <tr class="bg-slate-50 font-semibold">
+                <td class="p-3 text-cobalt-900">Định biên Tuyển Mới Bổ Sung</td>
+                <td class="p-3">Lực lượng Direct Sales B2B thực chiến (1,5–2 năm kinh nghiệm MS365/Cloud/Telco).</td>
+                <td class="p-3 text-amber-800">Cần tuyển mới <strong>+02 Sales B2B</strong> trong Q4/2026–Q1/2027 &amp; xin cơ chế bản lề 2 năm (2027–2028).</td>
+                <td class="p-3 text-emerald-800 bg-emerald-50/40"><strong>0 tăng tổng định biên FTI</strong> — Tái phân bổ 100% nhân sự vào các vị trí đang có nhu cầu tại các Trung tâm.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4 KIẾN NGHỊ TRÌNH BAN ĐIỀU HÀNH -->
+      <div class="p-5 rounded-xl bg-navy-950 text-white space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <h3 class="text-sm sm:text-base font-black text-amber-400">4 Kiến Nghị Cụ Thể Kính Trình Ban Điều Hành &amp; Lãnh Đạo Các Trung Tâm Xem Xét Quyết Định</h3>
+          <span class="text-[11px] font-mono text-emerald-400">Decision Gate • 08/12/2026</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-lg bg-slate-900 border border-slate-700">
+            <strong class="text-sky-300 block mb-1">1. Phê duyệt Vận hành Cut-Off Tháng 12/2026 &amp; Thanh lý 07 HĐ:</strong>
+            Chấp thuận dời thu hồi hàng loạt ~2.200 VIP Bundle FTEL sang <strong>04/01/2027</strong> (giữ ngầm file +15 ngày); ủy quyền pháp nhân FTEL Hội sở (VCB–NAPAS) và CN FTEL TP.HCM phát hành 04 Bộ Công văn thanh lý trước 15/12/2026.
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-900 border border-slate-700">
+            <strong class="text-emerald-300 block mb-1">2. Chốt Kiến trúc Lưu trữ 3 Tầng &amp; Ấn định hạn PIU nhận 6 máy DC5:</strong>
+            Chốt mốc thời hạn trong T12 để Khối PIU gửi order cấu hình 6 máy DC5 sang SIS qua Gateway DC5; duyệt nguyên tắc sử dụng Tầng 1–2 cho giai đoạn đầu và hợp nhất Tầng 3 (Enterprise Storage) theo cơ chế Back-to-Back CAPEX cùng hệ sinh thái Cloud/Tech.
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-900 border border-slate-700">
+            <strong class="text-amber-300 block mb-1">3. Phê duyệt Biểu giá FshareStorage (200k–300k/TB) &amp; Cơ chế Bundle:</strong>
+            Ban hành biểu giá gói 100GB–10TB kèm khung chiết khấu (AM 5% – TP 10% – BGĐ 15%) và cho phép đóng gói Bundle có kiểm soát với Leased Line, FDrive (66 KH Enterprise), MS365, HiGIO Cloud, Camera AI.
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-900 border border-slate-700">
+            <strong class="text-rose-300 block mb-1">4. Lựa chọn Định hướng Tổ chức Nhân sự 2027 (Phương án A hay Phương án B):</strong>
+            Thống nhất chủ trương mô hình tổ chức (Duy trì KD3 2 Chân với cơ chế bản lề 2 năm + tuyển 02 Sales B2B <em>hoặc</em> Tối ưu nguồn lực liên trung tâm từ 01/04/2027) để HR và các Trung tâm chuẩn bị lộ trình chuyển tiếp đồng bộ trong Quý I/2027.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 7: SLIDE TRÌNH CHIẾU ĐIỀU HÀNH (10 SLIDES CHUẨN HỌP GĐTT)         -->
+    <!-- ===================================================================== -->
+    <section id="tab7" class="tab-panel hidden space-y-4">
+      <div class="bg-navy-950 text-white p-3.5 rounded-xl shadow flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-3">
+          <span id="slideCounter" class="px-3 py-1 rounded-lg bg-amber-500 text-navy-950 font-black text-xs font-mono">SLIDE 1 / 10</span>
+          <span id="slideCue" class="text-xs text-slate-300 font-medium">Dùng phím mũi tên ← / → để chuyển slide</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="prevSlide()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700">&#8592; Trước</button>
+          <button type="button" onclick="nextSlide()" class="px-3.5 py-1.5 rounded-lg bg-cobalt-600 hover:bg-cobalt-500 text-xs font-bold">Tiếp &#8594;</button>
+        </div>
+      </div>
+      <div id="slideStage" class="card p-6 sm:p-10 min-h-[470px] flex flex-col justify-between border-t-4 border-t-cobalt-600"></div>
+      <div id="slideDots" class="flex flex-wrap gap-1.5 justify-center"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 8 (?info=1 & ?info=2): KIỂM ĐỊNH STRESS-TEST, 2026 & NGUỒN       -->
+    <!-- ===================================================================== -->
+    <section id="tab8" class="tab-panel info-level-1 hidden space-y-6">
+      <div class="card p-5 border-l-4 border-l-amber-500 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase text-amber-700">PHỤ LỤC MỞ RỘNG (?info=1) • KIỂM ĐỊNH TÀI CHÍNH THỰC TẾ &amp; DỮ LIỆU ĐỐI CHIẾU</span>
+            <h2 class="text-base sm:text-lg font-black text-navy-900">Bóc Tách Thực Tế Kinh Doanh 2026 &amp; Kiểm Định Áp Lực (Stress-Test) 3 Phương Án 2027–2029</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded bg-amber-100 text-amber-900 text-xs font-bold font-mono">Stress-Test Model • FX 25.500</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <h3 class="text-xs font-black text-navy-900">1. Bóc Tách Doanh Thu PKD3 Giai Đoạn T05–T12/2026 (Triệu VNĐ)</h3>
+            <p class="text-[11px] text-slate-600">Fshare B2C (1,96 Tỷ) giảm về 0đ từ 01/01/2027; mảng B2B 2026 (~2,80 Tỷ) do đầu mối B2B phụ trách riêng; nhóm 6 nhân sự lõi Fshare tự chốt 0đ HĐ B2B mới (chuyển lead MS365 sang PKD2 chốt hộ).</p>
+            <div class="chart-box">
+              <canvas id="chartRev2026Detail"></canvas>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <h3 class="text-xs font-black text-navy-900">2. So Sánh Stress-Test 3 Phương Án Giai Đoạn 2027–2029 (Tỷ VNĐ)</h3>
+            <p class="text-[11px] text-slate-600">Giả định biên gộp hỗn hợp Chân 2 = 22%, Chân 1 = 65%, cộng 6,45 Tỷ tiết kiệm bồi hoàn B2C. PA3 (Tái cấu trúc &amp; giải thể đầu mối phòng sau Q1/2027) tối ưu nhất với +12,21 Tỷ giá trị ròng.</p>
+            <div class="chart-box">
+              <canvas id="chartStressTest3PA"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse border border-slate-200">
+            <thead class="bg-slate-100 text-navy-800 uppercase font-bold">
+              <tr>
+                <th class="p-2.5">Kịch Bản Kiểm Định (2027–2029)</th>
+                <th class="p-2.5 text-right">CAPEX 3N</th>
+                <th class="p-2.5 text-right">DT 3N</th>
+                <th class="p-2.5 text-right">Lãi Gộp 3N</th>
+                <th class="p-2.5 text-right">Chi Phí Tăng Thêm</th>
+                <th class="p-2.5 text-right">VH Ròng 3N</th>
+                <th class="p-2.5 text-right">Tổng GT Ròng (+6,45T B2C)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 font-mono">
+              <tr>
+                <td class="p-2.5 font-sans font-bold">PA1: Giữ KD3 + Tự đầu tư 1 PB + Tuyển +6 người</td>
+                <td class="p-2.5 text-right text-rose-700 font-bold">7,70 Tỷ</td>
+                <td class="p-2.5 text-right">38,50 Tỷ</td>
+                <td class="p-2.5 text-right">12,34 Tỷ</td>
+                <td class="p-2.5 text-right text-rose-700">27,60 Tỷ</td>
+                <td class="p-2.5 text-right text-rose-700 font-bold">-15,26 Tỷ</td>
+                <td class="p-2.5 text-right text-rose-700 font-black">-8,81 Tỷ</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-sans font-bold">PA2: Tách thuần Chân 2 (Thu gọn Chân 1)</td>
+                <td class="p-2.5 text-right">0,15 Tỷ</td>
+                <td class="p-2.5 text-right">33,30 Tỷ</td>
+                <td class="p-2.5 text-right">7,67 Tỷ</td>
+                <td class="p-2.5 text-right">7,90 Tỷ</td>
+                <td class="p-2.5 text-right text-amber-700 font-bold">-0,23 Tỷ</td>
+                <td class="p-2.5 text-right text-amber-700 font-black">+6,22 Tỷ</td>
+              </tr>
+              <tr class="bg-emerald-50/70">
+                <td class="p-2.5 font-sans font-bold text-emerald-900">PA3: Tái cấu trúc liên trung tâm sau Q1/2027 ★</td>
+                <td class="p-2.5 text-right text-emerald-700 font-bold">0,05 Tỷ</td>
+                <td class="p-2.5 text-right">29,80 Tỷ</td>
+                <td class="p-2.5 text-right">6,81 Tỷ</td>
+                <td class="p-2.5 text-right text-emerald-700">1,05 Tỷ</td>
+                <td class="p-2.5 text-right text-emerald-700 font-bold">+5,76 Tỷ</td>
+                <td class="p-2.5 text-right text-emerald-700 font-black">+12,21 Tỷ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
+          <strong class="text-navy-900 block">Danh Mục Nguồn Dữ Liệu Kiểm Chứng (2025–2026):</strong>
+          <ul class="list-disc pl-4 space-y-1 text-slate-700 leading-relaxed">
+            <li><strong>Thị trường &amp; Đối thủ:</strong> Research and Markets (Vietnam Cloud Storage $198,87M &#8594; $650,33M, CAGR 21,6%), TechSci Research (17,52%), P&amp;S Market Research ($3,5B–$4,0B, CAGR 13,7%), Ken Research (Enterprise Cloud/SaaS $1,245B, nội địa 23% &#8594; 31%), Mordor Intelligence &amp; MRFR (Global BaaS CAGR 28,1%–30,65%, APAC 32,4%–36,6%), bảng giá Cloudzone S3, VNG Cloud vStorage, Viettel IDC, FPT Smart Cloud (PCI DSS v4.0.1 L1, ISO 27001/27017/27018, SOC 2), AWS S3/Glacier, Wasabi, Backblaze B2, Google Workspace, Microsoft 365 &amp; cập nhật cắt biên CSP 07–10/2026 (Clariotech, Atriomail, Sherweb).</li>
+            <li><strong>Pháp lý &amp; An ninh mạng VN:</strong> Luật Bảo vệ DLCN 91/2025/QH15 (hiệu lực 01/01/2026 — Cổng TTĐT Chính phủ, Bộ Công an, Dentons Luật Việt), TT 09/2020/TT-NHNN, TT 50/2024/TT-NHNN, TT 04/2025/TT-NHNN, TT 37/2026/TT-NHNN, Luật Lưu trữ 33/2024/QH15, NĐ 174/2016/NĐ-CP, VnEconomy (552.000 vụ tấn công/2025, 57s/vụ BFSI), VNETWORK (41,3% DN bị ransomware), VnExpress (&gt;7.800 DN), Viettel Threat Intelligence (481,4 triệu bản ghi Q3/2026).</li>
+            <li><strong>Hạ tầng, Phần mềm &amp; Chi phí:</strong> Backblaze Drive Stats 2025 &amp; Q1–Q2/2026 (AFR 1,24%–1,73%, ổ 20TB+ 0,85%), MinIO OSS archival (25/04/2026), SpotSaaS/rfp.wiki (AIStor), TDCloud Tier III Colocation (27,28tr/rack 42U/tháng), ISO 27001 VN (150–350tr), báo cáo lương ITviec / TopDev / TopCV.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 9 (?info=2 ONLY): HỒ SƠ ĐIỀU HÀNH NỘI BỘ FULL                     -->
+    <!-- ===================================================================== -->
+    <section id="tab9" class="tab-panel info-level-2 hidden space-y-6">
+      <div class="card p-5 border-l-4 border-l-rose-600 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase text-rose-700">CHỈ DÀNH CHO NỘI BỘ CÁ NHÂN (?info=2) • KHÔNG HIỂN THỊ Ở CHẾ ĐỘ TRÌNH CHIẾU MẶC ĐỊNH</span>
+            <h2 class="text-base sm:text-lg font-black text-navy-900">Chiến Lược Điều Phối Nội Bộ: Anh Chu Thế Anh, Anh TuấnNM, Tuấn SIS, Hồ Sơ 6 Nhân Sự &amp; Hợp Thức Hóa Rã Nhóm</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded bg-rose-100 text-rose-800 text-xs font-bold">Bối cảnh họp 13h45 Thứ Ba 08/12/2026</span>
+        </div>
+
+        <!-- CHUỖI SỰ KIỆN 03-04/12 & 19/10 -->
+        <div class="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs space-y-2 border-l-4 border-amber-400">
+          <strong class="text-amber-400 text-sm block">Bối Cảnh Trao Đổi Trực Diện Trước Giờ Họp:</strong>
+          <p>• <strong>Họp BGĐ ODS (19/10/2026 — Anh Lê Hoàng Sơn &amp; Anh Lê Trần Chiến):</strong> Anh Chiến chỉ ra trần doanh thu bán 200k/TB quá thấp (~900tr/tháng kể cả lấp đầy 2,5 PB), server cũ thiếu bảo mật; gợi ý bài toán lưu trữ 15 năm cho Ngân hàng. Anh Sơn nhấn mạnh quy chế phòng KD FTI trong 2–3 năm phải đạt 60–100 tỷ (PKD1/PKD2 năm 2027 tăng 30% lên &gt;130 tỷ/phòng), không thể tiếp tục "cân số" giữ &gt;80% KPI mãi.</p>
+          <p>• <strong>Email 03–04/12/2026 (GĐCC Chu Thế Anh &amp; MinhDTA):</strong> Chiều 03/12 anh Thế Anh hỏi 4 nhóm vấn đề; tối 03/12 Minh báo cáo hiện trạng, phân bổ 48 server và giá 200k–300k/TB; sáng 04/12 (10:33 AM) anh Thế Anh nhấn mạnh 2 trọng tâm (1. Lợi thế cạnh tranh &amp; tiềm năng thị trường; 2. Bỏ mindset chỉ dùng đồ cũ vì Storage phải thực sự an toàn) và hẹn present 13h45 thứ Ba 08/12 cùng trao đổi định hướng nhân sự team Fshare.</p>
+          <p>• <strong>Thực tế nội bộ hiện tại:</strong> Doanh số B2B thực tế T5–T12/2026 (~2,80 tỷ) do <strong>chị TrangHTD</strong> gánh riêng. Minh đang thăm dò <strong>Đặng Minh Tuấn (Tuấn 30 — GĐ FTISIS)</strong> để xin chân hỗ trợ Tech/IT Ops, còn <strong>anh Nguyễn Minh Tuấn (TuấnNM)</strong> muốn tập trung Chân 2. Mục tiêu thật: <strong>hợp thức hóa lộ trình rã nhóm/tái cấu trúc êm đẹp sau Q1/2027 (PA3 / Phương án B)</strong> mà vẫn thuận ý anh Thế Anh và không gây sốc cho GĐTT các bên.</p>
+        </div>
+
+        <!-- PLAYBOOK 4 STAKEHOLDERS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-cobalt-50/70 border border-cobalt-200 space-y-1.5">
+            <strong class="text-cobalt-900 text-sm block">1. Quản Trị Kỳ Vọng Anh Chu Thế Anh (GĐCC FTI)</strong>
+            <p class="text-slate-700"><strong>Tâm lý &amp; Động cơ:</strong> Muốn sản phẩm Storage thực sự an toàn, tránh lặp lại sự cố mất 40 TB Server 034, đồng thời tối ưu headcount toàn khối.</p>
+            <p class="text-slate-800"><strong>Cách dẫn dắt:</strong> Đi thuận theo 2 ý của anh trước (khẳng định đồng thuận 100% bỏ đồ cũ cho Enterprise, vẽ rõ Kiến trúc 3 Tầng). Sau đó đặt nhẹ số liệu thực tế: tự đầu tư cụm mới 1 PB tại KD3 cần ~7,7 tỷ CAPEX + 8 tỷ/năm và trùng FPT Smart Cloud &#8594; mở đường tự nhiên để anh Thế Anh tự chọn <strong>Phương án B (Hợp nhất Enterprise Storage về FPT Cloud/SIS + Tái phân bổ 6/6 nhân sự không tăng định biên)</strong>.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+            <strong class="text-emerald-900 text-sm block">2. Chiến Thuật Với Đặng Minh Tuấn (Tuấn 30 — GĐ FTISIS)</strong>
+            <p class="text-slate-700"><strong>Nỗi lo của bạn thân:</strong> Vừa sáp nhập SST + ISC thành FTISIS, thiếu quản lý Vận hành &amp; UI/UX, nhưng rất ngại mang tiếng "kéo bè phái" và sợ không kiểm soát được nếu vào không hợp.</p>
+            <p class="text-slate-800"><strong>Cách thực thi:</strong> Không để Tuấn 30 phải chủ động xin Minh; chính Minh đề xuất phương án tối ưu nguồn lực lên anh Thế Anh (không tăng định biên FTI, kiêm nhiệm giám sát cuối cụm B2C DC7 đến 2028). Riêng với Tuấn 30: cam kết "cánh tay phải vận hành/PMO, gọi nghe không cãi, thử thách 2 tháng không đạt tự rút", đồng thời bổ sung thêm bạn Châu (UI/UX) là mảnh ghép SIS đang rất cần.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+            <strong class="text-amber-900 text-sm block">3. Thống Nhất Với Anh Nguyễn Minh Tuấn (TuấnNM — Phó Phòng)</strong>
+            <p class="text-slate-700"><strong>Nguyện vọng:</strong> Muốn tập trung làm Chân 2 (MS365, HiGIO Cloud) và lo ngại các bạn nhân sự dưới quyền khó gánh KPI B2B.</p>
+            <p class="text-slate-800"><strong>Cách trao đổi 1-1:</strong> Cho anh Tuấn xem bảng Stress-Test Tab 8: biên MS365 vừa bị Microsoft cắt 3,75% Core Rebate (07/2026) &amp; ~5 điểm % base margin (10/2026); nếu giữ phòng riêng (PA2) chỉ quanh hòa vốn (-0,23 tỷ) và áp lực KPI 10 tỷ rất căng. Nếu chọn Phương án B sáp nhập thẳng phễu MS365/HiGIO sang PKD2 (hơn 130 tỷ), anh Tuấn vẫn làm đúng Chân 2, giữ trọn hoa hồng mà không phải gánh chi phí nuôi phòng hay KPI ảo.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200 space-y-1.5">
+            <strong class="text-rose-900 text-sm block">4. Với Anh Sơn, Anh Chiến (ODS) &amp; Rào Chắn Pháp Lý Cá Nhân</strong>
+            <p class="text-slate-700"><strong>Kỳ vọng BGĐ ODS:</strong> Cần giải pháp thực chất để không phải bù số KPI 2027 nữa; rất ủng hộ nếu có phương án sắp xếp nhân sự gọn gàng, không xung đột.</p>
+            <p class="text-slate-800"><strong>Rào chắn BLLĐ 2019:</strong> Tránh rơi vào "bẫy bảo trì" trông máy DC7 đến 2028 không có vị trí mới. Khóa mốc bàn giao dứt điểm ở <strong>31/03/2027</strong>. Lưu ý: Điều chuyển tạm thời theo <strong>Điều 29</strong> tối đa 60 ngày làm việc/năm (30 ngày đầu 100% lương, sau đó tối thiểu 85%); từ Q2/2027 phải ký Phụ lục chuyển vị trí chính thức theo <strong>Điều 33</strong> (nếu cơ cấu cắt giảm áp dụng <strong>Điều 42/47</strong> tối thiểu 2 tháng lương miễn thuế + BHTN).</p>
+          </div>
+        </div>
+
+        <!-- HỒ SƠ ĐÍCH DANH 6 NHÂN SỰ -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse border border-slate-200">
+            <thead class="bg-slate-900 text-amber-400 uppercase font-bold">
+              <tr>
+                <th class="p-3 w-[18%]">Họ Tên &amp; Chức Vụ</th>
+                <th class="p-3 w-[24%]">Hoàn Cảnh, Tâm Lý &amp; KPI 2025</th>
+                <th class="p-3 w-[29%]">Phương Án A (Giữ KD3 2 Chân)</th>
+                <th class="p-3 w-[29%]">Phương Án B / PA3 (Hợp Thức Hóa Rã Nhóm Từ 01/04/2027)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr>
+                <td class="p-3 font-bold text-navy-900">Đặng Thái Anh Minh<br><span class="text-[10px] text-cobalt-700 font-normal">Trưởng phòng KD3</span></td>
+                <td class="p-3">Thu nhập ~1 tỷ/năm, làm lâu năm, không mạnh sales hunting B2B thuần; đang hỏi thăm Tuấn 30 xin chân Tech.</td>
+                <td class="p-3">Host chiến lược B2B &amp; Solution Chân 1; trực tiếp gánh KPI 3,0T (2027) &#8594; 10T (2029) — áp lực rất cao.</td>
+                <td class="p-3 bg-emerald-50/50 font-semibold">Luân chuyển sang <strong>FTISIS (IT Ops / PMO Hạ tầng)</strong> dưới Tuấn 30; kiêm trách nhiệm cuối giám sát cụm B2C DC7 đến 2028.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-navy-900">Nguyễn Minh Tuấn<br><span class="text-[10px] text-emerald-700 font-normal">Phó phòng KD3</span></td>
+                <td class="p-3">Gắn bó lâu năm, thận trọng, có một số lead MS365/HiGIO, muốn tập trung Chân 2.</td>
+                <td class="p-3">Chủ trì Kế hoạch KD Chân 2 (KPI 3,5T &#8594; 12T) &amp; quản lý 02 Sales tuyển mới.</td>
+                <td class="p-3 bg-emerald-50/50 font-semibold">Sáp nhập thẳng sang <strong>PKD2 (ODS)</strong> tiếp tục đẩy mạnh MS365 &amp; HiGIO Cloud (không vướng áp lực nuôi phòng riêng).</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-navy-900">Phạm Thị Bảo Châu<br><span class="text-[10px] text-emerald-700 font-normal">UX/UI &amp; GA • 82,25%</span></td>
+                <td class="p-3">Quý Minh, gánh việc tốt, chuyên môn thuần Product/UI-UX (140+ testcase, tăng +21,6% DT).</td>
+                <td class="p-3">Hoàn tất UI/UX Beta Q1/2027 &#8594; chuyển sang FTISIS làm UI/UX Designer.</td>
+                <td class="p-3 bg-emerald-50/50 font-semibold">Chuyển chính thức sang <strong>FTISIS làm UI/UX Designer / Product</strong> (không ép kéo mà thống nhất đồng thuận với Tuấn 30).</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-navy-900">Đàm Minh Huy<br><span class="text-[10px] text-emerald-700 font-normal">CSKH/Kênh số • 84,5%</span></td>
+                <td class="p-3">Trẻ tuổi, nhiệt huyết, yêu môi trường FTI, muốn cống hiến và được ghi nhận.</td>
+                <td class="p-3">Giữ lại làm CSKH FshareStorage SLA &lt;4h &amp; kiểm soát khủng hoảng Soft Close.</td>
+                <td class="p-3 bg-emerald-50/50 font-semibold">Chuyển sang <strong>Helpdesk L1 Support (FTISIS)</strong> hoặc <strong>CSKH B2B tập trung FTI</strong>.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-navy-900">Nguyễn Thị Vân<br><span class="text-[10px] text-amber-700 font-normal">Cộng đồng/B2B • 73,6%</span></td>
+                <td class="p-3">Có 3 con nhỏ, ưu tiên ổn định giờ giấc văn phòng, khó đi săn thị trường B2B; mạnh gia hạn HĐ cũ (100%).</td>
+                <td class="p-3">Giữ lại làm Sale B2B FshareStorage chăm sóc HĐ cũ &amp; 1.649 VIP.</td>
+                <td class="p-3 bg-emerald-50/50 font-semibold">Dứt điểm đối soát 13 cổng &#8594; Chuyển sang <strong>Sales Admin B2B / BO PKD2 hoặc TCKT FTI</strong>.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-navy-900">Nguyễn Thị Thanh Thủy<br><span class="text-[10px] text-emerald-700 font-normal">Đối soát/CSKH • 90,0%</span></td>
+                <td class="p-3">Đang nghỉ sinh (trở lại T4/2027), HĐ không xác định thời hạn, giỏi SCM/PO/đối soát.</td>
+                <td class="p-3">Quay lại T4/2027 làm Admin PO hoặc chuyển BO Kế toán.</td>
+                <td class="p-3 bg-emerald-50/50 font-semibold">Khớp mốc quay lại T4/2027 chuyển thẳng sang <strong>BO Kế toán / Đối soát hoặc Admin PO tập trung FTI</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 6 Q&A CỰC ĐOAN -->
+        <div class="space-y-2.5 text-xs">
+          <h3 class="text-sm font-black text-navy-900 border-b border-slate-100 pb-1.5">6 Kịch Bản Trả Lời Nhanh Khi Bị Chất Vấn Trong Cuộc Họp</h3>
+          <div id="internalQaBox" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-navy-950 text-slate-400 text-[11px] border-t border-slate-800 py-3.5 mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div>FPT Telecom International (FTI) • Trung tâm ODS (Phòng KD3) — Kế Hoạch 2027–2029</div>
+      <div class="text-slate-300">Tối ưu hiển thị Máy chiếu 16:9 / Laptop / Tablet / In PDF</div>
+    </div>
+  </footer>
+
+  <script>
+    const charts = {};
+    let currentSlideIdx = 0;
+    let currentInfoLevel = 0;
+
+    function detectInfoLevel() {
+      const qs = window.location.search || '';
+      const hs = window.location.hash || '';
+      const params = new URLSearchParams(qs);
+      let raw = params.get('info');
+      if (!raw) {
+        const match = (qs + '&' + hs.replace(/^#/, '')).match(/(?:[?&#]|^)info=([0-9]+)/i);
+        if (match) raw = match[1];
+      }
+      const n = parseInt(raw, 10);
+      return isNaN(n) ? 0 : n;
+    }
+
+    function applyInfoLevel() {
+      currentInfoLevel = detectInfoLevel();
+      const badge = document.getElementById('infoModeBadge');
+      if (currentInfoLevel >= 2) {
+        document.body.classList.add('show-info-2');
+        badge.innerText = 'CHẾ ĐỘ FULL (?info=2)';
+        badge.classList.remove('hidden');
+      } else if (currentInfoLevel === 1) {
+        document.body.classList.add('show-info-1');
+        badge.innerText = 'PHỤ LỤC TÀI CHÍNH (?info=1)';
+        badge.classList.remove('hidden');
+      }
+    }
+
+    function openTab(tabId) {
+      if (tabId === 'tab8' && currentInfoLevel < 1) return;
+      if (tabId === 'tab9' && currentInfoLevel < 2) return;
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      const panel = document.getElementById(tabId);
+      const btn = document.getElementById('nav-' + tabId);
+      if (panel) panel.classList.remove('hidden');
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => {
+        Object.values(charts).forEach(ch => { if (ch && typeof ch.resize === 'function') ch.resize(); });
+      }, 60);
+    }
+
+    /* TAB 4: INTERACTIVE VIP 1.649 SIMULATION */
+    const vipSimData = {
+      labels: ['5% (82 KH • 146 TB)', '10% Cơ sở (165 KH • 294 TB)', '15% (247 KH • 440 TB)', '20% (330 KH • 587 TB)'],
+      pa1: [354.73, 713.79, 1068.52, 1427.58],
+      pa2: [531.36, 1069.20, 1600.56, 2138.40]
+    };
+
+    function setVipPriceMode(mode) {
+      ['BOTH', 'PA1', 'PA2'].forEach(m => {
+        const b = document.getElementById('vbtn-' + m);
+        b.className = (m === mode)
+          ? 'seg-btn active px-3 py-1.5 rounded-lg border border-cobalt-600 font-bold'
+          : 'seg-btn px-3 py-1.5 rounded-lg border border-slate-300 font-semibold bg-white text-slate-700 hover:bg-slate-50';
+      });
+      renderVipChart(mode);
+    }
+
+    function renderVipChart(mode) {
+      if (typeof Chart === 'undefined') return;
+      const ctx = document.getElementById('chartVip1649');
+      if (!ctx) return;
+      if (charts.vip1649) charts.vip1649.destroy();
+      const datasets = [];
+      if (mode === 'BOTH' || mode === 'PA1') {
+        datasets.push({ label: 'PA1: 200k/TB/tháng (Triệu/năm)', data: vipSimData.pa1, backgroundColor: '#1d4ed8', borderRadius: 4 });
+      }
+      if (mode === 'BOTH' || mode === 'PA2') {
+        datasets.push({ label: 'PA2: 300k/TB/tháng (Triệu/năm)', data: vipSimData.pa2, backgroundColor: '#f59e0b', borderRadius: 4 });
+      }
+      charts.vip1649 = new Chart(ctx, {
+        type: 'bar',
+        data: { labels: vipSimData.labels, datasets },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } },
+          scales: { y: { beginAtZero: true, title: { display: true, text: 'Triệu VNĐ / Năm' } } }
+        }
+      });
+    }
+
+    /* TAB 6: EXECUTIVE ORGANIZATIONAL MODELS (CLEAN FOR GĐTT) */
+    const orgModels = {
+      A: {
+        banner: '<strong>Phương Án A — Duy Trì Khung KD3 Theo Mô Hình "2 Chân" Tinh Gọn (2027–2029):</strong> Giữ đầu mối Phòng KD3 chuyển đổi sang B2B với lộ trình mục tiêu 10 Tỷ (2027) &#8594; 30 Tỷ (2028) &#8594; 50 Tỷ (2029). Đề xuất cơ chế bản lề 2 năm (2027–2028), tuyển mới 02 Sales B2B chuyên trách MS365/HiGIO, giữ 02 nhân sự vận hành FshareStorage &amp; Soft Close, và luân chuyển 02 nhân sự chuyên môn sang Khối Kỹ thuật (UI/UX) &amp; Back-Office/Admin.',
+        bannerClass: 'p-4 rounded-xl bg-cobalt-50 border border-cobalt-200 text-xs text-cobalt-950 leading-relaxed',
+        cards: [
+          { t: '1. Cơ Cấu Nhân Sự &amp; Định Biên', c: '• Lực lượng B2B Chủ lực: 02 Quản lý (Thương mại + Giải pháp) + <strong>Tuyển mới 02 Sales B2B</strong>.<br>• Vận hành Storage &amp; Soft Close: Giữ 02 nhân sự (Sales B2B Storage &amp; CSKH SLA &lt;4h).<br>• Luân chuyển chuyên môn: 01 UI/UX sang SIS, 01 Admin/Đối soát sang BO.' },
+          { t: '2. Ưu Điểm &amp; Giá Trị Mang Lại', c: '• Giữ đầu mối chuyên trách đẩy mạnh chuyển đổi tệp 1.649 VIP cũ, Bundle toàn FTI và PoC VaultBaaS.<br>• Tạo thêm một đơn vị trực tiếp săn doanh số MS365, HiGIO Cloud &amp; Co-sale Starlink/Camera.' },
+          { t: '3. Điều Kiện Tiên Quyết &amp; Rủi Ro', c: '• Cần Ban Điều hành duyệt cơ chế năm bản lề 2027–2028 (do quy chuẩn phòng KD FTI sau 2–3 năm là 60–100 tỷ).<br>• Cần phối hợp phân chia địa bàn/lead rõ ràng với PKD1 &amp; PKD2 để tránh trùng lặp.' }
+        ]
+      },
+      B: {
+        banner: '<strong>Phương Án B — Tối Ưu Nguồn Lực Liên Trung Tâm Sau Mốc Khóa Sổ Q1/2027:</strong> Sau khi hoàn tất 100% Giai đoạn 4 (31/03/2027: cắt B2C, thanh lý 07/13 HĐ, thu hồi 2.200 VIP, gom gọn 7–10 máy DC7), thực hiện tái phân bổ trọn vẹn 06 nhân sự về các Trung tâm đang cần đúng chuyên môn — <strong>không tăng tổng định biên FTI</strong>, tập trung nguồn lực Enterprise Storage về hệ sinh thái Cloud/Tech và hợp nhất phễu B2B vào PKD chủ lực.',
+        bannerClass: 'p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-xs text-emerald-950 leading-relaxed',
+        cards: [
+          { t: '1. Phân Bổ Nhân Sự Liên Trung Tâm', c: '• <strong>Khối Kỹ thuật (SIS):</strong> Tiếp nhận 01 Điều phối Vận hành/PMO (kiêm giám sát cuối cụm DC7 đến 2028) + 01 UI/UX Designer + 01 Helpdesk L1.<br>• <strong>Khối Kinh doanh B2B (PKD/ODS):</strong> Hợp nhất 01 Quản lý thương mại B2B (MS365/HiGIO) + 01 Sales Admin B2B.<br>• <strong>Khối BO Kế toán / CSKH FTI:</strong> Tiếp nhận 01 Đối soát/Admin PO từ T4/2027.' },
+          { t: '2. Ưu Điểm &amp; Hiệu Quả Cho FTI', c: '• <strong>0 tăng định biên tổng</strong>, không phát sinh chi phí cố định duy trì phòng riêng hay đầu tư trùng lặp hạ tầng Cloud.<br>• Giải phóng ~4 tủ Rack trống DC5; bảo toàn 100% doanh thu HĐ Whitelist &amp; phễu MS365/HiGIO trên bệ phóng lớn của PKD.' },
+          { t: '3. Lộ Trình Thực Thi (2 Chặng)', c: '• <strong>Chặng 1 (T12/2026 – 31/03/2027):</strong> Toàn đội tập trung khóa sổ sạch GĐ 4, thanh lý HĐ và gom DC7.<br>• <strong>Chặng 2 (Từ 01/04/2027):</strong> HR và các Trung tâm hoàn tất điều chuyển chính thức bằng Phụ lục Điều 33 BLLĐ 2019.' }
+        ]
+      }
+    };
+
+    function selectOrgModel(key) {
+      ['A', 'B'].forEach(k => {
+        const b = document.getElementById('obtn-' + k);
+        b.className = (k === key)
+          ? 'seg-btn active px-3.5 py-2 rounded-lg border border-cobalt-600 font-bold'
+          : 'seg-btn px-3.5 py-2 rounded-lg border border-slate-300 font-semibold bg-white text-slate-700 hover:bg-slate-50';
+      });
+      const m = orgModels[key];
+      const ban = document.getElementById('orgModelBanner');
+      ban.className = m.bannerClass;
+      ban.innerHTML = m.banner;
+      document.getElementById('orgCanvasGrid').innerHTML = m.cards.map(c => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <strong class="text-navy-900 font-extrabold block border-b border-slate-200 pb-1">${c.t}</strong>
+          <p class="text-slate-700 leading-relaxed">${c.c}</p>
+        </div>
+      `).join('');
+    }
+
+    /* TAB 7: 10 CLEAN EXECUTIVE SLIDES FOR GĐTT MEETING */
+    const slides = [
+      {
+        tag: 'SLIDE 1 • MỞ ĐẦU',
+        cue: '2 phút • Bối cảnh & 3 trọng tâm cuộc họp',
+        title: 'Báo Cáo Giải Pháp FshareStorage, Kiến Trúc An Toàn &amp; Kế Hoạch 2027–2029',
+        lead: 'Tổng kết tiến độ chuyển đổi B2C &#8594; B2B, giải đáp 2 trọng tâm về lợi thế cạnh tranh &amp; nguồn lực an toàn, đồng thời trình kế hoạch 2 Chân &amp; định hướng nhân sự 2027.',
+        points: [
+          '<strong>1. Hiện trạng đang xử lý:</strong> Hoàn thành 100% Soft Close GĐ 1–3, mở Beta Public 01/12/2026, khóa chặt kế hoạch thanh lý 07 HĐ &amp; mốc cut-off Tết Dương lịch.',
+          '<strong>2. Giải đáp 2 trọng tâm sản phẩm:</strong> Đánh giá khách quan thị trường/đối thủ và thiết kế Kiến trúc Storage An toàn 3 Tầng (loại bỏ tư duy chỉ dùng đồ cũ).',
+          '<strong>3. Kế hoạch 2027–2029 &amp; Nhân sự:</strong> Chi tiết Chân 1 (Storage), Chân 2 (B2B chủ lực FTI) và 2 Phương án tổ chức bộ máy tối ưu nguồn lực.'
+        ]
+      },
+      {
+        tag: 'SLIDE 2 • HIỆN TRẠNG SOFT CLOSE',
+        cue: '2 phút • Kết quả bảo toàn tài chính &amp; truyền thông',
+        title: 'Soft Close Đạt Hiệu Quả Phòng Thủ Rất Cao: Tiết Kiệm ~6,45 Tỷ &amp; 0% Khủng Hoảng',
+        lead: 'Triển khai bài bản qua 6 giai đoạn (05/2026 – 12/2028) với sự phối hợp chặt chẽ giữa ODS, SIS, LQA, MRK và FTEL.',
+        points: [
+          '<strong>Giảm 90% nghĩa vụ bồi hoàn:</strong> Kéo rủi ro tiền mặt của ~92.000 KH từ 7,15 tỷ xuống ~4 tỷ (cuối 2026) &#8594; ~1,3 tỷ (2027) &#8594; ~700 triệu (cuối 2028).',
+          '<strong>Làm sạch dữ liệu &amp; Hạ tầng:</strong> Xóa &gt;1,5 PB vi phạm, vá PHP 8.3.36, thu hồi 100% 125 Uploader (02/11) giảm dung lượng 2,8 PB &#8594; 1,2 PB, dồn trống 32/38 máy DC5 (~1,3 PB).',
+          '<strong>E-consent &amp; Beta Public (01/12):</strong> Đồng thuận đạt 64,6%, ticket giảm từ 83 xuống 17 ca/tuần; Beta đón ~600 user sau 3 ngày với 0 lỗi nghiêm trọng.'
+        ]
+      },
+      {
+        tag: 'SLIDE 3 • KẾ HOẠCH XỬ LÝ THÁNG 12/2026',
+        cue: '2,5 phút • Chi tiết lộ trình P4.3 – P4.10 &amp; điểm nghẽn lễ Tết',
+        title: '4 Nhóm Đầu Việc Cấp Bách Trước Mốc Dừng Public B2C Ngày 31/12/2026',
+        lead: 'Khóa chặt rủi ro pháp lý, kỹ thuật và vận hành xuyên kỳ nghỉ Tết Dương lịch 31/12/2026 – 04/01/2027.',
+        points: [
+          '<strong>Thanh lý 07 HĐ cổng thanh toán (07–15/12):</strong> Phát hành 04 Bộ Công văn qua pháp nhân FTEL (tránh bẫy bồi thường Đ.11.2.c MoMo, thỏa thuận ShopeePay/Yomedia, đóng riêng MID VCB–NAPAS, chốt hạn xuất HĐ VAT 8700 trước 28/02/2027).',
+          '<strong>Fix Beta &amp; 4 lưu ý LQA (giữa T12):</strong> Fix 5 bug + 10 góp ý Beta; đưa Thỏa thuận người dùng gộp chuẩn FTEL, Checkbox 4 trường, Cookie Banner 3 nhóm &amp; cổng khiếu nại SHTT đa tệp lên site.',
+          '<strong>Kịch bản Tết Dương lịch &amp; 48 Server:</strong> Dry-run batch trước 30/12; bật Read-only từ 01/01 (giữ ngầm file +15 ngày); <strong>dời thu hồi ~2.200 VIP Bundle FTEL sang 04/01/2027</strong>; chốt hạn PIU gửi order 6 máy DC5 sang SIS.'
+        ]
+      },
+      {
+        tag: 'SLIDE 4 • TRỌNG TÂM 1: THỊ TRƯỜNG &amp; PHÁP LÝ',
+        cue: '2,5 phút • Quy mô thị trường &amp; động lực tuân thủ',
+        title: 'Thị Trường Cloud Storage VN Tăng 21,6%/Năm Dưới Áp Lực Pháp Lý &amp; Ransomware',
+        lead: 'Nhu cầu lưu trữ doanh nghiệp đang chuyển mạnh từ tiện ích sang nghĩa vụ tuân thủ pháp luật và bảo vệ dữ liệu nội địa.',
+        points: [
+          '<strong>Quy mô tăng trưởng nhanh:</strong> Cloud Storage VN dự báo tăng từ $198,9M (2024) lên <strong>$650,3M (2030)</strong> (CAGR 21,6%); thị phần nhà cung cấp nội địa mở rộng từ 23% lên 31% (2031).',
+          '<strong>Rào cản chủ quyền dữ liệu:</strong> Luật Bảo vệ DLCN 91/2025/QH15 (hiệu lực 01/01/2026, phạt đến 5% doanh thu); TT 09/2020, TT 50/2024, TT 04/2025 &amp; TT 37/2026/TT-NHNN bắt buộc lưu trữ 5–20 năm đến Vĩnh viễn.',
+          '<strong>Bùng nổ nhu cầu Immutable BaaS:</strong> 552.000 vụ tấn công mạng VN (2025), 57 giây/vụ BFSI, 41,3% DN bị ảnh hưởng ransomware/malware.'
+        ]
+      },
+      {
+        tag: 'SLIDE 5 • TRỌNG TÂM 1: ĐỐI THỦ &amp; ĐỊNH VỊ',
+        cue: '2,5 phút • Tách bạch phân khúc khởi động vs đột phá',
+        title: 'Lợi Thế 0đ Egress &amp; Chủ Quyền VN — Khoảng Trống Giá Trị Ở Mức 450k–850k/TB',
+        lead: 'Đánh giá trung thực 10 giải pháp cạnh tranh giúp định vị chính xác nơi chúng ta có thể thắng.',
+        points: [
+          '<strong>Phân khúc phổ thông (200k–300k/TB):</strong> Thua Google Workspace/MS365 về cộng tác văn phòng và cạnh tranh sát Cloudzone S3 (242k–290k/TB) &#8594; định vị đúng vai trò <strong>Quick-Win chuyển đổi 1.649 VIP cũ, SME Media/AEC &amp; quà tặng Bundle</strong>.',
+          '<strong>Phân khúc đột phá (450k–850k/TB):</strong> Rẻ hơn 20%–55% so với Viettel Object (800k/TB) &amp; FPT Cloud S3 (1.000k–1.750k/TB); thắng tuyệt đối AWS Glacier nhờ <strong>0đ phí rút Egress</strong> (AWS rút khẩn cấp tốn ~2,87 triệu/TB) &amp; đặt 100% tại VN.',
+          '<strong>Nhóm khách hàng mục tiêu cao cấp:</strong> Ngân hàng/Fintech (VaultBaaS chống ransomware), Y tế (PACS/DICOM) và Hành chính công (DeepArchive 15Y+).'
+        ]
+      },
+      {
+        tag: 'SLIDE 6 • TRỌNG TÂM 2: KIẾN TRÚC AN TOÀN 3 TẦNG',
+        cue: '3 phút • Loại bỏ tư duy đồ cũ &amp; tối ưu nguồn lực đầu tư',
+        title: 'Kiến Trúc Storage An Toàn 3 Tầng: Phân Kỳ Rõ Phạm Vi Tái Sử Dụng &amp; Đầu Tư Mới',
+        lead: 'Cụm máy đời 2012–2015 có AFR 6,58%/năm (vs ổ 20TB+ mới 0,85%) và MinIO OSS đã archived (04/2026) &#8594; tuyệt đối không dùng đồ cũ cho SLA Ngân hàng.',
+        points: [
+          '<strong>Tầng 1 — Tái sử dụng có kiểm soát GĐ đầu (CAPEX = 0đ):</strong> 7–10 máy DC7 chạy Read-only đến 2028; cụm DC5 chạy Erasure Coding EC 8+4 + Backup 1-1 cho Dev/Test (6 máy PIU), Promo Bundle &amp; Backup phụ trợ 66 KH FDrive.',
+          '<strong>Tầng 2 — Cụm Pilot 10GbE (~150 triệu):</strong> 5 máy chủ chọn lọc DC7 (24×6TB HDD + SSD &amp; 70×8TB, Dual 10GbE) bổ sung ổ spare/HBA dựng PoC Veeam v13 XFS &amp; S3 Object Lock Compliance Mode.',
+          '<strong>Tầng 3 — Đầu tư mới chuẩn hãng (Back-to-Back CAPEX):</strong> Phối hợp FPT Smart Cloud / SIS (sẵn PCI DSS v4.0.1 L1, ISO 27001/27017/27018, SOC 2) đầu tư phần cứng mới theo HĐ đã ký (~1,8 Tỷ HW cho deal 200TB×3 năm &#8594; ROI ~110%), tránh chôn 7,7 Tỷ CAPEX tồn kho.'
+        ]
+      },
+      {
+        tag: 'SLIDE 7 • KẾ HOẠCH CHÂN 1 (STORAGE)',
+        cue: '2,5 phút • 3 dòng sản phẩm, giá bán &amp; ma trận Bundle',
+        title: 'Kế Hoạch Chân 1 (2027–2029): 3 Dòng Sản Phẩm Storage &amp; 4 Luồng Bundle Toàn FTI',
+        lead: 'Tạo dòng tiền ngay từ Quý I/2027 (0,5 Tỷ) và nâng cấp dần biên lợi nhuận lên 3,5 Tỷ (2028) &#8594; 8,0 Tỷ (2029).',
+        points: [
+          '<strong>3 dòng sản phẩm rõ ràng:</strong> FshareStorage B2B (200k–300k/TB; CK AM 5% – TP 10% – BGĐ 15%); FTI DeepArchive 15Y+ (350k–500k/TB, RCS 1–5 năm); FTI VaultBaaS (550k–850k/TB, WORM Compliance).',
+          '<strong>Khai thác tệp 1.649 VIP cũ (&gt;10GB):</strong> Tỷ lệ chuyển đổi cơ sở 10% (165 KH / 293,7 TB) tạo 713,8 triệu (200k/TB) đến 1,07 tỷ/năm (300k/TB), vượt xa điểm hòa vốn OPEX ~90 TB.',
+          '<strong>4 luồng Bundle không cấp Free đại trà:</strong> Leased Line (&gt;100tr tặng 100GB–1TB tối đa 1 năm), Backup 1-1 cho 66 KH FDrive/HiGIO Cloud, MS365 (100–1.000 license) &amp; Camera AI/Starlink.'
+        ]
+      },
+      {
+        tag: 'SLIDE 8 • KẾ HOẠCH CHÂN 2 (B2B CHỦ LỰC)',
+        cue: '2,5 phút • Mũi nhọn MS365, HiGIO Cloud &amp; Co-sale',
+        title: 'Kế Hoạch Chân 2 (2027–2029): Mũi Nhọn MS365, HiGIO Cloud &amp; Co-Sale Hệ Sinh Thái',
+        lead: 'Động cơ tăng trưởng chiếm 84%–95% tổng mục tiêu 10 Tỷ (2027) &#8594; 30 Tỷ (2028) &#8594; 50 Tỷ (2029).',
+        points: [
+          '<strong>Ưu tiên 1 — MS365 &amp; HiGIO Cloud:</strong> Quy mô 150 triệu – 1,5 tỷ/HĐ, Renewal &gt;95%. Để bảo vệ biên trước đợt điều chỉnh Microsoft CSP 07–10/2026, đóng gói trọn gói <strong>License + Migration + Backup nội địa</strong>.',
+          '<strong>Ưu tiên 2 — Co-sale Hệ sinh thái FTI:</strong> Mở rộng Leased Line/MPLS, Starlink B2B LEO 550km (đã nghiệm thu 10 trạm Cát Hải 10/2026), FPT Camera AI &amp; Voice Center đánh nhanh.',
+          '<strong>Tiến độ theo Quý 2027:</strong> Q1 ~1,36 tỷ &#8594; Q2 hòa vốn OPEX Chân 1 &amp; chốt Pilot VaultBaaS &#8594; Q3 tăng tốc Co-sale &#8594; Q4 về đích 10 tỷ.'
+        ]
+      },
+      {
+        tag: 'SLIDE 9 • TỔ CHỨC &amp; NHÂN SỰ 2027',
+        cue: '2,5 phút • Hai phương án tổ chức bộ máy khách quan',
+        title: 'Định Hướng Tổ Chức &amp; Nhân Sự 2027: Hai Phương Án Khả Thi Sau Mốc Khóa Sổ Q1/2027',
+        lead: 'Khối lượng vận hành B2C giảm ~80% từ 2027 — đề xuất bố trí 06 vị trí hiện hữu về đúng sở trường chuyên môn.',
+        points: [
+          '<strong>Phương án A (Duy trì KD3 "2 Chân" tinh gọn):</strong> Xin cơ chế bản lề 2 năm (2027–2028), tuyển mới 02 Sales B2B chuyên trách, giữ 02 nhân sự vận hành Storage/CSKH, luân chuyển 01 UI/UX sang SIS &amp; 01 Đối soát sang BO.',
+          '<strong>Phương án B (Tối ưu nguồn lực liên trung tâm từ 01/04/2027):</strong> <strong>0 tăng tổng định biên FTI</strong> — chuyển giao vận hành hạ tầng/UI-UX/Helpdesk về Khối Kỹ thuật (SIS), hợp nhất mũi nhọn B2B về PKD chủ lực, chuyển Đối soát/Admin về BO tập trung.',
+          '<strong>Cam kết chuyển tiếp:</strong> Dù theo phương án nào, toàn đội cam kết hoàn thành 100% khóa sổ GĐ 4 trong Q1/2027 và duy trì giám sát cụm ân hạn DC7 an toàn đến 31/12/2028.'
+        ]
+      },
+      {
+        tag: 'SLIDE 10 • KIẾN NGHỊ QUYẾT ĐỊNH',
+        cue: '2 phút • Chốt 4 quyết định điều hành ngay tại buổi họp',
+        title: '4 Kiến Nghị Kính Trình Ban Điều Hành &amp; Lãnh Đạo Các Trung Tâm Phê Duyệt',
+        lead: 'Tạo cơ sở hành động thống nhất cho toàn bộ các đơn vị phối hợp trong tháng 12/2026 và Quý I/2027.',
+        points: [
+          '<strong>1. Vận hành tháng 12 &amp; Thanh lý:</strong> Duyệt dời thu hồi ~2.200 VIP Bundle sang 04/01/2027 (giữ ngầm file +15 ngày); ủy quyền pháp nhân FTEL ký 04 Bộ Công văn thanh lý 07 HĐ trước 15/12/2026.',
+          '<strong>2. Hạ tầng 3 Tầng &amp; PIU:</strong> Chốt hạn trong T12 để Khối PIU gửi order 6 máy DC5 sang SIS; duyệt cơ chế phân kỳ (Tầng 1–2 khởi động + Tầng 3 Back-to-Back CAPEX phối hợp Cloud/Tech).',
+          '<strong>3. Thương mại FshareStorage:</strong> Phê duyệt biểu giá 200k–300k/TB, khung chiết khấu (5%–10%–15%) và ma trận Bundle 4 luồng toàn FTI.',
+          '<strong>4. Cơ cấu nhân sự 2027:</strong> Chốt chủ trương chọn <strong>Phương án A hay Phương án B</strong> để HR và các Trung tâm đồng bộ kế hoạch nhân sự ngay trong Q1/2027.'
+        ]
+      }
+    ];
+
+    function renderSlide() {
+      const s = slides[currentSlideIdx];
+      document.getElementById('slideCounter').innerText = `SLIDE ${currentSlideIdx + 1} / ${slides.length}`;
+      document.getElementById('slideCue').innerText = `Thời lượng gợi ý: ${s.cue} • Dùng phím ← / → để chuyển slide`;
+      document.getElementById('slideStage').innerHTML = `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <span class="px-2.5 py-1 rounded bg-cobalt-50 text-cobalt-800 border border-cobalt-200 text-[11px] font-extrabold uppercase">${s.tag}</span>
+            <span class="text-xs font-mono text-slate-400">FTI • ODS (KD3) • 2026–2029</span>
+          </div>
+          <div class="space-y-2">
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-navy-900 leading-snug">${s.title}</h2>
+            <p class="text-sm sm:text-base text-slate-600 font-medium leading-relaxed">${s.lead}</p>
+          </div>
+          <ul class="space-y-3 pt-2">
+            ${s.points.map(p => `<li class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm sm:text-[15px] text-slate-800 leading-relaxed">${p}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="pt-5 mt-5 border-t border-slate-100 flex justify-between items-center text-xs text-slate-400">
+          <span>Báo cáo Chiến lược FshareStorage &amp; Kế hoạch 2027–2029</span>
+          <span class="font-mono font-bold text-slate-600">${currentSlideIdx + 1} / ${slides.length}</span>
+        </div>
+      `;
+      document.getElementById('slideDots').innerHTML = slides.map((_, i) => `
+        <button type="button" onclick="goToSlide(${i})" class="px-2.5 py-1 rounded-md text-xs font-mono font-bold transition ${i === currentSlideIdx ? 'bg-cobalt-600 text-white shadow' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'}">${i + 1}</button>
+      `).join('');
+    }
+    function nextSlide() { currentSlideIdx = (currentSlideIdx + 1) % slides.length; renderSlide(); }
+    function prevSlide() { currentSlideIdx = (currentSlideIdx - 1 + slides.length) % slides.length; renderSlide(); }
+    function goToSlide(i) { currentSlideIdx = i; renderSlide(); }
+
+    document.addEventListener('keydown', (e) => {
+      const tab7 = document.getElementById('tab7');
+      if (tab7 && !tab7.classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+      }
+    });
+
+    /* TAB 9 (?info=2): INTERNAL Q&A */
+    const internalQAs = [
+      { q: '1. Anh Thế Anh hỏi: "Nếu tôi đồng ý bỏ đồ cũ để làm sản phẩm đột phá, vậy KD3 có đủ sức tự xây và bán không?"', a: 'Trả lời thẳng và xây dựng: Đồng thuận 100% quan điểm an toàn dữ liệu của anh. Tuy nhiên, nếu tự xây cụm mới 1 PB tại KD3 cần ~7,7 tỷ CAPEX + ~8 tỷ/năm (6 SRE/Dev + chứng nhận ISO/ATTT) và giẫm chân FPT Smart Cloud (đã có sẵn PCI DSS/ISO 27001). Do đó cách tốt nhất là tách việc xây hạ tầng đột phá về hệ sinh thái Cloud/SIS theo cơ chế Back-to-Back CAPEX, còn đội ngũ KD3 tập trung khóa sổ sạch B2C rồi luân chuyển về đúng nơi mạnh nhất (Phương án B).' },
+      { q: '2. Anh Sơn / Anh Chiến hỏi: "Giữa Phương án A (giữ KD3 2 Chân) và Phương án B (tái phân bổ), Minh nghiêng về phương án nào?"', a: 'Trình bày bằng dữ liệu thực tế: Nếu BGĐ muốn mở thêm 1 phòng chuyên B2B có cơ chế bản lề 2 năm và tuyển mới 2 Sales thực chiến thì Phương án A có đầy đủ kế hoạch 10–30–50 tỷ. Tuy nhiên xét dưới góc độ tối ưu nguồn lực FTI và thực tế đội 6 người xuất thân thuần B2C, Phương án B giúp không tăng định biên, tránh rủi ro KPI ảo, vẫn giữ nguyên phễu MS365/HiGIO của anh TuấnNM qua PKD2 và bảo toàn 6,45 tỷ B2C.' },
+      { q: '3. Anh Thế Anh hỏi: "Chuyển Minh sang FTISIS thì ai chịu trách nhiệm cao nhất cho phần ân hạn B2C đến 2028?"', a: 'Đóng đinh cam kết: Chính Minh vẫn đứng tên đầu mối chịu trách nhiệm cuối cùng giám sát hậu kỳ cụm 7–10 máy DC7 đến 31/12/2028 ngay từ bên trong FTISIS — nơi trực tiếp vận hành hệ thống máy chủ. Việc giám sát sẽ sát kỹ thuật hơn mà không phát sinh định biên quản lý riêng.' },
+      { q: '4. Anh TuấnNM hỏi riêng: "Tại sao lại ghép Chân 2 sang PKD2 thay vì để anh cầm phòng riêng?"', a: 'Chia sẻ chân thành trước buổi họp: Phân tích bảng Stress-Test Tab 8 cho thấy Microsoft đã cắt 3,75% Core Rebate (07/2026) và giảm ~5 điểm % biên 18 SKU M365/O365 (10/2026). Cầm phòng riêng phải tự gánh ~2,5–2,8 tỷ chi phí phòng mỗi năm, áp lực KPI 10 tỷ rất căng. Ghép vào PKD2 (>130 tỷ) anh vẫn đánh đúng sở trường MS365/HiGIO, giữ trọn quyền lợi hợp đồng và có sẵn đội Pre-sales mạnh hỗ trợ.' },
+      { q: '5. GĐTT khác (PIU / SIS / PKD2) hỏi về ranh giới phối hợp trong tháng 12/2026?', a: 'Nói bằng trạng thái dữ liệu, tuyệt đối không đổ lỗi: Cụm DC5 đã dồn trống sẵn 32 máy (~1,3 PB), chỉ cần chốt mốc ngày trong T12 để PIU gửi order cấu hình 6 máy sang SIS qua Gateway DC5 tránh NOC-NET thu hồi mạng; còn việc điều chuyển nhân sự sang SIS/PKD2/BO sẽ làm bài bản theo lộ trình đồng thuận từ Q2/2027 sau khi khóa sổ sạch GĐ 4.' },
+      { q: '6. Tình huống cực đoan: "Nếu yêu cầu giải thể ngay từ 01/01/2027 không chờ hết Q1/2027?"', a: 'Giữ bình tĩnh tối đa: Nêu rõ 3 mốc rủi ro pháp lý – tiền mặt nằm trong Q1/2027 (thu hồi 2.200 VIP Bundle ngày 04/01, hạn xuất HĐ VAT 8700 ngày 28/02/2027, đối soát thanh lý 07/13 cổng tránh phạt 8% và bẫy MoMo). Nếu giải thể hành chính sớm, kiến nghị lập Tổ công tác chuyển giao có hạn cứng 31/03/2027 và áp dụng đúng Điều 33 / Điều 42 BLLĐ 2019.' }
+    ];
+
+    function renderInternalQAs() {
+      const box = document.getElementById('internalQaBox');
+      if (!box) return;
+      box.innerHTML = internalQAs.map((it, i) => `
+        <details class="rounded-xl border border-slate-200 bg-slate-50 open:bg-white open:border-cobalt-300" ${i === 0 ? 'open' : ''}>
+          <summary class="cursor-pointer p-3 font-extrabold text-navy-900 flex justify-between items-center list-none">
+            <span>${it.q}</span>
+            <span class="text-cobalt-600 font-black ml-2">&#9662;</span>
+          </summary>
+          <div class="px-3.5 pb-3 pt-1 text-slate-700 leading-relaxed border-t border-slate-100">${it.a}</div>
+        </details>
+      `).join('');
+    }
+
+    /* INITIALIZE ALL CHARTS */
+    function initCharts() {
+      if (typeof Chart === 'undefined') return;
+      Chart.defaults.font.family = '"Be Vietnam Pro", sans-serif';
+      Chart.defaults.font.size = 11;
+
+      // Tab 1: B2C Liability Drop
+      charts.debtDrop = new Chart(document.getElementById('chartDebtDrop'), {
+        type: 'line',
+        data: {
+          labels: ['Hard Close (06/26)', 'Cuối 2026', 'Cuối 2027', 'Cuối 2028', 'Năm 2029'],
+          datasets: [{
+            label: 'Nghĩa vụ bồi hoàn tiềm ẩn (Tỷ VNĐ)',
+            data: [7.15, 4.00, 1.30, 0.70, 0.00],
+            borderColor: '#059669',
+            backgroundColor: 'rgba(5, 150, 105, 0.14)',
+            fill: true,
+            tension: 0.25,
+            borderWidth: 2.5,
+            pointRadius: 4,
+            pointBackgroundColor: '#047857'
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } },
+          scales: { y: { beginAtZero: true, max: 8, title: { display: true, text: 'Tỷ VNĐ' } } }
+        }
+      });
+
+      // Tab 2: TCO 100TB 3 Years + 1x Restore/Egress
+      charts.tco100 = new Chart(document.getElementById('chartTco100'), {
+        type: 'bar',
+        data: {
+          labels: [
+            'AWS Glacier Deep (Ngoài VN)',
+            'Backblaze B2 (Ngoài VN)',
+            'FshareStorage Std (VN • 200k)',
+            'Wasabi Hot (Ngoài VN)',
+            'Cloudzone S3 (VN • 290k)',
+            'FshareStorage Pro (VN • 300k)',
+            'FTI DeepArchive 15Y+ (VN • 450k)',
+            'FTI VaultBaaS (VN • 650k)',
+            'AWS S3 SG (Ngoài VN)',
+            'Viettel Object (VN • 800k)',
+            'FPT Cloud S3 OS-03 (VN • 1.000k)'
+          ],
+          datasets: [
+            {
+              label: 'Chi phí lưu trữ 100 TB / 3 năm (Triệu VNĐ)',
+              data: [93.1, 638.0, 720.0, 733.5, 1044.0, 1080.0, 1620.0, 2340.0, 2350.1, 2880.0, 3600.0],
+              backgroundColor: ['#94a3b8','#94a3b8','#f59e0b','#94a3b8','#64748b','#d97706','#2563eb','#1d4ed8','#94a3b8','#64748b','#475569'],
+              stack: 't', borderRadius: 3
+            },
+            {
+              label: 'Phí khôi phục & Egress 01 lần 100 TB (Triệu VNĐ)',
+              data: [287.2, 0, 0, 0, 0, 0, 0, 0, 235.0, 15.0, 0],
+              backgroundColor: '#dc2626',
+              stack: 't', borderRadius: 3
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } },
+          scales: {
+            x: { stacked: true, beginAtZero: true, title: { display: true, text: 'Tổng TCO 3 năm (Triệu VNĐ)' } },
+            y: { stacked: true }
+          }
+        }
+      });
+
+      // Tab 3: New 1PB Cluster Economics vs Revenue Ceiling
+      charts.safetyInvest = new Chart(document.getElementById('chartSafetyInvest'), {
+        type: 'bar',
+        data: {
+          labels: [
+            'Full Cost Cụm Mới 1 PB (OPEX + KH)',
+            'Trần DT 100% @ 650k/TB',
+            'DT Thực Tế 70% @ 650k/TB',
+            'Trần DT 100% @ 250k/TB',
+            'Lãi Ròng 1 Deal Back-to-Back (3N)'
+          ],
+          datasets: [{
+            label: 'Tỷ VNĐ',
+            data: [7.99, 7.80, 5.46, 3.00, 1.98],
+            backgroundColor: ['#dc2626', '#2563eb', '#60a5fa', '#f59e0b', '#059669'],
+            borderRadius: 5
+          }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { beginAtZero: true, max: 9, title: { display: true, text: 'Tỷ VNĐ' } } }
+        }
+      });
+
+      // Tab 4: VIP 1.649
+      renderVipChart('BOTH');
+
+      // Tab 5: Revenue Plan 2027-2029 (10-30-50B)
+      charts.revPlan = new Chart(document.getElementById('chartRevPlan2729'), {
+        type: 'bar',
+        data: {
+          labels: ['2027 (Bản lề 1)', '2028 (Bản lề 2)', '2029 (Chuẩn FTI)'],
+          datasets: [
+            { label: 'Chân 2: MS365, HiGIO & B2B FTI (Tỷ)', data: [9.5, 26.5, 42.0], backgroundColor: '#1d4ed8', stack: 'r', borderRadius: 4 },
+            { label: 'Chân 1: FshareStorage & VaultBaaS (Tỷ)', data: [0.5, 3.5, 8.0], backgroundColor: '#f59e0b', stack: 'r', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } },
+          scales: {
+            x: { stacked: true },
+            y: { stacked: true, beginAtZero: true, title: { display: true, text: 'Tỷ VNĐ' } }
+          }
+        }
+      });
+
+      // Tab 8 (?info=1): 2026 Breakdown & Stress-Test
+      if (currentInfoLevel >= 1) {
+        charts.rev2026 = new Chart(document.getElementById('chartRev2026Detail'), {
+          type: 'bar',
+          data: {
+            labels: ['T05/26', 'T06/26', 'T07/26', 'T08/26', 'T09/26', 'T10/26', 'T11/26', 'T12/26', 'T01/27'],
+            datasets: [
+              { label: 'Fshare B2C', data: [700, 425, 230, 170, 140, 100, 117, 80, 0], backgroundColor: '#1d4ed8', stack: 'a' },
+              { label: 'B2B (Mảng riêng)', data: [91.1, 299.8, 375.0, 437.4, 218.4, 490.0, 592.9, 294.7, 0], backgroundColor: '#10b981', stack: 'a' },
+              { label: 'Voice & Co-sale', data: [178.3, 24.0, 21.0, 129.0, 12.0, 12.0, 4.0, 3.0, 0], backgroundColor: '#cbd5e1', stack: 'a' }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } },
+            scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, title: { display: true, text: 'Triệu VNĐ' } } }
+          }
+        });
+
+        charts.stress3pa = new Chart(document.getElementById('chartStressTest3PA'), {
+          type: 'bar',
+          data: {
+            labels: ['PA1: Giữ KD3 + Đầu tư 1PB', 'PA2: Thuần Chân 2', 'PA3: Tái cấu trúc sau Q1/27 ★'],
+            datasets: [
+              { label: 'Lãi gộp 3 năm (Tỷ)', data: [12.34, 7.67, 6.81], backgroundColor: '#0ea5e9', borderRadius: 4 },
+              { label: 'Chi phí tăng thêm (Tỷ)', data: [27.60, 7.90, 1.05], backgroundColor: '#94a3b8', borderRadius: 4 },
+              { label: 'Tổng GT Ròng FTI (+6,45T B2C)', data: [-8.81, 6.22, 12.21], backgroundColor: ['#dc2626', '#f59e0b', '#059669'], borderRadius: 4 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } },
+            scales: { y: { title: { display: true, text: 'Tỷ VNĐ (2027–2029)' } } }
+          }
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyInfoLevel();
+      selectOrgModel('A');
+      renderSlide();
+      renderInternalQAs();
+      initCharts();
+    });
+  </script>
+</body>
+</html>
+
+<!-- https://gemini.google.com/app/1ae9b3c65457c640 -->
