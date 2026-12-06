@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cheatsheet Họp BLĐ — Fshare &amp; FshareStorage (2026–2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Thiết lập font chữ Inter và tối ưu độ tương phản khi xem nhanh trên điện thoại */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Ẩn thanh cuộn ngang trên thanh tab nhưng vẫn cuộn cảm ứng mượt trên mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Hiệu ứng thu gọn / mở rộng mượt mà cho từng khối thẻ */
+    .accordion-content {
+      transition: max-height 0.25s ease, opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
+  <!-- Toast thông báo copy nhanh (thay thế hoàn toàn alert) -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700"
+  >
+    Đã sao chép nội dung vào bộ nhớ tạm
+  </div>
+
+  <!-- Khung ứng dụng chính -->
+  <div class="min-h-screen flex flex-col max-w-4xl mx-auto bg-slate-50 shadow-sm border-x border-slate-200/80">
+    <!-- Header gọn gàng, tối ưu không gian trên mobile -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-3.5 sm:px-6 pt-3 pb-2.5">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+              HỌP BLĐ • T12/2026–2027
+            </span>
+            <span class="text-[11px] text-slate-500 font-medium">Bản xem nhanh lúc họp</span>
+          </div>
+          <h1 class="text-base sm:text-xl font-bold text-slate-900 tracking-tight mt-1">
+            Fshare, FshareStorage &amp; Định Hướng Nhân Sự
+          </h1>
+        </div>
+
+        <!-- Cụm nút thao tác nhanh: Thu gọn / Mở hết & Tìm kiếm -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            id="toggle-search-btn"
+            class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 transition"
+            title="Tìm từ khóa nhanh"
+            aria-label="Tìm từ khóa nhanh"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="toggle-all-btn"
+            class="px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-semibold transition"
+          >
+            Thu gọn hết
+          </button>
+        </div>
+      </div>
+
+      <!-- Ô tìm kiếm nhanh ẩn/hiện khi bấm kính lúp -->
+      <div id="search-box" class="hidden mt-2.5">
+        <div class="relative">
+          <input
+            type="search"
+            id="quick-search-input"
+            placeholder="Lọc nhanh: MoMo, VAT, DC5, 450k, 91/2025, Thủy, 399/2026..."
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-blue-500 focus:outline-none px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400"
+          />
+          <button
+            type="button"
+            id="clear-search-btn"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-500 hover:text-slate-800 px-2 py-1"
+          >
+            Xóa
+          </button>
+        </div>
+      </div>
+
+      <!-- Thanh điều hướng 5 tab chủ đề cuộn mượt trên mobile -->
+      <nav
+        aria-label="Danh mục chủ đề"
+        class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-2.5 pt-1"
+        id="tab-bar"
+      >
+        <button
+          type="button"
+          data-tab="overview"
+          class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-blue-600 text-white shadow-sm"
+        >
+          Tổng quan &amp; Mốc
+        </button>
+        <button
+          type="button"
+          data-tab="market"
+          class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200"
+        >
+          Ý 1: Thị trường &amp; Giá
+        </button>
+        <button
+          type="button"
+          data-tab="safety"
+          class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200"
+        >
+          Ý 2: An toàn &amp; Hạ tầng
+        </button>
+        <button
+          type="button"
+          data-tab="plan-hr"
+          class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200"
+        >
+          Kế hoạch 2027 &amp; Nhân sự
+        </button>
+        <button
+          type="button"
+          data-tab="qa"
+          class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200"
+        >
+          Trả lời nhanh &amp; HR
+        </button>
+      </nav>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="flex-1 px-3.5 sm:px-6 py-4 space-y-4">
+      <!-- Dải chỉ số nhanh (KPI / Con số sống còn) luôn gợi nhắc bối cảnh -->
+      <section aria-label="Con số cốt lõi" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="bg-white rounded-xl border border-slate-200 p-3">
+          <div class="text-[11px] font-medium text-slate-500">Khủng hoảng B2C</div>
+          <div class="text-lg font-bold text-emerald-700 mt-0.5">0% • 17 ca/tuần</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Soft Close xong 3 giai đoạn</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3">
+          <div class="text-[11px] font-medium text-slate-500">Bồi hoàn tiềm ẩn</div>
+          <div class="text-lg font-bold text-blue-700 mt-0.5">~7,15T → ~700Tr</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Giảm ~90% nhờ DC7 đọc</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3">
+          <div class="text-[11px] font-medium text-slate-500">Hạn cứng Q1/2027</div>
+          <div class="text-lg font-bold text-amber-700 mt-0.5">04/01 &amp; 28/02</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">2.200 VIP FTEL &amp; VAT 8700</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3">
+          <div class="text-[11px] font-medium text-slate-500">Khoảng trống giá</div>
+          <div class="text-lg font-bold text-slate-900 mt-0.5">450k–850k/TB</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Gói cơ bản: 200k–300k/TB</div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 1: TỔNG QUAN & MỐC THỜI GIAN
+      ====================================================================== -->
+      <div id="panel-overview" class="tab-panel space-y-3.5">
+        <!-- Card 1: Tâm thế & Thông điệp cốt lõi -->
+        <article class="card-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs" data-keywords="tâm thế 3 thật 1 mở giữ khóa an toàn soft close bồi hoàn 7,15 tỷ 4 tỷ 1,3 tỷ 700 triệu">
+          <div class="flex items-center justify-between px-4 py-3 bg-slate-50/80 border-b border-slate-100">
+            <button type="button" class="accordion-trigger flex-1 flex items-center justify-between text-left gap-2">
+              <span class="font-bold text-sm sm:text-base text-slate-900">1. Tâm thế vào họp &amp; Thông điệp chính</span>
+              <span class="chevron text-slate-400 text-xs font-bold">▼</span>
+            </button>
+            <button
+              type="button"
+              data-copy-target="copy-mindset"
+              class="copy-btn ml-2 px-2.5 py-1 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-slate-200 text-xs font-semibold shrink-0 transition"
+            >
+              Copy
+            </button>
+          </div>
+          <div id="copy-mindset" class="accordion-content px-4 py-3.5 text-sm text-slate-700 space-y-2.5 leading-relaxed">
+            <p class="font-semibold text-slate-900">
+              Vai trò: "Người giữ khóa an toàn" cho giai đoạn chuyển giao B2C → B2B/hạ tầng, không gồng hứa số lớn và không tự xin giải thể sớm.
+            </p>
+            <ul class="list-disc pl-4 space-y-1.5">
+              <li>
+                <strong>Công thức 3 Thật – 1 Mở:</strong> Thật về khối lượng khóa rủi ro hết Q1/2027; thật về giới hạn kỹ thuật sâu &amp; sức săn B2B lớn (chưa đạt &lt;7/22 tỷ năm 2026); thật về tiêu chuẩn Storage phải an toàn (đồng thuận anh Thế Anh ngày 04/12). <strong>1 Mở:</strong> dữ liệu chuyển đổi mới mở (Beta 01/12, 1.649 VIP &gt;10GB, 66 KH Enterprise FDrive, khoảng giá 450k–850k) cần thời gian kiểm chứng + 2 phương án nhân sự từ 01/04/2027.
+              </li>
+              <li>
+                <strong>Hiệu quả Soft Close (3 giai đoạn):</strong> Giữ 0% khủng hoảng truyền thông, CSKH ~17 ca/tuần. Nghĩa vụ bồi hoàn tiềm ẩn giảm ~90% nhờ cụm read-only 7–8 máy DC7 đến hết 31/12/2028: từ <strong>~7,15 tỷ</strong> xuống <strong>~4 tỷ</strong> (cuối 2026), <strong>~1,3 tỷ</strong> (2027) và còn <strong>~700 triệu</strong> (cuối 2028).
+              </li>
+              <li>
+                <strong>Mở đầu tự nhiên:</strong> <em>"Em điểm nhanh các việc khóa sổ B2C qua Tết đến hết Q1/2027 và trả lời 2 ý anh Thế Anh đặt ra hôm 04/12, kèm định hướng 6 anh em."</em>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 2: Các mốc thời gian & đầu việc trọng tâm T12/2026 - Q1/2027 -->
+        <article class="card-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs" data-keywords="mốc thời gian 01/12 beta 04/01 2.200 vip ftel 28/02 vat 8700 thanh lý 07/13 cổng momo shoppepay yomedia lqa">
+          <div class="flex items-center justify-between px-4 py-3 bg-slate-50/80 border-b border-slate-100">
+            <button type="button" class="accordion-trigger flex-1 flex items-center justify-between text-left gap-2">
+              <span class="font-bold text-sm sm:text-base text-slate-900">2. Các mốc &amp; đầu việc bắt buộc (T12/2026 – Q1/2027)</span>
+              <span class="chevron text-slate-400 text-xs font-bold">▼</span>
+            </button>
+            <button
+              type="button"
+              data-copy-target="copy-milestones"
+              class="copy-btn ml-2 px-2.5 py-1 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-slate-200 text-xs font-semibold shrink-0 transition"
+            >
+              Copy
+            </button>
+          </div>
+          <div id="copy-milestones" class="accordion-content px-4 py-3.5 text-sm text-slate-700 space-y-2.5 leading-relaxed">
+            <ul class="list-disc pl-4 space-y-1.5">
+              <li>
+                <strong>01/12/2026 – Mở Beta FshareStorage:</strong> Đạt 4.622 lượt xem pop-up sau 24h đầu, ~600 người trải nghiệm sau 3 ngày; Form Lead Capture thay nút mua cá nhân khi đóng cổng thanh toán cuối tháng 12.
+              </li>
+              <li>
+                <strong>Thanh lý 07/13 hợp đồng cổng thanh toán:</strong> Gửi 04 Bộ Công văn tránh phạt 8% (ShopeePay/Yomedia) và tránh bẫy điều khoản đơn phương 11.2.c (MoMo).
+              </li>
+              <li>
+                <strong>Hạn cứng VAT đầu số 8700:</strong> Chậm nhất <strong>28/02/2027</strong> phải xuất hóa đơn VAT để không mất tiền/vướng đối soát.
+              </li>
+              <li>
+                <strong>Thu hồi ~2.200 VIP Bundle FTEL:</strong> Dời sang <strong>04/01/2027</strong> (sau Tết Dương lịch), giữ ngầm file <strong>+15 ngày</strong> để giảm khiếu nại.
+              </li>
+              <li>
+                <strong>Xử lý kỹ thuật &amp; pháp lý:</strong> 15 lỗi Beta + 4 yêu cầu bắt buộc của Pháp chế (LQA); gom cuốn chiếu 48 server (DC5 trống 32/38 máy, 6 máy chờ order từ PIU sang SIS qua Gateway DC5 trước khi NOC-NET thu hồi).
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 3: Nhịp nói gọn 20-25 phút (chốt ý chính) -->
+        <article class="card-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs" data-keywords="nhịp nói 25 phút 45 phút kịch bản trình bày các bước">
+          <div class="flex items-center justify-between px-4 py-3 bg-slate-50/80 border-b border-slate-100">
+            <button type="button" class="accordion-trigger flex-1 flex items-center justify-between text-left gap-2">
+              <span class="font-bold text-sm sm:text-base text-slate-900">3. Nhịp nói nhanh (Khung 20–25 phút gọn gàng)</span>
+              <span class="chevron text-slate-400 text-xs font-bold">▼</span>
+            </button>
+            <button
+              type="button"
+              data-copy-target="copy-pacing"
+              class="copy-btn ml-2 px-2.5 py-1 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-slate-200 text-xs font-semibold shrink-0 transition"
+            >
+              Copy
+            </button>
+          </div>
+          <div id="copy-pacing" class="accordion-content px-4 py-3.5 text-sm text-slate-700 space-y-2 leading-relaxed">
+            <div class="grid sm:grid-cols-2 gap-2">
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <span class="font-bold text-blue-700">Phút 01–05:</span> Soft Close, 0% khủng hoảng, 4 việc khóa sổ T12–Q1/2027 (04/01, 28/02, 07/13 cổng, 48 server).
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <span class="font-bold text-blue-700">Phút 06–10 (Ý 1):</span> Thị trường tăng trưởng, luật &amp; quy định ngân hàng, 2 tầng giá (200k–300k vs khoảng trống 450k–850k/TB).
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <span class="font-bold text-blue-700">Phút 11–15 (Ý 2):</span> Bỏ tư duy đồ cũ cho khách lớn, 3 mức nguồn lực có kiểm soát, phối hợp SIS thẩm định kỹ thuật.
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <span class="font-bold text-blue-700">Phút 16–25:</span> Kế hoạch 1 &amp; 2 năm 2027; 6 nhân sự (đủ đội hết Q1/2027, 2 phương án từ Q2/2027).
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- =====================================================================
+           TAB 2: Ý 1 - THỊ TRƯỜNG & GIÁ
+      ====================================================================== -->
+      <div id="panel-market" class="tab-panel hidden space-y-3.5">
+        <article class="card-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs" data-keywords="ý 1 thị trường giá 200k 300k 450k 850k cloudzone vpsttt aws glacier egress">
+          <div class="flex items-center justify-between px-4 py-3 bg-slate-50/80 border-b border-slate-100">
+            <button type="button" class="accordion-trigger flex-1 flex items-center justify-between text-left gap-2">
+              <span class="font-bold text-sm sm:text-base text-slate-900">1. Hai tầng giá &amp; Khoảng trống 450k–850k/TB</span>
+              <span class="chevron text-slate-400 text-xs font-bold">▼</span>
+            </button>
+            <button
+              type="button"
+              data-copy-target="copy-pricing"
+              class="copy-btn ml-2 px-2.5 py-1 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-slate-200 text-xs font-semibold shrink-0 transition"
+            >
+              Copy
+            </button>
+          </div>
+          <div id="copy-pricing" class="accordion-content px-4 py-3.5 text-sm text-slate-700 space-y-2.5 leading-relaxed">
+            <ul class="list-disc pl-4 space-y-1.5">
+              <li>
+                <strong>Tầng thấp (200k–300k/TB):</strong> Không đấu đại trà với Google/MS365 hay S3 giá rẻ như VPSTTT (100k–120k/TB mua thêm; gói 1TB + 5TB băng thông 299k/tháng) hoặc Cloudzone (~290k–320k/TB, 400k/tháng gói 1TB). Chỉ dùng cho tệp sẵn có (1.649 VIP &gt;10GB, Whitelist Thuế/Việt Ba/Vinama, 66 KH Enterprise FDrive) và quà tặng Bundle kèm hợp đồng FTI.
+              </li>
+              <li>
+                <strong>Tầng trung / lưu trữ an toàn (450k–850k/TB):</strong> Có khoảng trống đáng chú ý so với lưu trữ nóng của VNPT (750k–900k/TB) và Viettel IDC (800k–1.300k/TB).
+              </li>
+              <li>
+                <strong>Lợi thế thực của FTI:</strong> Hạ tầng 100% tại Việt Nam, tốc độ nội địa cao, <strong>0đ phí Egress</strong> (tải dữ liệu ra ngoài). Khác với AWS Glacier Deep Archive phí lưu rẻ (~$0,00099/GB/tháng ≈ 26kđ/TB) nhưng khôi phục chuẩn ($0,02/GB) + truyền ra Internet ($0,09/GB trên 10TB đầu) lên tới ~$112,64/TB (~2,87 triệuđ/TB) và dữ liệu nằm ngoài Việt Nam. Cần kiểm chứng thực tế cùng kinh doanh &amp; kỹ thuật.
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs" data-keywords="luật bảo vệ dữ liệu cá nhân 91/2025/qh15 phạt 5% ngân hàng 09/2020/tt-nhnn 04/2025/tt-nhnn 37/2026/tt-nhnn">
+          <div class="flex items-center justify-between px-4 py-3 bg-slate-50/80 border-b border-slate-100">
+            <button type="button" class="accordion-trigger flex-1 flex items-center justify-between text-left gap-2">
+              <span class="font-bold text-sm sm:text-base text-slate-900">2. Động lực pháp lý &amp; Quy định lưu trữ</span>
+              <span class="chevron text-slate-400 text-xs font-bold">▼</span>
+            </button>
+            <button
+              type="button"
+              data-copy-target="copy-legal-market"
+              class="copy-btn ml-2 px-2.5 py-1 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-slate-200 text-xs font-semibold shrink-0 transition"
+            >
+              Copy
+            </button>
+          </div>
+          <div id="copy-legal-market" class="accordion-content px-4 py-3.5 text-sm text-slate-700 space-y-2.5 leading-relaxed">
+            <ul class="list-disc pl-4 space-y-1.5">
+              <li>
+                <strong>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15</strong> (hiệu lực 01/01/2026): Vi phạm chuyển dữ liệu cá nhân xuyên biên giới có thể bị phạt hành chính tối đa <strong>5% doanh thu</strong> năm trước liền kề (hoặc tới 3 tỷ đồng tùy trường hợp).
+              </li>
+              <li>
+                <strong>Quy định ngành Ngân hàng:</strong> Thông tư 09/2020/TT-NHNN (Điều 22) yêu cầu sao lưu tự động trong 24h và cất giữ bản sao tách rời vật lý ngay ngày làm việc kế tiếp (hệ thống cấp độ 3+); Thông tư 04/2025/TT-NHNN (và bản cập nhật 37/2026/TT-NHNN trong hồ sơ nội bộ) quy định lưu trữ hồ sơ 5–20 năm đến vĩnh viễn.
+              </li>
+              <li>
+                <strong>Gợi ý nhóm khách nếu sếp hỏi:</strong> Doanh nghiệp sản xuất vật liệu xây dựng, gỗ, dệt may, dược phẩm/thực phẩm vừa &amp; lớn cần lưu hồ sơ/hóa đơn trong nước hoặc dùng MS365/FDrive. Không đọc tên riêng các tập đoàn lớn để tránh bị hỏi vặn kênh tiếp cận.
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <!-- =====================================================================
+           TAB 3: Ý 2 - AN TOÀN & HẠ TẦNG
+      ====================================================================== -->
+      <div id="panel-safety" class="tab-panel hidden space-y-3.5">
+        <article class="card-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs" data-keywords="ý 2 an toàn hạ tầng đồ cũ 38 máy hỏng 5 ổ server 034 mất 40 tb dc5 dc7 read-only">
+          <div class="flex items-center justify-between px-4 py-3 bg-slate-50/80 border-b border-slate-100">
+            <button type="button" class="accordion-trigger flex-1 flex items-center justify-between text-left gap-2">
+              <span class="font-bold text-sm sm:text-base text-slate-900">1. Bỏ tư duy đồ cũ cho khách lớn &amp; 3 mức nguồn lực</span>
+              <span class="chevron text-slate-400 text-xs font-bold">▼</span>
+            </button>
+            <button
+              type="button"
+              data-copy-target="copy-hardware"
+              class="copy-btn ml-2 px-2.5 py-1 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-slate-200 text-xs font-semibold shrink-0 transition"
+            >
+              Copy
+            </button>
+          </div>
+          <div id="copy-hardware" class="accordion-content px-4 py-3.5 text-sm text-slate-700 space-y-2.5 leading-relaxed">
+            <p class="font-semibold text-slate-900">
+              Đồng thuận 100% với anh Thế Anh: Storage muốn an toàn thực sự thì không dùng đồ cũ hết khấu hao để cam kết cho khách doanh nghiệp lớn.
+            </p>
+            <ul class="list-disc pl-4 space-y-1.5">
+              <li>
+                <strong>Bằng chứng máy cũ:</strong> Dàn 38 máy đời 2012–2015 ở DC5 hỏng ~5 ổ 2TB/tháng; từng xảy ra sự cố <strong>Server 034 mất 40 TB</strong> (T4/2025).
+              </li>
+              <li>
+                <strong>Mức 1 – Tận dụng có kiểm soát:</strong> 7–8 máy DC7 chạy chỉ đọc (Read-only) giữ ân hạn B2C đến 31/12/2028; 6 máy DC5 bàn giao PIU chạy Dev/Test; một phần nhỏ DC5 (có sao lưu 1-1, tận dụng linh kiện từ máy lỗi STT 17, 25, 27) làm quà tặng/backup phụ.
+              </li>
+              <li>
+                <strong>Mức 2 – Máy đời 2017–2018 ở DC7:</strong> Gồm 4 máy ổ 6TB + SSD và 1 máy 70 ổ 8TB — nếu dựng thử nghiệm cho khách quen cần SIS kiểm tra bổ sung linh kiện dự phòng.
+              </li>
+              <li>
+                <strong>Mức 3 – Phân khúc an toàn cao (Ngân hàng, Y tế):</strong> Loại bỏ 100% đồ cũ; không xin mua sẵn cụm lớn (~1 PB, ước tính tự mua ~7–8 tỷ) dễ đọng vốn, mà đầu tư cuốn chiếu theo hợp đồng hoặc dùng chung hạ tầng cùng SIS/FPT Cloud.
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs" data-keywords="cách nói kỹ thuật sis không chém gió">
+          <div class="flex items-center justify-between px-4 py-3 bg-slate-50/80 border-b border-slate-100">
+            <button type="button" class="accordion-trigger flex-1 flex items-center justify-between text-left gap-2">
+              <span class="font-bold text-sm sm:text-base text-slate-900">2. Cách nói chuyện kỹ thuật tránh bị vặn</span>
+              <span class="chevron text-slate-400 text-xs font-bold">▼</span>
+            </button>
+            <button
+              type="button"
+              data-copy-target="copy-tech-tip"
+              class="copy-btn ml-2 px-2.5 py-1 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-slate-200 text-xs font-semibold shrink-0 transition"
+            >
+              Copy
+            </button>
+          </div>
+          <div id="copy-tech-tip" class="accordion-content px-4 py-3.5 text-sm text-slate-700 space-y-2 leading-relaxed">
+            <p>
+              Nói thẳng team nắm nghiệp vụ, luồng vận hành và tệp khách cũ; còn cấu hình RAID, mã hóa, chống xóa/sửa và dự toán chi tiết xin nhờ anh em <strong>Kỹ thuật SIS</strong> ngồi cùng thẩm định và chốt cấu hình chuẩn.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- =====================================================================
+           TAB 4: KẾ HOẠCH 2027 & NHÂN SỰ
+      ====================================================================== -->
+      <div id="panel-plan-hr" class="tab-panel hidden space-y-3.5">
+        <!-- Kế hoạch 1 & 2 -->
+        <article class="card-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs" data-keywords="kế hoạch 1 kế hoạch 2 2027 1.649 vip 66 enterprise fdrive ms365 higio co-sale pkd">
+          <div class="flex items-center justify-between px-4 py-3 bg-slate-50/80 border-b border-slate-100">
+            <button type="button" class="accordion-trigger flex-1 flex items-center justify-between text-left gap-2">
+              <span class="font-bold text-sm sm:text-base text-slate-900">1. Kế hoạch 1 &amp; Kế hoạch 2 (Năm 2027)</span>
+              <span class="chevron text-slate-400 text-xs font-bold">▼</span>
+            </button>
+            <button
+              type="button"
+              data-copy-target="copy-plans"
+              class="copy-btn ml-2 px-2.5 py-1 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-slate-200 text-xs font-semibold shrink-0 transition"
+            >
+              Copy
+            </button>
+          </div>
+          <div id="copy-plans" class="accordion-content px-4 py-3.5 text-sm text-slate-700 space-y-2.5 leading-relaxed">
+            <ul class="list-disc pl-4 space-y-1.5">
+              <li>
+                <strong>Kế hoạch 1 (FshareStorage từ tệp có sẵn &amp; Bundle):</strong> Khai thác hợp đồng Whitelist (Thuế/Việt Ba/Vinama), lọc tệp <strong>1.649 VIP cũ &gt;10GB</strong> (giả định chuyển đổi 10% ≈ 165 khách ~294TB ở mức 200k–300k/TB ≈ 705 triệu – 1,06 tỷ/năm; mức khiêm tốn cũng đủ bù chi phí điện/rack ~480 triệu/năm), hỗ trợ <strong>66 KH Enterprise FDrive</strong> và làm gói tặng kèm hợp đồng FTI.
+              </li>
+              <li>
+                <strong>Kế hoạch 2 (Dịch vụ B2B quen tay &amp; Co-sale PKD):</strong> Đẩy luồng <strong>MS365 &amp; HiGIO Cloud</strong> (lưu ý Microsoft giảm chiết khấu đại lý nửa cuối 2026 nên cần bán kèm dịch vụ/Bundle hoặc phối hợp chốt với PKD), đồng thời phối hợp bán cùng PKD các dịch vụ Kênh truyền, Camera, Voice, Starlink.
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 6 Nhân sự & 2 phương án từ Q2/2027 -->
+        <article class="card-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs" data-keywords="nhân sự minh tuấn châu huy vân thủy kpi 2025 phương án 1 phương án 2 q1/2027 q2/2027">
+          <div class="flex items-center justify-between px-4 py-3 bg-slate-50/80 border-b border-slate-100">
+            <button type="button" class="accordion-trigger flex-1 flex items-center justify-between text-left gap-2">
+              <span class="font-bold text-sm sm:text-base text-slate-900">2. Đội ngũ 6 người &amp; 2 phương án từ Q2/2027</span>
+              <span class="chevron text-slate-400 text-xs font-bold">▼</span>
+            </button>
+            <button
+              type="button"
+              data-copy-target="copy-team"
+              class="copy-btn ml-2 px-2.5 py-1 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-slate-200 text-xs font-semibold shrink-0 transition"
+            >
+              Copy
+            </button>
+          </div>
+          <div id="copy-team" class="accordion-content px-4 py-3.5 text-sm text-slate-700 space-y-2.5 leading-relaxed">
+            <p class="font-semibold text-slate-900">
+              Hết Q1/2027: Bắt buộc giữ đủ 6 người để khóa sổ sạch B2C; sang T4/2027 khối lượng B2C giảm ~80%.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <strong>Minh (Trưởng phòng):</strong> Điều phối Soft Close, liên phòng (SIS/LQA/MRK/FTEL), 48 server.
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <strong>Tuấn (Phó phòng):</strong> Gantt Soft Close, thanh lý 07/13 cổng, luồng hỏi MS365/HiGIO.
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <strong>Châu (KPI 82,25%):</strong> UI/UX Beta, Order Docs cho SIS; hợp SIS/sản phẩm.
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <strong>Huy (KPI 84,5%):</strong> Trực CSKH, 0% khủng hoảng khi thu hồi 125 Uploader; hợp CSKH/tuyến đầu.
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <strong>Vân (KPI 73,6%):</strong> Gia hạn 100% HĐ B2B cũ, đối soát cổng; 3 con nhỏ, cần giờ giấc ổn định.
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <strong>Thủy (KPI 90,0%):</strong> Đối soát, 30–35 mã SCM/tháng, PO; nghỉ thai sản, quay lại T4/2027.
+              </div>
+            </div>
+            <ul class="list-disc pl-4 space-y-1">
+              <li>
+                <strong>Phương án 1:</strong> Giữ khung KD3 tinh gọn chạy Kế hoạch 1 &amp; 2, xin bổ sung ~02 Sales B2B cứng và cơ chế năm bản lề.
+              </li>
+              <li>
+                <strong>Phương án 2:</strong> Luân chuyển về trung tâm chuyên môn từ T4/2027 (Châu &amp; Huy → SIS/CSKH tập trung; Tuấn &amp; Vân → PKD/Sales Admin; Thủy → BO Kế toán; Minh → điều phối vận hành/PMO hạ tầng tại SIS/ODS và giữ đầu mối giám sát cuối cụm DC7).
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <!-- =====================================================================
+           TAB 5: TRẢ LỜI NHANH & LƯU Ý HR
+      ====================================================================== -->
+      <div id="panel-qa" class="tab-panel hidden space-y-3.5">
+        <article class="card-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs" data-keywords="câu hỏi xoáy doanh số về 0 cấu hình raid momo pius dc5 cắt giảm">
+          <div class="flex items-center justify-between px-4 py-3 bg-slate-50/80 border-b border-slate-100">
+            <button type="button" class="accordion-trigger flex-1 flex items-center justify-between text-left gap-2">
+              <span class="font-bold text-sm sm:text-base text-slate-900">1. Ý trả lời nhanh 6 câu hỏi xoáy thường gặp</span>
+              <span class="chevron text-slate-400 text-xs font-bold">▼</span>
+            </button>
+            <button
+              type="button"
+              data-copy-target="copy-qa-6"
+              class="copy-btn ml-2 px-2.5 py-1 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-slate-200 text-xs font-semibold shrink-0 transition"
+            >
+              Copy
+            </button>
+          </div>
+          <div id="copy-qa-6" class="accordion-content px-4 py-3.5 text-sm text-slate-700 space-y-2.5 leading-relaxed">
+            <div>
+              <p class="font-semibold text-slate-900">Q1: 2027 B2C về 0, sao vẫn cần đủ người trong Q1/2027?</p>
+              <p>Rủi ro dồn đúng Q1/2027: 04/01 thu hồi 2.200 VIP FTEL, thanh lý 07/13 cổng (tránh phạt 8% &amp; điều khoản 11.2.c MoMo), hạn cứng VAT 8700 ngày 28/02 và gom DC5/DC7. Xong Q1 mới giảm ~80% việc.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-slate-900">Q2: Cấu hình RAID, mã hóa, chống ransomware/xóa sửa cụ thể thế nào?</p>
+              <p>Nhận thẳng team không làm kỹ thuật sâu; ghi nhận yêu cầu an toàn để ngồi cùng <strong>SIS</strong> (và FPT Cloud nếu cần) lên cấu hình chuẩn.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-slate-900">Q3: Năng lực team B2C cũ bán B2B được không hay nên cắt bớt?</p>
+              <p>Săn B2B lớn trực tiếp còn yếu, nhưng đối soát, chăm HĐ cũ, UI/UX, CSKH rất chắc (KPI 73,6%–90%). Nên bố trí đúng sở trường từ Q2/2027 thay vì bỏ phí người hiểu việc.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-slate-900">Q4: Năm đầu bán Storage chỉ ~350–500 triệu thì giữ team làm gì?</p>
+              <p>Giai đoạn đầu là khóa sổ an toàn Q1/2027, tận thu tệp cũ/Bundle và kiểm chứng tín hiệu; từ Q2/2027 có thể chuyển sang Phương án 2 gọn nhẹ.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-slate-900">Q5: 6 máy DC5 bên PIU chọn sao đầu tháng 12 vẫn trống?</p>
+              <p>DC5 đã dồn trống 32/38 máy, chờ order cấu hình từ PIU sang SIS qua Gateway DC5; xin chốt mốc ngày trong tháng 12 để tránh NOC-NET thu hồi.</p>
+            </div>
+            <div>
+              <p class="font-semibold text-slate-900">Q6: Từ T4/2027 không còn KD3 thì cá nhân Minh tính sao?</p>
+              <p>Ưu tiên số 1 là khóa sổ sạch B2C hết Q1/2027; sau đó tuân theo phân công BLĐ, sẵn sàng làm điều phối vận hành/PMO hạ tầng bên SIS hoặc dự án bên ODS.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Ghi chú pháp lý HR nội bộ -->
+        <article class="card-item bg-white rounded-2xl border border-amber-200 overflow-hidden shadow-2xs" data-keywords="hr điều 29 điều 33 điều 42 47 bllđ 2019 nghị định 399/2026/nđ-cp luật việc làm 74/2025/qh15">
+          <div class="flex items-center justify-between px-4 py-3 bg-amber-50/80 border-b border-amber-200/70">
+            <button type="button" class="accordion-trigger flex-1 flex items-center justify-between text-left gap-2">
+              <span class="font-bold text-sm sm:text-base text-amber-950">2. Ghi chú riêng khi làm việc với HR (Không đưa lên slide)</span>
+              <span class="chevron text-amber-700 text-xs font-bold">▼</span>
+            </button>
+            <button
+              type="button"
+              data-copy-target="copy-hr-note"
+              class="copy-btn ml-2 px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-semibold shrink-0 transition"
+            >
+              Copy
+            </button>
+          </div>
+          <div id="copy-hr-note" class="accordion-content px-4 py-3.5 text-sm text-slate-700 space-y-2 leading-relaxed">
+            <p>
+              Khi trao đổi với HR về phương án sắp xếp nhân sự sau họp, lưu ý phân biệt rõ:
+            </p>
+            <ul class="list-disc pl-4 space-y-1.5">
+              <li>
+                <strong>Điều chuyển tạm thời (Điều 29 BLLĐ 2019):</strong> Tối đa 60 ngày làm việc cộng dồn/năm (trừ khi đồng ý bằng văn bản), 30 ngày đầu giữ 100% lương theo HĐLĐ, từ ngày thứ 31 tối thiểu 85% lương mới (và không thấp hơn mức lương tối thiểu).
+              </li>
+              <li>
+                <strong>Chuyển đổi vị trí chính thức (Điều 33 BLLĐ 2019):</strong> Thỏa thuận sửa đổi HĐLĐ / ký phụ lục vị trí mới.
+              </li>
+              <li>
+                <strong>Cơ cấu lại / thay đổi cơ cấu (Điều 42, Điều 47 BLLĐ 2019):</strong> Trợ cấp mất việc làm tối thiểu 2 tháng tiền lương (nếu làm đủ 12 tháng trở lên, tính cho thời gian làm việc thực tế chưa đóng BHTN), kết hợp chế độ bảo hiểm thất nghiệp theo quy định từ 01/01/2027 tại <strong>Nghị định 399/2026/NĐ-CP</strong> và <strong>Luật Việc làm 74/2025/QH15</strong>.
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- Footer nhỏ gọn -->
+    <footer class="px-4 py-3 text-center text-xs text-slate-400 border-t border-slate-200/70 bg-white">
+      Tài liệu xem nhanh cá nhân phục vụ buổi họp — Chạm "Copy" để dán vào Word hoặc ghi chú.
+    </footer>
+  </div>
+
+  <script>
+    // Khởi tạo toàn bộ tương tác sau khi DOM sẵn sàng
+    document.addEventListener("DOMContentLoaded", () => {
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      const toggleAllBtn = document.getElementById("toggle-all-btn");
+      const toggleSearchBtn = document.getElementById("toggle-search-btn");
+      const searchBox = document.getElementById("search-box");
+      const searchInput = document.getElementById("quick-search-input");
+      const clearSearchBtn = document.getElementById("clear-search-btn");
+      const copyButtons = document.querySelectorAll(".copy-btn");
+      const accordionTriggers = document.querySelectorAll(".accordion-trigger");
+      const toastEl = document.getElementById("toast");
+
+      let toastTimer = null;
+      let allExpanded = true;
+
+      // Hàm hiển thị thông báo ngắn gọn khi sao chép (không dùng alert)
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.remove("opacity-0", "translate-y-2");
+        toastEl.classList.add("opacity-100", "translate-y-0");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("opacity-100", "translate-y-0");
+          toastEl.classList.add("opacity-0", "translate-y-2");
+        }, 1800);
+      }
+
+      // Chuyển tab chủ đề (khi đang tìm kiếm thì tự động hiện tất cả panel khớp từ khóa)
+      function activateTab(tabName) {
+        tabButtons.forEach((btn) => {
+          const isActive = btn.dataset.tab === tabName;
+          btn.className = isActive
+            ? "tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-blue-600 text-white shadow-sm"
+            : "tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200";
+        });
+
+        const hasSearch = searchInput.value.trim().length > 0;
+        tabPanels.forEach((panel) => {
+          if (hasSearch) {
+            panel.classList.remove("hidden");
+          } else {
+            panel.classList.toggle("hidden", panel.id !== `panel-${tabName}`);
+          }
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activateTab(btn.dataset.tab);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      // Thu gọn hoặc mở rộng từng thẻ nội dung
+      accordionTriggers.forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const card = trigger.closest(".card-item");
+          if (!card) return;
+          const content = card.querySelector(".accordion-content");
+          const chevron = card.querySelector(".chevron");
+          if (!content) return;
+
+          const isHidden = content.classList.contains("hidden");
+          content.classList.toggle("hidden", !isHidden);
+          if (chevron) {
+            chevron.textContent = isHidden ? "▼" : "▶";
+          }
+        });
+      });
+
+      // Nút Thu gọn hết / Mở hết
+      toggleAllBtn.addEventListener("click", () => {
+        allExpanded = !allExpanded;
+        document.querySelectorAll(".accordion-content").forEach((el) => {
+          el.classList.toggle("hidden", !allExpanded);
+        });
+        document.querySelectorAll(".chevron").forEach((ch) => {
+          ch.textContent = allExpanded ? "▼" : "▶";
+        });
+        toggleAllBtn.textContent = allExpanded ? "Thu gọn hết" : "Mở hết";
+      });
+
+      // Bật / tắt ô tìm kiếm nhanh
+      toggleSearchBtn.addEventListener("click", () => {
+        searchBox.classList.toggle("hidden");
+        if (!searchBox.classList.contains("hidden")) {
+          searchInput.focus();
+        }
+      });
+
+      // Lọc nhanh thẻ theo từ khóa
+      function applySearchFilter() {
+        const q = searchInput.value.trim().toLowerCase();
+        clearSearchBtn.classList.toggle("hidden", q.length === 0);
+
+        const cards = document.querySelectorAll(".card-item");
+        if (!q) {
+          cards.forEach((card) => card.classList.remove("hidden"));
+          const activeBtn = document.querySelector(".tab-btn.bg-blue-600");
+          const currentTab = activeBtn ? activeBtn.dataset.tab : "overview";
+          activateTab(currentTab);
+          return;
+        }
+
+        // Hiện tất cả tab panel để tìm xuyên suốt mọi mục
+        tabPanels.forEach((panel) => panel.classList.remove("hidden"));
+
+        cards.forEach((card) => {
+          const text = card.innerText.toLowerCase();
+          const kw = (card.dataset.keywords || "").toLowerCase();
+          const matched = text.includes(q) || kw.includes(q);
+          card.classList.toggle("hidden", !matched);
+          if (matched) {
+            const content = card.querySelector(".accordion-content");
+            const chevron = card.querySelector(".chevron");
+            if (content) content.classList.remove("hidden");
+            if (chevron) chevron.textContent = "▼";
+          }
+        });
+      }
+
+      searchInput.addEventListener("input", applySearchFilter);
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        applySearchFilter();
+        searchInput.focus();
+      });
+
+      // Sao chép nội dung từng thẻ để dán nhanh vào Word / ghi chú
+      copyButtons.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const targetId = btn.dataset.copyTarget;
+          const targetEl = document.getElementById(targetId);
+          if (!targetEl) return;
+
+          const plainText = targetEl.innerText.trim();
+          try {
+            const tempTextarea = document.createElement("textarea");
+            tempTextarea.value = plainText;
+            tempTextarea.setAttribute("readonly", "");
+            tempTextarea.style.position = "fixed";
+            tempTextarea.style.left = "-9999px";
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempTextarea);
+            showToast("Đã copy ý chính — sẵn sàng dán vào Word");
+          } catch (err) {
+            showToast("Không thể sao chép tự động trên trình duyệt này");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
