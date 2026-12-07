@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FshareStorage B2B &amp; Định Hướng Team Fshare — Bản Mở Rộng Tương Tác (12/2026)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+            },
+            colors: {
+              navy: { 900: '#0F172A', 800: '#1E293B', 100: '#F1F5F9', 50: '#F8FAFC' },
+              fptblue: '#005BAA',
+              fptorange: '#F37021',
+              deepgreen: '#047857',
+              terracotta: '#C2410C'
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+    :root { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+    }
+    .hidden { display: none !important; }
+    section[id] { scroll-margin-top: 76px; }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .click-card {
+      cursor: pointer;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    }
+    .click-card:hover {
+      border-color: #005BAA;
+      box-shadow: 0 6px 16px rgba(0, 91, 170, 0.09);
+      transform: translateY(-2px);
+    }
+    .nav-link {
+      white-space: nowrap;
+      color: #CBD5E1;
+      border-bottom: 2px solid transparent;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: #FFFFFF;
+      border-bottom-color: #FFFFFF;
+    }
+    .seg-btn {
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .seg-btn.active {
+      background-color: #005BAA;
+      color: #FFFFFF;
+      border-color: #005BAA;
+      font-weight: 700;
+    }
+    .chart-box { position: relative; width: 100%; height: 270px; }
+    .chart-box-tall { position: relative; width: 100%; height: 325px; }
+    .offline-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 1rem;
+      text-align: center;
+      font-size: 13px;
+      color: #475569;
+      background: #F1F5F9;
+      border: 1px dashed #94A3B8;
+      border-radius: 8px;
+    }
+
+    /* Hiệu ứng cuộn hai chiều: kéo xuống mở dần từng khối, kéo lên ẩn lại khối phía dưới */
+    body.js-scroll-reveal .reveal-block {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+    body.js-scroll-reveal .reveal-block.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    #detailModal { backdrop-filter: blur(3px); }
+    code {
+      background: #F1F5F9;
+      color: #0F172A;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    @media print {
+      header, #detailModal { display: none !important; }
+      body { background: #FFFFFF !important; font-size: 13px; }
+      body.js-scroll-reveal .reveal-block {
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+      }
+      .card { box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- THANH ĐIỀU HƯỚNG TỐI GIẢN -->
+  <header class="bg-navy-900 text-white sticky top-0 z-40 border-b border-navy-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="px-2.5 py-1 rounded bg-fptblue text-white font-bold text-xs tracking-wide shrink-0">FTI &bull; ODS</span>
+        <span class="text-sm sm:text-base font-bold text-white truncate">
+          FshareStorage B2B &amp; Định Hướng Team Fshare (12/2026)
+        </span>
+      </div>
+
+      <nav aria-label="Điều hướng chương" class="flex items-center gap-4 overflow-x-auto pb-0.5 text-xs sm:text-sm font-medium">
+        <a href="#p1" class="nav-link py-1 active" data-sec="p1">1. Hiện trạng T12</a>
+        <a href="#p2" class="nav-link py-1" data-sec="p2">2. Sản phẩm B2B &amp; Sales</a>
+        <a href="#p3" class="nav-link py-1" data-sec="p3">3. Thị trường (Ý 1)</a>
+        <a href="#p4" class="nav-link py-1" data-sec="p4">4. An toàn &amp; Nguồn lực (Ý 2)</a>
+        <a href="#p5" class="nav-link py-1" data-sec="p5">5. Kế hoạch 1 &amp; 2</a>
+        <a href="#p6" class="nav-link py-1" data-sec="p6">6. Team &amp; Nhân sự</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+    <!-- =================================================================== -->
+    <!-- MỞ ĐẦU: MẠCH TRAO ĐỔI EMAIL 03–04/12/2026 (KHỚP SLIDE 1)            -->
+    <!-- =================================================================== -->
+    <section class="space-y-5">
+      <div class="space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-fptblue">Bản mở rộng trực quan theo mạch trình bày PowerPoint (12/2026)</div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">
+          Soft Close để giảm bồi hoàn Lớn do nhiều KH mua dài hạn &amp; Các Việc Trọng Tâm Tháng 12
+        </h1>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          Đóng băng B2C từ tháng 06–09/2026, hoàn thành 3 Giai đoạn, Beta Fshare Storage 01/12/2026 và xử lý các nhóm việc lớn xuyên kỳ nghỉ Tết Dương lịch đến hết Q1/2027.
+        </p>
+      </div>
+
+      <div class="card p-4 sm:p-5 bg-white border-l-4 border-l-fptblue text-sm sm:text-base text-slate-700 leading-relaxed">
+        Định hướng chung là chưa tối ưu doanh thu mà ưu tiên tạo tập khách hàng dùng thực tế, thử tận dụng hạ tầng hiện hữu qua mức giá mềm và các gói bán kèm (Bundle) có kiểm soát (tránh cấp đại trà kiểu "của cho là của ôi" và phải tính trách nhiệm dữ liệu). Báo cáo lại 4 nhóm nội dung chính: hiện trạng hệ thống, vướng mắc tháng 12, phân bổ 48 server và đề xuất giá 200k–300k/TB.
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="card p-4 border-t-4 border-t-slate-500">
+          <div class="text-xs font-bold uppercase text-slate-500">1. Chiều 03/12 &bull; Câu hỏi GĐCC</div>
+          <p class="text-sm text-navy-900 mt-1.5">
+            Rà soát 4 nhóm nội dung: hiện trạng chuyển đổi, vướng mắc đang xử lý, phân bổ 48 Server và khung giá bán đề xuất.
+          </p>
+        </div>
+        <div class="card p-4 border-t-4 border-t-fptblue">
+          <div class="text-xs font-bold uppercase text-fptblue">2. Tối 03/12 &bull; Phản hồi ban đầu</div>
+          <p class="text-sm text-navy-900 mt-1.5">
+            Báo cáo tiến độ xong 3 giai đoạn, mở Beta 01/12, thanh lý 07 HĐ cổng thanh toán, hiện trạng 48 server và khung giá 200k–300k/TB.
+          </p>
+        </div>
+        <div class="card p-4 border-t-4 border-t-deepgreen">
+          <div class="text-xs font-bold uppercase text-deepgreen">3. Sáng 04/12 &bull; 3 Trọng tâm buổi họp</div>
+          <p class="text-sm text-navy-900 mt-1.5">
+            (1) Lợi thế cạnh tranh, thị trường &amp; tiềm năng; (2) Bỏ mindset chỉ dùng đồ cũ — Storage phải thực sự an toàn; (3) Định hướng team Fshare &amp; nhân sự.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PHẦN 1: HIỆN TRẠNG & 04 NHÓM VIỆC TRỌNG TÂM T12 (SLIDE 2–3)         -->
+    <!-- =================================================================== -->
+    <section id="p1" class="space-y-6 pt-2">
+      <div class="border-b-2 border-navy-900 pb-2 reveal-block">
+        <div class="text-xs font-bold uppercase tracking-wider text-fptblue">Phần 1 &bull; Cập nhật thực địa đến 04/12/2026</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-0.5">
+          Hiện Trạng Hệ Thống &amp; 04 Nhóm Việc Trọng Tâm Tháng 12/2026
+        </h2>
+      </div>
+
+      <!-- 4 CHỈ SỐ CHÍNH -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal-block">
+        <div class="card p-4 border-l-4 border-l-deepgreen">
+          <div class="text-xs font-bold uppercase text-slate-500">Nghĩa vụ bồi hoàn (~92k KH)</div>
+          <div class="text-2xl font-extrabold text-deepgreen mt-1">7,15 tỷ &rarr; ~0,7 tỷ</div>
+          <p class="text-xs text-slate-600 mt-1">Giảm ~90% nhờ lộ trình dừng mềm đến hết 2028.</p>
+        </div>
+        <div class="card p-4 border-l-4 border-l-fptblue">
+          <div class="text-xs font-bold uppercase text-slate-500">Đồng thuận &amp; Dọn dữ liệu</div>
+          <div class="text-2xl font-extrabold text-fptblue mt-1">64,6% / &gt;1,5 PB</div>
+          <p class="text-xs text-slate-600 mt-1">Đã vá PHP 8.3.36; CSKH còn ~17 ca/tuần (0% khủng hoảng).</p>
+        </div>
+        <div class="card p-4 border-l-4 border-l-navy-900">
+          <div class="text-xs font-bold uppercase text-slate-500">Dung lượng &amp; Máy chủ DC5</div>
+          <div class="text-2xl font-extrabold text-navy-900 mt-1">2,8 &rarr; 1,2 PB</div>
+          <p class="text-xs text-slate-600 mt-1">Xong 100% 125 Uploader (02/11); trống 32/38 máy DC5 (~1,3 PB).</p>
+        </div>
+        <div class="card p-4 border-l-4 border-l-deepgreen">
+          <div class="text-xs font-bold uppercase text-slate-500">Bản Beta (01/12/2026)</div>
+          <div class="text-2xl font-extrabold text-deepgreen mt-1">~600 Users</div>
+          <p class="text-xs text-slate-600 mt-1">Ghi nhận sau 3 ngày mở thử nghiệm, chưa phát sinh lỗi nặng.</p>
+        </div>
+      </div>
+
+      <!-- 4 THẺ CHI TIẾT THÁNG 12 (CHỈ GIỮ MŨI TÊN ↗) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal-block">
+        <div onclick="openModal('m_contracts')" class="card click-card p-4 border-t-4 border-t-terracotta flex flex-col justify-between gap-2.5">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <span class="text-xs font-bold uppercase text-terracotta">07 HĐ Cổng TT (07–15/12)</span>
+              <span class="text-fptblue font-bold text-base leading-none">&nearr;</span>
+            </div>
+            <h3 class="text-base font-bold text-navy-900 mt-1.5">Thanh Lý HĐ &amp; Hạn VAT</h3>
+            <p class="text-sm text-slate-600 mt-1">Tránh ghi "đơn phương" với MoMo, xử lý phạt 8% ShopeePay/Yomedia, đóng MID VCB–NAPAS &amp; hạn VAT 8700 (28/02/27).</p>
+          </div>
+        </div>
+
+        <div onclick="openModal('m_beta')" class="card click-card p-4 border-t-4 border-t-fptblue flex flex-col justify-between gap-2.5">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <span class="text-xs font-bold uppercase text-fptblue">Beta &amp; LQA (15–25/12)</span>
+              <span class="text-fptblue font-bold text-base leading-none">&nearr;</span>
+            </div>
+            <h3 class="text-base font-bold text-navy-900 mt-1.5">15 Lỗi Beta &amp; 4 Ý LQA</h3>
+            <p class="text-sm text-slate-600 mt-1">5 lỗi test tồn + 10 góp ý 24h đầu; lên T&amp;C gộp FTEL, checkbox 4 thông tin, thông báo Cookie &amp; cổng SHTT đa tệp.</p>
+          </div>
+        </div>
+
+        <div onclick="openModal('m_tet')" class="card click-card p-4 border-t-4 border-t-terracotta flex flex-col justify-between gap-2.5">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <span class="text-xs font-bold uppercase text-terracotta">Tết Dương lịch (31/12–04/01)</span>
+              <span class="text-fptblue font-bold text-base leading-none">&nearr;</span>
+            </div>
+            <h3 class="text-base font-bold text-navy-900 mt-1.5">2.200 VIP FTEL &amp; Cut-Off</h3>
+            <p class="text-sm text-slate-600 mt-1">Chạy thử trước 30/12; từ 01/01 bật Read-only + giữ ngầm file thêm 15 ngày; đề xuất dời thu hồi 2.200 VIP sang 04/01/27.</p>
+          </div>
+        </div>
+
+        <div onclick="openModal('m_servers')" class="card click-card p-4 border-t-4 border-t-deepgreen flex flex-col justify-between gap-2.5">
+          <div>
+            <div class="flex justify-between items-start gap-2">
+              <span class="text-xs font-bold uppercase text-deepgreen">48 Server &amp; 51 TK Nội Bộ</span>
+              <span class="text-fptblue font-bold text-base leading-none">&nearr;</span>
+            </div>
+            <h3 class="text-base font-bold text-navy-900 mt-1.5">Phân Bổ DC5/DC7 &amp; PIU</h3>
+            <p class="text-sm text-slate-600 mt-1">DC5 trống 32 máy (6 máy khoanh sẵn cho PIU chờ order T12); DC7 gom về 7–8 máy giữ data cũ đến cuối 2028; 51 TK nội bộ giữ 50%.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LỘ TRÌNH 6 GIAI ĐOẠN + BIỂU ĐỒ GIẢM BỒI HOÀN -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal-block">
+        <div class="lg:col-span-7 card p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+            <h3 class="text-base font-bold text-navy-900">Lộ Trình Đóng B2C Theo 6 Giai Đoạn (05/2026 – 31/12/2028)</h3>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-slate-100 text-navy-900">Đang ở GĐ 4</span>
+          </div>
+          <div id="stageButtons" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
+          <div id="stageContent" class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm space-y-2 min-h-[200px]"></div>
+        </div>
+
+        <div class="lg:col-span-5 card p-5 flex flex-col justify-between space-y-4">
+          <div class="border-b border-slate-200 pb-2">
+            <h3 class="text-base font-bold text-navy-900">Giảm Nghĩa Vụ Bồi Hoàn B2C (Tỷ VNĐ)</h3>
+            <p class="text-xs text-slate-500">So sánh đóng cứng ngay (7,15 tỷ) với dừng mềm giữ ân hạn đến cuối 2028</p>
+          </div>
+          <div class="chart-box" id="wrapDebt"><canvas id="chartDebt"></canvas></div>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="p-2 rounded bg-slate-50 border border-slate-200"><div class="text-slate-500">Ví Fxu (63k TK)</div><strong class="text-navy-900">~300 Tr (Lưu DB)</strong></div>
+            <div class="p-2 rounded bg-slate-50 border border-slate-200"><div class="text-slate-500">Directlink</div><strong class="text-navy-900">~360 Tr (Bỏ gói)</strong></div>
+            <div class="p-2 rounded bg-slate-50 border border-slate-200"><div class="text-slate-500">VIP Bundle</div><strong class="text-navy-900">&gt;500 Tr (04/01)</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PHẦN 2: HỒ SƠ SẢN PHẨM FSHARESTORAGE B2B & SALES KIT (SLIDE 4–6)    -->
+    <!-- =================================================================== -->
+    <section id="p2" class="space-y-6 pt-4 border-t border-slate-200">
+      <div class="border-b-2 border-navy-900 pb-2 flex flex-col sm:flex-row sm:items-end justify-between gap-2 reveal-block">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-fptblue">Phần 2 &bull; Hồ sơ sản phẩm B2B cho BGĐ &amp; Bộ tài liệu chào bán cho đội Sales</div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-0.5">
+            FshareStorage B2B &mdash; Lưu Trữ An Toàn, Kiểm Soát Toàn Diện, Vận Hành Không Gián Đoạn
+          </h2>
+        </div>
+        <button type="button" onclick="openModal('m_faq_sales')" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-fptblue border border-slate-300 text-xs font-bold shrink-0 self-start sm:self-auto">
+          FAQ Giải Đáp Nhanh Cho Sales &nearr;
+        </button>
+      </div>
+
+      <!-- 2A. MÔ PHỎNG TRỰC QUAN 3 MÀN HÌNH THỰC TẾ TỪ STORAGE-BETA.FSHARE.VN -->
+      <div class="card p-5 space-y-5 reveal-block">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- CỘT TRÁI: THÔNG ĐIỆP TRUYỀN THÔNG & GIÁ TRỊ CỐT LÕI -->
+          <div class="lg:col-span-5 space-y-3.5">
+            <span class="inline-block px-2.5 py-1 rounded bg-blue-50 text-fptblue border border-blue-200 text-xs font-bold">
+              Beta: 01/12–31/12/2026 (storage-beta.fshare.vn) &bull; Chính thức: 01/01/2027 (fshare.vn)
+            </span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-navy-900 leading-snug">
+              "Một nền tảng cho mọi nhu cầu lưu trữ — thiết kế để đồng hành cùng sự phát triển của doanh nghiệp"
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Tái cấu trúc từ nền tảng quen thuộc sang định vị <strong>"Két sắt dữ liệu B2B"</strong>: loại bỏ hoàn toàn 48 tính năng chia sẻ công khai B2C, tập trung vào lưu trữ riêng tư, truyền tải file dung lượng lớn tốc độ nội địa và quy trình ký hợp đồng chuẩn doanh nghiệp.
+            </p>
+            <div class="space-y-2 text-sm text-slate-700 pt-1">
+              <div class="flex items-start gap-2"><span class="text-deepgreen font-bold">&#10003;</span><span><strong>Bảo mật riêng tư 100% (Private):</strong> Chia sẻ có kiểm soát qua Email định danh, chấm dứt rủi ro lộ link công khai và bản quyền.</span></div>
+              <div class="flex items-start gap-2"><span class="text-deepgreen font-bold">&#10003;</span><span><strong>Tự động Backup 1:1:</strong> File tải lên mới từ 01/01/2027 được nhân bản tự động thành 2 bản, giảm thiểu rủi ro hỏng ổ cứng.</span></div>
+              <div class="flex items-start gap-2"><span class="text-deepgreen font-bold">&#10003;</span><span><strong>Dung lượng đảm bảo từ 100GB:</strong> Nâng từ 50GB lên tối thiểu 100GB, bãi bỏ vùng dung lượng có thời hạn, mở rộng linh hoạt 500GB–10TB+.</span></div>
+              <div class="flex items-start gap-2"><span class="text-deepgreen font-bold">&#10003;</span><span><strong>Tốc độ nội địa LAN-speed:</strong> Kế thừa hạ tầng trong nước gánh tải &gt;3 PB/tháng, không bị ảnh hưởng khi đứt cáp quang biển.</span></div>
+            </div>
+          </div>
+
+          <!-- CỘT PHẢI: TRÌNH XEM TƯƠNG TÁC 3 MÀN HÌNH BẢN BETA -->
+          <div class="lg:col-span-7 space-y-2.5">
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button type="button" onclick="switchMockup('dashboard')" id="mk-dashboard" class="seg-btn active px-3 py-1.5 rounded-lg border border-slate-300">1. Kho lưu trữ Private &amp; 1:1</button>
+              <button type="button" onclick="switchMockup('login')" id="mk-login" class="seg-btn px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700">2. Trang chủ &amp; Cài đặt Cookie</button>
+              <button type="button" onclick="switchMockup('lead')" id="mk-lead" class="seg-btn px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700">3. Luồng Form Lead &amp; Ký PO</button>
+            </div>
+
+            <div class="bg-slate-100 p-3 rounded-xl border border-slate-300">
+              <div class="bg-white rounded-lg border border-slate-300 overflow-hidden shadow-sm">
+                <!-- Thanh địa chỉ trình duyệt chung -->
+                <div class="bg-navy-900 text-slate-200 px-3 py-2 flex items-center justify-between text-[11px]">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                  </div>
+                  <div id="mkUrl" class="px-3 py-0.5 rounded bg-navy-800 text-slate-200 font-mono text-[10.5px]">https://storage-beta.fshare.vn/file/manager</div>
+                  <span class="text-[10px] text-amber-300 font-semibold">Beta 12/2026</span>
+                </div>
+
+                <!-- Màn hình 1: Dashboard Lưu trữ Private -->
+                <div id="mkp-dashboard">
+                  <div class="px-4 py-2.5 border-b border-slate-200 flex items-center justify-between bg-white">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded bg-fptorange text-white font-extrabold text-xs">FshareStorage</span>
+                      <span class="text-xs text-slate-500 hidden sm:inline">Dịch vụ lưu trữ &amp; chia sẻ trực tuyến</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-[11px]">
+                      <span class="px-2 py-0.5 rounded bg-emerald-50 text-deepgreen border border-emerald-200 font-semibold">Backup 1:1 Đang bật</span>
+                      <span class="px-2 py-0.5 rounded bg-blue-50 text-fptblue font-semibold">TK Doanh nghiệp</span>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-12 min-h-[235px] text-xs">
+                    <div class="col-span-4 bg-slate-50 border-r border-slate-200 p-3 space-y-2">
+                      <div class="px-2.5 py-1.5 rounded bg-fptblue text-white font-bold text-center">+ Tải lên (Mặc định Private)</div>
+                      <div class="space-y-1 text-slate-700 pt-1">
+                        <div class="px-2 py-1 rounded bg-blue-50 text-fptblue font-semibold">Quản lý thư mục</div>
+                        <div class="px-2 py-1 rounded">Chia sẻ qua Email</div>
+                        <div class="px-2 py-1 rounded">Bản sao dự phòng 1:1</div>
+                        <div class="px-2 py-1 rounded text-slate-500">Hỗ trợ &amp; Hướng dẫn</div>
+                      </div>
+                      <div class="pt-2 border-t border-slate-200">
+                        <div class="flex justify-between text-[10px] text-slate-600 mb-1"><span>Dung lượng đảm bảo</span><strong>5 TB</strong></div>
+                        <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden"><div class="w-2/5 h-full bg-fptblue"></div></div>
+                        <div class="text-[10px] text-slate-500 mt-1">Đặt tại FPT Data Center VN</div>
+                      </div>
+                    </div>
+                    <div class="col-span-8 p-3 space-y-2.5">
+                      <div class="flex items-center justify-between">
+                        <strong class="text-navy-900">Thư mục Dự án Khách hàng</strong>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600">Chia sẻ định danh Email</span>
+                      </div>
+                      <div class="border border-slate-200 rounded-lg divide-y divide-slate-100 text-[11px]">
+                        <div class="p-2 flex items-center justify-between">
+                          <div><strong class="text-navy-900 block">BanVe_BIM_CongTrinh_2027.zip</strong><span class="text-slate-500">24,6 GB &bull; Tải tốc độ nội địa</span></div>
+                          <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-deepgreen font-semibold">Private &bull; 1:1</span>
+                        </div>
+                        <div class="p-2 flex items-center justify-between">
+                          <div><strong class="text-navy-900 block">Source_Video_4K_TVC.mov</strong><span class="text-slate-500">48,2 GB &bull; Đã cấp quyền Email đối tác</span></div>
+                          <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-deepgreen font-semibold">Private &bull; 1:1</span>
+                        </div>
+                        <div class="p-2 flex items-center justify-between">
+                          <div><strong class="text-navy-900 block">HoSo_ChungTu_KeToan_2026/</strong><span class="text-slate-500">Thư mục &bull; Chỉ nội bộ phòng ban</span></div>
+                          <span class="px-1.5 py-0.5 rounded bg-blue-50 text-fptblue font-semibold">Đã khóa</span>
+                        </div>
+                      </div>
+                      <div class="flex items-center justify-between text-[10.5px] text-slate-500 pt-1">
+                        <span>Hotline: 1900 6600 &bull; hotro@fshare.vn</span>
+                        <span class="px-2 py-0.5 rounded border border-slate-300 text-navy-900 font-semibold">Gửi báo lỗi Beta</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Màn hình 2: Đăng nhập & Cài đặt Cookie (theo thực tế Beta) -->
+                <div id="mkp-login" class="hidden">
+                  <div class="px-4 py-2.5 border-b border-slate-200 flex items-center justify-between bg-white">
+                    <span class="px-2 py-0.5 rounded bg-fptorange text-white font-extrabold text-xs">FshareStorage</span>
+                    <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-600">
+                      <span>BLOG</span><span>HỖ TRỢ</span><span class="text-fptblue">Đăng nhập</span>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-12 min-h-[235px] text-xs p-4 gap-4 items-center">
+                    <div class="col-span-7 space-y-2.5">
+                      <div class="text-base font-extrabold text-navy-900 leading-snug">Lưu trữ an toàn. Kiểm soát toàn diện. Vận hành không gián đoạn.</div>
+                      <p class="text-[11px] text-slate-600">Đăng nhập trực tiếp bằng tài khoản Fshare hiện tại (không cần tạo tài khoản mới), hoặc dùng FPT ID / Google / Facebook.</p>
+                      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                        <strong class="text-[11px] text-navy-900 block">Cài đặt Cookie (Tuân thủ Pháp chế LQA):</strong>
+                        <div class="grid grid-cols-2 gap-1 text-[10.5px] text-slate-600">
+                          <span>&#10003; Cookie thiết yếu (Luôn bật)</span>
+                          <span>&#9744; Cookie chức năng</span>
+                          <span>&#9744; Cookie phân tích</span>
+                          <span>&#9744; Cookie quảng cáo</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-span-5 p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
+                      <strong class="text-navy-900 block text-center">Đăng nhập tài khoản</strong>
+                      <div class="bg-white border border-slate-300 rounded px-2 py-1 text-[11px] text-slate-400">Email doanh nghiệp / FPT ID</div>
+                      <div class="bg-white border border-slate-300 rounded px-2 py-1 text-[11px] text-slate-400">Mật khẩu</div>
+                      <div class="bg-fptblue text-white rounded py-1.5 text-center font-bold text-[11px]">Đăng nhập</div>
+                      <div class="flex justify-center gap-1.5 text-[10px] text-slate-600 pt-0.5">
+                        <span class="px-1.5 py-0.5 bg-white border rounded">FPT ID</span>
+                        <span class="px-1.5 py-0.5 bg-white border rounded">Google</span>
+                        <span class="px-1.5 py-0.5 bg-white border rounded">Facebook</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Màn hình 3: Luồng Lead B2B & Ký PO -->
+                <div id="mkp-lead" class="hidden">
+                  <div class="px-4 py-2.5 border-b border-slate-200 flex items-center justify-between bg-white">
+                    <span class="px-2 py-0.5 rounded bg-fptorange text-white font-extrabold text-xs">FshareStorage B2B</span>
+                    <span class="text-[11px] font-bold text-deepgreen">Thay cổng ví cá nhân bằng quy trình PO / VAT</span>
+                  </div>
+                  <div class="p-4 min-h-[235px] flex flex-col justify-between space-y-3 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-center">
+                      <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200">
+                        <div class="font-extrabold text-fptblue">Bước 1</div>
+                        <div class="font-bold text-navy-900 mt-0.5">Form Đăng Ký Web</div>
+                        <div class="text-[10.5px] text-slate-600 mt-1">Thay nút "Mua gói" B2C trên <code>fshare.vn</code></div>
+                      </div>
+                      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                        <div class="font-extrabold text-navy-900">Bước 2</div>
+                        <div class="font-bold text-navy-900 mt-0.5">Sales Tư Vấn &lt;24h</div>
+                        <div class="text-[10.5px] text-slate-600 mt-1">Tiếp nhận Lead, chọn gói 100GB–10TB+</div>
+                      </div>
+                      <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                        <div class="font-extrabold text-navy-900">Bước 3</div>
+                        <div class="font-bold text-navy-900 mt-0.5">Ký PO &amp; Xuất VAT</div>
+                        <div class="text-[10.5px] text-slate-600 mt-1">Hợp đồng doanh nghiệp, áp CK 5%–15%</div>
+                      </div>
+                      <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
+                        <div class="font-extrabold text-deepgreen">Bước 4</div>
+                        <div class="font-bold text-navy-900 mt-0.5">CSKH SLA &lt;4h</div>
+                        <div class="text-[10.5px] text-slate-600 mt-1">Bàn giao tài khoản &amp; hỗ trợ 24/7</div>
+                      </div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed">
+                      <strong>Ý nghĩa với đội Sales FTI:</strong> Khách hàng doanh nghiệp có nhu cầu lưu trữ thực tế trên web tự đổ thông tin về CRM để Sales liên hệ chào gói FshareStorage và bán chéo thêm Kênh truyền, MS365 hoặc Camera.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2B. 04 KEY BÁN HÀNG (SALES PITCH) THEO TỪNG NHÓM KHÁCH HÀNG B2B -->
+      <div class="card p-5 space-y-4 reveal-block">
+        <div class="border-b border-slate-200 pb-2">
+          <h3 class="text-base font-bold text-navy-900">04 Key Bán Hàng (Sales Pitch) Dễ Chốt Nhất Theo Nhu Cầu Thực Tế Của Khách B2B</h3>
+          <p class="text-xs text-slate-500">Định vị rõ tình huống chào bán để đội Sales đi đúng điểm mạnh, không đụng trực diện Google Drive / OneDrive</p>
+        </div>
+        <div id="salesSegBtns" class="flex flex-wrap gap-2 text-xs"></div>
+        <div id="salesPitchBox" class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm"></div>
+      </div>
+
+      <!-- 2C. GÓI CƯỚC, CHIẾT KHẤU SALES & 3 LUỒNG BUNDLE + SO SÁNH B2C/B2B -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal-block">
+        <div class="lg:col-span-6 card p-5 space-y-3.5">
+          <div class="border-b border-slate-200 pb-2">
+            <h3 class="text-base font-bold text-navy-900">Khung Gói Cước &amp; 3 Luồng Bán Kèm (Bundle) Cho Sales FTI</h3>
+            <p class="text-xs text-slate-500">Đơn giá cơ bản: 200.000 – 300.000 VNĐ/TB/tháng &bull; Chiết khấu: AM 5% &bull; TP 10% &bull; BGĐ 15%</p>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-center text-xs">
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">Chuyển đổi</div><strong class="text-navy-900 text-sm block mt-0.5">100 GB</strong></div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">Cơ bản</div><strong class="text-navy-900 text-sm block mt-0.5">500GB / 1TB</strong></div>
+            <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200"><div class="text-fptblue">DN Vừa</div><strong class="text-fptblue text-sm block mt-0.5">5 TB</strong></div>
+            <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200"><div class="text-deepgreen">Mở rộng</div><strong class="text-deepgreen text-sm block mt-0.5">10 TB+</strong></div>
+          </div>
+
+          <div class="space-y-2 text-xs sm:text-sm text-slate-700">
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900">1. Kèm Leased Line / Internet B2B:</strong> HĐ &gt;100 Tr/năm tặng kèm 100GB–1TB tối đa 12 tháng giúp tăng tỷ lệ chốt và giữ chân khách; năm 2 chuyển sang thu phí.</div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900">2. Kèm FPT Camera AI &amp; Starlink B2B:</strong> Lưu trữ video giám sát dài ngày (30–365 ngày) cho chuỗi cửa hàng/nhà xưởng hoặc kho trung chuyển dữ liệu tại công trình/tàu biển.</div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900">3. Kèm hợp đồng Microsoft 365:</strong> Tặng kèm kho gửi file nặng (CAD/BIM/Video 4K) tốc độ nội địa và sao lưu bản sao đặt trong nước.</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 card p-5 space-y-3">
+          <div class="border-b border-slate-200 pb-2">
+            <h3 class="text-base font-bold text-navy-900">Điểm Lột Xác: Fshare B2C Cũ vs. FshareStorage B2B Mới</h3>
+            <p class="text-xs text-slate-500">Giữ 46 tính năng lưu trữ cốt lõi &bull; Sửa 9 tính năng quản lý &bull; Bỏ hoàn toàn 48 tính năng Public</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead class="bg-slate-100 text-navy-900 uppercase text-xs font-bold">
+                <tr><th class="p-2.5">Hạng mục</th><th class="p-2.5">Fshare B2C cũ</th><th class="p-2.5">FshareStorage B2B mới</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700">
+                <tr><td class="p-2.5 font-semibold">Chia sẻ tệp</td><td class="p-2.5">Link công khai, tìm kiếm mở</td><td class="p-2.5 text-deepgreen font-semibold">100% Riêng tư qua Email định danh</td></tr>
+                <tr><td class="p-2.5 font-semibold">An toàn dữ liệu</td><td class="p-2.5">Lưu 1 bản thông thường</td><td class="p-2.5 text-deepgreen font-semibold">Tự động Backup 1:1 (file mới từ 01/01/27)</td></tr>
+                <tr><td class="p-2.5 font-semibold">Dung lượng tối thiểu</td><td class="p-2.5">50 GB + vùng có thời hạn</td><td class="p-2.5 font-semibold">Tối thiểu 100 GB đảm bảo (bỏ thời hạn)</td></tr>
+                <tr><td class="p-2.5 font-semibold">Thanh toán</td><td class="p-2.5">Ví điện tử cá nhân, Fxu, Điểm</td><td class="p-2.5 font-semibold">Form Lead Web &rarr; Ký PO &amp; xuất VAT</td></tr>
+                <tr><td class="p-2.5 font-semibold">Whitelist đặc thù</td><td class="p-2.5">Đại trà công khai</td><td class="p-2.5">Cấu hình riêng (Tổng cục Thuế đến 24/08/28)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2D. BUSINESS MODEL CANVAS (BMC) 9 KHỐI CỦA FSHARESTORAGE B2B -->
+      <div class="card p-5 space-y-3.5 reveal-block">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+          <div>
+            <h3 class="text-base font-bold text-navy-900">Business Model Canvas (BMC) 9 Khối &mdash; Mô Hình FshareStorage B2B</h3>
+            <p class="text-xs text-slate-500">Tổng hợp gọn mô hình vận hành và thương mại để Ban Lãnh Đạo cùng đội Sales nắm trọn trong một khung nhìn</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <strong class="text-navy-900 block mb-1">1. Đơn vị phối hợp (Key Partners)</strong>
+            <p class="text-slate-700">Các PKD B2B (PKD1, PKD2), Kỹ thuật SIS, Pháp chế LQA, Marketing MRK, Đối tác Whitelist (Tổng cục Thuế, Việt Ba, Vinama).</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <strong class="text-navy-900 block mb-1">2. Hoạt động cốt lõi (Key Activities)</strong>
+            <p class="text-slate-700">Vận hành kho lưu trữ Private, tự động Backup 1:1, quản lý chia sẻ Email, tiếp nhận Form Lead B2B &amp; ký HĐ PO/VAT.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <strong class="text-navy-900 block mb-1">3. Tài nguyên cốt lõi (Key Resources)</strong>
+            <p class="text-slate-700">Hạ tầng máy chủ nội địa đã khấu hao (giai đoạn đầu), băng thông truyền tải nội địa lớn (&gt;3 PB/tháng) &amp; tệp khách cũ sẵn có.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-blue-50/70 border border-blue-200">
+            <strong class="text-fptblue block mb-1">4. Giải pháp giá trị (Value Propositions)</strong>
+            <p class="text-slate-700">Kho lưu trữ dung lượng lớn giá mềm (200k–300k/TB); tốc độ truyền file lớn nội địa LAN-speed; dữ liệu đặt 100% tại Việt Nam.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <strong class="text-navy-900 block mb-1">5. Quan hệ khách hàng &amp; SLA</strong>
+            <p class="text-slate-700">Chăm sóc qua đầu mối AM doanh nghiệp; cam kết phản hồi tư vấn Lead mới &lt;24 giờ và xử lý ticket CSKH &lt;4 giờ.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <strong class="text-navy-900 block mb-1">6. Kênh phân phối (Channels)</strong>
+            <p class="text-slate-700">Lực lượng Direct Sales B2B FTI (bán kèm Bundle), Form đăng ký Lead B2B trên <code>fshare.vn</code> và telesale/email tệp VIP cũ.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <strong class="text-navy-900 block mb-1">7. Phân khúc khách hàng (Segments)</strong>
+            <p class="text-slate-700">(1) SME cần lưu trữ thô giá mềm; (2) Media, Quảng cáo, Thiết kế/Xây dựng gửi file nặng; (3) Cơ quan/DN lưu dữ liệu tại VN; (4) 1.649 VIP cũ.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <strong class="text-navy-900 block mb-1">8. Cấu trúc chi phí (Cost Structure)</strong>
+            <p class="text-slate-700">Giai đoạn đầu tận dụng hạ tầng &amp; mã nguồn sẵn có (CAPEX bổ sung = 0đ); sản phẩm đột phá an toàn mới đầu tư thiết bị theo HĐ.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200">
+            <strong class="text-deepgreen block mb-1">9. Dòng doanh thu &amp; Giá trị gia tăng</strong>
+            <p class="text-slate-700">Cho thuê dung lượng theo gói PO/VAT (100GB–10TB+); làm quà tặng gia tăng tỷ lệ chốt các HĐ Leased Line, Camera AI, MS365.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PHẦN 3: Ý 1 MAIL 04/12 — THỊ TRƯỜNG, ĐỐI THỦ & TIỀM NĂNG (SLIDE 7–8)-->
+    <!-- =================================================================== -->
+    <section id="p3" class="space-y-6 pt-4 border-t border-slate-200">
+      <div class="border-b-2 border-navy-900 pb-2 reveal-block">
+        <div class="text-xs font-bold uppercase tracking-wider text-terracotta">Phần 3 &bull; Làm rõ Ý 1 trong Mail ngày 04/12</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-0.5">
+          Lợi Thế Cạnh Tranh, Thị Trường Mục Tiêu &amp; Mức Độ Tiềm Năng
+        </h2>
+      </div>
+
+      <blockquote class="p-4 rounded-lg bg-slate-100 border-l-4 border-l-navy-900 text-sm sm:text-base text-navy-900 italic reveal-block">
+        “1. Cần đánh giá giải pháp của chúng ta có lợi thế cạnh tranh gì với đối thủ, target vào thị trường nào và mức độ tiềm năng ra sao.”
+      </blockquote>
+
+      <!-- TĂNG TRƯỞNG THỊ TRƯỜNG + 3 ĐỘNG LỰC PHÁP LÝ -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal-block">
+        <div class="lg:col-span-5 card p-5 flex flex-col justify-between space-y-3">
+          <div class="border-b border-slate-200 pb-2">
+            <h3 class="text-base font-bold text-navy-900">Quy Mô Thị Trường Cloud Storage VN</h3>
+            <p class="text-xs text-slate-500">Ước tính Research and Markets: tăng trưởng kép ~21,65%/năm</p>
+          </div>
+          <div class="chart-box" id="wrapMkt"><canvas id="chartMkt"></canvas></div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 gap-3.5">
+          <div onclick="openModal('m_mkt_vn')" class="card click-card p-4 border-l-4 border-l-fptblue">
+            <div class="flex justify-between items-start gap-2">
+              <strong class="text-sm text-fptblue">1. Thị trường mở rộng nhanh (~17,5% – 21,6%/năm)</strong>
+              <span class="text-fptblue font-bold text-base leading-none">&nearr;</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-1">Quy mô Cloud Storage VN dự báo tăng từ ~$198,9M (2024) lên ~$650,3M (2030), dẫn dắt bởi chuyển đổi số Tài chính, Y tế và Doanh nghiệp.</p>
+          </div>
+
+          <div onclick="openModal('m_law')" class="card click-card p-4 border-l-4 border-l-deepgreen">
+            <div class="flex justify-between items-start gap-2">
+              <strong class="text-sm text-deepgreen">2. Luật 91/2025/QH15 &amp; Quy định lưu trữ 5–20 năm</strong>
+              <span class="text-fptblue font-bold text-base leading-none">&nearr;</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-1">Từ 01/01/2026 phạt tối đa tới 5% doanh thu / 3 tỷ đồng nếu vi phạm chuyển DLCN xuyên biên giới; Ngân hàng (TT 09/2020, TT 04/2025) &amp; Kế toán (NĐ 174) bắt buộc sao lưu tách biệt và lưu dài hạn.</p>
+          </div>
+
+          <div onclick="openModal('m_egress')" class="card click-card p-4 border-l-4 border-l-terracotta">
+            <div class="flex justify-between items-start gap-2">
+              <strong class="text-sm text-terracotta">3. Điểm yếu của Cloud quốc tế: Bẫy phí rút ~2,87 Tr / TB</strong>
+              <span class="text-fptblue font-bold text-base leading-none">&nearr;</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-1">AWS Glacier lưu rẻ (~26k/TB/th) nhưng khi khôi phục chuẩn kèm băng thông ra ngoài tốn ~2,87 triệu VNĐ/TB/lần và máy chủ đặt ngoài lãnh thổ Việt Nam.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BIỂU ĐỒ GIÁ & NHẬN ĐỊNH THẲNG -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal-block">
+        <div class="lg:col-span-7 card p-5 space-y-3">
+          <div class="border-b border-slate-200 pb-2">
+            <h3 class="text-base font-bold text-navy-900">Mặt Bằng Giá Tham Khảo Tại Việt Nam (Nghìn VNĐ / TB / Tháng)</h3>
+            <p class="text-xs text-slate-500">Tổng hợp sơ bộ từ bảng giá công khai 2026 &bull; Phần đỏ là phí rút dữ liệu chuẩn 1 lần của AWS</p>
+          </div>
+          <div class="chart-box-tall" id="wrapPrice"><canvas id="chartPrice"></canvas></div>
+        </div>
+
+        <div class="lg:col-span-5 card p-5 flex flex-col justify-between space-y-3 text-sm">
+          <div class="border-b border-slate-200 pb-2">
+            <h3 class="text-base font-bold text-navy-900">Nhìn Thẳng Thực Tế Cạnh Tranh</h3>
+            <p class="text-xs text-slate-500">Chọn đúng nhóm khách vừa sức, không đánh dàn trải</p>
+          </div>
+
+          <div class="space-y-3 flex-grow">
+            <div class="p-3.5 rounded-lg bg-orange-50/70 border border-orange-200 space-y-1">
+              <strong class="text-terracotta block">1. Điểm yếu cần nhìn thẳng:</strong>
+              <p class="text-slate-700">FshareStorage (200k–300k/TB) tính năng còn cơ bản và bị các bên bán S3 giá rẻ trong nước (VPSTTT 100k–299k, Cloudzone ~333k–400k) bám sát; mảng cộng tác văn phòng thì Google Drive/OneDrive quá mạnh.</p>
+            </div>
+
+            <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+              <strong class="text-navy-900 block">2. Ngách làm ngay từ tệp sẵn có (200k–300k/TB):</strong>
+              <p class="text-slate-700">Không đánh quảng cáo đại trà, tập trung vào tệp sẵn có: lọc 1.649 VIP cũ (&gt;10GB), giữ HĐ Whitelist (Tổng cục Thuế, Việt Ba, Vinama), nhóm Media/Xây dựng gửi file nặng và làm quà tặng kèm (Bundle) có kiểm soát.</p>
+            </div>
+
+            <div class="p-3.5 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1">
+              <strong class="text-deepgreen block">3. Khoảng trống tiềm năng (450k–850k/TB):</strong>
+              <p class="text-slate-700">Kho lưu trữ/sao lưu trong nước (0đ phí rút, thương hiệu FPT) mềm hơn so với VNPT/Viettel (750k–1.300k/TB), hướng tới khối Tài chính, Y tế, Kế toán. <em>(Mới rà soát ở mức nguyên lý, cần kiểm chứng thực tế với khách hàng.)</em></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BẢNG SO SÁNH ĐỐI THỦ LỌC NHANH -->
+      <div class="card overflow-hidden reveal-block">
+        <div class="p-4 bg-navy-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-bold">Bảng So Sánh Nhanh Các Giải Pháp Lưu Trữ Đang Có</h3>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" onclick="filterComp('ALL')" id="cf-ALL" class="seg-btn active px-3 py-1.5 rounded border border-white/20 font-semibold">Tất cả</button>
+            <button type="button" onclick="filterComp('FTI')" id="cf-FTI" class="seg-btn px-3 py-1.5 rounded border border-white/20 bg-navy-800 text-slate-200 font-semibold">Hướng FTI</button>
+            <button type="button" onclick="filterComp('VN')" id="cf-VN" class="seg-btn px-3 py-1.5 rounded border border-white/20 bg-navy-800 text-slate-200 font-semibold">Trong nước</button>
+            <button type="button" onclick="filterComp('GLOBAL')" id="cf-GLOBAL" class="seg-btn px-3 py-1.5 rounded border border-white/20 bg-navy-800 text-slate-200 font-semibold">Nước ngoài</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead class="bg-slate-100 text-navy-900 text-xs uppercase font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3">Giải pháp / Nhà cung cấp</th>
+                <th class="p-3 text-right">Giá tham khảo (/TB/th)</th>
+                <th class="p-3 text-center">Máy chủ VN</th>
+                <th class="p-3">Phí rút dữ liệu</th>
+                <th class="p-3">Nhận định thực tế</th>
+              </tr>
+            </thead>
+            <tbody id="compRows" class="divide-y divide-slate-200 text-slate-700"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PHẦN 4: Ý 2 MAIL 04/12 — NGUỒN LỰC & STORAGE AN TOÀN (SLIDE 9)      -->
+    <!-- =================================================================== -->
+    <section id="p4" class="space-y-6 pt-4 border-t border-slate-200">
+      <div class="border-b-2 border-navy-900 pb-2 reveal-block">
+        <div class="text-xs font-bold uppercase tracking-wider text-deepgreen">Phần 4 &bull; Làm rõ Ý 2 trong Mail ngày 04/12</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-0.5">
+          Nguồn Lực, Bỏ Tư Duy Chỉ Dùng Đồ Cũ &amp; Quan Điểm Storage Phải Thực Sự An Toàn
+        </h2>
+      </div>
+
+      <blockquote class="p-4 rounded-lg bg-slate-100 border-l-4 border-l-navy-900 text-sm sm:text-base text-navy-900 italic reveal-block">
+        “2. Về nguồn lực, do xác định SP sẽ phải ở mức đột phá nên có thể loại bỏ mindset chỉ dùng đồ cũ đã hết vòng đời khấu hao sử dụng. Tất nhiên, tùy tình hình có thể tái sử dụng nhằm giảm cost trong giai đoạn đầu tiên và nhắm tới các nhóm KH, các module phù hợp của SP nhưng quan điểm Storage thì phải thực sự an toàn.”
+      </blockquote>
+
+      <div class="card p-5 space-y-4 reveal-block">
+        <p class="text-sm text-slate-700 bg-slate-50 p-3.5 rounded-lg border border-slate-200">
+          <strong>Nhìn nhận thẳng về năng lực kỹ thuật:</strong> Xuất phát điểm của team là vận hành B2C nên không chuyên sâu về thiết kế hạ tầng lưu trữ lớn. Dựa trên thực tế kiểm kê máy chủ hiện có, team xin nêu 4 nguyên tắc cơ bản để trao đổi cùng các anh và nhờ bộ phận kỹ thuật (SIS) thẩm định sâu thêm:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-lg bg-orange-50/60 border border-orange-200 space-y-1.5">
+            <strong class="text-terracotta block">1. Đồng tình bỏ tư duy chỉ dùng đồ cũ cho khách lớn</strong>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700">
+              <li>Dàn 38 máy đời 2012–2015 ở DC5 đã hết khấu hao lâu, hỏng trung bình ~5 ổ 2TB/tháng, nhiều máy chưa thay card RAID.</li>
+              <li>Thực tế tháng 4/2025 đã từng xảy ra sự cố Server 034 mất 40 TB dữ liệu.</li>
+              <li>Tuyệt đối không dùng dàn máy này để cam kết an toàn dữ liệu cho doanh nghiệp lớn hay ngân hàng.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
+            <strong class="text-navy-900 block">2. Tái sử dụng đồ cũ có chọn lọc ở giai đoạn đầu</strong>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700">
+              <li>Giữ <strong>7–8 máy DC7</strong> chỉ chạy chế độ đọc (Read-only) để ân hạn dữ liệu B2C cũ đến hết 31/12/2028.</li>
+              <li>Bàn giao <strong>6 máy DC5</strong> cho PIU chạy Dev/Test nội bộ (chờ chốt order trong tháng 12).</li>
+              <li>Khoanh <strong>7–10 máy DC5</strong> làm quỹ tặng kèm dùng thử (Bundle) có bật tự động sao lưu 1-1 cho file mới tải lên.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-lg bg-blue-50/60 border border-blue-200 space-y-1.5">
+            <strong class="text-fptblue block">3. Hướng thử nghiệm gọn trước khi đầu tư lớn</strong>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700">
+              <li>Tại DC7 còn 4–5 máy đời đỡ cũ hơn (2017–2018, mạng 10GbE, ổ thay năm 2021) có thể xem xét làm môi trường chạy thử nghiệm nhỏ (PoC).</li>
+              <li>Chỉ đề xuất bổ sung ít linh kiện dự phòng cơ bản nếu bộ phận kỹ thuật SIS đánh giá cụm này đủ điều kiện thử nghiệm.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-lg bg-emerald-50/60 border border-emerald-200 space-y-1.5">
+            <strong class="text-deepgreen block">4. Nguyên tắc đầu tư thiết bị mới cho sản phẩm đột phá</strong>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700">
+              <li>Không mua sẵn dàn trải cả cụm dung lượng lớn ngay từ đầu để tránh đọng vốn khi chưa có khách hàng chắc chắn.</li>
+              <li>Đầu tư <strong>100% thiết bị mới cuốn chiếu theo từng hợp đồng lớn đã chốt</strong> hoặc theo từng giai đoạn thực tế.</li>
+              <li>Phần cấu hình máy, phần mềm sao lưu chống xóa sửa và dự toán chi tiết xin phối hợp trực tiếp bộ phận kỹ thuật SIS làm chuẩn.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PHẦN 5: KẾ HOẠCH 1 & KẾ HOẠCH 2 (2027) (SLIDE 10)                   -->
+    <!-- =================================================================== -->
+    <section id="p5" class="space-y-6 pt-4 border-t border-slate-200">
+      <div class="border-b-2 border-navy-900 pb-2 reveal-block">
+        <div class="text-xs font-bold uppercase tracking-wider text-fptblue">Phần 5 &bull; Hướng triển khai thương mại 2027</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-0.5">
+          Kế Hoạch 1 (Storage &amp; Tệp Sẵn Có) &amp; Kế Hoạch 2 (Dịch Vụ B2B ODS)
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm reveal-block">
+        <div class="card p-5 border-t-4 border-t-terracotta space-y-2.5">
+          <div class="flex justify-between items-center">
+            <h3 class="text-base font-bold text-navy-900">Kế hoạch 1: Storage &amp; Tệp Cũ (~0,5 Tỷ/2027)</h3>
+            <span class="px-2.5 py-0.5 rounded bg-orange-100 text-terracotta text-xs font-bold">Làm ngay</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+            <li><strong>FshareStorage cơ bản (200k–300k/TB):</strong> Chiết khấu AM 5% &bull; TP 10% &bull; BGĐ 15%. Bật Form đăng ký B2B trên <code>fshare.vn</code> (phản hồi &lt;24h), chăm sóc chuyển đổi tệp 1.649 VIP cũ (&gt;10GB) và giữ HĐ Whitelist (Tổng cục Thuế đến 24/08/2028, Việt Ba, Vinama).</li>
+            <li><strong>3 Luồng tặng kèm (Bundle) có kiểm soát:</strong> Kèm HĐ Leased Line (&gt;100tr tặng tối đa 1 năm), Camera AI (lưu dài ngày) / Starlink B2B hoặc MS365.</li>
+            <li><strong>Gói an toàn tầm trung (450k–850k/TB):</strong> Phối hợp kỹ thuật dựng thử nghiệm để kiếm 2–3 khách hàng đầu tiên kiểm chứng nhu cầu.</li>
+          </ul>
+        </div>
+
+        <div class="card p-5 border-t-4 border-t-fptblue space-y-2.5">
+          <div class="flex justify-between items-center">
+            <h3 class="text-base font-bold text-navy-900">Kế hoạch 2: Dịch Vụ B2B FTI (~9,5 Tỷ/2027)</h3>
+            <span class="px-2.5 py-0.5 rounded bg-blue-100 text-fptblue text-xs font-bold">Cần thêm Sales</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+            <li><strong>Ưu tiên 1 — MS365 &amp; HiGIO Cloud:</strong> Mảng ODS nắm rõ quy trình; thực tế năm 2026 anh Tuấn đã có luồng khách hỏi vài trăm license (~1 tỷ/HĐ) nhưng phải chuyển sang PKD2 chốt hộ.</li>
+            <li><strong>Ưu tiên 2 — Bán chéo / Co-sale FTI:</strong> Leased Line, Camera AI, Voice Center (dễ chốt mở mã khách hàng) và Starlink B2B.</li>
+            <li><strong>Nhìn nhận thẳng về năng lực:</strong> Đội gốc Fshare chưa mạnh tự săn dự án mới; để chạy Kế hoạch 2 cần cơ chế bổ sung nhân sự Sales B2B cứng và phối hợp Co-sale với PKD1/2.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- MÔ PHỎNG TỆP 1.649 VIP CŨ -->
+      <div class="card p-5 space-y-4 reveal-block">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 pb-3">
+          <div>
+            <h3 class="text-base font-bold text-navy-900">Ước Tính Sơ Bộ Chuyển Đổi Tệp 1.649 Khách VIP Cũ (&gt;10 GB)</h3>
+            <p class="text-xs text-slate-500">Dung lượng lưu trữ bình quân ~1,78 TB/KH &bull; Kéo thanh trượt để xem doanh thu tham khảo ở các tỷ lệ chuyển đổi</p>
+          </div>
+          <div class="flex items-center gap-3 bg-slate-50 px-4 py-2 rounded-lg border border-slate-200 text-sm shrink-0">
+            <label for="vipRange" class="font-bold text-navy-900">Tỷ lệ chuyển đổi:</label>
+            <input type="range" id="vipRange" min="5" max="20" value="10" oninput="calcVipSim(this.value)" class="w-28 accent-fptblue cursor-pointer" />
+            <span id="vipPctOut" class="font-extrabold text-fptblue w-10 text-right">10%</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold uppercase text-slate-500">Số KH Ký PO</div>
+                <div id="outCust" class="text-2xl font-extrabold text-navy-900 mt-0.5">165 KH</div>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold uppercase text-slate-500">Dung Lượng</div>
+                <div id="outTB" class="text-2xl font-extrabold text-fptblue mt-0.5">293,7 TB</div>
+              </div>
+              <div class="p-3 rounded-lg bg-blue-50/70 border border-blue-200">
+                <div class="text-xs font-bold uppercase text-fptblue">DT Năm (200k/TB)</div>
+                <div id="outPA1" class="text-xl font-extrabold text-fptblue mt-0.5">704,9 Tr</div>
+              </div>
+              <div class="p-3 rounded-lg bg-orange-50/70 border border-orange-200">
+                <div class="text-xs font-bold uppercase text-terracotta">DT Năm (300k/TB)</div>
+                <div id="outPA2" class="text-xl font-extrabold text-terracotta mt-0.5">1.057,3 Tr</div>
+              </div>
+            </div>
+            <div id="outSummary" class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm text-deepgreen font-medium"></div>
+          </div>
+          <div class="lg:col-span-7"><div class="chart-box" id="wrapVip"><canvas id="chartVip"></canvas></div></div>
+        </div>
+      </div>
+
+      <!-- 4 NHÓM KHÁCH HÀNG VỪA SỨC -->
+      <div class="card p-5 space-y-3 reveal-block">
+        <div class="border-b border-slate-200 pb-2">
+          <h3 class="text-base font-bold text-navy-900">04 Nhóm Khách Hàng Thực Tế Dễ Tiếp Cận Trước</h3>
+        </div>
+        <div id="vertButtons" class="flex flex-wrap gap-2 text-xs"></div>
+        <div id="vertContent" class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PHẦN 6: Ý 3 MAIL 04/12 — ĐỊNH HƯỚNG TEAM & NHÂN SỰ (SLIDE 11–12)    -->
+    <!-- =================================================================== -->
+    <section id="p6" class="space-y-6 pt-4 border-t border-slate-200">
+      <div class="border-b-2 border-navy-900 pb-2 reveal-block">
+        <div class="text-xs font-bold uppercase tracking-wider text-fptblue">Phần 6 &bull; Làm rõ Ý 3 trong Mail ngày 04/12</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-0.5">
+          Định Hướng Team Fshare &amp; Sắp Xếp Nhân Sự Trong Thời Gian Tới
+        </h2>
+      </div>
+
+      <blockquote class="p-4 rounded-lg bg-slate-100 border-l-4 border-l-navy-900 text-sm sm:text-base text-navy-900 italic reveal-block">
+        “Trong buổi họp cũng sẽ trao đổi luôn về định hướng team Fshare - nhân sự - trong thời gian tới.”
+      </blockquote>
+
+      <div class="card p-5 border-l-4 border-l-terracotta space-y-3 reveal-block">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
+          <h3 class="text-base font-bold text-navy-900">Giai Đoạn T12/2026 – Hết Q1/2027: Cần Giữ Ổn Định Đội Ngũ Để Khóa Sạch 4 Việc Cũ</h3>
+          <span class="px-2.5 py-0.5 rounded bg-orange-100 text-terracotta text-xs font-bold shrink-0">Từ 01/04/2027: B2C giảm ~80%</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-terracotta block mb-1">1. Thanh lý 13 cổng TT</strong>Chốt 07 HĐ chính, đối soát FTEL–FTI &amp; xuất VAT 8700 trước <strong>28/02/2027</strong>.</div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900 block mb-1">2. Hậu kỳ 2.200 VIP FTEL</strong>Chạy thu hồi ngày <strong>04/01/2027</strong>, trực CSKH &amp; giữ giảm thiểu bồi hoàn.</div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-fptblue block mb-1">3. Lên Web mới &amp; LQA</strong>Fix 15 lỗi Beta, bổ sung 4 ý LQA &amp; vận hành Form Lead B2B.</div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-deepgreen block mb-1">4. Bàn giao 48 Server</strong>Chốt order 6 máy PIU tại DC5 &amp; gom gọn DC7 về 7–8 máy Read-only.</div>
+        </div>
+      </div>
+
+      <div class="card p-5 space-y-4 reveal-block">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200 pb-3">
+          <div>
+            <h3 class="text-base font-bold text-navy-900">02 Phương Án Tổ Chức Từ 01/04/2027 Xin BLĐ Cân Nhắc &amp; Cho Cơ Chế</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Phân bổ rõ 06 vị trí hiện hữu đúng năng lực thực tế</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs shrink-0">
+            <button type="button" onclick="selectOrg('P1')" id="org-P1" class="seg-btn active px-3.5 py-2 rounded-lg border border-slate-300">PA 1: Giữ KD3 Tinh Gọn</button>
+            <button type="button" onclick="selectOrg('P2')" id="org-P2" class="seg-btn px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-navy-900">PA 2: Bố Trí Về Các Trung Tâm Lõi</button>
+          </div>
+        </div>
+
+        <div id="orgBanner" class="p-4 rounded-lg text-sm leading-relaxed"></div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-lg">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead class="bg-slate-100 text-navy-900 text-xs uppercase font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3 w-[19%]">Vị trí / Thành viên</th>
+                <th class="p-3 w-[27%]">Việc đang gánh (hết Q1/27) &amp; Điểm mạnh</th>
+                <th class="p-3 w-[27%]">Hướng theo PA 1 (Giữ KD3)</th>
+                <th class="p-3 w-[27%]">Hướng theo PA 2 (Về TT lõi)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 align-top"><strong class="text-navy-900 block">1. Quản lý điều phối chung</strong><span class="text-xs text-slate-500">Điều phối &amp; Sản phẩm</span></td>
+                <td class="p-3 align-top">Điều phối Soft Close, kết nối liên phòng (SIS, LQA, MRK, FTEL), lộ trình bàn giao 48 server.</td>
+                <td class="p-3 align-top">Điều phối chung phòng, chạy Kế hoạch 1 (Storage/Bundle) &amp; phối hợp kỹ thuật/Sales.</td>
+                <td class="p-3 align-top bg-emerald-50/40 font-medium text-navy-900">Hoàn tất nghiệm thu bàn giao giai đoạn Q1/2027 và nhận nhiệm vụ theo phân công của Ban Lãnh Đạo.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 align-top"><strong class="text-navy-900 block">2. Tuấn (PP)</strong><span class="text-xs text-slate-500">Kế hoạch &amp; HĐ</span></td>
+                <td class="p-3 align-top">Bám Gantt Soft Close, thanh lý 07 HĐ cổng TT; có luồng khách hỏi MS365/HiGIO năm 2026.</td>
+                <td class="p-3 align-top">Phụ trách Kế hoạch 2 (MS365/HiGIO), quản lý Sales mới &amp; Co-sale PKD.</td>
+                <td class="p-3 align-top bg-emerald-50/40 font-medium text-navy-900">Chuyển sang Khối Kinh doanh B2B (PKD2/ODS) tiếp tục mảng MS365 &amp; HiGIO Cloud.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 align-top"><strong class="text-navy-900 block">3. Châu</strong><span class="text-xs text-slate-500">Product &amp; UI/UX</span></td>
+                <td class="p-3 align-top">Thuần UI/UX &amp; Product (giao diện Beta, Order Docs cho SIS), không hợp làm Sales.</td>
+                <td class="p-3 align-top">Xong giao diện Beta Q1/27 &rarr; Luân chuyển sang Khối Kỹ thuật SIS (UI/UX).</td>
+                <td class="p-3 align-top bg-emerald-50/40 font-medium text-navy-900">Luân chuyển sang Khối Kỹ thuật SIS vị trí UI/UX / Product đúng chuyên môn.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 align-top"><strong class="text-navy-900 block">4. Thủy</strong><span class="text-xs text-slate-500">Đối soát &amp; Admin PO</span></td>
+                <td class="p-3 align-top">Chắc đối soát, lên 30–35 mã SCM/tháng, xuất PO (quay lại T4/2027 sau thai sản).</td>
+                <td class="p-3 align-top">Từ T4/2027 làm Sales Admin PO của phòng hoặc chuyển sang BO Kế toán.</td>
+                <td class="p-3 align-top bg-emerald-50/40 font-medium text-navy-900">Khớp mốc T4/2027 bố trí thẳng vào Khối BO Kế toán / Admin PO tập trung.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 align-top"><strong class="text-navy-900 block">5. Vân</strong><span class="text-xs text-slate-500">HĐ B2B &amp; Đối soát</span></td>
+                <td class="p-3 align-top">Gia hạn 100% HĐ B2B cũ, rành đối soát cổng TT; gia đình 3 con nhỏ cần ổn định giờ giấc.</td>
+                <td class="p-3 align-top">Chăm sóc tệp 1.649 VIP cũ, nhận Lead Web &amp; giữ các HĐ Whitelist.</td>
+                <td class="p-3 align-top bg-emerald-50/40 font-medium text-navy-900">Xong đối soát 13 cổng &rarr; Chuyển Sales Admin B2B (PKD) hoặc hỗ trợ đối soát TCKT.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 align-top"><strong class="text-navy-900 block">6. Huy</strong><span class="text-xs text-slate-500">CSKH &amp; Kênh số</span></td>
+                <td class="p-3 align-top">Trực CSKH ổn định, giữ 0% khủng hoảng MXH suốt đợt thu hồi 125 Uploader.</td>
+                <td class="p-3 align-top">Giữ lại làm CSKH FshareStorage B2B (SLA &lt;4h) &amp; hậu kỳ Soft Close.</td>
+                <td class="p-3 align-top bg-emerald-50/40 font-medium text-navy-900">Chuyển sang Helpdesk L1 (SIS) hoặc Trung tâm CSKH B2B tập trung.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card p-5 bg-white border-l-4 border-l-navy-900 text-sm sm:text-base text-navy-900 reveal-block">
+        Trên đây là bản mở rộng chi tiết bám sát các nội dung trao đổi ngày 03–04/12 cùng hồ sơ sản phẩm FshareStorage B2B. Xin lắng nghe góp ý từ anh Thế Anh và các anh trong Ban Lãnh Đạo để chốt phương án thực hiện phù hợp nhất cho tháng 12 và năm 2027.
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL CHI TIẾT -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-navy-900/75 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal()">
+    <div class="bg-white rounded-xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between gap-3">
+        <div>
+          <div id="mTag" class="text-[11px] font-bold uppercase tracking-wider text-slate-300">CHI TIẾT</div>
+          <h3 id="mTitle" class="text-base sm:text-lg font-bold text-white mt-0.5"></h3>
+        </div>
+        <button type="button" onclick="closeModal()" aria-label="Đóng" class="w-9 h-9 rounded-lg bg-navy-800 hover:bg-terracotta text-white font-bold text-lg flex items-center justify-center shrink-0">&times;</button>
+      </div>
+      <div id="mBody" class="p-5 overflow-y-auto text-sm text-slate-700 space-y-3.5 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <footer class="bg-navy-900 text-slate-300 text-xs border-t border-navy-800 py-4 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div>FPT Telecom International (FTI) &bull; Trung tâm ODS (Team Fshare / KD3)</div>
+      <div>Hồ sơ Sản phẩm FshareStorage B2B &amp; Định hướng Team &bull; Tháng 12/2026</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var charts = {};
+
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function showOfflineFallback(wrapId, msg) {
+        var wrap = byId(wrapId);
+        if (wrap) {
+          wrap.innerHTML = '<div class="offline-note">' + msg + '</div>';
+        }
+      }
+
+      function safeChart(key, canvasId, wrapId, fallbackText, config) {
+        try {
+          if (typeof Chart === 'undefined') {
+            showOfflineFallback(wrapId, fallbackText);
+            return;
+          }
+          var canvas = byId(canvasId);
+          if (!canvas) return;
+          if (charts[key] && typeof charts[key].destroy === 'function') {
+            charts[key].destroy();
+          }
+          charts[key] = new Chart(canvas, config);
+        } catch (e) {
+          showOfflineFallback(wrapId, fallbackText);
+        }
+      }
+
+      /* ==================== MODALS CHI TIẾT ==================== */
+      var modals = {
+        m_contracts: {
+          tag: 'THANH LÝ 07 HỢP ĐỒNG CỔNG THANH TOÁN & THUẾ',
+          title: 'Chi Tiết 07 Hợp Đồng Cần Gửi Công Văn (07–15/12/2026)',
+          html: '<div class="p-3.5 rounded-lg bg-orange-50 border border-orange-200 text-slate-800"><strong>Lưu ý pháp nhân ký:</strong> Hợp đồng gốc đứng tên FTEL nên <strong>FTEL Hội sở</strong> ký đóng riêng mã MID VCB–NAPAS; <strong>CN FTEL TP.HCM</strong> ký 06 hợp đồng còn lại.</div>' +
+            '<div class="overflow-x-auto"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">' +
+            '<thead class="bg-slate-100 font-bold text-navy-900"><tr><th class="p-2.5">Đối tác</th><th class="p-2.5">Điểm rủi ro cần tránh</th><th class="p-2.5">Hướng xử lý (07–15/12)</th></tr></thead>' +
+            '<tbody class="divide-y divide-slate-200">' +
+            '<tr><td class="p-2.5 font-bold">Ví MoMo</td><td class="p-2.5">Bẫy Đ.11.2(c): <strong>tuyệt đối không ghi "đơn phương"</strong> (dễ bị đòi bồi thường); cấm ra thông cáo báo chí.</td><td class="p-2.5">Gửi công văn đề nghị <strong>thỏa thuận chấm dứt</strong> + miễn trừ.</td></tr>' +
+            '<tr><td class="p-2.5 font-bold">ShopeePay</td><td class="p-2.5">Trễ hạn báo trước 30 ngày (30/11); tự ngắt có rủi ro phạt 8%.</td><td class="p-2.5">Gửi thỏa thuận chấm dứt qua Email + Thư bảo đảm.</td></tr>' +
+            '<tr><td class="p-2.5 font-bold">Yomedia</td><td class="p-2.5">Tự gỡ code có rủi ro phạt 8%; cần rà soát DT 09–11/2026.</td><td class="p-2.5">Ký phụ lục thỏa thuận chấm dứt êm đẹp.</td></tr>' +
+            '<tr><td class="p-2.5 font-bold">VCB &amp; NAPAS</td><td class="p-2.5">HĐ khung toàn FTEL, không hủy HĐ tổng; theo dõi tra soát 18 tháng.</td><td class="p-2.5">FTEL Hội sở ký đóng riêng mã MID Fshare &amp; hủy Token.</td></tr>' +
+            '<tr><td class="p-2.5 font-bold">VNPAY-QR</td><td class="p-2.5">Cho phép báo trước 30 ngày không phạt; rút sạch số dư ví.</td><td class="p-2.5">Gửi thông báo 07–08/12 &amp; đóng ví ĐVCNTT.</td></tr>' +
+            '<tr><td class="p-2.5 font-bold">Đầu số 8x00</td><td class="p-2.5">Dừng 8700 FCODE; <strong>hạn chót xuất hóa đơn VAT là 28/02/2027</strong> (trễ sẽ mất tiền).</td><td class="p-2.5">Cắt 31/12/26 &amp; khóa lịch xuất VAT trước hạn.</td></tr>' +
+            '<tr><td class="p-2.5 font-bold">Viettel BankPlus</td><td class="p-2.5">Đã hết hiệu lực từ 11/2018 (rà thêm Viettel Money nếu có).</td><td class="p-2.5">Gửi xác nhận hết hiệu lực &amp; thanh lý 0đ.</td></tr>' +
+            '</tbody></table></div>' +
+            '<div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs"><strong>Kế toán – lưu trữ:</strong> Trích lập dự phòng (TK 352) cho tra soát Chargeback 18 tháng đến 30/06/2028; biên bản bù trừ công nợ đóng dấu với HĐ &ge;5 triệu; lưu chứng từ 10 năm đến 31/12/2036 (NĐ 174/2016).</div>'
+        },
+        m_beta: {
+          tag: 'BETA FSHARE STORAGE (01/12) & PHÁP CHẾ LQA',
+          title: '15 Lỗi/Góp Ý Beta Cần Sửa Trước 25/12 & 4 Yêu Cầu Bắt Buộc Từ LQA',
+          html: '<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">' +
+            '<div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900 block mb-1.5">5 Lỗi test tồn (Sửa xong trước 25/12):</strong><ul class="list-disc pl-4 space-y-1"><li>Chia sẻ riêng tư theo Email.</li><li>Tải lên nguyên thư mục (Upload folder).</li><li>Truy cập file đã xóa chia sẻ riêng tư (trả lỗi 404).</li><li>Truy cập thư mục đã xóa chia sẻ riêng tư.</li></ul></div>' +
+            '<div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900 block mb-1.5">10 Góp ý 24h đầu (Không có lỗi nặng):</strong><ul class="list-disc pl-4 space-y-1"><li>Lỗi 503 console css/js.</li><li>Tài khoản Free vẫn hiện 50GB trên góc avatar dù đã chặn upload.</li><li>Tạo thư mục mới chưa nằm đầu danh sách.</li><li>Thiếu nút bật bảo mật 2 lớp (2FA), icon lệch nhẹ, tách HDSD 2 trang.</li></ul></div></div>' +
+            '<div class="p-3.5 rounded-lg bg-blue-50/70 border border-blue-200"><strong class="text-navy-900 block mb-1.5">4 Điểm Pháp chế LQA yêu cầu (Lên khoảng 15/12):</strong><ol class="list-decimal pl-4 space-y-1"><li>Lên Điều khoản sử dụng (T&amp;C) gộp do FTEL ban hành, gắn nhãn thử nghiệm trong T12.</li><li>Bổ sung Checkbox đồng ý 4 thông tin (Họ tên, SĐT, CCCD, Email; ô quảng cáo bỏ trống) + Cookie 3 nhóm + mục khiếu nại DLCN.</li><li>Giữ cổng tiếp nhận khiếu nại bản quyền SHTT cho phép đính kèm nhiều tệp minh chứng.</li><li>Kiểm tra lại bước xác nhận điều khoản khi tải lên/tải xuống.</li></ol></div>'
+        },
+        m_tet: {
+          tag: 'KỊCH BẢN TẾT DƯƠNG LỊCH • 31/12/2026 – 04/01/2027',
+          title: 'Tránh Quá Tải Tổng Đài Ngày Lễ & Xử Lý ~2.200 VIP Bundle FTEL',
+          html: '<div class="p-3.5 rounded-lg bg-orange-50 border border-orange-200"><strong>Hiện trạng ~2.200 TK VIP tặng kèm HĐ Internet FTEL:</strong> 50% tài khoản trống dữ liệu; ~1.300 user lưu 0,1–50 GB; 52 user còn 1k–95k Fxu; 17 user còn &gt;10 GB Directlink. 244 email cũ (@yahoo.com.vn, @fpt.net) đã nhờ DVKH FTEL liên hệ trực tiếp. Email Đợt 3 gửi ngày 14–15/12.</div>' +
+            '<div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200"><strong>3 Bước phối hợp cùng SIS &amp; FTEL:</strong><ol class="list-decimal pl-4 mt-1.5 space-y-1.5"><li><strong>Trước 30/12:</strong> Chạy thử quy đổi nhóm ít online (~50.000 user) &amp; bàn giao công cụ tra cứu lịch sử Fxu cho CSKH.</li><li><strong>Ngày 01/01/2027:</strong> Lên giao diện <code>fshare.vn</code> mới (100% chia sẻ riêng tư, tự động sao lưu 1-1 cho file mới), bật chế độ chỉ đọc và <strong>giữ ngầm file thêm 15 ngày</strong> dự phòng khiếu nại.</li><li><strong>Ngày 04/01/2027 (Đi làm lại sau lễ):</strong> Mới chạy thu hồi hàng loạt ~2.200 VIP FTEL để tránh dồn khiếu nại lên tổng đài ngày nghỉ.</li></ol></div>'
+        },
+        m_servers: {
+          tag: 'PHÂN BỔ 48 SERVER (DC5/DC7) & 51 TÀI KHOẢN NỘI BỘ',
+          title: 'Hiện Trạng Máy Chủ Đến 04/12/2026 & Xử Lý Tài Khoản Nội Bộ',
+          html: '<div class="overflow-x-auto"><table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">' +
+            '<thead class="bg-slate-100 font-bold text-navy-900"><tr><th class="p-2.5">Cụm DC</th><th class="p-2.5">Hiện trạng 04/12</th><th class="p-2.5">Đề xuất phân bổ</th></tr></thead>' +
+            '<tbody class="divide-y divide-slate-200">' +
+            '<tr><td class="p-2.5 font-bold">DC5 (38 máy cũ + 2 Web/DB)</td><td class="p-2.5 text-deepgreen font-bold">Đã dồn trống 32 máy (~1,3 PB).</td><td class="p-2.5">Khoanh sẵn 6 máy PIU chọn làm Dev/Test (chờ chốt order T12 chạy qua Gateway DC5 tránh NOC-NET thu mạng); 7–10 máy (~240–250 TB) làm quỹ tặng kèm Bundle; phần dư bàn giao thu hồi.</td></tr>' +
+            '<tr><td class="p-2.5 font-bold">DC7 (16 máy)</td><td class="p-2.5 text-terracotta font-bold">Đang chứa ~1,2 PB tồn (từ 2,8 PB).</td><td class="p-2.5">Gom cuốn chiếu về 7–8 máy chạy Read-only ân hạn B2C đến hết 31/12/2028; tách riêng 4–5 máy đời 2017–2018 (mạng 10GbE) để kỹ thuật SIS xem xét nếu chạy thử nghiệm.</td></tr>' +
+            '</tbody></table></div>' +
+            '<div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs"><strong>Xử lý ~51 tài khoản nội bộ/cho tặng:</strong> Đa phần thuộc đầu mối phối hợp tại FTEL/NOC-NET và nội bộ FTI; thống nhất giữ lại ~50% để duy trì kênh phối hợp công việc, không cấp mới thêm.</div>'
+        },
+        m_faq_sales: {
+          tag: 'CÂU HỎI THƯỜNG GẶP (FAQ) CHO ĐỘI SALES & CSKH',
+          title: 'Giải Đáp Nhanh Chính Sách Chuyển Đổi FshareStorage (Theo Công Bố 01/12/2026)',
+          html: '<div class="space-y-2.5">' +
+            '<div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong>1. Khách cũ có cần tạo tài khoản mới không?</strong><br>Không. Khách đăng nhập bằng tài khoản Fshare hiện tại tại <code>fshare.vn</code> (hoặc <code>storage-beta.fshare.vn</code> trong tháng 12).</div>' +
+            '<div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong>2. Dữ liệu hiện có được xử lý thế nào từ 01/01/2027?</strong><br>Tài khoản VIP còn hạn được giữ nguyên dữ liệu và tự động nâng dung lượng đảm bảo tối thiểu lên 100GB (từ 50GB). Tài khoản Miễn phí hoặc VIP hết hạn chỉ lưu tối đa 30 ngày.</div>' +
+            '<div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong>3. Cơ chế Backup 1:1 áp dụng cho file nào?</strong><br>Tự động áp dụng cho toàn bộ dữ liệu tải lên mới từ 01/01/2027 (file tải lên trước đó giữ nguyên hiện trạng trừ tài khoản gói Storage đang hoạt động hợp lệ).</div>' +
+            '<div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong>4. Các link cũ đã chia sẻ và tốc độ tải có bị ảnh hưởng không?</strong><br>Các liên kết đã chia sẻ trước 01/01/2027 vẫn giữ trạng thái truy cập và được hỗ trợ tải tốc độ cao. Toàn bộ file tải lên mới từ 01/01/2027 mặc định ở chế độ Riêng tư (Private).</div>' +
+            '<div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong>5. Quy đổi Fxu / Điểm thưởng còn dư ra sao?</strong><br>Khách chủ động quy đổi trước 01/01/2027 theo tỷ lệ 3.000 Fxu = 1 ngày VIP; nếu còn &le;21.000 Fxu vẫn được tặng tối thiểu 7 ngày VIP.</div></div>'
+        },
+        m_mkt_vn: {
+          tag: 'BỐI CẢNH THỊ TRƯỜNG',
+          title: 'Tốc Độ Tăng Trưởng Cloud Storage Tại Việt Nam',
+          html: '<p>Theo ước tính của <strong>Research and Markets</strong>, thị trường Cloud Storage tại Việt Nam đạt khoảng <strong>198,87 triệu USD (năm 2024)</strong> và dự báo lên <strong>650,33 triệu USD (năm 2030)</strong>, tăng trưởng kép khoảng <strong>21,65%/năm</strong>. Một số hãng nghiên cứu khác (IMARC, TechSci) có quy mô nền khác nhau nhưng đều ghi nhận tốc độ mở rộng hai chữ số (~17,5%–21,6%/năm).</p>'
+        },
+        m_law: {
+          tag: 'QUY ĐỊNH PHÁP LÝ TRONG NƯỚC',
+          title: 'Luật Dữ Liệu Cá Nhân 91/2025/QH15 & Thời Hạn Lưu Trữ Bắt Buộc',
+          html: '<ul class="list-disc pl-4 space-y-2"><li><strong>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (hiệu lực 01/01/2026):</strong> Mức phạt hành chính tối đa tới <strong>5% doanh thu năm trước liền kề</strong> (hoặc mức trần <strong>3 tỷ đồng</strong>) đối với tổ chức vi phạm quy định chuyển dữ liệu cá nhân xuyên biên giới.</li><li><strong>Quy định ngành Ngân hàng &amp; Kế toán:</strong> TT 09/2020/TT-NHNN (Điều 22) bắt buộc sao lưu trong 24 giờ và cất giữ bản sao tách biệt vật lý; TT 04/2025/TT-NHNN (cập nhật 37/2026/TT-NHNN) và NĐ 174/2016 yêu cầu lưu hồ sơ/chứng từ từ 5 đến 20 năm hoặc vĩnh viễn.</li></ul>'
+        },
+        m_egress: {
+          tag: 'PHÍ RÚT DỮ LIỆU CLOUD QUỐC TẾ',
+          title: 'AWS Glacier: Lưu Rẻ Nhưng Phí Rút Dữ Liệu Chuẩn Rất Cao',
+          html: '<p>Gói AWS S3 Glacier Deep Archive niêm yết phí lưu chỉ $0,00099/GB/tháng (~26.000 đ/TB/tháng, tối thiểu 180 ngày). Tuy nhiên khi doanh nghiệp cần rút dữ liệu ra ngoài theo chế độ chuẩn (khôi phục sự cố hoặc phục vụ thanh tra), phí khôi phục chuẩn ($0,02/GB) cộng phí truyền tải ra Internet ($0,09/GB trên 10 TB đầu) đẩy tổng chi phí lên khoảng <strong>$112,64/TB (~2,87 triệu VNĐ/TB/lần rút)</strong>, chưa kể thời gian chờ 12–48 giờ và máy chủ đặt ngoài lãnh thổ Việt Nam.</p>'
+        }
+      };
+
+      window.openModal = function (k) {
+        var m = modals[k];
+        if (!m) return;
+        var tag = byId('mTag'), title = byId('mTitle'), body = byId('mBody'), modal = byId('detailModal');
+        if (tag) tag.textContent = m.tag;
+        if (title) title.textContent = m.title;
+        if (body) body.innerHTML = m.html;
+        if (modal) modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      };
+
+      window.closeModal = function () {
+        var modal = byId('detailModal');
+        if (modal) modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      };
+
+      /* ==================== PHẦN 1: 6 GIAI ĐOẠN ==================== */
+      var stages = [
+        { id: 1, name: 'GĐ 1 (T5–7/26)', st: 'Xong 100%', cls: 'bg-deepgreen text-white', pts: ['Xóa &gt;1,5 PB dữ liệu vi phạm bản quyền &amp; trả giấy phép MXH.', 'Khóa đăng ký mới, dừng bán gói dài hạn, đóng băng điểm thưởng (24/06).', 'Thống nhất lộ trình dừng mềm 6 giai đoạn &amp; danh mục tính năng mới (46 Giữ &bull; 9 Sửa &bull; 48 Bỏ Public).'] },
+        { id: 2, name: 'GĐ 2 (T8–9/26)', st: 'Xong 100%', cls: 'bg-deepgreen text-white', pts: ['Bật thông báo xin đồng thuận chuyển đổi (E-consent) từ 10/08.', 'Thu hồi êm đẹp 729 TK VIP tặng kèm hết hạn HĐ Internet (22/08), chỉ phát sinh 3 thắc mắc nhỏ.', 'Chạy bản thử nghiệm nội bộ; chốt lưu vết DB Fxu &amp; xử lý Điểm thưởng sau 31/12/26.'] },
+        { id: 3, name: 'GĐ 3 (T10–11/26)', st: 'Xong 100%', cls: 'bg-deepgreen text-white', pts: ['4 đợt Email kéo tỷ lệ đồng thuận đạt 64,6%; vá xong lỗi bảo mật PHP 8.3.36 (27/10).', 'Thu hồi 100% 125 Uploader lớn (02/11), hạ dung lượng 2,8 &rarr; 1,2 PB; gom trống 32 máy DC5.', 'Đóng bình luận các Group cộng đồng; thông báo dừng bán VIP 1 tháng (16/11); CSKH còn ~17 ca/tuần.'] },
+        { id: 4, name: 'GĐ 4 (T12–Q1/27)', st: 'Đang xử lý', cls: 'bg-terracotta text-white', pts: ['<strong>01/12:</strong> Mở Beta Fshare Storage (~600 user/3 ngày) &amp; cắt thanh toán VIP/Storage bản Production.', '<strong>07–15/12:</strong> Gửi 04 Bộ CV thanh lý 07 HĐ cổng TT; gửi Email Đợt 3 cho 2.200 VIP; lên T&amp;C &amp; 4 ý LQA.', '<strong>25–30/12:</strong> Sửa xong 15 lỗi/góp ý Beta; chạy thử quy đổi &amp; bàn giao công cụ tra cứu Fxu.', '<strong>31/12–04/01/27:</strong> Bật Read-only + giữ ngầm file thêm 15 ngày từ 01/01; <strong>dời thu hồi 2.200 VIP sang 04/01</strong>.', '<strong>Q1/2027:</strong> Chốt 13 cổng (hạn VAT 8700: 28/02/27), bật Form Lead B2B &amp; gom DC7 về 7–8 máy.'] },
+        { id: 5, name: 'GĐ 5 (Q2–Q4/27)', st: 'Kế hoạch', cls: 'bg-slate-600 text-white', pts: ['Từ 01/04/2027 áp dụng phương án nhân sự BLĐ đã duyệt (khối lượng B2C giảm ~80%).', 'Duy trì các HĐ Whitelist (Tổng cục Thuế, Việt Ba, Vinama) &amp; triển khai gói Bundle có kiểm soát.', 'Kéo nghĩa vụ bồi hoàn B2C xuống mốc ~1,3 tỷ VNĐ vào cuối năm 2027.'] },
+        { id: 6, name: 'GĐ 6 (2028)', st: 'Hậu kỳ', cls: 'bg-slate-600 text-white', pts: ['<strong>30/06/2028:</strong> Hết thời hạn tra soát Chargeback 18 tháng từ các cổng thanh toán.', '<strong>24/08/2028:</strong> Hết hạn HĐ Whitelist đặc thù với Tổng cục Thuế.', '<strong>31/12/2028:</strong> Hết ân hạn ~800 VIP dài hạn/vĩnh viễn; thu hồi nốt 7–8 máy DC7 (lưu chứng từ đến 2036).'] }
+      ];
+
+      window.renderStage = function (id) {
+        var btns = byId('stageButtons');
+        var box = byId('stageContent');
+        if (!btns || !box) return;
+        btns.innerHTML = stages.map(function (s) {
+          var cls = s.id === id ? 'active' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50';
+          return '<button type="button" onclick="renderStage(' + s.id + ')" class="seg-btn px-2.5 py-2 rounded-lg border text-center ' + cls + '">' + s.name + '</button>';
+        }).join('');
+        var st = stages.filter(function (x) { return x.id === id; })[0] || stages[3];
+        box.innerHTML = '<div class="flex items-center justify-between border-b border-slate-200 pb-2">' +
+          '<strong class="text-base text-navy-900">' + st.name + '</strong>' +
+          '<span class="px-2.5 py-0.5 rounded text-xs font-bold ' + st.cls + '">' + st.st + '</span></div>' +
+          '<ul class="list-disc pl-5 space-y-1.5 text-slate-700 pt-1">' +
+          st.pts.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>';
+      };
+
+      /* ==================== PHẦN 2: CHUYỂN MÀN HÌNH BETA & 4 KEY BÁN HÀNG ==================== */
+      var mockUrls = {
+        dashboard: 'https://storage-beta.fshare.vn/file/manager',
+        login: 'https://storage-beta.fshare.vn/',
+        lead: 'https://fshare.vn/b2b-storage-lead'
+      };
+
+      window.switchMockup = function (k) {
+        var keys = ['dashboard', 'login', 'lead'];
+        for (var i = 0; i < keys.length; i++) {
+          var btn = byId('mk-' + keys[i]);
+          var panel = byId('mkp-' + keys[i]);
+          if (btn) {
+            btn.className = (keys[i] === k)
+              ? 'seg-btn active px-3 py-1.5 rounded-lg border border-fptblue'
+              : 'seg-btn px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50';
+          }
+          if (panel) {
+            panel.classList.toggle('hidden', keys[i] !== k);
+          }
+        }
+        var u = byId('mkUrl');
+        if (u && mockUrls[k]) u.textContent = mockUrls[k];
+      };
+
+      var salesKeys = [
+        {
+          id: 0,
+          t: '1. SME & Micro-SME (Lưu thô giá mềm)',
+          pain: 'Cần không gian lưu trữ tài liệu phòng ban, sao lưu dữ liệu dung lượng lớn nhưng ngân sách hẹp, không muốn mua gói SaaS nước ngoài đắt đỏ theo từng user.',
+          pitch: '<strong>Key bán cho Sales:</strong> Mức giá cơ bản chỉ <strong>200k–300k/TB/tháng</strong>, không giới hạn lượt truy cập, giao diện thư mục quen thuộc dễ dùng ngay, xuất hóa đơn VAT và hỗ trợ CSKH &lt;4h.'
+        },
+        {
+          id: 1,
+          t: '2. Media, Quảng cáo & Xây dựng (File nặng)',
+          pain: 'Thường xuyên gửi/nhận file siêu lớn (video 4K/8K, bản vẽ CAD/BIM 10–50GB) giữa công trường, studio và đối tác; dùng Drive/OneDrive quốc tế hay chậm hoặc bị giới hạn băng thông.',
+          pitch: '<strong>Key bán cho Sales:</strong> Định vị là <strong>"Cỗ máy truyền tải file lớn nội địa"</strong> — kế thừa hạ tầng CDN trong nước (&gt;3 PB/tháng), tốc độ tải LAN-speed, không bị ảnh hưởng khi đứt cáp biển và chia sẻ bảo mật qua Email.'
+        },
+        {
+          id: 2,
+          t: '3. Cơ quan / DN cần dữ liệu đặt tại VN',
+          pain: 'Yêu cầu tuân thủ Nghị định 13, Nghị định 53 và Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15: dữ liệu quan trọng phải nằm 100% trong lãnh thổ Việt Nam.',
+          pitch: '<strong>Key bán cho Sales:</strong> Máy chủ đặt 100% tại <strong>FPT Data Center nội địa</strong>, dữ liệu tải lên mới tự động <strong>Backup 1:1</strong>, ký hợp đồng PO pháp nhân rõ ràng (hiện đã có tiền lệ các HĐ Whitelist như Tổng cục Thuế).'
+        },
+        {
+          id: 3,
+          t: '4. Tệp 1.649 Khách cũ lưu &gt;10GB',
+          pain: 'Đang lưu dữ liệu công việc thực tế trên hệ thống cũ, lo mất dữ liệu hoặc gián đoạn khi dịch vụ B2C đóng cổng thanh toán cá nhân.',
+          pitch: '<strong>Key bán cho Sales:</strong> Chào chuyển đổi trực tiếp sang gói <strong>FshareStorage B2B (100GB – 1TB – 5TB)</strong> giữ nguyên dữ liệu, nâng vùng đảm bảo tối thiểu lên 100GB, bật sao lưu 1:1 và xuất hóa đơn doanh nghiệp.'
+        }
+      ];
+
+      window.selectSalesSeg = function (id) {
+        var btns = byId('salesSegBtns');
+        var box = byId('salesPitchBox');
+        if (!btns || !box) return;
+        btns.innerHTML = salesKeys.map(function (s) {
+          var cls = (s.id === id) ? 'active' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50';
+          return '<button type="button" onclick="selectSalesSeg(' + s.id + ')" class="seg-btn px-3 py-1.5 rounded-lg border ' + cls + '">' + s.t + '</button>';
+        }).join('');
+        var item = salesKeys[id] || salesKeys[0];
+        box.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
+          '<div class="p-3.5 rounded-lg bg-white border border-slate-200"><strong class="text-xs uppercase text-terracotta block mb-1">Nỗi đau khách hàng gặp phải</strong><p class="text-slate-700">' + item.pain + '</p></div>' +
+          '<div class="p-3.5 rounded-lg bg-blue-50/70 border border-blue-200"><strong class="text-xs uppercase text-fptblue block mb-1">Điểm chốt bán hàng cho Sales</strong><p class="text-navy-900">' + item.pitch + '</p></div>' +
+          '</div>';
+      };
+
+      /* ==================== PHẦN 3: BẢNG ĐỐI THỦ ==================== */
+      var compList = [
+        { g: 'FTI', n: 'FshareStorage cơ bản (200k–300k)', p: '200k – 300k', vn: 'Có', e: '0 VNĐ', note: 'Phù hợp tệp 1.649 VIP cũ, Whitelist, Media/Xây dựng &amp; quà tặng Bundle; tính năng còn cơ bản.' },
+        { g: 'FTI', n: 'Hướng đề xuất: Lưu trữ an toàn', p: '450k – 850k', vn: 'Có', e: '0 VNĐ', note: 'Khoảng trống giá tốt cho KH tài chính/y tế/kế toán; cần phối hợp kỹ thuật SIS thẩm định.' },
+        { g: 'VN', n: 'VPSTTT S3 (Hà Nội)', p: '100k – 299k', vn: 'Có', e: '39k/TB vượt mức', note: 'Giá rẻ, có sẵn chuẩn S3 — tạo áp lực trực tiếp nếu FshareStorage bán đại trà.' },
+        { g: 'VN', n: 'Cloudzone Box / S3', p: '290k – 400k', vn: 'Có', e: 'Theo gói', note: 'Box 1TB 400k/th (~333k theo năm), giá mềm cho nhóm SME nhỏ.' },
+        { g: 'VN', n: 'VNPT Cloud Object Storage', p: '750k – 900k', vn: 'Có', e: 'Theo gói', note: 'Thương hiệu lớn, mạnh khối cơ quan nhà nước; đơn giá ở ngưỡng cao.' },
+        { g: 'VN', n: 'Viettel IDC Object Storage', p: '800k – 1.300k', vn: 'Có', e: '150k/TB vượt mức', note: 'Uy tín cao tại VN nhưng chi phí lưu trữ dài hạn khá đắt.' },
+        { g: 'GLOBAL', n: 'AWS Glacier Deep Archive', p: '~26k (chỉ lưu)', vn: 'Không', e: '~2,87 Tr/TB khi rút', note: 'Lưu rất rẻ nhưng phí rút chuẩn đắt và máy chủ đặt ngoài VN (vướng Luật 91/2025).' },
+        { g: 'GLOBAL', n: 'Google Drive / OneDrive (MS365)', p: 'Theo user/tháng', vn: 'Không', e: 'Miễn phí', note: 'Quá mạnh về cộng tác văn phòng SME &rarr; Không đối đầu trực tiếp, đi kèm bán MS365.' }
+      ];
+
+      window.filterComp = function (g) {
+        var keys = ['ALL', 'FTI', 'VN', 'GLOBAL'];
+        for (var i = 0; i < keys.length; i++) {
+          var b = byId('cf-' + keys[i]);
+          if (b) {
+            b.className = (keys[i] === g)
+              ? 'seg-btn active px-3 py-1.5 rounded border border-fptblue font-semibold'
+              : 'seg-btn px-3 py-1.5 rounded border border-white/20 bg-navy-800 text-slate-200 font-semibold';
+          }
+        }
+        var rows = byId('compRows');
+        if (!rows) return;
+        var list = (g === 'ALL') ? compList : compList.filter(function (c) { return c.g === g; });
+        rows.innerHTML = list.map(function (c) {
+          var trCls = (c.g === 'FTI') ? 'bg-blue-50/50 font-medium' : 'hover:bg-slate-50';
+          var vnCls = (c.vn === 'Có') ? 'text-deepgreen font-bold' : 'text-terracotta font-bold';
+          return '<tr class="' + trCls + '">' +
+            '<td class="p-3 font-bold text-navy-900">' + c.n + '</td>' +
+            '<td class="p-3 text-right font-bold">' + c.p + '</td>' +
+            '<td class="p-3 text-center ' + vnCls + '">' + c.vn + '</td>' +
+            '<td class="p-3">' + c.e + '</td>' +
+            '<td class="p-3">' + c.note + '</td></tr>';
+        }).join('');
+      };
+
+      /* ==================== PHẦN 5: MÔ PHỎNG 1.649 VIP & 4 NHÓM KH ==================== */
+      window.calcVipSim = function (pct) {
+        var r = parseInt(pct, 10);
+        if (isNaN(r)) r = 10;
+        var c = Math.round(1649 * r / 100);
+        var tb = Math.round(c * 1.78 * 10) / 10;
+        var pa1 = Math.round(tb * 0.2 * 12 * 10) / 10;
+        var pa2 = Math.round(tb * 0.3 * 12 * 10) / 10;
+
+        if (byId('vipPctOut')) byId('vipPctOut').textContent = r + '%';
+        if (byId('outCust')) byId('outCust').textContent = c + ' KH';
+        if (byId('outTB')) byId('outTB').textContent = tb.toLocaleString('vi-VN') + ' TB';
+        if (byId('outPA1')) byId('outPA1').textContent = pa1.toLocaleString('vi-VN') + ' Tr';
+        if (byId('outPA2')) byId('outPA2').textContent = pa2.toLocaleString('vi-VN') + ' Tr';
+
+        var sumBox = byId('outSummary');
+        if (sumBox) {
+          sumBox.innerHTML = 'Với tỷ lệ chuyển đổi giả định <strong>' + r + '%</strong> (' + c + ' KH / ' + tb.toLocaleString('vi-VN') + ' TB), doanh thu ước đạt <strong>' + pa1.toLocaleString('vi-VN') + ' Tr/năm</strong> (200k/TB) đến <strong>' + pa2.toLocaleString('vi-VN') + ' Tr/năm</strong> (300k/TB).';
+        }
+        if (charts.vip) {
+          try {
+            charts.vip.data.datasets[0].data = [pa1, pa2];
+            charts.vip.update();
+          } catch (e) {}
+        }
+      };
+
+      var verts = [
+        { id: 0, t: '1. Tệp VIP Cũ & Media / Xây dựng', d: '<strong>Nhóm dễ tiếp cận nhất:</strong> Pháp nhân lọc từ 1.649 VIP cũ lưu &gt;10GB, đối tác Whitelist sẵn có (Tổng cục Thuế, Việt Ba, Vinama), nhóm thiết kế/xây dựng/studio cần gửi file nặng tốc độ trong nước.<br><strong>Cách làm:</strong> Chào chuyển đổi sang gói FshareStorage B2B (200k–300k/TB), sau đó hỏi thêm nhu cầu MS365 hoặc kênh truyền.' },
+        { id: 1, t: '2. DN Sản xuất / Thương mại (MS365 & HiGIO)', d: '<strong>Nhóm chính của Kế hoạch 2:</strong> Doanh nghiệp vừa và lớn đang dùng hệ thống mail cũ hoặc máy chủ rời tại văn phòng cần nâng cấp.<br><strong>Cách làm:</strong> Tiếp nối luồng khách hỏi MS365 &amp; HiGIO Cloud của anh Tuấn; ghép thêm kho lưu trữ nội địa FshareStorage làm quà tặng kèm để dễ chốt hơn.' },
+        { id: 2, t: '3. Tài chính / Y tế / Kế toán (Lưu trữ tuân thủ)', d: '<strong>Nhóm tiềm năng phân khúc 450k–850k/TB:</strong> Đơn vị cần sao lưu tách biệt và lưu hồ sơ 10–20 năm tại Việt Nam theo luật định.<br><strong>Cách làm:</strong> Phối hợp Co-sale cùng PKD1/2 và nhờ kỹ thuật SIS tham gia tư vấn, chỉ đầu tư thiết bị mới khi có hợp đồng thực tế.' },
+        { id: 3, t: '4. Khách hàng Leased Line / Camera AI / Starlink', d: '<strong>Nhóm bán chéo nội bộ FTI:</strong> Chuỗi bán lẻ/nhà xưởng dùng Camera AI cần lưu dài ngày (30–365 ngày); doanh nghiệp ký mới Leased Line; dự án vùng xa dùng Starlink B2B.<br><strong>Cách làm:</strong> Đóng gói thành quyền lợi tặng kèm có kiểm soát (tối đa 6–12 tháng) rồi chuyển sang thu phí.' }
+      ];
+
+      window.renderVert = function (id) {
+        var btns = byId('vertButtons');
+        var box = byId('vertContent');
+        if (!btns || !box) return;
+        btns.innerHTML = verts.map(function (v) {
+          var cls = (v.id === id) ? 'active' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50';
+          return '<button type="button" onclick="renderVert(' + v.id + ')" class="seg-btn px-3 py-1.5 rounded-lg border ' + cls + '">' + v.t + '</button>';
+        }).join('');
+        var item = verts[id] || verts[0];
+        box.innerHTML = item.d;
+      };
+
+      /* ==================== PHẦN 6: HAI PHƯƠNG ÁN NHÂN SỰ ==================== */
+      var orgData = {
+        P1: {
+          cls: 'p-4 rounded-lg bg-blue-50/70 border border-blue-200 text-sm text-navy-900',
+          txt: '<strong>Phương Án 1 &mdash; Giữ Khung KD3 Tinh Gọn Chạy Kế Hoạch 1 &amp; Kế Hoạch 2:</strong> Giữ đầu mối bám chuyển đổi Storage/Bundle và phát triển mảng B2B (MS365/HiGIO). Cần xin cơ chế <strong>bổ sung 02 Sales B2B có kinh nghiệm</strong> và rà soát hiệu quả theo mốc 6 tháng (Châu chuyển SIS, Thủy bố trí Admin/BO từ T4/2027).'
+        },
+        P2: {
+          cls: 'p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-sm text-navy-900',
+          txt: '<strong>Phương Án 2 &mdash; Bố Trí Nhân Sự Về Các Trung Tâm Lõi Từ 01/04/2027:</strong> Hoàn thành sạch 100% việc khóa sổ B2C trong Quý I/2027, sau đó phân bổ các thành viên về đúng trung tâm phù hợp sở trường (SIS, PKD/ODS, BO Kế toán) &mdash; <strong>không tăng tổng định biên FTI</strong>.'
+        }
+      };
+
+      window.selectOrg = function (k) {
+        var ks = ['P1', 'P2'];
+        for (var i = 0; i < ks.length; i++) {
+          var b = byId('org-' + ks[i]);
+          if (b) {
+            b.className = (ks[i] === k)
+              ? 'seg-btn active px-3.5 py-2 rounded-lg border border-fptblue'
+              : 'seg-btn px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-navy-900 hover:bg-slate-50';
+          }
+        }
+        var o = orgData[k] || orgData.P1;
+        var ban = byId('orgBanner');
+        if (ban) { ban.className = o.cls; ban.innerHTML = o.txt; }
+      };
+
+      /* ==================== 4 BIỂU ĐỒ CHÍNH (BỌC TRY/CATCH & OFFLINE) ==================== */
+      function initCharts() {
+        if (typeof Chart !== 'undefined') {
+          try {
+            Chart.defaults.font.family = '"Inter", system-ui, sans-serif';
+            Chart.defaults.font.size = 12;
+            Chart.defaults.color = '#334155';
+          } catch (e) {}
+        }
+
+        safeChart('debt', 'chartDebt', 'wrapDebt',
+          'Chế độ offline: Nghĩa vụ bồi hoàn giảm từ 7,15 tỷ (đóng cứng) -> 4,0 tỷ (cuối 2026) -> 1,3 tỷ (cuối 2027) -> 0,7 tỷ (cuối 2028) -> 0đ (2029).',
+          {
+            type: 'line',
+            data: {
+              labels: ['Đóng cứng', 'Cuối 2026', 'Cuối 2027', 'Cuối 2028', '2029'],
+              datasets: [{
+                label: 'Nghĩa vụ bồi hoàn ước tính (Tỷ VNĐ)',
+                data: [7.15, 4.0, 1.3, 0.7, 0.0],
+                borderColor: '#047857',
+                backgroundColor: 'rgba(4, 120, 87, 0.12)',
+                fill: true,
+                tension: 0.25,
+                borderWidth: 2.5,
+                pointRadius: 4,
+                pointBackgroundColor: '#047857'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { position: 'bottom' } },
+              scales: { y: { beginAtZero: true, max: 8, title: { display: true, text: 'Tỷ VNĐ' } } }
+            }
+          }
+        );
+
+        safeChart('mkt', 'chartMkt', 'wrapMkt',
+          'Chế độ offline: Thị trường Cloud Storage VN dự báo tăng từ 198,9 triệu USD (2024) lên 650,3 triệu USD (2030), CAGR ~21,65%/năm.',
+          {
+            type: 'bar',
+            data: {
+              labels: ['Năm 2024 (Ước tính)', 'Năm 2030 (Dự báo)'],
+              datasets: [{
+                label: 'Quy mô thị trường (Triệu USD)',
+                data: [198.9, 650.3],
+                backgroundColor: ['#64748B', '#005BAA'],
+                borderRadius: 6,
+                barPercentage: 0.55
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { y: { beginAtZero: true, max: 750, title: { display: true, text: 'Triệu USD' } } }
+            }
+          }
+        );
+
+        safeChart('price', 'chartPrice', 'wrapPrice',
+          'Chế độ offline: Giá tham khảo (Nghìn VNĐ/TB/tháng): VPSTTT 111k | FshareStorage 200k–300k | Cloudzone ~350k | Hướng đề xuất FTI 450k–650k | VNPT 750k–900k | Viettel 800k–1.300k | AWS Glacier ~26k lưu + ~2.870k phí rút chuẩn 1 lần.',
+          {
+            type: 'bar',
+            data: {
+              labels: [
+                'VPSTTT S3 (mua thêm)',
+                'FshareStorage (200k–300k)',
+                'Cloudzone Box (1 TB)',
+                'Hướng đề xuất (Lưu lạnh)',
+                'Hướng đề xuất (Sao lưu an toàn)',
+                'VNPT Object (750k–900k)',
+                'Viettel Object (800k–1.300k)',
+                'AWS Glacier (Lưu + 1 lần rút)'
+              ],
+              datasets: [
+                {
+                  label: 'Giá lưu trữ tham khảo (Nghìn đ/TB/th)',
+                  data: [111, 250, 350, 450, 650, 800, 900, 26],
+                  backgroundColor: ['#94A3B8', '#C2410C', '#94A3B8', '#005BAA', '#047857', '#64748B', '#475569', '#CBD5E1'],
+                  stack: 'p',
+                  borderRadius: 3
+                },
+                {
+                  label: 'Phí rút dữ liệu chuẩn 1 lần (Nghìn đ/TB)',
+                  data: [0, 0, 0, 0, 0, 0, 0, 2870],
+                  backgroundColor: '#991B1B',
+                  stack: 'p',
+                  borderRadius: 3
+                }
+              ]
+            },
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { position: 'bottom' } },
+              scales: {
+                x: { stacked: true, beginAtZero: true, title: { display: true, text: 'Nghìn VNĐ / TB' } },
+                y: { stacked: true }
+              }
+            }
+          }
+        );
+
+        safeChart('vip', 'chartVip', 'wrapVip',
+          'Chế độ offline: Giả định 10% (165 KH / 293,7 TB) đạt doanh thu năm ước tính 704,9 Tr (mức 200k/TB) đến 1.057,3 Tr (mức 300k/TB).',
+          {
+            type: 'bar',
+            data: {
+              labels: ['DT Năm (200k/TB)', 'DT Năm (300k/TB)'],
+              datasets: [{
+                label: 'Triệu VNĐ / Năm',
+                data: [704.9, 1057.3],
+                backgroundColor: ['#005BAA', '#C2410C'],
+                borderRadius: 6
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { y: { beginAtZero: true, title: { display: true, text: 'Triệu VNĐ / Năm' } } }
+            }
+          }
+        );
+      }
+
+      /* ==================== CUỘN TRANG HAI CHIỀU (MỞ DẦN & ẨN LẠI) ==================== */
+      function initScrollExperience() {
+        try {
+          var blocks = document.querySelectorAll('.reveal-block');
+          var navLinks = document.querySelectorAll('.nav-link');
+          var sections = document.querySelectorAll('section[id]');
+          var ticking = false;
+
+          document.body.classList.add('js-scroll-reveal');
+
+          function updateOnScroll() {
+            ticking = false;
+            var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+            var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+            var docH = document.documentElement.scrollHeight || 0;
+            var atBottom = (scrollY + vh >= docH - 28);
+            var triggerY = vh * 0.85;
+
+            for (var i = 0; i < blocks.length; i++) {
+              var rect = blocks[i].getBoundingClientRect();
+              if (atBottom || rect.top <= triggerY) {
+                blocks[i].classList.add('is-revealed');
+              } else {
+                blocks[i].classList.remove('is-revealed');
+              }
+            }
+
+            var currentId = 'p1';
+            var headerOffset = 130;
+            for (var j = 0; j < sections.length; j++) {
+              var sec = sections[j];
+              if (sec.offsetParent === null) continue;
+              var sRect = sec.getBoundingClientRect();
+              if (sRect.top <= headerOffset) {
+                currentId = sec.getAttribute('id');
+              }
+            }
+            for (var k = 0; k < navLinks.length; k++) {
+              navLinks[k].classList.toggle('active', navLinks[k].getAttribute('data-sec') === currentId);
+            }
+          }
+
+          function requestUpdate() {
+            if (!ticking) {
+              ticking = true;
+              if (typeof window.requestAnimationFrame === 'function') {
+                window.requestAnimationFrame(updateOnScroll);
+              } else {
+                setTimeout(updateOnScroll, 16);
+              }
+            }
+          }
+
+          window.addEventListener('scroll', requestUpdate, { passive: true });
+          window.addEventListener('resize', requestUpdate, { passive: true });
+          window.addEventListener('hashchange', function () { setTimeout(requestUpdate, 80); });
+
+          updateOnScroll();
+        } catch (e) {
+          document.body.classList.remove('js-scroll-reveal');
+        }
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') window.closeModal();
+      });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        try {
+          window.renderStage(4);
+          window.switchMockup('dashboard');
+          window.selectSalesSeg(0);
+          window.filterComp('ALL');
+          window.renderVert(0);
+          window.selectOrg('P1');
+          initCharts();
+          window.calcVipSim(10);
+          initScrollExperience();
+        } catch (err) {}
+      });
+    })();
+  </script>
+</body>
+</html>
