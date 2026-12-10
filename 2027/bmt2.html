@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tour BMT 2026 • Playbook Chuẩn v3.0 (10/12/2026)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { scroll-behavior: smooth; }
+    body { background: #f6f5f1; color: #111827; font-family: 'Be Vietnam Pro', system-ui, sans-serif; margin: 0; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .hidden { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .nav-tab { white-space: nowrap; transition: all 0.15s ease; border-bottom: 3px solid transparent; cursor: pointer; }
+    .nav-tab:hover:not(.active) { color: #93c5fd; background: rgba(255,255,255,0.06); }
+    .nav-tab.active { color: #fbbf24; border-bottom-color: #fbbf24; font-weight: 800; background: rgba(251,191,36,0.08); }
+    .card { background: #ffffff; border: 1px solid #e5e2d9; border-radius: 1rem; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
+    .inp { width: 100%; border: 1px solid #cbd5e1; border-radius: 0.65rem; padding: 0.5rem 0.75rem; font-size: 0.8rem; background: #fff; color: #0f172a; box-sizing: border-box; }
+    .inp:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+    .chart-box { position: relative; width: 100%; height: 235px; }
+    @media print { header nav, .no-print { display: none !important; } .tab-view { display: block !important; page-break-after: always; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+<header class="bg-slate-950 text-white sticky top-0 z-50 shadow-lg border-b border-slate-800">
+  <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 text-slate-950 font-black text-xs flex flex-col items-center justify-center shrink-0 leading-tight">
+        <span>BMT</span><span class="text-[9px]">v3.0</span>
+      </div>
+      <div>
+        <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider">
+          <span class="text-amber-400">KHỐI ANHCT • 80 NGƯỜI</span>
+          <span class="text-slate-600">|</span>
+          <span class="text-emerald-400">10–13/12/2026</span>
+          <span id="hdrUpdated" class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">10/12/2026</span>
+        </div>
+        <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-snug">Tour Buôn Ma Thuột 2026 — Playbook Tinh Gọn</h1>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 text-[11px] no-print">
+      <span class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold mono">VN1411 • D3USLP</span>
+      <button onclick="exportJSON()" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold">Lưu JSON</button>
+      <label class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer font-semibold">
+        Mở JSON<input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+      </label>
+    </div>
+  </div>
+  <nav class="bg-slate-900/95 border-t border-slate-800 px-2 sm:px-4 overflow-x-auto no-scrollbar no-print">
+    <div class="max-w-6xl mx-auto flex space-x-1 min-w-max">
+      <button onclick="goTab('t1')" id="nav-t1" class="nav-tab active px-3 py-2.5 text-xs text-slate-300">1. Lịch trình &amp; Xe/Bay</button>
+      <button onclick="goTab('t2')" id="nav-t2" class="nav-tab px-3 py-2.5 text-xs text-slate-300">2. 80 Người &amp; Ảnh</button>
+      <button onclick="goTab('t3')" id="nav-t3" class="nav-tab px-3 py-2.5 text-xs text-slate-300">3. Giao lưu &amp; Áo MU</button>
+      <button onclick="goTab('t4')" id="nav-t4" class="nav-tab px-3 py-2.5 text-xs text-pink-300 font-semibold">4. 20 Bài Quẩy</button>
+      <button onclick="goTab('t5')" id="nav-t5" class="nav-tab px-3 py-2.5 text-xs text-rose-300 font-semibold">5. Trị Bia Rượu</button>
+      <button onclick="goTab('t6')" id="nav-t6" class="nav-tab px-3 py-2.5 text-xs text-emerald-300 font-semibold">6. Đồ &amp; Việc</button>
+      <button onclick="goTab('t7')" id="nav-t7" class="nav-tab px-3 py-2.5 text-xs text-amber-300 font-semibold">7. About &amp; info=1</button>
+    </div>
+  </nav>
+</header>
+
+<main class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+  <!-- TAB 1: LICH TRINH, XE TIEN OANH, VN1411 & THOI TIET CHOT 10/12 -->
+  <section id="t1" class="tab-view space-y-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+      <div class="card p-4 border-l-4 border-l-amber-500 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <strong class="text-sm font-black text-amber-900">CHIỀU ĐI: XE TIẾN OANH (TỐI NAY 10/12)</strong>
+          <span class="mono px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">1900 6084</span>
+        </div>
+        <p class="text-slate-800 leading-relaxed">
+          • <strong>Đoàn:</strong> DNSHCM + ODSHCM • <strong>Có mặt:</strong> <span class="text-rose-700 font-black">21h30</span>.<br>
+          • <strong>Điểm đón:</strong> BXMĐ cũ (292 Đinh Bộ Lĩnh, Bình Thạnh) → <strong>Cổng 2, Quầy 70</strong>.<br>
+          • <strong>Chạy:</strong> <strong>22h00</strong> → <strong>06h00 sáng 11/12</strong> trả tại <strong>KS Dakruco</strong> (30 Nguyễn Chí Thanh).<br>
+          • <strong>Về Mường Thanh:</strong> <span class="font-bold text-blue-800">Đi bộ ~300m (4–5p)</span> sang 81 Nguyễn Tất Thành.
+        </p>
+      </div>
+      <div class="card p-4 border-l-4 border-l-blue-600 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <strong class="text-sm font-black text-blue-900">CHIỀU VỀ: VN1411 (SÁNG CN 13/12)</strong>
+          <span class="mono px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-bold">A321 • T3 SGN</span>
+        </div>
+        <p class="text-slate-800 leading-relaxed">
+          • <strong>Bay:</strong> <strong>07h35 – 08h35</strong> • <strong>PNR:</strong> <code class="mono font-bold text-rose-700">D3USLP</code> • <strong>Traveloka:</strong> <code class="mono font-bold">1415446877</code>.<br>
+          • <strong>Check-in online:</strong> Mở <strong>07h35 sáng T7 12/12</strong> (làm ngay trên xe đi Lăk).<br>
+          • <strong>Sáng CN:</strong> 04h45 dậy → 05h25 taxi (Xanh SM <code class="mono font-bold">1900 2088</code> / Mai Linh <code class="mono font-bold">1055</code>) ghép nhóm <strong>13 người</strong> → đóng quầy 06h55.<br>
+          • <strong>Hạ cánh:</strong> <span class="font-bold text-rose-700">Nhà ga T3 Tân Sơn Nhất</span> (lối 18E/C2 – Trần Quốc Hoàn).
+        </p>
+      </div>
+    </div>
+
+    <div class="card p-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <strong class="text-xs font-black uppercase text-emerald-800">Thời tiết Chốt 10/12/2026: NẮNG ĐẸP • 0% MƯA TẠI BMT</strong>
+        <span class="text-[11px] text-slate-500">Độ ẩm 45–51% • Đêm/sáng 20–22°C • Trưa 30–32°C (Lăk T7 phòng mưa nhẹ cục bộ)</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong class="block">T5 10/12 (Lên xe)</strong><span class="text-amber-700 font-extrabold">20° – 32°C</span><span class="block text-[10px] text-emerald-700 font-bold">Quang đãng • Mưa 1–5%</span></div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong class="block">T6 11/12 (Dray Nur)</strong><span class="text-amber-700 font-extrabold">20° – 31°C</span><span class="block text-[10px] text-emerald-700 font-bold">Mây rải rác • Mưa 0%</span></div>
+        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200"><strong class="block">T7 12/12 (Lăk &amp; Gala)</strong><span class="text-amber-800 font-extrabold">21° – 32°C</span><span class="block text-[10px] text-emerald-700 font-bold">Đẹp nhất • BMT 0% mưa</span></div>
+        <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200"><strong class="block">CN 13/12 (Bay 7h35)</strong><span class="text-blue-800 font-extrabold">20° – 32°C</span><span class="block text-[10px] text-emerald-700 font-bold">Mây thưa • Mưa 0%</span></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+      <div class="card p-4 space-y-1.5">
+        <span class="mono text-[10px] font-black px-2 py-0.5 rounded bg-emerald-700 text-white">NGÀY 1 • THỨ SÁU 11/12</span>
+        <ul class="space-y-1 text-slate-800 leading-relaxed">
+          <li><strong>06h00:</strong> Dakruco → đi bộ 300m sang Mường Thanh gửi đồ, thay đồ đi chùa.</li>
+          <li><strong>06h45:</strong> Ăn *Bún chìa Cô Chua* (224 Nguyễn Tất Thành) / *Phở Khô 99* + cafe.</li>
+          <li><strong>09h30:</strong> Bảo tàng Đắk Lắk (ko phải BT Cà phê) &amp; Chùa Khải Đoan.</li>
+          <li><strong>11h30–13h00:</strong> Ăn trưa → nhận phòng nghỉ.</li>
+          <li><strong>14h30:</strong> **Xe 2** đi Thác Dray Nur → 17h30 về ăn tối (uống giữ sức).</li>
+        </ul>
+      </div>
+      <div class="card p-4 border-2 border-amber-400 space-y-1.5">
+        <span class="mono text-[10px] font-black px-2 py-0.5 rounded bg-amber-600 text-white">NGÀY 2 • THỨ BẢY 12/12</span>
+        <ul class="space-y-1 text-slate-800 leading-relaxed">
+          <li><strong>07h30:</strong> Đi Huyện Lăk. **07h35 check-in online VN1411 (`D3USLP`)!**</li>
+          <li><strong>Sáng–Trưa:</strong> Xe công nông Thác Bìm Bịp / làng gốm M'Nông; trưa né bộ lòng heo.</li>
+          <li><strong>16h30:</strong> Về KS **tắm trước khi nhậu**, xếp 90% vali, đặt taxi 05h25, mặc **áo MU + khoác mỏng**.</li>
+          <li><strong>18h30:</strong> **GALA** — Nghe tin 2027, chúc 3 vòng, quẩy 20 bài. **Hard Stop rượu 21h30!**</li>
+        </ul>
+      </div>
+      <div class="card p-4 space-y-1.5">
+        <span class="mono text-[10px] font-black px-2 py-0.5 rounded bg-blue-700 text-white">NGÀY 3 • CHỦ NHẬT 13/12</span>
+        <ul class="space-y-1 text-slate-800 leading-relaxed">
+          <li><strong>04h45:</strong> Dậy uống nước ấm/trà gừng (*cấm Paracetamol*).</li>
+          <li><strong>05h10–05h25:</strong> Check-out nhanh, ghép taxi nhóm 13 người ra BMV.</li>
+          <li><strong>06h00–07h05:</strong> Cà phê 1-1 tỉnh táo cùng **Anh Sơn &amp; Anh Thảo (DSP)**.</li>
+          <li><strong>07h35–08h35:</strong> Bay VN1411 về **Nhà ga T3 Tân Sơn Nhất**.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card p-4 space-y-2 text-xs">
+      <div class="flex items-center justify-between">
+        <strong class="text-slate-900 font-black">Ghi chú Nhanh Số Phòng &amp; Công bố Gala 2027 (Tự lưu)</strong>
+        <span class="text-[11px] text-emerald-700 font-semibold">Auto-Save</span>
+      </div>
+      <textarea id="quickNote" rows="3" oninput="saveNote()" placeholder="Ghi số phòng Mường Thanh, bạn cùng phòng, và gạch đầu dòng công bố B2B 2027..." class="inp"></textarea>
+    </div>
+  </section>
+
+  <!-- TAB 2: 80 NGUOI CAP NHAT 10/12 & LUU ANH -->
+  <section id="t2" class="tab-view hidden space-y-4">
+    <div class="card p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
+        <div>
+          <strong class="text-sm font-black text-slate-900">Kho Lưu Ảnh Tham Chiếu (Nhân sự 2024 / Sơ đồ Phòng / Lịch trình)</strong>
+          <p class="text-[11px] text-slate-500">Nén nhẹ và lưu ngoại tuyến trên trình duyệt để xem nhanh khi đi xe.</p>
+        </div>
+        <label class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer shrink-0">
+          + Thêm Ảnh
+          <input type="file" accept="image/*" multiple onchange="addGalleryImages(event)" class="hidden" />
+        </label>
+      </div>
+      <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
+    </div>
+
+    <div class="card p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
+        <div>
+          <strong class="text-sm font-black text-slate-900">Danh bạ 80 Thành viên (Chốt 10/12 • Bấm Avatar gắn ảnh)</strong>
+          <p class="text-[11px] text-slate-500">42 HN • 38 HCM (19 ko ăn trưa 13/12) • Bay sớm VN1411: 13 HCM • Xe 08h30: 5 HCM • Bay 09h35: 6 HN</p>
+        </div>
+        <span id="pCount" class="mono text-xs font-black px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900">80 / 80</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+        <input id="qName" oninput="renderPeople()" placeholder="Tìm tên, account..." class="inp col-span-2 sm:col-span-1" />
+        <select id="qReg" onchange="renderPeople()" class="inp font-semibold">
+          <option value="ALL">Cả 2 Miền (80)</option>
+          <option value="HN">Miền Bắc – HN (42)</option>
+          <option value="HCM">Miền Nam – HCM (38)</option>
+        </select>
+        <select id="qBus" onchange="renderPeople()" class="inp font-semibold">
+          <option value="ALL">Cả 2 Xe</option>
+          <option value="Xe 1">Xe 1 — DSP (40)</option>
+          <option value="Xe 2">Xe 2 — BGĐ/ODS/DNS (40)</option>
+        </select>
+        <select id="qTag" onchange="renderPeople()" class="inp font-semibold">
+          <option value="ALL">Mọi Nhóm</option>
+          <option value="LEAD">7 Sếp + Admin (8)</option>
+          <option value="EARLY">Bay sớm HCM 7h30–40 (13)</option>
+          <option value="XE830">Xe sớm HCM 08h30 (5)</option>
+          <option value="EARLY_HN">Bay sớm HN 09h35 (6)</option>
+          <option value="BUS22">Xe đêm 22h (30)</option>
+          <option value="BDAY">Sinh nhật T12 (12)</option>
+          <option value="ODS">ODS &amp; PKD3</option>
+          <option value="DSP">DSP</option>
+          <option value="DNS">DNS / Khối</option>
+        </select>
+        <button onclick="resetPeopleFilter()" class="px-3 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 font-bold text-slate-800">Đặt lại</button>
+      </div>
+      <input type="file" id="avatarPicker" accept="image/*" class="hidden" onchange="onAvatarPicked(event)" />
+      <div class="overflow-x-auto max-h-[520px] border border-slate-200 rounded-xl">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead class="bg-slate-900 text-white sticky top-0 z-10">
+            <tr><th class="p-2">Ảnh</th><th class="p-2">Họ tên &amp; Đơn vị</th><th class="p-2">Miền/Xe</th><th class="p-2">Sinh nhật</th><th class="p-2">Giờ đi → Giờ về &amp; Ghi chú (10/12)</th></tr>
+          </thead>
+          <tbody id="peopleBody" class="divide-y divide-slate-200 bg-white"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: GIAO LUU & AO MU -->
+  <section id="t3" class="tab-view hidden space-y-4">
+    <div class="card p-4 bg-gradient-to-r from-red-950 to-slate-900 text-white space-y-1.5 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <strong class="text-amber-400 text-sm">Chiến thuật Áo MU Đêm Gala (10/12)</strong>
+        <span class="mono px-2 py-0.5 rounded bg-red-600 font-bold">Thắng Coventry 3–1 • Hòa Leipzig 1–1 • Pochettino</span>
+      </div>
+      <p class="text-slate-200 leading-relaxed">Câu đáp tự trào: <em>"Thắng Coventry 3–1, hòa Leipzig 1–1 rồi anh ơi! Dám mặc áo MU lúc vừa thay HLV mới chứng minh độ lì đòn vượt bão tái cấu trúc của anh em mình!"</em> (Khoác blazer/bomber mỏng lúc sếp phát biểu, mở áo khoe sắc đỏ khi chụp hình &amp; quẩy).</p>
+    </div>
+
+    <div class="card p-4 space-y-2.5 text-xs">
+      <strong class="text-sm font-black text-slate-900 block border-b pb-1.5">Nhịp Giao Lưu Từng Buổi (Nghi thức Bắc – Nam)</strong>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-blue-900 block">1. Xe đêm 10/12 &amp; Sáng 11/12</strong><p class="mt-1 text-slate-700">Ấm áp cùng đoàn DNSHCM &amp; ODSHCM, ăn sáng cùng anh Sơn.</p></div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-emerald-900 block">2. Chiều 11/12 &amp; Ngày 12/12</strong><p class="mt-1 text-slate-700">Phá băng nhóm HN (Trần Thế Anh, Trần Độ) trên Xe 2 &amp; làng gốm; tối 11/12 uống giữ sức.</p></div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><strong class="text-amber-900 block">3. Gala 12/12 (Đúng lễ)</strong><p class="mt-1 text-slate-700">Rót 80%, nâng 2 tay thấp ly hơn sếp, chúc kèm SN (AnhCT 8/12, Long 9/12, Chiến 10/12, Sơn 15/12), <strong>bắt tay sau khi uống</strong>.</p></div>
+        <div class="p-3 rounded-xl bg-blue-50 border border-blue-200"><strong class="text-blue-900 block">4. Phòng chờ 13/12 (06h15)</strong><p class="mt-1 text-slate-700">Cà phê 1-1 tỉnh táo cùng anh Thảo (DSP) &amp; anh Sơn, hẹn 15p văn phòng tuần sau.</p></div>
+      </div>
+    </div>
+
+    <div class="card p-4 space-y-3">
+      <strong class="text-sm font-black text-slate-900 block border-b pb-1.5">4 Câu Chúc Rượu &amp; Phản Hồi Chuẩn (Chép 1 Chạm)</strong>
+      <div id="scriptsBox" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 20 BAI QUAY -->
+  <section id="t4" class="tab-view hidden space-y-4">
+    <div class="card p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase text-pink-700">Playlist Quẩy Tập Thể 2 Miền</span>
+          <h2 class="text-base font-black text-slate-900">List 20 Bài Hát Hát Dần (Mở Nhanh Karaoke YouTube)</h2>
+        </div>
+        <span id="songDoneBadge" class="mono text-xs font-black px-2.5 py-1 rounded-lg bg-pink-100 text-pink-900">Đã hát: 0 / 20</span>
+      </div>
+      <div class="flex flex-wrap gap-1.5 text-xs">
+        <button onclick="filterSongs('ALL')" id="sf-ALL" class="sf-btn px-3 py-1 rounded-full bg-slate-900 text-white font-bold">Tất cả (20)</button>
+        <button onclick="filterSongs('HOT')" id="sf-HOT" class="sf-btn px-3 py-1 rounded-full bg-slate-200 text-slate-800 font-semibold">1. Hot Trend (5)</button>
+        <button onclick="filterSongs('GALA')" id="sf-GALA" class="sf-btn px-3 py-1 rounded-full bg-slate-200 text-slate-800 font-semibold">2. Quẩy Gala (5)</button>
+        <button onclick="filterSongs('XUA')" id="sf-XUA" class="sf-btn px-3 py-1 rounded-full bg-slate-200 text-slate-800 font-semibold">3. Sơn Tùng &amp; Rock (5)</button>
+        <button onclick="filterSongs('VUI')" id="sf-VUI" class="sf-btn px-3 py-1 rounded-full bg-slate-200 text-slate-800 font-semibold">4. Yêu Đời &amp; Kết (5)</button>
+      </div>
+      <div id="songsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: TRI BIA RUOU -->
+  <section id="t5" class="tab-view hidden space-y-4">
+    <div class="card p-4 border-l-4 border-l-rose-600 bg-rose-50/60 space-y-2 text-xs">
+      <strong class="text-sm font-black text-rose-900 block">5 ĐIỀU CẤM KỴ KHI UỐNG NHIỀU BIA RƯỢU</strong>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-rose-950">
+        <div class="p-2.5 rounded-lg bg-white border border-rose-200"><strong>1. CẤM Paracetamol</strong><br>Panadol + cồn sinh độc chất NAPQI hoại tử gan cấp; né Aspirin.</div>
+        <div class="p-2.5 rounded-lg bg-white border border-rose-200"><strong>2. CẤM Tắm đêm ngay</strong><br>Dễ tụt đường huyết, đột quỵ (trời 20°C). Tắm TRƯỚC 18h30!</div>
+        <div class="p-2.5 rounded-lg bg-white border border-rose-200"><strong>3. Ko trộn + Né Gas</strong><br>Ko trộn bia/rượu sim/mạnh; CO₂ trong nước gas đẩy cồn ngấm cực nhanh.</div>
+        <div class="p-2.5 rounded-lg bg-white border border-rose-200"><strong>4. Né Trà đặc / Cafe</strong><br>Trà đặc lúc say kích ứng dạ dày; cafe không hạ cồn, gây mất nước.</div>
+        <div class="p-2.5 rounded-lg bg-white border border-rose-200"><strong>5. Ko thuốc chống nôn</strong><br>Giữ độc chất; ai lơ mơ đặt nằm nghiêng &amp; gọi y tế, không ép uống gì.</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+      <div class="card p-4 space-y-1 border-t-4 border-t-blue-600">
+        <strong class="text-sm font-black text-blue-900 block">TRƯỚC UỐNG (30–60p)</strong>
+        <p class="text-slate-700 leading-relaxed">• Ăn hết chén súp hải sản + bánh bao lót dạ (ko để bụng đói).<br>• Uống 1 cốc nước hoặc sữa chua.<br>• TPBVSK giải rượu chỉ hỗ trợ giảm mệt, ko tăng tửu lượng.</p>
+      </div>
+      <div class="card p-4 space-y-1 border-t-4 border-t-amber-500">
+        <strong class="text-sm font-black text-amber-900 block">TRONG UỐNG (Giữ nhịp)</strong>
+        <p class="text-slate-700 leading-relaxed">• **Quy tắc 1–1:** 1 ly rượu = 1 cốc nước lọc.<br>• **Rót 1/2 ly (25–30 ml)** khi chúc vòng.<br>• **Hard Stop 21h30 tối 12/12**; trưa 12/12 né bộ lòng heo tránh gout.</p>
+      </div>
+      <div class="card p-4 space-y-1 border-t-4 border-t-emerald-600">
+        <strong class="text-sm font-black text-emerald-900 block">SAU UỐNG &amp; 04h45</strong>
+        <p class="text-slate-700 leading-relaxed">• Uống **500 ml Oresol/Pocari ấm** (hoặc nước dừa/cam/mía).<br>• **Trà gừng mật ong** / bột sắn dây giảm buồn nôn &amp; nhức đầu.<br>• Ăn nhẹ cháo trắng/phở gà/trứng luộc hoặc chuối.</p>
+      </div>
+    </div>
+
+    <div class="card p-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <strong class="text-xs font-black uppercase text-slate-800">Mô phỏng Thải trừ Cồn Rượu Sim (Nam 70kg • 18:30 → Dậy 04:45)</strong>
+        <span class="text-[11px] font-bold text-rose-700">Ngưỡng an toàn: ≤500ml vang 14% hoặc ≤250ml ngâm 28%</span>
+      </div>
+      <div class="chart-box"><canvas id="chartBac"></canvas></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: DO TREKKING & VIEC TUNG BUOC -->
+  <section id="t6" class="tab-view hidden space-y-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-5 card p-4 space-y-3">
+        <div class="flex items-center justify-between border-b pb-2">
+          <strong class="text-sm font-black text-slate-900">Đồ Trekking, Xe đêm &amp; Bay (≤8 kg)</strong>
+          <span id="packPct" class="mono text-xs font-black text-emerald-700">0%</span>
+        </div>
+        <div id="packBox" class="space-y-1.5 text-xs"></div>
+      </div>
+      <div class="lg:col-span-7 card p-4 space-y-3">
+        <div class="flex items-center justify-between border-b pb-2">
+          <strong class="text-sm font-black text-slate-900">Việc Cần Làm Từng Bước (10/12 – 15/12)</strong>
+          <span id="stepPct" class="mono text-xs font-black text-blue-700">0%</span>
+        </div>
+        <div id="stepBox" class="space-y-2 text-xs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 7: ABOUT & INFO=1 -->
+  <section id="t7" class="tab-view hidden space-y-4">
+    <div id="infoBanner" class="hidden p-4 rounded-xl bg-slate-950 text-white border-2 border-amber-400 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div>
+        <strong class="text-amber-400 block uppercase">Chế độ Tham chiếu &amp; Cập nhật Ngày mới (?info=1 / &amp;info=1)</strong>
+        <span>Tự động mở Tab About theo tham số <code class="mono text-emerald-300">info=1</code>.</span>
+      </div>
+      <button onclick="goTab('t1')" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-black">Vào Lịch trình →</button>
+    </div>
+    <div class="card p-5 space-y-4 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2.5">
+        <div>
+          <strong class="text-base font-black text-slate-900 block">About: Tour BMT 2026 Playbook v3.0</strong>
+          <span class="text-slate-500">Cập nhật: 10/12/2026 • Đủ 80 nhân sự chốt mới • Lưu 100% cục bộ</span>
+        </div>
+        <button onclick="clearAllLocal()" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold">Xóa dữ liệu cục bộ</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2">
+          <strong class="text-blue-900 text-sm block">1. Link Tham chiếu &amp; Tạo <code class="mono">&amp;info=1</code></strong>
+          <p>• <strong>Career Survival v4.2:</strong> <a href="https://gemini.google.com/app/cf8d84da8afb48bc" target="_blank" class="mono text-blue-700 underline break-all">https://gemini.google.com/app/cf8d84da8afb48bc</a></p>
+          <p>• <strong>Career Survival v3.0:</strong> <a href="https://gemini.google.com/app/dcce990b3fd28a5e" target="_blank" class="mono text-blue-700 underline break-all">https://gemini.google.com/app/dcce990b3fd28a5e</a></p>
+          <div class="pt-2 border-t border-blue-200 space-y-1.5">
+            <label class="font-bold block">Dán link Gemini phiên này để tạo permalink <code class="mono">&amp;info=1</code>:</label>
+            <input id="inpGem" oninput="updateLink()" placeholder="https://gemini.google.com/app/..." class="inp mono" />
+            <div>Permalink: <span id="outGem" class="mono font-bold text-blue-800 break-all"></span></div>
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+          <strong class="text-emerald-900 text-sm block">2. Hướng dẫn Cập nhật Ngày mới</strong>
+          <ol class="list-decimal pl-4 space-y-1.5 text-slate-800 leading-relaxed">
+            <li><strong>Trên điện thoại:</strong> Ghi chú Tab 1, gắn ảnh Tab 2, tích bài hát Tab 4 &amp; checklist Tab 6 → bấm <strong>Lưu JSON</strong>.</li>
+            <li><strong>Sửa mã nguồn:</strong> Mở bằng Notepad/VS Code, tìm <code class="mono bg-amber-100 px-1 rounded font-bold">VÙNG CẬP NHẬT DỮ LIỆU</code> sửa mảng <code class="mono">PEOPLE</code> / <code class="mono">SONGS</code> → Lưu.</li>
+            <li><strong>Mở thẳng hướng dẫn:</strong> Thêm <code class="mono">?info=1</code> vào cuối đường dẫn tệp.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="imgModal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+  <img id="modalImg" src="" alt="Preview" class="max-w-full max-h-[85vh] rounded-xl shadow-2xl border-2 border-white" />
+</div>
+
+<footer class="bg-slate-950 text-slate-400 text-[11px] py-3.5 border-t border-slate-800 mt-6">
+  <div class="max-w-6xl mx-auto px-4 flex flex-wrap justify-between gap-2">
+    <div>Tour Buôn Ma Thuột 2026 • Khối AnhCT Playbook v3.0 (10/12/2026)</div>
+    <div>Thông tin sức khỏe mang tính tham khảo; toàn bộ ảnh và ghi chú lưu cục bộ trên máy bạn.</div>
+  </div>
+</footer>
+
+<script>
+/* === VÙNG CẬP NHẬT DỮ LIỆU (CHỐT 10/12/2026) === */
+const APP_CFG = {
+  UPDATED: '10/12/2026',
+  REF_GEMINI: 'https://gemini.google.com/app/cf8d84da8afb48bc',
+  CURRENT_GEMINI: ''
+};
+
+// [id, name, acc, reg, bus, unit, dob, note, tags]
+const PEOPLE = [
+  [1,"Chu Thế Anh","AnhCT","HN","Xe 2","BGĐ Khối (GĐCC)","08/12/1983","12h35 11/12 → 09h35 13/12 • Ko ăn trưa 11 & 13, phòng cùng LongNT","LEAD EARLY_HN BDAY ODS"],
+  [2,"Nguyễn Tiến Long","LongNT10","HN","Xe 2","BGĐ Khối (PGĐCC)","09/12/1986","11h20 11/12 → 14h00 13/12 • Ko đi sáng 11, phòng cùng AnhCT","LEAD BDAY DSP"],
+  [3,"Vương Quốc Thông","ThôngVQ","HN","Xe 1","TTKD DSP (PGĐ)","08/07/1987","11h20 11/12 → 14h00 13/12 • Ko đi sáng 11, phòng cùng ThảoNT","LEAD DSP"],
+  [4,"Nguyễn Thị Trang Nhung","","HN","Xe 1","DSP MB (2024)","04/12/1985","11h35 11/12 → 14h00 13/12 • Ko đi sáng 11","BDAY DSP"],
+  [5,"Hoàng Thành Minh","","HN","Xe 1","DSP MB","09/09/1987","11h20 10/12 → 19h30 13/12 • Phòng cùng Viết Chiến","DSP"],
+  [6,"Trần Tuấn Dũng","","HN","Xe 1","DSP MB","18/08/1987","11h20 11/12 → 14h00 13/12 • Ko đi sáng 11","DSP"],
+  [7,"Trịnh Văn Dương","","HN","Xe 1","DSP MB","10/07/1989","11h20 10/12 → 14h00 13/12","DSP"],
+  [8,"Phùng Thị Thu Hằng","","HN","Xe 1","Admin Tour • DSP MB","08/10/1993","11h20 10/12 → 14h00 13/12 • Phòng King cùng Long Anh","LEAD DSP"],
+  [9,"Nguyễn Long Anh","","HN","Xe 1","DSP MB","30/01/1993","11h20 10/12 → 14h00 13/12 • Phòng King cùng Thu Hằng","DSP"],
+  [10,"Nguyễn Viết Chiến","","HN","Xe 1","DSP MB","14/01/1986","11h20 10/12 → 19h30 13/12","DSP"],
+  [11,"Phạm Anh Tuấn","","HN","Xe 1","DSP MB","08/09/1996","11h20 11/12 → 14h00 13/12 • Ko đi sáng 11","DSP"],
+  [12,"Vũ Thanh Hải","","HN","Xe 1","DSP MB","17/08/1999","11h35 10/12 → 14h00 13/12","DSP"],
+  [13,"Nguyễn Đức Thành","","HN","Xe 1","DSP MB","08/06/1991","11h20 10/12 → 19h30 13/12","DSP"],
+  [14,"Trịnh Trung Thắng","","HN","Xe 1","DSP MB","13/04/1994","07h10 10/12 → 14h00 13/12","DSP"],
+  [15,"Phan Đức Trường","","HN","Xe 1","DSP MB","20/01/1999","11h20 10/12 → 19h30 13/12","DSP"],
+  [16,"Phạm Thị Dịu","","HN","Xe 1","DSP MB (2024)","14/01/1989","11h20 10/12 → 19h30 13/12","DSP"],
+  [17,"Nguyễn Hồng Nga","","HN","Xe 1","DSP MB","25/11/1991","11h35 11/12 → 14h00 13/12 • Ko đi sáng 11","DSP"],
+  [18,"Nguyễn Thu Huyền","","HN","Xe 1","DSP MB (2024)","27/06/1991","11h35 11/12 → 14h00 13/12 • Ko đi sáng 11","DSP"],
+  [19,"Phạm Thúy Anh","","HN","Xe 1","DSP MB","22/10/1995","11h35 11/12 → 15h10 13/12 • Ko đi sáng 11","DSP"],
+  [20,"Đặng Nam Anh","","HN","Xe 1","DSP MB","09/12/1997","11h35 11/12 → 15h10 13/12 • Phòng 3, ko đi sáng 11","BDAY DSP"],
+  [21,"Nông Thế Hoàng","","HN","Xe 1","DSP MB (2024)","14/10/1990","11h20 11/12 → 14h00 13/12 • Phòng 3, ko đi sáng 11","DSP"],
+  [22,"Nguyễn Đức Hoàng","","HN","Xe 1","DSP MB (2024)","27/05/1996","07h10 12/12 → 14h00 13/12 • Chỉ tham gia được từ Gala","DSP"],
+  [23,"Lưu Hoàng Ngân","","HN","Xe 1","DSP MB (2024)","16/06/1990","11h35 10/12 → 19h30 13/12","DSP"],
+  [24,"Đinh Thị Thanh Nhàn","","HN","Xe 1","DSP MB","01/11/1991","07h10 10/12 → 14h00 13/12","DSP"],
+  [25,"Nguyễn Kim Oanh","","HN","Xe 1","DSP MB (2024)","17/12/2001","07h10 10/12 → 14h00 13/12","BDAY DSP"],
+  [26,"Lưu Hồng Liên","","HN","Xe 1","DSP MB (2024)","07/02/1982","07h10 10/12 → 09h00 12/12 • 2n1đ ko Gala, tự đặt KS","DSP"],
+  [27,"Nguyễn Thị Ngọc Ánh","","HN","Xe 2","ODS MB (2024)","14/03/1986","07h10 10/12 → 14h00 13/12","ODS"],
+  [28,"Trần Đăng Việt","","HN","Xe 2","ODS MB (2024)","06/10/1999","Trống giờ bay • Phòng cùng Hoài Linh","ODS"],
+  [29,"Phạm Hoài An","AnPH10","HN","Xe 2","ODS MB (2024)","12/09/1997","22h 10/12 → 14h00 13/12","BUS22 ODS"],
+  [30,"Mai Hoài Linh","","HN","Xe 2","ODS MB (2024)","05/11/1993","07h10 11/12 → 09h35 13/12 • Bay VNA, ko ăn trưa 13","EARLY_HN ODS"],
+  [31,"Lê Minh Châu","","HN","Xe 2","ODS MB (2024)","27/05/1993","07h10 10/12 → 14h00 13/12","ODS"],
+  [32,"Tạ Long Hải","","HN","Xe 2","ODS MB (2024)","27/07/1992","12h40 11/12 → 15h10 13/12 • Ko ăn trưa & ko đi sáng 11","ODS"],
+  [33,"Nguyễn Văn Hưng","Hungnv253","HN","Xe 2","ODS MB","17/06/1990","11h20 11/12 → 14h00 13/12 • Ko đi sáng 11","ODS"],
+  [34,"Trần Độ","Dot3","HN","Xe 2","ODS MB (2024)","31/08/1989","11h35 10/12 → 15h10 13/12 • Phòng cùng Duy Hưng HCM","ODS"],
+  [35,"Hà Thị Hương","","HN","Xe 2","ODS MB (2024)","01/02/1984","11h35 10/12 → 19h30 13/12","ODS"],
+  [36,"Lê Trần Chiến","Chienlt","HN","Xe 2","TTKD ODS (GĐ)","10/12/1988","11h20 11/12 → 14h00 13/12 • Ko đi sáng 11, phòng cùng Sơn","LEAD BDAY ODS"],
+  [37,"Trần Thế Anh","","HN","Xe 2","TTKD DNS (GĐ)","07/01/1985","07h10 11/12 → 09h35 13/12 • Bay VNA, phòng cùng Tùng Anh","LEAD EARLY_HN DNS"],
+  [38,"Nguyễn Tùng Anh","","HN","Xe 2","DNS","22/01/2000","07h10 11/12 → 09h35 13/12 • Bay VNA, ko ăn trưa 13","EARLY_HN DNS"],
+  [39,"Nguyễn Xuân Nguyên","","HN","Xe 2","DNS / Khối MB","17/10/1994","07h10 11/12 → 09h35 13/12 • Bay VNA, ko ăn trưa 13","EARLY_HN DNS"],
+  [40,"Trần Hương Ly","","HN","Xe 2","DNS / Khối MB","28/08/2001","Bay SG → 14h00 13/12 • Ko đi sáng & chiều 11","DNS"],
+  [41,"Dương Thị Nguyệt Anh","","HN","Xe 2","DNS / Khối MB","24/02/1999","11h35 11/12 → 09h35 13/12 • Ko ăn trưa 11 & 13","EARLY_HN DNS"],
+  [42,"Nguyễn Đức Quyền","","HN","Xe 2","DNS / Khối MB","19/08/2001","11h35 11/12 → 14h00 13/12 • Phòng 3, ko đi sáng 11","DNS"],
+  [43,"Nguyễn Thành Thảo","ThaoNT14","HCM","Xe 1","TTKD DSP (GĐ)","08/09/1989","Bay 6h10–7h 11/12 → Bay 7h40 13/12 • Ko ăn trưa 13","LEAD EARLY DSP"],
+  [44,"Phạm Thị Xuân Đào","DaoPTX","HCM","Xe 1","DSP MN","21/05/1983","Xe 22h 10/12 → Bay 17h30 13/12","BUS22 DSP"],
+  [45,"Võ Thị Ánh Nguyệt","NguyetVTA","HCM","Xe 1","DSP MN","28/06/1987","Xe 22h 10/12 → Bay 17h30 13/12","BUS22 DSP"],
+  [46,"Ngô Cao Trí","TriNC","HCM","Xe 1","DSP MN","01/01/1987","Xe 22h 10/12 → Về Bay • Phòng cùng Thanh Phúc","BUS22 DSP"],
+  [47,"Võ Thanh Phúc","PhucVT8","HCM","Xe 1","DSP MN (2024)","16/11/1993","Xe 22h 10/12 → Bay 17h30 13/12","BUS22 DSP"],
+  [48,"Dương Trung Hậu","HauDT9","HCM","Xe 1","DSP MN","28/09/2000","Xe 22h 10/12 → Xe 18h30 13/12","BUS22 DSP"],
+  [49,"Huỳnh Minh Mẫn","ManHM3","HCM","Xe 1","DSP MN","20/10/2001","Xe 22h 10/12 → Xe 18h30 13/12","BUS22 DSP"],
+  [50,"Nguyễn Hữu Minh","MinhNH10","HCM","Xe 1","DSP MN","13/11/1989","Xe 22h 10/12 → Xe 18h30 13/12 • Ko ăn trưa 13","BUS22 DSP"],
+  [51,"Đoàn Lê Hoàng Nhân","NhanDLH","HCM","Xe 1","DSP MN","14/12/1982","Xe 10h 11/12 → Bay 07h35 13/12 • Ko ăn trưa 11 & 13","EARLY BDAY DSP"],
+  [52,"Bùi Thị Minh Nguyệt","NguyetBTM2","HCM","Xe 1","DSP MN","14/01/1991","Xe 22h 10/12 → Xe 18h30 12/12","BUS22 DSP"],
+  [53,"Đỗ Quốc Duy","DuyDQ12","HCM","Xe 1","DSP MN","14/10/1996","Xe 22h 10/12 → Xe 18h30 13/12","BUS22 DSP"],
+  [54,"Đỗ Văn Lương","LuongDV3","HCM","Xe 1","DSP MN","18/06/1994","Xe 22h 10/12 → Xe 18h30 13/12","BUS22 DSP"],
+  [55,"Lương Anh Thơ","ThoLA3","HCM","Xe 1","DSP MN","19/06/1998","Xe 22h 10/12 → Xe 18h30 13/12","BUS22 DSP"],
+  [56,"Nguyễn Hoàng Trọng Nhân","NhanNHT2","HCM","Xe 1","DSP MN","24/05/1997","Xe 22h 10/12 → Xe 18h30 13/12","BUS22 DSP"],
+  [57,"Huỳnh Thị Mỹ Duyên","DuyenHTM8","HCM","Xe 2","GD Nhân sự HCM","21/08/1993","Bay 6h10–7h 11/12 → Bay 17h30 13/12","ODS"],
+  [58,"Trần Đăng Khôi","","HCM","Xe 2","Chồng Mỹ Duyên","07/03/1992","Bay 6h10–7h 11/12 → Bay 17h30 13/12","ODS"],
+  [59,"Trần Hải Đăng","","HCM","Xe 2","Con Mỹ Duyên","08/12/2021","Bay 6h10–7h 11/12 → Bay 17h30 13/12 • Miễn phí","BDAY ODS"],
+  [60,"Trần Huỳnh Tường Vy","","HCM","Xe 2","Con Mỹ Duyên","15/04/2025","Bay 6h10–7h 11/12 → Bay 17h30 13/12 • Miễn phí","ODS"],
+  [61,"Đoàn Huỳnh Như Ý","YDHN2","HCM","Xe 1","DSP MN","24/12/1990","16h00 10/12 → Bay 7h40 13/12 • Ko ăn trưa 13","EARLY BDAY DSP"],
+  [62,"Mai Thị Bích Ngọc","NgocMTB","HCM","Xe 1","DSP MN","02/11/1980","Bay 6h10–7h 11/12 → Bay 17h30 13/12","DSP"],
+  [63,"Lê Nhật Trường","","HCM","Xe 2","ODS MN","18/11/2000","Tiến Oanh 22h 10/12 → Xe 08h30 13/12 • Ko ăn trưa 13","BUS22 XE830 ODS"],
+  [64,"Nguyễn Thị Hương Phận","","HCM","Xe 2","ODS MN (2024)","22/01/2000","Tiến Oanh 22h 10/12 → Xe 08h30 13/12 • Ko ăn trưa 13","BUS22 XE830 ODS"],
+  [65,"Lê Hồng Sơn","","HCM","Xe 2","TTKD ODS (PGĐ)","15/12/1982","Tiến Oanh 22h 10/12 → Bay 7h30 13/12 • Ko ăn trưa 13, phòng cùng Chiến","LEAD BUS22 EARLY BDAY ODS"],
+  [66,"Bùi Duy Hưng","","HCM","Xe 2","ODS MN (2024)","17/10/1989","Tiến Oanh 22h 10/12 → Bay 17h30 13/12 • Phòng cùng Trần Độ","BUS22 ODS"],
+  [67,"Thái Lâm Khang","","HCM","Xe 2","ODS MN","06/09/1996","Tiến Oanh 22h 10/12 → Bay 17h30 13/12","BUS22 ODS"],
+  [68,"Nguyễn Minh Tuấn","Tuannm20","HCM","Xe 2","ODS – PKD3/Fshare","05/08/1979","Tiến Oanh 22h 10/12 → Bay 7h30 13/12 • Ko ăn trưa 13","BUS22 EARLY ODS"],
+  [69,"Đặng Thái Anh Minh","Minhdta","HCM","Xe 2","ODS – PKD3/Fshare","26/10/1984","Tiến Oanh 22h 10/12 → Bay 7h30 13/12 • Ko ăn trưa 13","BUS22 EARLY ODS"],
+  [70,"Huỳnh Thị Diễm Trang","","HCM","Xe 2","ODS MN (2024)","Trống NS","Bay 6h10–7h 11/12 → Bay 17h30 13/12","ODS"],
+  [71,"Trần Hồ Phúc Duy","","HCM","Xe 2","ODS MN","08/02/2001","Tiến Oanh 22h 10/12 → Xe 08h30 13/12 • Ko ăn trưa 13","BUS22 XE830 ODS"],
+  [72,"Chống Đức Tân","","HCM","Xe 2","ODS MN (2024)","Trống NS","Tiến Oanh 22h 10/12 → Xe 08h30 13/12 • Ko ăn trưa 13","BUS22 XE830 ODS"],
+  [73,"Nguyễn Công Hậu","","HCM","Xe 2","ODS MN","Trống NS","Tiến Oanh 22h 10/12 → Xe 08h30 13/12 • Ko ăn trưa 13","BUS22 XE830 ODS"],
+  [74,"Nguyễn Duy Thiện","","HCM","Xe 2","ODS MN (2024)","15/03/1996","Tiến Oanh 22h 10/12 → Bay 7h30 13/12 • Phòng King cùng Tuyền","BUS22 EARLY ODS"],
+  [75,"Đỗ Thanh Tuyền","","HCM","Xe 2","ODS MN","27/12/1996","Tiến Oanh 22h 10/12 → Bay 7h30 13/12 • Phòng King cùng Thiện","BUS22 EARLY BDAY ODS"],
+  [76,"Võ Thị Phương","","HCM","Xe 2","ODS MN","01/04/1996","Tiến Oanh 22h 10/12 → Bay 7h35 13/12 • Ko ăn trưa 13","BUS22 EARLY ODS"],
+  [77,"Nguyễn Minh Hải","","HCM","Xe 2","ODS MN","07/09/1988","Tiến Oanh 22h 10/12 → Bay 7h35 13/12 • Ko ăn trưa 13","BUS22 EARLY ODS"],
+  [78,"Nguyễn Đình Yến Linh","","HCM","Xe 2","ODS MN","31/12/1989","Tiến Oanh 22h 10/12 → Bay 7h35 13/12 • Ko ăn trưa 13","BUS22 EARLY BDAY ODS"],
+  [79,"Võ Thị Kim Ngân","","HCM","Xe 2","ODS MN","04/06/1996","Tiến Oanh 22h 10/12 → Bay 7h35 13/12 • Ko ăn trưa 13","BUS22 EARLY ODS"],
+  [80,"Phạm Văn Minh Trường","","HCM","Xe 2","ODS MN","05/07/1996","Tiến Oanh 22h 10/12 → Bay 7h35 13/12 • Ko ăn trưa 13","BUS22 EARLY ODS"]
+];
+
+const SONGS = [
+  { id:1, cat:"HOT", title:"Kho Báu", artist:"(S)TRONG Trọng Hiếu", vibe:"Vui tươi • Điệp khúc đồng đội cực cuốn", q:"Kho Bau Trong Hieu karaoke beat chuan" },
+  { id:2, cat:"HOT", title:"Bắc Bling (Bắc Ninh) Remix", artist:"Hòa Minzy x NSƯT Xuân Hinh", vibe:"Quẩy 2 miền Bắc–Nam cực sung", q:"Bac Bling Hoa Minzy karaoke remix" },
+  { id:3, cat:"HOT", title:"Như Một Người Rưng / Dưng Remix", artist:"Osad x Hà An Huy / Thanh Hưng", vibe:"Beat Remix lắc lư dễ hát", q:"Nhu Mot Nguoi Dung karaoke remix" },
+  { id:4, cat:"HOT", title:"Trót Tin Vào Lời Hứa Remix", artist:"Hạ Vũ x Huy PT", vibe:"Hot trend • Cao trào kéo cả bàn", q:"Trot Tin Vao Loi Hua Ha Vu karaoke remix" },
+  { id:5, cat:"HOT", title:"Mất Kết Nối Remix", artist:"Dương Domic", vibe:"Hit quốc dân 9x–GenZ", q:"Mat Ket Noi Duong Domic karaoke remix" },
+  { id:6, cat:"GALA", title:"Ngáo Ngơ / Catch Me If You Can", artist:"Anh Trai 'Say Hi'", vibe:"Nhún nhảy tập thể vui nhộn", q:"Ngao Ngo Anh Trai Say Hi karaoke" },
+  { id:7, cat:"GALA", title:"Forever Say Hi / Tết Chất Remix", artist:"Anh Trai 'Say Hi' 2025–26", vibe:"Tổng kết chào 2027 rực rỡ", q:"Forever Say Hi karaoke" },
+  { id:8, cat:"GALA", title:"Vạn Sự Như Ý", artist:"Trúc Nhân", vibe:"Vui nhộn • Chúc may mắn cuối năm", q:"Van Su Nhu Y Truc Nhan karaoke" },
+  { id:9, cat:"GALA", title:"Hoang Mang Remix", artist:"Hồ Quỳnh Hương / Dương Yến Như", vibe:"Bass mạnh • Quẩy bàn tiệc", q:"Hoang Mang karaoke remix" },
+  { id:10, cat:"GALA", title:"Vì Mẹ Anh Bắt Chia Tay Remix", artist:"Miu Lê x Karik", vibe:"Hài hước • Đối đáp nam nữ", q:"Vi Me Anh Bat Chia Tay karaoke remix" },
+  { id:11, cat:"XUA", title:"Em Của Ngày Hôm Qua", artist:"Sơn Tùng M-TP", vibe:"Quốc dân • Cả phòng đồng thanh", q:"Em Cua Ngay Hom Qua Son Tung MTP karaoke" },
+  { id:12, cat:"XUA", title:"Nắng Ấm Xa Dần", artist:"Sơn Tùng M-TP", vibe:"Tươi sáng • Dễ hát trên xe", q:"Nang Am Xa Dan Son Tung MTP karaoke" },
+  { id:13, cat:"XUA", title:"Hãy Trao Cho Anh (hoặc Lạc Trôi)", artist:"Sơn Tùng M-TP", vibe:"Beat EDM sôi động hội áo MU", q:"Hay Trao Cho Anh Son Tung MTP karaoke" },
+  { id:14, cat:"XUA", title:"Trú Mưa Remix", artist:"HKT", vibe:"Hài hước khuấy đảo 80 người", q:"Tru Mua HKT karaoke remix" },
+  { id:15, cat:"XUA", title:"Tìm Lại", artist:"Microwave", vibe:"Rock khoác vai gào hết mình", q:"Tim Lai Microwave karaoke" },
+  { id:16, cat:"VUI", title:"Yêu Đời", artist:"MTV", vibe:"Tích cực • Sếp & team cùng hát", q:"Yeu Doi MTV karaoke" },
+  { id:17, cat:"VUI", title:"Khúc Nhạc Vui", artist:"Nguyễn Ngọc Thiện", vibe:"Rộn ràng • Vỗ tay theo nhịp", q:"Khuc Nhac Vui karaoke soi dong" },
+  { id:18, cat:"VUI", title:"Waiting For You Remix", artist:"MONO", vibe:"Ú òa tương tác cực vui", q:"Waiting For You MONO karaoke remix" },
+  { id:19, cat:"VUI", title:"Thiên Đường Với Người Thương", artist:"Phương Mỹ Chi x DTAP", vibe:"Hiện đại pha dân gian tươi mới", q:"Thien Duong Voi Nguoi Thuong Phuong My Chi karaoke" },
+  { id:20, cat:"VUI", title:"Nối Vòng Tay Lớn / Đường Đến Ngày Vinh Quang", artist:"Trịnh Công Sơn / Bức Tường", vibe:"Kết màn gắn kết 2 miền", q:"Noi Vong Tay Lon karaoke soi dong" }
+];
+
+const SCRIPTS = [
+  { id:"s1", title:"1. Chúc rượu Tri ân & SN Anh Chiến (10/12) – Anh Sơn (15/12)", body:"Anh Chiến, anh Sơn ơi, nhân tháng sinh nhật hai anh, em mời hai anh ly rượu sim Tây Nguyên. Cảm ơn hai anh đã luôn sát cánh cùng PKD3. Sang 2027 dù sắp xếp theo hướng nào, em vẫn cam kết bàn giao thật sạch sẽ việc cũ để hai anh yên tâm nhất. Chúc hai anh tuổi mới nhiều sức khỏe và bứt phá!" },
+  { id:"s2", title:"2. Chúc SN BGĐ Khối — Anh Thế Anh (08/12) & Anh Long (09/12)", body:"Chúc mừng sinh nhật muộn hai sếp — Khối mình chọn BMT đúng tuần sinh nhật BGĐ! Hôm nay nghe định hướng 2027 rất rõ nét. Riêng mảng lưu trữ cũ bọn em đang khóa gọn Q4–Q1 rồi, rất mong năm mới tiếp tục cống hiến cho hướng mới của Khối ạ!" },
+  { id:"s3", title:"3. Anh Thảo (GĐ DSP) — Gala & Cà phê Sân bay 13/12", body:"[Gala]: Chào anh Thảo, anh Thông! DSP khí thế quá, chúc 2027 bùng nổ. Sáng mai em bay cùng chuyến 7h35 với anh Thảo, hẹn sáng mai ở sân bay làm ly cà phê tỉnh táo nói chuyện thêm anh nhé!\n[Sân bay 06h15]: Mảng Fshare bên em gom gọn xong Q1/2027 là nhẹ hẳn. Tuần sau về văn phòng anh rảnh 15p em xin mời cà phê xem kinh nghiệm hạ tầng/Pre-sales B2B của em hỗ trợ được gì cho DSP năm tới không ạ." },
+  { id:"s4", title:"4. Đáp lời nhẹ nhàng khi bị hỏi về Fshare / Layoff", body:"Fshare thu gọn phần B2C cũ theo lộ trình tối ưu chi phí thôi, bọn mình vẫn đang bàn giao hạ tầng DC5/DC7 sạch sẽ hết Q1/2027. Còn 2027 khối sắp xếp lại bài bản cho B2B, anh em cứ làm tốt việc trước mắt rồi chờ phương án chính thức từ các sếp, chỗ nào hợp sở trường thì chiến thôi!" }
+];
+
+const PACKS = [
+  "CCCD gốc + VNeID mức 2 + Mã VN1411: D3USLP / Traveloka 1415446877",
+  "Balo / Vali bánh trơn ≤8 kg (tiện đi bộ 300m Dakruco → Mường Thanh & xách tay bay)",
+  "Giày trekking/thể thao đế bám + 2 đôi vớ (Thác Dray Nur + Bìm Bịp)",
+  "Quần nhanh khô + Khẩu trang bụi đỏ (xe công nông Lăk) + 1 bộ dự phòng + 1 áo mưa giấy gọn",
+  "Quần dài qua gối + Áo polo/sơ mi có tay (Chùa Sắc Tứ Khải Đoan sáng 11/12)",
+  "Áo đấu MU (ủi phẳng) + Áo khoác blazer/bomber mỏng (Gala & sáng 06h)",
+  "Bộ ngủ xe đêm Tiến Oanh: Gối cổ chữ U, bịt tai, bịt mắt",
+  "5–6 gói điện giải Oresol/Pocari + Trà gừng + Men tiêu hóa + Xịt muỗi + Kem chống nắng (KHÔNG dùng Paracetamol giải rượu)",
+  "Sạc dự phòng (để hành lý xách tay, cấm ký gửi) + Cáp sạc + Túi zip chống nước"
+];
+
+const STEPS = [
+  { id:"st1", t:"21h30 T5 10/12", n:"Có mặt BXMĐ cũ (292 Đinh Bộ Lĩnh) → Cổng 2, Quầy 70 (Xe Tiến Oanh)", d:"Ăn nhẹ, ko rượu/cafe; chúc SN Anh Chiến (10/12); 22h00 lên xe ngủ sâu." },
+  { id:"st2", t:"06h00 T6 11/12", n:"Xuống Dakruco → Đi bộ 300m sang Mường Thanh gửi đồ & ăn sáng", d:"Ăn Bún chìa Cô Chua / Phở Khô 99; 09h30 đi Bảo tàng Đắk Lắk & Chùa Khải Đoan." },
+  { id:"st3", t:"14h30 T6 11/12", n:"Đi Xe 2 thăm Thác Dray Nur → Phá băng nhóm HN/ODS/DNS", d:"Nói chuyện cùng Trần Thế Anh, Trần Độ; tối 11/12 uống giữ sức (≤2–3 ly)." },
+  { id:"st4", t:"07h35 T7 12/12", n:"Check-in Online VN1411 (PNR D3USLP) ngay trên xe đi Huyện Lăk!", d:"Đeo khẩu trang xe công nông Thác Bìm Bịp / làng gốm; trưa né bộ lòng heo." },
+  { id:"st5", t:"16h30 T7 12/12", n:"Tắm TRƯỚC khi nhậu • Xếp 90% vali • Đặt Xanh SM 05h25 • Mặc áo MU", d:"Thanh toán trước phụ phí lễ tân; chốt ghép taxi với nhóm 13 người bay sớm." },
+  { id:"st6", t:"18h30–21h30 T7", n:"Gala: Ăn súp lót dạ • Ghi chú 2027 • Chúc 3 vòng • Quẩy 20 bài • HARD STOP 21h30", d:"Uống 1–1 nước lọc; về phòng uống 500ml điện giải + trà gừng, KHÔNG tắm khuya." },
+  { id:"st7", t:"04h45–08h35 CN", n:"05h25 taxi ra BMV → Cà phê 1-1 Anh Sơn & Anh Thảo → Bay VN1411 về T3 SGN", d:"Báo xe đón đúng Nhà ga T3 Tân Sơn Nhất (lối 18E/C2 – Trần Quốc Hoàn)." },
+  { id:"st8", t:"14–15/12", n:"Gửi ảnh cảm ơn • 15/12 chúc SN Anh Sơn • Cập nhật Career Studio v4.2", d:"Hẹn 15p cà phê văn phòng với anh Sơn và anh Thảo chốt hướng 2027." }
+];
+/* === KẾT THÚC VÙNG CẬP NHẬT DỮ LIỆU === */
+
+const LS_KEY = 'bmt2026_v3_state';
+let db = { note:'', avatars:{}, gallery:[], songs:{}, packs:{}, steps:{}, gem:APP_CFG.CURRENT_GEMINI };
+let songCat = 'ALL', targetAvatarId = null, bacChart = null;
+
+function loadDB() {
+  try {
+    const raw = localStorage.getItem(LS_KEY) || localStorage.getItem('bmt2026_v2_state');
+    if (raw) db = Object.assign(db, JSON.parse(raw));
+  } catch(e) {}
+}
+function saveDB() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(db)); } catch(e) { alert('Bộ nhớ đầy, hãy xóa bớt ảnh hoặc xuất JSON.'); }
+}
+
+function goTab(id) {
+  document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+  const t = document.getElementById(id); if (t) t.classList.remove('hidden');
+  const n = document.getElementById('nav-' + id); if (n) n.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 't5' && bacChart) setTimeout(() => bacChart.resize(), 80);
+}
+
+function compressImg(file, maxW, quality, cb) {
+  const r = new FileReader();
+  r.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxW / img.width);
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      cb(c.toDataURL('image/jpeg', quality));
+    };
+    img.src = e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
+function addGalleryImages(ev) {
+  Array.from(ev.target.files || []).forEach(f => {
+    compressImg(f, 900, 0.72, src => { db.gallery.push({ id: Date.now() + Math.random(), name: f.name, src }); saveDB(); renderGallery(); });
+  });
+  ev.target.value = '';
+}
+function removeGallery(id) { db.gallery = db.gallery.filter(g => g.id !== id); saveDB(); renderGallery(); }
+
+function renderGallery() {
+  const box = document.getElementById('galleryGrid');
+  if (!db.gallery.length) {
+    box.innerHTML = '<div class="col-span-full p-3.5 rounded-xl border border-dashed border-slate-300 text-center text-slate-500">Chưa có ảnh lưu kèm. Bấm <strong>"+ Thêm Ảnh"</strong> để lưu ảnh nhân sự 2024 hoặc sơ đồ phòng xem ngoại tuyến.</div>';
+    return;
+  }
+  box.innerHTML = db.gallery.map(g =>
+    '<div class="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100">' +
+      '<img src="' + g.src + '" onclick="openImg(this.src)" class="w-full h-24 object-cover cursor-pointer" alt="' + g.name + '" />' +
+      '<div class="px-2 py-1 text-[10px] truncate bg-white text-slate-700 font-semibold">' + g.name + '</div>' +
+      '<button onclick="removeGallery(' + g.id + ')" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/70 text-white text-xs font-bold">×</button>' +
+    '</div>'
+  ).join('');
+}
+
+function openImg(src) { document.getElementById('modalImg').src = src; document.getElementById('imgModal').classList.remove('hidden'); }
+function pickAvatar(pid) { targetAvatarId = pid; document.getElementById('avatarPicker').click(); }
+function onAvatarPicked(ev) {
+  const f = ev.target.files && ev.target.files[0]; if (!f || !targetAvatarId) return;
+  compressImg(f, 180, 0.75, src => { db.avatars[targetAvatarId] = src; saveDB(); renderPeople(); });
+  ev.target.value = '';
+}
+function initials(name) { const p = name.trim().split(/\s+/); return (p[p.length - 1] || '?').slice(0, 2).toUpperCase(); }
+
+function renderPeople() {
+  const q = (document.getElementById('qName').value || '').toLowerCase();
+  const reg = document.getElementById('qReg').value;
+  const bus = document.getElementById('qBus').value;
+  const tag = document.getElementById('qTag').value;
+  const list = PEOPLE.filter(p => {
+    if (reg !== 'ALL' && p[3] !== reg) return false;
+    if (bus !== 'ALL' && p[4] !== bus) return false;
+    if (tag !== 'ALL' && p[8].split(' ').indexOf(tag) === -1) return false;
+    if (q && (p[1] + ' ' + p[2] + ' ' + p[5] + ' ' + p[7]).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  document.getElementById('pCount').innerText = list.length + ' / 80';
+  document.getElementById('peopleBody').innerHTML = list.map(p => {
+    const av = db.avatars[p[0]];
+    const tags = p[8].split(' ');
+    const isLead = tags.indexOf('LEAD') !== -1;
+    const isBday = tags.indexOf('BDAY') !== -1;
+    const isEarly = tags.indexOf('EARLY') !== -1;
+    const isXe830 = tags.indexOf('XE830') !== -1;
+    const avatarHtml = av
+      ? '<img src="' + av + '" onclick="openImg(this.src)" class="w-9 h-9 rounded-full object-cover border border-slate-300 cursor-pointer" />'
+      : '<button onclick="pickAvatar(' + p[0] + ')" class="w-9 h-9 rounded-full ' + (p[3] === 'HN' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-900') + ' font-black text-[11px] flex items-center justify-center border border-slate-300">' + initials(p[1]) + '</button>';
+    return '<tr class="' + (isLead ? 'bg-amber-50/70' : 'hover:bg-slate-50') + '">' +
+      '<td class="p-2 align-middle">' + avatarHtml + (av ? '<button onclick="pickAvatar(' + p[0] + ')" class="block text-[9px] text-blue-600 underline mt-0.5">Đổi</button>' : '') + '</td>' +
+      '<td class="p-2 align-middle"><strong class="text-slate-900 block">' + p[1] + (p[2] ? ' <span class="mono text-[10px] text-blue-700">(' + p[2] + ')</span>' : '') + '</strong><span class="text-[11px] text-slate-600">' + p[5] + '</span></td>' +
+      '<td class="p-2 align-middle"><span class="px-1.5 py-0.5 rounded font-bold text-[10px] ' + (p[3] === 'HN' ? 'bg-blue-100 text-blue-800' : 'bg-orange-100 text-orange-800') + '">' + p[3] + '</span> <span class="px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-[10px]">' + p[4] + '</span></td>' +
+      '<td class="p-2 align-middle mono text-[11px] ' + (isBday ? 'font-black text-rose-700' : 'text-slate-600') + '">' + p[6] + (isBday ? ' ★' : '') + '</td>' +
+      '<td class="p-2 align-middle text-slate-700">' +
+        (isEarly ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold text-[10px] mr-1">VN1411</span>' : '') +
+        (isXe830 ? '<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-900 font-bold text-[10px] mr-1">XE 8h30</span>' : '') +
+        p[7] + '</td>' +
+    '</tr>';
+  }).join('');
+}
+
+function resetPeopleFilter() {
+  document.getElementById('qName').value = '';
+  document.getElementById('qReg').value = 'ALL';
+  document.getElementById('qBus').value = 'ALL';
+  document.getElementById('qTag').value = 'ALL';
+  renderPeople();
+}
+
+function renderScripts() {
+  document.getElementById('scriptsBox').innerHTML = SCRIPTS.map(s =>
+    '<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">' +
+      '<div class="flex items-center justify-between gap-2"><strong class="text-slate-900">' + s.title + '</strong>' +
+      '<button id="cp-' + s.id + '" onclick="copyScript(\'' + s.id + '\')" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold shrink-0">Chép</button></div>' +
+      '<pre id="tx-' + s.id + '" class="whitespace-pre-wrap font-sans text-slate-800 bg-white p-3 rounded-lg border border-slate-200 leading-relaxed">' + s.body + '</pre>' +
+    '</div>'
+  ).join('');
+}
+function copyScript(id) {
+  const txt = document.getElementById('tx-' + id).innerText;
+  const b = document.getElementById('cp-' + id);
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => { b.innerText = 'Đã chép!'; setTimeout(() => b.innerText = 'Chép', 1600); });
+}
+
+function filterSongs(cat) {
+  songCat = cat;
+  document.querySelectorAll('.sf-btn').forEach(b => { b.className = 'sf-btn px-3 py-1 rounded-full bg-slate-200 text-slate-800 font-semibold'; });
+  const a = document.getElementById('sf-' + cat);
+  if (a) a.className = 'sf-btn px-3 py-1 rounded-full bg-slate-900 text-white font-bold';
+  renderSongs();
+}
+function toggleSong(id) { db.songs[id] = !db.songs[id]; saveDB(); renderSongs(); }
+
+function renderSongs() {
+  const doneCount = SONGS.filter(s => !!db.songs[s.id]).length;
+  document.getElementById('songDoneBadge').innerText = 'Đã hát: ' + doneCount + ' / ' + SONGS.length;
+  const rows = SONGS.filter(s => songCat === 'ALL' || s.cat === songCat);
+  document.getElementById('songsGrid').innerHTML = rows.map(s => {
+    const ck = !!db.songs[s.id];
+    const yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(s.q);
+    return '<div class="p-3 rounded-xl border flex items-center justify-between gap-2.5 ' + (ck ? 'bg-pink-50/70 border-pink-300' : 'bg-slate-50 border-slate-200') + '">' +
+      '<label class="flex items-start gap-2.5 cursor-pointer flex-1">' +
+        '<input type="checkbox" onchange="toggleSong(' + s.id + ')" ' + (ck ? 'checked' : '') + ' class="mt-1 accent-pink-600 shrink-0" />' +
+        '<div><strong class="block text-slate-900 ' + (ck ? 'line-through text-slate-400' : '') + '">' + s.id + '. ' + s.title + '</strong>' +
+        '<span class="text-[11px] font-semibold text-pink-800">' + s.artist + '</span> • <span class="text-[11px] text-slate-600">' + s.vibe + '</span></div>' +
+      '</label>' +
+      '<a href="' + yt + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-[11px] shrink-0">▶ Karaoke</a>' +
+    '</div>';
+  }).join('');
+}
+
+function renderPacksAndSteps() {
+  let pd = 0;
+  document.getElementById('packBox').innerHTML = PACKS.map((p, i) => {
+    const ck = !!db.packs[i]; if (ck) pd++;
+    return '<label class="flex items-start gap-2 p-2.5 rounded-lg border cursor-pointer ' + (ck ? 'bg-emerald-50 border-emerald-300' : 'bg-slate-50 border-slate-200') + '">' +
+      '<input type="checkbox" onchange="togglePack(' + i + ')" ' + (ck ? 'checked' : '') + ' class="mt-0.5 accent-emerald-600 shrink-0" />' +
+      '<span class="' + (ck ? 'line-through text-slate-400' : 'text-slate-800') + '">' + p + '</span></label>';
+  }).join('');
+  document.getElementById('packPct').innerText = Math.round(pd / PACKS.length * 100) + '%';
+
+  let sd = 0;
+  document.getElementById('stepBox').innerHTML = STEPS.map(s => {
+    const ck = !!db.steps[s.id]; if (ck) sd++;
+    return '<label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer ' + (ck ? 'bg-blue-50 border-blue-300' : 'bg-slate-50 border-slate-200') + '">' +
+      '<input type="checkbox" onchange="toggleStep(\'' + s.id + '\')" ' + (ck ? 'checked' : '') + ' class="mt-1 accent-blue-600 shrink-0" />' +
+      '<div><span class="mono text-[10px] font-black px-2 py-0.5 rounded bg-slate-900 text-amber-400 inline-block mb-1">' + s.t + '</span>' +
+      '<strong class="block text-slate-900 ' + (ck ? 'line-through text-slate-400' : '') + '">' + s.n + '</strong>' +
+      '<span class="text-slate-600">' + s.d + '</span></div></label>';
+  }).join('');
+  document.getElementById('stepPct').innerText = sd + '/' + STEPS.length + ' (' + Math.round(sd / STEPS.length * 100) + '%)';
+}
+function togglePack(i) { db.packs[i] = !db.packs[i]; saveDB(); renderPacksAndSteps(); }
+function toggleStep(id) { db.steps[id] = !db.steps[id]; saveDB(); renderPacksAndSteps(); }
+function saveNote() { db.note = document.getElementById('quickNote').value; saveDB(); }
+
+function updateLink() {
+  const v = (document.getElementById('inpGem').value || '').trim();
+  db.gem = v; saveDB();
+  document.getElementById('outGem').innerText = (v || APP_CFG.REF_GEMINI) + '&info=1';
+}
+
+function exportJSON() {
+  const b = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b);
+  a.download = 'Tour_BMT_2026_v3_Backup.json'; a.click();
+}
+function importJSON(ev) {
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = e => { try { db = Object.assign(db, JSON.parse(e.target.result)); saveDB(); initUI(); alert('Đã nhập dữ liệu thành công!'); } catch(err) { alert('File JSON lỗi.'); } };
+  r.readAsText(f);
+}
+function clearAllLocal() {
+  if (!confirm('Xóa toàn bộ ảnh, ghi chú và tiến độ đã lưu?')) return;
+  localStorage.removeItem(LS_KEY); location.reload();
+}
+
+function initBacChart() {
+  if (typeof Chart === 'undefined') return;
+  bacChart = new Chart(document.getElementById('chartBac'), {
+    type: 'line',
+    data: {
+      labels: ['18:30','20:00','21:30 Stop','23:00','01:00','02:15','04:45 Dậy','07:35 Bay'],
+      datasets: [
+        { label: 'Vang sim 14% · 300ml (An toàn)', data: [0,0.032,0.043,0.004,0,0,0,0], borderColor: '#059669', tension: 0.25 },
+        { label: 'Vang sim 14% · 500ml (Vừa)', data: [0,0.055,0.085,0.052,0.022,0,0,0], borderColor: '#1A73E8', tension: 0.25 },
+        { label: 'Ngâm sim 28% · 250ml (Cảnh báo)', data: [0,0.060,0.090,0.055,0.024,0,0,0], borderColor: '#FA903E', tension: 0.25 },
+        { label: 'Ngâm sim 28% · 500ml (NGUY HIỂM)', data: [0,0.110,0.185,0.165,0.135,0.116,0.078,0.036], borderColor: '#D93025', borderWidth: 3, tension: 0.25 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 0.22, title: { display: true, text: '% BAC' } } } }
+  });
+}
+
+function initUI() {
+  document.getElementById('hdrUpdated').innerText = APP_CFG.UPDATED;
+  document.getElementById('quickNote').value = db.note || '';
+  document.getElementById('inpGem').value = db.gem || '';
+  renderGallery(); renderPeople(); renderScripts(); renderSongs(); renderPacksAndSteps(); updateLink();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadDB(); initUI(); initBacChart();
+  if ((location.search + location.hash + location.href).indexOf('info=1') !== -1) {
+    goTab('t7');
+    document.getElementById('infoBanner').classList.remove('hidden');
+  }
+});
+</script>
+</body>
+</html>
