@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCU DOOMSDAY DOSSIER — Cẩm Nang Toàn Diện (2019–2026)</title>
+  <meta name="description" content="Cẩm nang điện ảnh toàn diện từ Avengers: Endgame (2019) đến Avengers: Doomsday (18/12/2026). Cập nhật ngày 14/12/2026." />
+
+  <!-- Google Fonts: Be Vietnam Pro & Inter cho tiếng Việt sắc nét -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#070b14',
+            panel: '#0e1526',
+            panelLight: '#151f36',
+            doom: '#10b981',
+            avengers: '#f59e0b',
+            multiverse: '#8b5cf6',
+            scarlet: '#ef4444',
+          },
+          boxShadow: {
+            'glow-doom': '0 0 25px rgba(16, 185, 129, 0.28)',
+            'glow-avengers': '0 0 25px rgba(245, 158, 11, 0.25)',
+            'glow-multiverse': '0 0 25px rgba(139, 92, 246, 0.28)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Thiết lập nền & thanh cuộn điện ảnh */
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+      font-family: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Hiệu ứng nền sao & tinh vân đa vũ trụ */
+    .cinema-bg {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.08), transparent 40%),
+        #070b14;
+    }
+
+    /* Hiệu ứng phát sáng nhẹ cho sơ đồ SVG Đa Vũ Trụ */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -40; }
+    }
+    .svg-pulse {
+      animation: pulseGlow 3.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .svg-dash {
+      stroke-dasharray: 8 6;
+      animation: dashFlow 1.8s linear infinite;
+    }
+
+    /* Hiệu ứng thẻ nhân vật 3D nhẹ */
+    .char-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .char-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Ẩn thanh cuộn ngang cho thanh tab trên mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Chế độ đọc gọn (Compact Mode) */
+    body.compact-mode .compact-hide {
+      display: none !important;
+    }
+    body.compact-mode .compact-pad {
+      padding: 0.85rem !important;
+    }
+
+    /* Tối ưu in ấn / xuất PDF */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .tab-panel {
+        display: block !important;
+        page-break-inside: avoid;
+        margin-bottom: 24px;
+      }
+      .print-card {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+      }
+      .text-slate-300, .text-slate-400 {
+        color: #334155 !important;
+      }
+    }
+  </style>
+</head>
+<body class="cinema-bg min-h-screen antialiased selection:bg-doom/30 selection:text-white">
+
+  <!-- Toast Thông Báo (Thay thế hoàn toàn alert/confirm) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-doom/50 bg-panel/95 px-4 py-3 text-sm font-medium text-white shadow-glow-doom backdrop-blur-md transition-all duration-300">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-flex h-2.5 w-2.5 rounded-full bg-doom animate-pulse"></span>
+      <span id="toastMessage">Đã sao chép thành công!</span>
+    </div>
+  </div>
+
+  <!-- Banner Chế Độ &info=1 (Tự động hiện khi URL có ?info=1 hoặc &info=1) -->
+  <div id="infoParamBanner" class="hidden no-print border-b border-doom/40 bg-doom/15 px-4 py-2.5 text-center text-xs sm:text-sm font-medium text-emerald-200 backdrop-blur">
+    <span class="inline-flex items-center gap-2">
+      <svg class="h-4 w-4 text-doom" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span>Đang xem chế độ <strong>Thông Tin Chi Tiết (&amp;info=1)</strong> — Đã tự động mở Tab About &amp; Link Tham Khảo Gốc.</span>
+    </span>
+  </div>
+
+  <!-- ==================== HEADER ĐIỆN ẢNH ==================== -->
+  <header class="relative border-b border-slate-800/80 bg-gradient-to-b from-panel/90 via-obsidian/95 to-obsidian pt-6 pb-5 sm:pt-8 sm:pb-6">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Dòng meta trên cùng -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-doom/40 bg-doom/10 px-3 py-1 text-xs font-semibold text-doom">
+            <span class="h-1.5 w-1.5 rounded-full bg-doom animate-ping"></span>
+            Cập nhật: <span id="headerLastUpdated">14/12/2026</span>
+          </span>
+          <span class="inline-flex items-center rounded-full border border-multiverse/40 bg-multiverse/10 px-3 py-1 text-xs font-medium text-violet-300">
+            Tinh lọc &lt; 150 nguồn uy tín (2025–12/2026)
+          </span>
+        </div>
+
+        <!-- Nút điều khiển nhanh -->
+        <div class="flex items-center gap-2 no-print">
+          <button id="toggleCompactBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-panel px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-avengers/60 hover:text-avengers transition">
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h16"/></svg>
+            <span id="compactLabel">Đọc gọn</span>
+          </button>
+          <button onclick="window.print()" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-panel px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-doom/60 hover:text-doom transition">
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>In / PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tiêu đề chính & Đếm ngược -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-avengers mb-1.5">
+            Cẩm Nang Điện Ảnh Thương Mại • Digital Guide Edition
+          </p>
+          <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-white leading-tight">
+            MCU <span class="bg-gradient-to-r from-doom via-emerald-300 to-avengers bg-clip-text text-transparent">DOOMSDAY</span> DOSSIER
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+            Cẩm Nang Toàn Diện Từ <strong class="text-white">Avengers: Endgame (2019)</strong> Đến <strong class="text-doom">Avengers: Doomsday (18/12/2026)</strong> — Kết nối toàn bộ mạch logic, 4 phe nhân vật, cơ chế Đa Vũ Trụ và checklist ra rạp.
+          </p>
+        </div>
+
+        <!-- Hộp Đếm Ngược Thời Gian Thực -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-slate-800 bg-panel/80 p-4 shadow-lg backdrop-blur">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+              <span class="font-semibold text-emerald-400 uppercase tracking-wider">Đếm ngược Suất Chiếu Sớm VN</span>
+              <span>18:00 • 17/12/2026</span>
+            </div>
+            <div id="countdownEarly" class="grid grid-cols-4 gap-2 text-center mb-3">
+              <div class="rounded-xl bg-obsidian/90 border border-slate-800 py-2">
+                <div class="text-xl sm:text-2xl font-extrabold text-white" id="cd-days">00</div>
+                <div class="text-[10px] uppercase text-slate-400">Ngày</div>
+              </div>
+              <div class="rounded-xl bg-obsidian/90 border border-slate-800 py-2">
+                <div class="text-xl sm:text-2xl font-extrabold text-doom" id="cd-hours">00</div>
+                <div class="text-[10px] uppercase text-slate-400">Giờ</div>
+              </div>
+              <div class="rounded-xl bg-obsidian/90 border border-slate-800 py-2">
+                <div class="text-xl sm:text-2xl font-extrabold text-avengers" id="cd-mins">00</div>
+                <div class="text-[10px] uppercase text-slate-400">Phút</div>
+              </div>
+              <div class="rounded-xl bg-obsidian/90 border border-slate-800 py-2">
+                <div class="text-xl sm:text-2xl font-extrabold text-multiverse" id="cd-secs">00</div>
+                <div class="text-[10px] uppercase text-slate-400">Giây</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs border-t border-slate-800/80 pt-2.5 text-slate-300">
+              <span>Khởi chiếu toàn quốc: <strong class="text-avengers">18/12/2026</strong></span>
+              <span id="cd-release-status" class="text-emerald-400 font-semibold">Sắp khởi chiếu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh Tìm Kiếm Nhanh Toàn Bộ Nội Dung -->
+      <div class="mt-5 relative no-print">
+        <div class="relative">
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/></svg>
+          <input id="globalSearchInput" type="text" placeholder="Tìm nhanh nhân vật, phim, khái niệm (VD: Doctor Doom, Incursion, Franklin, Loki, Wundagore...)" class="w-full rounded-xl border border-slate-700/80 bg-panel/90 py-2.5 pl-10 pr-24 text-sm text-white placeholder-slate-400 focus:border-doom focus:outline-none focus:ring-2 focus:ring-doom/30 transition" />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 rounded-lg bg-slate-800 px-2.5 py-1 text-xs text-slate-300 hover:bg-slate-700">Xóa</button>
+        </div>
+        <!-- Kết quả tìm kiếm nhanh dạng dropdown -->
+        <div id="searchResultsBox" class="hidden absolute left-0 right-0 top-full z-40 mt-2 max-h-80 overflow-y-auto rounded-2xl border border-slate-700 bg-panel/95 p-3 shadow-2xl backdrop-blur-xl"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== THANH ĐIỀU HƯỚNG 6 TAB STICKY ==================== -->
+  <nav class="sticky top-0 z-30 border-b border-slate-800/90 bg-obsidian/90 backdrop-blur-md no-print">
+    <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+      <div id="tabBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2.5">
+        <button data-tab="tab1" class="tab-btn whitespace-nowrap rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span>1. Tổng Quan &amp; 5 Điều Cốt Lõi</span>
+        </button>
+        <button data-tab="tab2" class="tab-btn whitespace-nowrap rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span>2. Dòng Thời Gian (2019–2026)</span>
+        </button>
+        <button data-tab="tab3" class="tab-btn whitespace-nowrap rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span>3. Hồ Sơ 4 Phe &amp; Nhân Vật</span>
+        </button>
+        <button data-tab="tab4" class="tab-btn whitespace-nowrap rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span>4. Cơ Chế Đa Vũ Trụ</span>
+        </button>
+        <button data-tab="tab5" class="tab-btn whitespace-nowrap rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span>5. Chờ Đợi, Rạp &amp; Quiz</span>
+        </button>
+        <button data-tab="tab6" class="tab-btn whitespace-nowrap rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span>6. About &amp; Cập Nhật</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== NỘI DUNG CHÍNH 6 TAB ==================== -->
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- ==================== TAB 1: TỔNG QUAN & 5 ĐIỀU CỐT LÕI ==================== -->
+    <section id="tab1" class="tab-panel space-y-8">
+      <!-- Thẻ thông số phim Avengers: Doomsday -->
+      <div class="print-card rounded-2xl border border-slate-800 bg-panel/80 p-5 sm:p-6 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-doom">Hồ Sơ Bom Tấn • Marvel Studios Phase 6</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Avengers: Doomsday <span class="text-slate-400 font-semibold text-base sm:text-lg">(Avengers: Ngày Tận Thế)</span></h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-lg bg-avengers/15 border border-avengers/40 px-2.5 py-1 text-xs font-bold text-avengers">150 Phút</span>
+            <span class="rounded-lg bg-scarlet/15 border border-scarlet/40 px-2.5 py-1 text-xs font-bold text-red-400">Phân loại T13</span>
+            <span class="rounded-lg bg-doom/15 border border-doom/40 px-2.5 py-1 text-xs font-bold text-doom">18/12/2026</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+          <div class="rounded-xl bg-obsidian/70 border border-slate-800/80 p-3.5">
+            <div class="text-xs text-slate-400 mb-1">Lịch Chiếu Việt Nam &amp; Mỹ</div>
+            <div class="font-bold text-white">18/12/2026 (Toàn quốc)</div>
+            <div class="text-xs text-doom mt-0.5">Suất chiếu sớm: 18:00 ngày 17/12/2026</div>
+          </div>
+          <div class="rounded-xl bg-obsidian/70 border border-slate-800/80 p-3.5">
+            <div class="text-xs text-slate-400 mb-1">Đạo Diễn</div>
+            <div class="font-bold text-white">Anthony &amp; Joe Russo</div>
+            <div class="text-xs text-slate-400 mt-0.5">Bộ đôi làm nên Infinity War &amp; Endgame</div>
+          </div>
+          <div class="rounded-xl bg-obsidian/70 border border-slate-800/80 p-3.5">
+            <div class="text-xs text-slate-400 mb-1">Biên Kịch &amp; Âm Nhạc</div>
+            <div class="font-bold text-white">Stephen McFeely &amp; Michael Waldron</div>
+            <div class="text-xs text-avengers mt-0.5">Nhạc nền: Alan Silvestri</div>
+          </div>
+          <div class="rounded-xl bg-obsidian/70 border border-avengers/30 p-3.5">
+            <div class="text-xs text-avengers font-semibold mb-1">Lưu Ý Định Dạng Phòng Chiếu</div>
+            <div class="font-bold text-white text-xs sm:text-sm">Ưu tiên Infinity Vision, Dolby Atmos, 4DX, ScreenX</div>
+            <div class="text-xs text-slate-400 mt-0.5">Đa số phòng IMAX tháng 12/2026 dành cho <em>Dune: Part Three</em>.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sơ đồ SVG Tương Tác: Bản Đồ Va Chạm 3 Vũ Trụ -->
+      <div class="print-card rounded-2xl border border-slate-800 bg-panel/80 p-5 sm:p-6 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-multiverse"></span>
+              Bản Đồ Va Chạm 3 Vũ Trụ (Multiverse Incursion Map)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Bấm vào từng thực tại hoặc Cây Thế Giới Yggdrasil ở trung tâm để xem tóm tắt nhanh.</p>
+          </div>
+          <span class="text-xs rounded-full bg-slate-800 px-3 py-1 text-slate-300">Tương tác trực tiếp</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-8 rounded-2xl border border-slate-800/90 bg-obsidian/90 p-3 overflow-hidden">
+            <svg id="incursionMapSvg" viewBox="0 0 760 400" class="w-full h-auto select-none" role="img" aria-label="Bản đồ va chạm 3 vũ trụ">
+              <defs>
+                <radialGradient id="grad616" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.02"/>
+                </radialGradient>
+                <radialGradient id="grad828" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.38"/>
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0.02"/>
+                </radialGradient>
+                <radialGradient id="grad10005" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.38"/>
+                  <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.02"/>
+                </radialGradient>
+                <radialGradient id="gradYgg" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#34d399" stop-opacity="0.6"/>
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Đường nối Incursion hội tụ về trung tâm -->
+              <line x1="150" y1="120" x2="380" y2="210" stroke="#f59e0b" stroke-width="2.5" class="svg-dash"/>
+              <line x1="610" y1="120" x2="380" y2="210" stroke="#10b981" stroke-width="2.5" class="svg-dash"/>
+              <line x1="380" y1="345" x2="380" y2="210" stroke="#8b5cf6" stroke-width="2.5" class="svg-dash"/>
+              <!-- Đường va chạm chéo giữa 3 vũ trụ -->
+              <path d="M 185 110 Q 380 45 575 110" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7"/>
+              <path d="M 165 160 Q 250 280 335 335" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7"/>
+              <path d="M 595 160 Q 510 280 425 335" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7"/>
+
+              <!-- Node 1: Earth-616 -->
+              <g class="map-node cursor-pointer" data-universe="earth616">
+                <circle cx="150" cy="120" r="78" fill="url(#grad616)" class="svg-pulse"/>
+                <circle cx="150" cy="120" r="56" fill="#0e1526" stroke="#f59e0b" stroke-width="2.5"/>
+                <text x="150" y="108" text-anchor="middle" fill="#fbbf24" font-size="15" font-weight="800">EARTH-616</text>
+                <text x="150" y="127" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Avengers &amp; New Avengers</text>
+                <text x="150" y="143" text-anchor="middle" fill="#94a3b8" font-size="10">Wakanda • Talokan</text>
+              </g>
+
+              <!-- Node 2: Earth-828 -->
+              <g class="map-node cursor-pointer" data-universe="earth828">
+                <circle cx="610" cy="120" r="78" fill="url(#grad828)" class="svg-pulse"/>
+                <circle cx="610" cy="120" r="56" fill="#0e1526" stroke="#10b981" stroke-width="2.5"/>
+                <text x="610" y="108" text-anchor="middle" fill="#34d399" font-size="15" font-weight="800">EARTH-828</text>
+                <text x="610" y="127" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Fantastic Four</text>
+                <text x="610" y="143" text-anchor="middle" fill="#6ee7b7" font-size="10">Quê nhà Doctor Doom</text>
+              </g>
+
+              <!-- Node 3: Earth-10005 -->
+              <g class="map-node cursor-pointer" data-universe="earth10005">
+                <circle cx="380" cy="335" r="68" fill="url(#grad10005)" class="svg-pulse"/>
+                <circle cx="380" cy="335" r="52" fill="#0e1526" stroke="#8b5cf6" stroke-width="2.5"/>
+                <text x="380" y="325" text-anchor="middle" fill="#c4b5fd" font-size="14" font-weight="800">EARTH-10005</text>
+                <text x="380" y="343" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Fox X-Men</text>
+                <text x="380" y="358" text-anchor="middle" fill="#94a3b8" font-size="10">Deadpool &amp; Wolverine</text>
+              </g>
+
+              <!-- Trung tâm: Cây Thế Giới Yggdrasil (God Loki & TVA) -->
+              <g class="map-node cursor-pointer" data-universe="yggdrasil">
+                <circle cx="380" cy="205" r="56" fill="url(#gradYgg)" class="svg-pulse"/>
+                <circle cx="380" cy="205" r="42" fill="#071a14" stroke="#34d399" stroke-width="2.5"/>
+                <!-- Biểu tượng nhánh cây Yggdrasil -->
+                <path d="M380 228 L380 185 M380 205 L364 191 M380 205 L396 191 M380 197 L370 183 M380 197 L390 183" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"/>
+                <text x="380" y="242" text-anchor="middle" fill="#34d399" font-size="11" font-weight="800">YGGDRASIL</text>
+                <text x="380" y="175" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">GOD LOKI &amp; TVA</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Bảng thông tin chi tiết khi bấm vào từng node -->
+          <div class="lg:col-span-4 rounded-2xl border border-doom/30 bg-obsidian/80 p-5 flex flex-col justify-between min-h-[250px]">
+            <div id="mapInfoPanel">
+              <span class="inline-block rounded-full bg-doom/15 px-2.5 py-0.5 text-xs font-bold text-doom mb-2">TRUNG TÂM ĐA VŨ TRỤ</span>
+              <h4 class="text-lg font-extrabold text-white mb-2">Cây Thế Giới Yggdrasil &amp; TVA</h4>
+              <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                Nơi <strong>God Loki</strong> nắm giữ hàng tỷ nhánh thời gian. Tuy nhiên, chuỗi Incursion nối tiếp đang làm mục rỗng các nhánh thực tại, biến ngai vàng của Loki thành mục tiêu tối thượng của Doctor Doom.
+              </p>
+              <div class="text-xs text-slate-400 border-t border-slate-800 pt-3">
+                Mẹo: Chạm vào <strong class="text-avengers">Earth-616</strong>, <strong class="text-doom">Earth-828</strong> hoặc <strong class="text-multiverse">Earth-10005</strong> trên sơ đồ để xem nhanh lực lượng từng phe.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Sự Thật Bắt Buộc Nhớ Trong 60 Giây -->
+      <div>
+        <h3 class="text-lg sm:text-xl font-bold text-white mb-4 flex items-center gap-2">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-avengers/20 text-avengers text-sm font-extrabold">5</span>
+          5 Sự Thật Bắt Buộc Nhớ Trong 60 Giây
+        </h3>
+        <div id="fiveFactsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Góc Video YouTube Tiếng Việt (< 60 phút) Xem Cùng Gia Đình -->
+      <div class="print-card rounded-2xl border border-slate-800 bg-panel/80 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-scarlet">Gợi Ý Xem Cùng Gia Đình • Dưới 60 Phút</span>
+            <h3 class="text-lg sm:text-xl font-bold text-white mt-0.5">Top 3 Video YouTube Tiếng Việt Tóm Tắt Chuẩn Nhất</h3>
+          </div>
+          <span class="text-xs text-slate-400">Giọng đọc hấp dẫn • Logic mạch lạc</span>
+        </div>
+        <div id="youtubeVideosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DÒNG THỜI GIAN & MẠCH LOGIC (2019–2026) ==================== -->
+    <section id="tab2" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-avengers">15 Cột Mốc Nhân - Quả</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Dòng Thời Gian &amp; Mạch Logic (2019–2026)</h2>
+          <p class="text-sm text-slate-400 mt-1">Lọc theo mức độ ưu tiên hoặc giai đoạn để nắm nhanh mắt xích nối thẳng tới <em>Avengers: Doomsday</em>.</p>
+        </div>
+        <div class="text-xs text-slate-400">
+          Hiển thị: <strong id="timelineCount" class="text-white">15</strong> / 15 cột mốc
+        </div>
+      </div>
+
+      <!-- Bộ lọc tương tác -->
+      <div class="rounded-2xl border border-slate-800 bg-panel/70 p-4 space-y-3 no-print">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-400 mr-1">Ưu tiên:</span>
+          <button data-filter-priority="all" class="tl-priority-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition">Tất cả</button>
+          <button data-filter-priority="Bắt buộc nhớ" class="tl-priority-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition">Bắt buộc nhớ</button>
+          <button data-filter-priority="Nên biết" class="tl-priority-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition">Nên biết</button>
+          <button data-filter-priority="Mảnh ghép 2026" class="tl-priority-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition">Mảnh ghép 2026</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-3">
+          <span class="text-xs font-semibold text-slate-400 mr-1">Giai đoạn:</span>
+          <button data-filter-phase="all" class="tl-phase-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition">Tất cả</button>
+          <button data-filter-phase="Phase 3/Encore" class="tl-phase-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition">Phase 3/Encore</button>
+          <button data-filter-phase="Phase 4" class="tl-phase-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition">Phase 4</button>
+          <button data-filter-phase="Phase 5" class="tl-phase-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition">Phase 5</button>
+          <button data-filter-phase="Phase 6" class="tl-phase-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition">Phase 6</button>
+        </div>
+      </div>
+
+      <!-- Danh sách 15 cột mốc -->
+      <div id="timelineList" class="relative space-y-4 before:hidden sm:before:block before:absolute before:left-5 before:top-4 before:bottom-4 before:w-0.5 before:bg-gradient-to-b before:from-avengers before:via-multiverse before:to-doom"></div>
+    </section>
+
+    <!-- ==================== TAB 3: HỒ SƠ 4 PHE & NHÂN VẬT ==================== -->
+    <section id="tab3" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-doom">17 Nhân Vật Trọng Tâm • Đồ Họa SVG Nghệ Thuật</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Hồ Sơ 4 Phe &amp; Nhân Vật</h2>
+          <p class="text-sm text-slate-400 mt-1">Trạng thái cập nhật tháng 12/2026 và chỉ số ảnh hưởng trực tiếp tới cục diện <em>Avengers: Doomsday</em>.</p>
+        </div>
+        <div class="text-xs text-slate-400">
+          Hiển thị: <strong id="charCount" class="text-white">17</strong> hồ sơ
+        </div>
+      </div>
+
+      <!-- Bộ lọc 4 phe -->
+      <div class="flex flex-wrap gap-2 no-print">
+        <button data-faction="all" class="faction-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition">Tất cả (4 Phe)</button>
+        <button data-faction="Phe Doctor Doom" class="faction-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition">Phe Doctor Doom</button>
+        <button data-faction="Liên Minh Earth-616" class="faction-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition">Liên Minh Earth-616</button>
+        <button data-faction="Fantastic Four (Earth-828)" class="faction-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition">Fantastic Four (Earth-828)</button>
+        <button data-faction="X-Men (Earth-10005) & TVA" class="faction-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition">X-Men (Earth-10005) &amp; TVA</button>
+      </div>
+
+      <!-- Lưới thẻ nhân vật -->
+      <div id="charactersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== TAB 4: CƠ CHẾ ĐA VŨ TRỤ & GIẢI MÃ LOGIC ==================== -->
+    <section id="tab4" class="tab-panel hidden space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-multiverse">Giải Mã Hệ Thống Luật Chơi MCU</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Cơ Chế Đa Vũ Trụ &amp; Giải Mã Logic</h2>
+        <p class="text-sm text-slate-400 mt-1">Nắm vững 6 cơ chế cốt lõi để hiểu trọn vẹn mọi cú twist trong phim mà không bị rối loạn đa vũ trụ.</p>
+      </div>
+
+      <!-- Accordion 6 chủ đề giải mã -->
+      <div id="mechanicsAccordion" class="space-y-3.5"></div>
+    </section>
+
+    <!-- ==================== TAB 5: CHỜ ĐỢI, CHECKLIST RẠP & MINI QUIZ ==================== -->
+    <section id="tab5" class="tab-panel hidden space-y-8">
+      <!-- 6 Điểm Chờ Đợi Đáng Giá Nhất -->
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-avengers">Tổng Hợp Từ Nghiên Cứu Chuyên Sâu</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5 mb-4">6 Điểm Chờ Đợi Đáng Giá Nhất Trong Avengers: Doomsday</h2>
+        <div id="anticipationsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Checklist Ra Rạp (Lưu localStorage) -->
+      <div class="print-card rounded-2xl border border-slate-800 bg-panel/80 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-white">Checklist Lưu Ý Khi Đi Xem Rạp</h3>
+            <p class="text-xs sm:text-sm text-slate-400">Đánh dấu từng mục đã chuẩn bị (tự động lưu trên trình duyệt của bạn).</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="checklistProgressText" class="text-xs font-bold text-doom">0/5 hoàn thành</span>
+            <button id="resetChecklistBtn" type="button" class="text-xs text-slate-400 hover:text-white underline no-print">Đặt lại</button>
+          </div>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden mb-4">
+          <div id="checklistProgressBar" class="h-full bg-gradient-to-r from-doom to-avengers transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="cinemaChecklist" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Mini Quiz 5 Câu Hỏi -->
+      <div class="print-card rounded-2xl border border-multiverse/40 bg-panel/85 p-5 sm:p-6 shadow-glow-multiverse no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-multiverse">Kiểm Tra Nhanh Trước Giờ G</span>
+            <h3 class="text-lg sm:text-xl font-bold text-white mt-0.5">Mini Quiz: Bạn Đã Sẵn Sàng Ra Rạp? (5 Câu)</h3>
+          </div>
+          <button id="resetQuizBtn" type="button" class="rounded-lg border border-slate-700 bg-obsidian px-3 py-1.5 text-xs font-semibold text-slate-300 hover:border-multiverse hover:text-white transition">Làm lại Quiz</button>
+        </div>
+        <div id="quizContainer" class="space-y-4"></div>
+        <div id="quizResultBox" class="hidden mt-5 rounded-xl border border-doom/50 bg-doom/10 p-4 text-center"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: ABOUT, LINK THAM KHẢO & HƯỚNG DẪN CẬP NHẬT ==================== -->
+    <section id="tab6" class="tab-panel hidden space-y-6">
+      <!-- Hộp Thông Tin & Link Tham Khảo Gốc (Mục tiêu cuộn tới khi có &info=1) -->
+      <div id="aboutReferenceBox" class="print-card rounded-2xl border border-doom/40 bg-panel/90 p-5 sm:p-6 shadow-glow-doom">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4 mb-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-doom/15 px-3 py-1 text-xs font-bold text-doom mb-2">
+              PHIÊN BẢN THƯƠNG MẠI • SINGLE-FILE HTML
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Thông Tin File &amp; Link Tham Khảo Gốc (&amp;info=1)</h2>
+            <p class="text-sm text-slate-300 mt-1">
+              Phát hành bởi: <strong id="aboutBrandName" class="text-avengers">MCU Doomsday Dossier Studio</strong> • Dữ liệu cập nhật ngày <strong id="aboutLastUpdated" class="text-white">14/12/2026</strong>.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button id="copyCurrentInfoLinkBtn" type="button" class="rounded-xl bg-doom px-4 py-2 text-xs sm:text-sm font-bold text-obsidian hover:bg-emerald-400 transition">
+              Sao Chép Link Chia Sẻ (&amp;info=1)
+            </button>
+            <button onclick="window.print()" type="button" class="rounded-xl border border-slate-700 bg-obsidian px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:border-avengers transition">
+              In / Xuất Bản PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Trình Tạo & Lưu Link Tham Khảo Gốc Gemini -->
+        <div class="rounded-xl border border-slate-800 bg-obsidian/80 p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+            <svg class="h-4 w-4 text-doom" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+            Trình Tạo &amp; Lưu Link Tham Khảo Gốc Gemini
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Dán đường dẫn cuộc trò chuyện Gemini gốc (hoặc giữ nguyên URL hiện tại). Hệ thống sẽ tự động gắn thêm tham số <code class="rounded bg-slate-800 px-1.5 py-0.5 text-doom">&amp;info=1</code> (hoặc <code class="rounded bg-slate-800 px-1.5 py-0.5 text-doom">?info=1</code> nếu chưa có dấu <code class="text-white">?</code>). Khi người nhận mở link có tham số này, trang sẽ tự động mở thẳng Tab About.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2.5 no-print">
+            <input id="geminiUrlInput" type="url" placeholder="https://gemini.google.com/app/..." class="flex-1 rounded-xl border border-slate-700 bg-panel px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-doom focus:outline-none" />
+            <button id="saveGeminiUrlBtn" type="button" class="rounded-xl bg-avengers px-4 py-2.5 text-xs sm:text-sm font-bold text-obsidian hover:bg-amber-400 transition whitespace-nowrap">
+              Lưu &amp; Tạo Link
+            </button>
+          </div>
+          <div class="rounded-xl border border-doom/30 bg-doom/5 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400">Link Tham Khảo Chuẩn (&amp;info=1):</div>
+              <a id="generatedInfoLink" href="#" target="_blank" rel="noopener noreferrer" class="block truncate text-xs sm:text-sm font-semibold text-doom hover:underline mt-0.5"></a>
+            </div>
+            <button id="copyGeneratedLinkBtn" type="button" class="shrink-0 rounded-lg border border-doom/50 bg-doom/15 px-3 py-1.5 text-xs font-bold text-doom hover:bg-doom hover:text-obsidian transition no-print">
+              1-Click Copy
+            </button>
+          </div>
+          <p class="text-xs text-slate-400">
+            <strong>Mẹo thương mại hóa:</strong> Trước khi đóng gói gửi bán/chia sẻ rộng rãi, bạn có thể dán cố định link Gemini gốc vào biến <code class="text-avengers">DOSSIER_CONFIG.geminiSourceUrl</code> ở ngay đầu thẻ <code class="text-avengers">&lt;script&gt;</code> trong file HTML này.
+          </p>
+        </div>
+      </div>
+
+      <!-- Phạm Vi Nghiên Cứu & Kiến Trúc Sản Phẩm -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="print-card rounded-2xl border border-slate-800 bg-panel/80 p-5">
+          <h3 class="text-base sm:text-lg font-bold text-white mb-2.5">Phạm Vi Nghiên Cứu &amp; Độ Tin Cậy</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-3">
+            Nội dung được tổng hợp và đối chiếu chéo từ <strong>phạm vi tinh gọn dưới 150 nguồn chất lượng cao nhất</strong> giai đoạn 2025–12/2026 nhằm đảm bảo độ chính xác, tốc độ tải siêu nhanh và tránh quá tải dữ liệu.
+          </p>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <span class="rounded-lg bg-slate-800 px-2.5 py-1 text-slate-300">Marvel Studios</span>
+            <span class="rounded-lg bg-slate-800 px-2.5 py-1 text-slate-300">Disney+</span>
+            <span class="rounded-lg bg-slate-800 px-2.5 py-1 text-slate-300">D23 Expo</span>
+            <span class="rounded-lg bg-slate-800 px-2.5 py-1 text-slate-300">Variety</span>
+            <span class="rounded-lg bg-slate-800 px-2.5 py-1 text-slate-300">GamesRadar</span>
+            <span class="rounded-lg bg-slate-800 px-2.5 py-1 text-slate-300">Galaxy Cinema / Moveek VN</span>
+            <span class="rounded-lg bg-slate-800 px-2.5 py-1 text-slate-300">W2W Movie</span>
+            <span class="rounded-lg bg-slate-800 px-2.5 py-1 text-slate-300">Giải Phẫu Điện Ảnh</span>
+          </div>
+        </div>
+
+        <div class="print-card rounded-2xl border border-slate-800 bg-panel/80 p-5">
+          <h3 class="text-base sm:text-lg font-bold text-white mb-2.5">Ưu Điểm Kiến Trúc Độc Lập 1 File</h3>
+          <ul class="space-y-2 text-sm text-slate-300">
+            <li class="flex items-start gap-2"><span class="text-doom font-bold">✓</span><span><strong>Zero Broken Images:</strong> Toàn bộ chân dung nhân vật &amp; sơ đồ Đa Vũ Trụ dùng đồ họa SVG nội tuyến sắc nét mọi độ phân giải.</span></li>
+            <li class="flex items-start gap-2"><span class="text-doom font-bold">✓</span><span><strong>Chạy mượt cả Offline:</strong> Đóng gói 1 file duy nhất, khách hàng mở trực tiếp bằng trình duyệt trên điện thoại hoặc máy tính.</span></li>
+            <li class="flex items-start gap-2"><span class="text-doom font-bold">✓</span><span><strong>Dễ Deploy &amp; Thương Mại:</strong> Tải thẳng lên GitHub Pages, Cloudflare Pages, Netlify hoặc bán dưới dạng file ZIP Digital Guide.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Hướng Dẫn Cập Nhật Thông Tin Ngày Mới (SOP 4 Bước) -->
+      <div class="print-card rounded-2xl border border-slate-800 bg-panel/80 p-5 sm:p-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-avengers">SOP Bảo Trì &amp; Nâng Cấp Nội Dung</span>
+        <h3 class="text-lg sm:text-xl font-bold text-white mt-0.5 mb-4">Hướng Dẫn Cập Nhật Thông Tin Ngày Mới Chi Tiết (4 Bước)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-xl border border-slate-800 bg-obsidian/80 p-4">
+            <div class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-doom/20 text-doom font-extrabold text-sm mb-2">1</div>
+            <h4 class="font-bold text-white text-sm mb-1">Mở File Mã Nguồn</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">Mở file <code class="text-slate-200">mcu_doomsday_dossier.html</code> bằng <strong>VS Code</strong>, Sublime Text hoặc Notepad++.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-obsidian/80 p-4">
+            <div class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-avengers/20 text-avengers font-extrabold text-sm mb-2">2</div>
+            <h4 class="font-bold text-white text-sm mb-1">Tìm Khối Dữ Liệu Trung Tâm</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">Kéo xuống ngay đầu thẻ <code class="text-slate-200">&lt;script&gt;</code>, tìm hai biến cấu trúc <code class="text-doom">DOSSIER_CONFIG</code> và <code class="text-doom">MCU_DATA</code> có chú thích tiếng Việt rõ ràng.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-obsidian/80 p-4">
+            <div class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-multiverse/20 text-multiverse font-extrabold text-sm mb-2">3</div>
+            <h4 class="font-bold text-white text-sm mb-1">Cập Nhật Dữ Liệu Mới</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">Sửa <code class="text-slate-200">lastUpdated</code>, đổi <code class="text-slate-200">brandName</code> / <code class="text-slate-200">geminiSourceUrl</code>, hoặc thêm mục mới (VD: Review sau công chiếu 18/12/2026, phân tích Post-Credit nối sang <em>Secret Wars 17/12/2027</em>).</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-obsidian/80 p-4">
+            <div class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-scarlet/20 text-red-400 font-extrabold text-sm mb-2">4</div>
+            <h4 class="font-bold text-white text-sm mb-1">Kiểm Tra &amp; Phát Hành</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">Lưu file (Ctrl+S), kiểm tra giao diện mobile bằng DevTools, rồi xuất bản lên GitHub Pages / Cloudflare Pages hoặc nén ZIP gửi khách hàng.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-800/80 bg-obsidian/90 py-6 mt-10 text-center text-xs text-slate-400">
+    <div class="mx-auto max-w-7xl px-4">
+      <p><strong>MCU DOOMSDAY DOSSIER</strong> • Cẩm Nang Toàn Diện Từ Endgame (2019) Đến Avengers: Doomsday (18/12/2026)</p>
+      <p class="mt-1 text-slate-500">Dữ liệu cập nhật 14/12/2026 • Thiết kế tối ưu cho Mobile, Tablet, Desktop &amp; Bản In PDF.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT & CẤU TRÚC DỮ LIỆU TRUNG TÂM ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. CẤU HÌNH THƯƠNG MẠI & NGÀY CẬP NHẬT (CHỈNH SỬA NHANH TẠI ĐÂY)
+     * =========================================================================
+     */
+    const DOSSIER_CONFIG = {
+      brandName: "MCU Doomsday Dossier Studio",
+      lastUpdated: "14/12/2026",
+      // Gắn link cuộc trò chuyện Gemini gốc của bạn vào đây trước khi xuất bản/bán:
+      geminiSourceUrl: "https://gemini.google.com/app",
+      // Mốc đếm ngược (Giờ Việt Nam +07:00)
+      earlyScreeningISO: "2026-12-17T18:00:00+07:00",
+      nationwideReleaseISO: "2026-12-18T00:00:00+07:00"
+    };
+
+    /**
+     * =========================================================================
+     * 2. KHO DỮ LIỆU TRUNG TÂM MCU_DATA (DỄ DÀNG BỔ SUNG SỰ KIỆN NGÀY MỚI)
+     * =========================================================================
+     */
+    const MCU_DATA = {
+      // Dữ liệu chi tiết cho Bản Đồ Va Chạm 3 Vũ Trụ
+      universes: {
+        earth616: {
+          badge: "VŨ TRỤ CHÍNH MCU",
+          color: "text-avengers",
+          title: "Earth-616 (Sacred Timeline)",
+          desc: "Tâm điểm của các siêu anh hùng: Nhóm Avengers mới do Sam Wilson tái lập, nhóm New Avengers (Thunderbolts*) của Yelena, vương quốc Wakanda (Shuri), đế chế đại dương Talokan (Namor) và Doctor Strange. Đang bị rạn nứt không-thời gian nặng nề sau No Way Home."
+        },
+        earth828: {
+          badge: "THẾ GIỚI THẬP NIÊN 60 VỊ LAI",
+          color: "text-doom",
+          title: "Earth-828 (Fantastic Four & Doctor Doom)",
+          desc: "Quê nhà của gia đình Bộ Tứ Siêu Đẳng (Reed, Sue, Johnny, Ben), cậu bé quyền năng Franklin Richards và phản diện tối thượng Victor von Doom xứ Latveria. Phi thuyền của F4 đã xuyên không gian tiến vào Earth-616 để cảnh báo thảm họa."
+        },
+        earth10005: {
+          badge: "VŨ TRỤ DỊ NHÂN FOX X-MEN",
+          color: "text-multiverse",
+          title: "Earth-10005 (X-Men, Deadpool & Wolverine)",
+          desc: "Được hợp thức hóa sau Deadpool & Wolverine (2024). Nơi quy tụ Giáo sư X, Magneto, Cyclops, Beast, Gambit cùng cặp đôi Deadpool & Wolverine. Đang chịu áp lực va chạm trực diện với Earth-616."
+        },
+        yggdrasil: {
+          badge: "TRUNG TÂM ĐA VŨ TRỤ",
+          color: "text-doom",
+          title: "Cây Thế Giới Yggdrasil & TVA",
+          desc: "Nơi God Loki ngồi trên ngai vàng tận cùng thời gian để dệt và duy trì sự sống cho toàn bộ các nhánh thực tại. Hàng nghìn vụ Incursion đang đe dọa làm sụp đổ Yggdrasil, và Doctor Doom đang nhắm thẳng tới nguồn quyền năng này."
+        }
+      },
+
+      // 5 Sự Thật Bắt Buộc Nhớ Trong 60 Giây
+      fiveFacts: [
+        {
+          num: "01",
+          accent: "border-doom/40 text-doom",
+          title: "RDJ trở lại là Victor von Doom, không phải biến thể Iron Man",
+          desc: "Tony Stark đã hy sinh ở Endgame. Robert Downey Jr. thủ vai Victor von Doom — bản thể riêng biệt đến từ Latveria (Earth-828), nhưng việc mang gương mặt Tony Stark là đòn tâm lý hủy diệt lên Avengers."
+        },
+        {
+          num: "02",
+          accent: "border-scarlet/40 text-red-400",
+          title: "Đa vũ trụ đang sụp đổ bởi hàng loạt vụ Incursion",
+          desc: "Các thực tại đang lao vào nhau với tốc độ không thể kiểm soát. Theo quy luật tàn khốc của Incursion, hoặc một vũ trụ bị hủy diệt, hoặc cả hai cùng tan biến."
+        },
+        {
+          num: "03",
+          accent: "border-multiverse/40 text-violet-300",
+          title: "3 lực lượng từ 3 vũ trụ buộc phải đụng độ & hợp lực",
+          desc: "Avengers + New Avengers (Earth-616), Fantastic Four (Earth-828) và Fox X-Men (Earth-10005) chạm trán nảy lửa trước khi nhận ra kẻ thù chung đứng sau thảm họa."
+        },
+        {
+          num: "04",
+          accent: "border-avengers/40 text-avengers",
+          title: "Doom đã nắm trong tay các quân bài tối thượng",
+          desc: "Hắn đã bắt giữ Bruce Banner (Endgame: Encore), tiếp cận cậu bé quyền năng Franklin Richards (Fantastic Four) và đích thân đánh thức Wanda Maximoff (VisionQuest)."
+        },
+        {
+          num: "05",
+          accent: "border-emerald-400/40 text-emerald-300",
+          title: "Steve Rogers ở lại quá khứ & cú gõ cửa của God Loki",
+          desc: "Quyết định ở lại thập niên 1940 cùng Peggy Carter của Steve Rogers bị nghi là ngòi nổ dây chuyền. Trong Endgame: Encore, chính Loki mặc đồ TVA đã tới gõ cửa tìm họ."
+        }
+      ],
+
+      // 3 Video YouTube Tiếng Việt (< 60 phút)
+      youtubeVideos: [
+        {
+          channel: "W2W Movie",
+          title: "W2W DỌN ĐƯỜNG 15 PHIM TỚI AVENGERS DOOMSDAY NHƯ THẾ NÀO?",
+          duration: "37:27",
+          date: "13/12/2026",
+          url: "https://www.youtube.com/watch?v=WMhLOqEbams",
+          tag: "Toàn diện nhất",
+          desc: "Phân chia 4 nhóm mạch lạc theo đúng danh sách 15 phim chính thức của Marvel Studios, rất dễ theo dõi cùng gia đình."
+        },
+        {
+          channel: "Giải Phẫu Điện Ảnh",
+          title: "Tất Tần Tật MCU Cần Nhớ Trước Khi Xem AVENGERS: DOOMSDAY",
+          duration: "22:18",
+          date: "11/12/2026",
+          url: "https://www.youtube.com/watch?v=lAbeoVZvdWY",
+          tag: "Nhanh & Sát nút",
+          desc: "Cập nhật đầy đủ cả Endgame: Encore, Spider-Man: Brand New Day và VisionQuest; gắn nhãn rõ phim cần nhớ và phim có thể bỏ qua."
+        },
+        {
+          channel: "W2W Movie",
+          title: "TẤT CẢ SỰ KIỆN XẢY RA Ở MCU TỪ SAU AVENGERS: ENDGAME ĐẾN AVENGERS: DOOMSDAY",
+          duration: "26:27",
+          date: "11/08/2026",
+          url: "https://www.youtube.com/watch?v=QuUS7O8F7WQ",
+          tag: "Chuyên sâu Đa Vũ Trụ",
+          desc: "Giải thích cực kỳ dễ hiểu về TVA, Incursion, Anchor Being và các cơ chế du hành đa vũ trụ trước thềm Doomsday."
+        }
+      ],
+
+      // 15 Cột Mốc Dòng Thời Gian (2019–2026)
+      timeline: [
+        {
+          id: 1, year: "2019 & 09/2026", phase: "Phase 3/Encore", priority: "Bắt buộc nhớ",
+          title: "Avengers: Endgame (2019) & Bản chiếu lại Endgame: Encore (09/2026)",
+          summary: "Phi vụ Time Heist tạo ra 2 vết rẽ định mệnh: Loki 2012 ôm Tesseract trốn thoát và Steve Rogers ở lại thập niên 1940 cùng Peggy Carter.",
+          linkToDoomsday: "Bản Endgame: Encore bổ sung 4 phân cảnh chấn động: Doom bắt Bruce Banner dưới boongke; tiếng búa cuối credit chính là Doom rèn mặt nạ; Loki mặc đồ TVA gõ cửa nhà Peggy; TVA chứng kiến hàng nghìn vụ Incursion làm đa vũ trụ sụp đổ."
+        },
+        {
+          id: 2, year: "2021", phase: "Phase 4", priority: "Bắt buộc nhớ",
+          title: "WandaVision",
+          summary: "Wanda đau khổ sau cái chết của Vision, tạo ra thị trấn ảo Westview, thức tỉnh hoàn toàn sức mạnh Scarlet Witch và chiếm giữ quyển sách hắc ám Darkhold.",
+          linkToDoomsday: "Khởi nguồn biến Wanda thành thực thể thao túng thực tại mạnh bậc nhất MCU — quân bài mà Doom đích thân đi đánh thức."
+        },
+        {
+          id: 3, year: "2021–2023", phase: "Phase 4", priority: "Bắt buộc nhớ",
+          title: "Loki (Mùa 1 & Mùa 2)",
+          summary: "Sylvie hạ sát He Who Remains giải phóng đa vũ trụ. Mùa 2, Loki phá hủy Temporal Loom, tự mình bước lên ngai vàng tận cùng thời gian trở thành God of Stories, dệt các nhánh thời gian thành cây Yggdrasil.",
+          linkToDoomsday: "Thiết lập cấu trúc Đa Vũ Trụ hiện tại và vị thế tối thượng của God Loki — mục tiêu sống còn nếu Doom muốn tái tạo Battleworld."
+        },
+        {
+          id: 4, year: "2021", phase: "Phase 4", priority: "Nên biết",
+          title: "Shang-Chi and the Legend of the Ten Rings",
+          summary: "Shang-Chi kế thừa Thập Nhẫn cổ đại; mid-credit tiết lộ 10 chiếc vòng đang phát tín hiệu định vị bí ẩn vào không gian sâu hoặc chiều không gian khác.",
+          linkToDoomsday: "Shang-Chi trở thành nòng cốt trong đội hình Avengers mới; nguồn gốc đa vũ trụ của Thập Nhẫn được kỳ vọng giải mã."
+        },
+        {
+          id: 5, year: "2021", phase: "Phase 4", priority: "Bắt buộc nhớ",
+          title: "Spider-Man: No Way Home",
+          summary: "Bùa chú xóa ký ức của Doctor Strange bị lỗi làm rách màng ngăn đa vũ trụ, kéo các phản diện từ thực tại khác sang. Cả thế giới sau đó quên sạch Peter Parker.",
+          linkToDoomsday: "Để lại vết sẹo không-thời gian nghiêm trọng trên Earth-616, đẩy nhanh nguy cơ xảy ra Incursion."
+        },
+        {
+          id: 6, year: "2022", phase: "Phase 4", priority: "Bắt buộc nhớ",
+          title: "Doctor Strange in the Multiverse of Madness",
+          summary: "Giới thiệu khái niệm Incursion và cấm thuật Dreamwalking. Wanda tàn sát Illuminati ở Earth-838 rồi tự chôn vùi dưới núi Wundagore. Clea đưa Strange vào Dark Dimension.",
+          linkToDoomsday: "Giải thích luật chơi tàn khốc của Incursion và lý do Doctor Strange vắng mặt ban đầu vì đang xử lý Incursion cùng Clea."
+        },
+        {
+          id: 7, year: "2022", phase: "Phase 4", priority: "Nên biết",
+          title: "Black Panther: Wakanda Forever",
+          summary: "Shuri trở thành Black Panther mới; giới thiệu đế chế đại dương Talokan cùng dị nhân Namor và nguồn kim loại Vibranium thứ hai dưới đáy biển.",
+          linkToDoomsday: "Đưa lực lượng quân sự hùng mạnh của Wakanda và ẩn số khó lường Namor vào cuộc chiến bảo vệ Earth-616."
+        },
+        {
+          id: 8, year: "2023–2024", phase: "Phase 5", priority: "Nên biết",
+          title: "Ant-Man: Quantumania & Bước Ngoặt Hủy Nhánh Kang",
+          summary: "Sau bê bối pháp lý của diễn viên đóng Kang, Marvel Studios gạch bỏ The Kang Dynasty, mời anh em Russo và Robert Downey Jr. tái định hướng sang Avengers: Doomsday.",
+          linkToDoomsday: "Chính thức đưa Doctor Doom lên ngôi phản diện tối thượng của Multiverse Saga."
+        },
+        {
+          id: 9, year: "2023", phase: "Phase 5", priority: "Nên biết",
+          title: "The Marvels",
+          summary: "Khi vá lỗ hổng không gian, Monica Rambeau bị mắc kẹt ở một vũ trụ khác và tỉnh dậy gặp dị nhân Beast (Kelsey Grammer) tại X-Mansion.",
+          linkToDoomsday: "Cầu nối trực tiếp đầu tiên giữa Earth-616 và vũ trụ X-Men (Earth-10005)."
+        },
+        {
+          id: 10, year: "2024", phase: "Phase 5", priority: "Bắt buộc nhớ",
+          title: "Deadpool & Wolverine",
+          summary: "Thiết lập khái niệm Anchor Being (Thực thể Neo) và hợp thức hóa vũ trụ Fox X-Men thành Earth-10005. Deadpool đưa một biến thể Wolverine mới về thay Logan đã hy sinh.",
+          linkToDoomsday: "Xác nhận Earth-10005 là một thực tại sống độc lập và giải thích quy luật sinh tử của một vũ trụ gắn với Anchor Being."
+        },
+        {
+          id: 11, year: "02/2025", phase: "Phase 5", priority: "Nên biết",
+          title: "Captain America: Brave New World",
+          summary: "Sam Wilson khẳng định vai trò Captain America, ngăn chặn Tổng thống Thaddeus Ross (Red Hulk); kim loại Adamantium xuất hiện tại Earth-616; The Leader cảnh báo về thảm họa từ các thực tại khác.",
+          linkToDoomsday: "Sam Wilson chính thức bắt tay tái lập đội Avengers chuẩn bị đối phó mối đe dọa ngoài thực tại."
+        },
+        {
+          id: 12, year: "05/2025", phase: "Phase 5", priority: "Bắt buộc nhớ",
+          title: "Thunderbolts* / New Avengers",
+          summary: "Yelena, Bucky, Red Guardian, Ghost, U.S. Agent hợp lực ngăn chặn The Void (nhân cách bóng tối của Bob/Sentry). Valentina tuyên bố họ là New Avengers (tranh chấp tên gọi với Sam Wilson).",
+          linkToDoomsday: "Mid-credit 14 tháng sau: Phi thuyền mang biểu tượng số 4 của Fantastic Four xuyên không gian tiến vào Earth-616."
+        },
+        {
+          id: 13, year: "07/2025", phase: "Phase 6", priority: "Bắt buộc nhớ",
+          title: "The Fantastic Four: First Steps",
+          summary: "Bối cảnh Earth-828 thập niên 60 vị lai. Gia đình F4 đánh bại Galactus để bảo vệ con trai sơ sinh Franklin Richards (sở hữu Power Cosmic & khả năng tái tạo thực tại).",
+          linkToDoomsday: "Mid-credit 4 năm sau: Doctor Doom xuất hiện tại tòa nhà Baxter, quỳ cạnh Franklin và tháo mặt nạ trước cậu bé."
+        },
+        {
+          id: 14, year: "07/2026", phase: "Phase 6", priority: "Mảnh ghép 2026",
+          title: "Spider-Man: Brand New Day",
+          summary: "Diễn ra ngay trước Doomsday. Peter sống cô độc, đối đầu Jean Grey (Sadie Sink), có sự xuất hiện của Yelena; Hulk mất kiểm soát hóa hoang dã.",
+          linkToDoomsday: "Lý giải việc Bruce Banner phải tự nhốt mình trong boongke (nơi bị Doom bắt ở Endgame: Encore). Post-credit hé lộ Spider-Man đang ở ngoài Trái Đất."
+        },
+        {
+          id: 15, year: "10–11/2026", phase: "Phase 6", priority: "Mảnh ghép 2026",
+          title: "VisionQuest",
+          summary: "Vision cùng hai con trai Billy & Tommy đối đầu Ultron, hoàn tất hành trình tìm lại ký ức và gia đình.",
+          linkToDoomsday: "Post-credit chấn động: Doctor Doom tự tay dọn đống đổ nát trên núi Wundagore và đánh thức Wanda Maximoff với lời tuyên bố sức mạnh của cô sẽ thuộc về hắn."
+        }
+      ],
+
+      // 17 Hồ Sơ Nhân Vật Thuộc 4 Phe (Kèm khóa SVG nghệ thuật riêng)
+      characters: [
+        {
+          name: "Victor von Doom / Doctor Doom", actor: "Robert Downey Jr.", faction: "Phe Doctor Doom", universe: "Earth-828",
+          powers: "Thiên tài khoa học, Ma thuật hắc ám, Giáp công nghệ Latveria, Thao túng tâm lý",
+          status: "Đã bắt Bruce Banner, tiếp cận Franklin Richards và đánh thức Wanda Maximoff. Đang tiến hành kế hoạch kiến tạo Battleworld.",
+          impact: 100, svgKey: "doom"
+        },
+        {
+          name: "Wanda Maximoff / Scarlet Witch", actor: "Elizabeth Olsen", faction: "Phe Doctor Doom", universe: "Earth-616",
+          powers: "Chaos Magic, Thay đổi thực tại, Kiểm soát tâm trí, Dreamwalking",
+          status: "Vừa được Doctor Doom giải cứu khỏi đống đổ nát núi Wundagore (VisionQuest). Trạng thái tâm lý là ẩn số cực nguy hiểm.",
+          impact: 96, svgKey: "wanda"
+        },
+        {
+          name: "Bruce Banner / Hulk", actor: "Mark Ruffalo", faction: "Phe Doctor Doom", universe: "Earth-616",
+          powers: "Sức mạnh thể chất vô hạn, Trí tuệ Gamma thiên tài",
+          status: "Mất kiểm soát hóa hoang dã sau Brand New Day, tự nhốt dưới boongke và đã bị Doctor Doom thu phục trong Endgame: Encore.",
+          impact: 85, svgKey: "hulk"
+        },
+        {
+          name: "Steve Rogers / Nomad", actor: "Chris Evans", faction: "Liên Minh Earth-616", universe: "Earth-616",
+          powers: "Siêu chiến binh, Tư duy chiến thuật đỉnh cao, Khiên Vibranium",
+          status: "Sống ẩn dật cùng Peggy từ thập niên 1940. Vừa được God Loki (đồ TVA) đích thân tới gõ cửa tìm gặp trong Endgame: Encore.",
+          impact: 95, svgKey: "steve"
+        },
+        {
+          name: "Sam Wilson / Captain America", actor: "Anthony Mackie", faction: "Liên Minh Earth-616", universe: "Earth-616",
+          powers: "Bộ cánh Vibranium, Khiên Captain America, Thủ lĩnh chiến trường",
+          status: "Đang tái lập đội Avengers chính thống và đối mặt với tranh chấp danh xưng cùng nhóm New Avengers của Yelena.",
+          impact: 90, svgKey: "sam"
+        },
+        {
+          name: "Thor Odinson", actor: "Chris Hemsworth", faction: "Liên Minh Earth-616", universe: "Earth-616",
+          powers: "Thần Sấm Asgard, Rìu Stormbreaker, Triệu hồi cầu Bifrost",
+          status: "Sẵn sàng tham chiến bảo vệ thực tại; dự kiến chịu cú sốc tâm lý lớn nhất khi đối diện Doom mang gương mặt Tony Stark.",
+          impact: 92, svgKey: "thor"
+        },
+        {
+          name: "Yelena Belova", actor: "Florence Pugh", faction: "Liên Minh Earth-616", universe: "Earth-616",
+          powers: "Sát thủ Red Room tinh nhuệ, Chiến đấu cận chiến & vũ khí công nghệ",
+          status: "Thủ lĩnh thực tế của nhóm New Avengers (Thunderbolts*), vừa chứng kiến phi thuyền Fantastic Four tiến vào Earth-616.",
+          impact: 84, svgKey: "yelena"
+        },
+        {
+          name: "Bob Reynolds / Sentry", actor: "Lewis Pullman", faction: "Liên Minh Earth-616", universe: "Earth-616",
+          powers: "Sức mạnh của một triệu mặt trời phát nổ, Bay, Nhân cách bóng tối The Void",
+          status: "Vũ khí tối thượng nhưng bất ổn nhất của New Avengers. Nếu mất kiểm soát, The Void có thể nuốt chửng cả chiến trường.",
+          impact: 91, svgKey: "sentry"
+        },
+        {
+          name: "Shang-Chi", actor: "Simu Liu", faction: "Liên Minh Earth-616", universe: "Earth-616",
+          powers: "Bậc thầy võ thuật, Thập Nhẫn cổ đại phát tín hiệu đa vũ trụ",
+          status: "Thành viên chủ lực trong đội Avengers mới của Sam Wilson; bí mật của Thập Nhẫn sắp được kết nối.",
+          impact: 80, svgKey: "shangchi"
+        },
+        {
+          name: "Shuri / Black Panther", actor: "Letitia Wright", faction: "Liên Minh Earth-616", universe: "Earth-616",
+          powers: "Giáp Vibranium hấp thụ động năng, Trí tuệ khoa học hàng đầu Trái Đất",
+          status: "Lãnh đạo Wakanda, giữ vai trò trụ cột công nghệ và phòng thủ địa cầu trước thảm họa Incursion.",
+          impact: 82, svgKey: "shuri"
+        },
+        {
+          name: "Namor", actor: "Tenoch Huerta", faction: "Liên Minh Earth-616", universe: "Earth-616",
+          powers: "Dị nhân siêu khỏe, Bay bằng cánh cổ chân, Giáo Vibranium, Vua Talokan",
+          status: "Liên minh mong manh với Wakanda. Theo nguyên tác Jonathan Hickman, Namor là ẩn số sẵn sàng phản bội để cứu dân tộc mình.",
+          impact: 83, svgKey: "namor"
+        },
+        {
+          name: "Reed Richards / Mister Fantastic", actor: "Pedro Pascal", faction: "Fantastic Four (Earth-828)", universe: "Earth-828",
+          powers: "Trí tuệ siêu việt bậc nhất đa vũ trụ, Cơ thể co giãn linh hoạt",
+          status: "Dẫn dắt gia đình F4 vượt không gian sang Earth-616 để cảnh báo về Doctor Doom và tìm cách cứu con trai Franklin.",
+          impact: 95, svgKey: "reed"
+        },
+        {
+          name: "Sue Storm / Invisible Woman", actor: "Vanessa Kirby", faction: "Fantastic Four (Earth-828)", universe: "Earth-828",
+          powers: "Tàng hình, Tạo trường lực năng lượng cực đại",
+          status: "Trái tim và lá chắn mạnh nhất của Fantastic Four, quyết tâm bảo vệ Franklin Richards bằng mọi giá.",
+          impact: 88, svgKey: "sue"
+        },
+        {
+          name: "Franklin Richards", actor: "Nhân vật trung tâm", faction: "Fantastic Four (Earth-828)", universe: "Earth-828",
+          powers: "Power Cosmic, Hồi sinh sự sống, Kiến tạo & viết lại toàn bộ thực tại",
+          status: "Cậu bé 4 tuổi bị Doctor Doom tiếp cận tại tòa nhà Baxter. Chìa khóa tối thượng để tái tạo đa vũ trụ thành Battleworld.",
+          impact: 98, svgKey: "franklin"
+        },
+        {
+          name: "God Loki", actor: "Tom Hiddleston", faction: "X-Men (Earth-10005) & TVA", universe: "Yggdrasil / TVA",
+          powers: "Thần Câu Chuyện (God of Stories), Kiểm soát thời gian & Cây Yggdrasil",
+          status: "Rời ngai vàng trong giây lát để tới gõ cửa nhà Steve Rogers & Peggy Carter; người nắm giữ số phận các nhánh thời gian.",
+          impact: 97, svgKey: "loki"
+        },
+        {
+          name: "Professor X & Magneto", actor: "Patrick Stewart & Ian McKellen", faction: "X-Men (Earth-10005) & TVA", universe: "Earth-10005",
+          powers: "Ngoại cảm tối thượng (Xavier) & Điều khiển từ trường toàn cầu (Magneto)",
+          status: "Hai biểu tượng lãnh đạo dị nhân Earth-10005, sẵn sàng bảo vệ vũ trụ của mình khi đối đầu Earth-616.",
+          impact: 90, svgKey: "xmenLeaders"
+        },
+        {
+          name: "Cyclops & Gambit", actor: "James Marsden & Channing Tatum", faction: "X-Men (Earth-10005) & TVA", universe: "Earth-10005",
+          powers: "Tia quang năng hủy diệt (Cyclops) & Nạp động năng phát nổ bài Tây (Gambit)",
+          status: "Mũi nhọn xung kích của đội hình X-Men cổ điển trong đại chiến 3 vũ trụ.",
+          impact: 81, svgKey: "cyclopsGambit"
+        }
+      ],
+
+      // 6 Cơ Chế Đa Vũ Trụ & Giải Mã Logic (Tab 4)
+      mechanics: [
+        {
+          title: "1. Incursion (Va chạm vũ trụ) — Lõi xung đột đạo đức của Doomsday",
+          badge: "Quy luật sinh tử",
+          content: `
+            <p class="mb-2"><strong>Định nghĩa:</strong> Incursion xảy ra khi ranh giới giữa hai vũ trụ bị bào mòn, khiến hai Trái Đất của hai thực tại lao thẳng vào nhau.</p>
+            <p class="mb-2"><strong>Nguyên nhân:</strong> Để lại dấu ấn quá lâu ở vũ trụ khác, sử dụng cấm thuật Dreamwalking, hoặc tạo quá nhiều vết rách không-thời gian (như bùa chú trong <em>No Way Home</em> hay cú ở lại quá khứ của Steve Rogers).</p>
+            <p><strong>Cách ngăn chặn tàn khốc:</strong> Chỉ có một lối thoát — <em>hủy diệt Trái Đất của vũ trụ kia trước khi va chạm xảy ra</em>. Nếu không, cả hai vũ trụ sẽ tan biến hoàn toàn. Đây chính là lý do Avengers (616), F4 (828) và X-Men (10005) buộc phải chiến đấu với nhau.</p>
+          `
+        },
+        {
+          title: "2. Anchor Being (Thực thể Neo) — Mắt xích sinh tồn của mỗi thực tại",
+          badge: "Từ Deadpool & Wolverine",
+          content: `
+            <p class="mb-2"><strong>Khái niệm:</strong> Mỗi vũ trụ sở hữu một cá thể đặc biệt gọi là <strong>Anchor Being</strong>. Khi thực thể này chết đi, toàn bộ vũ trụ đó sẽ bắt đầu mục rữa và chết dần (dù có thể mất hàng nghìn năm).</p>
+            <p><strong>Giả thuyết về Doctor Doom:</strong> Nhiều nghiên cứu chỉ ra Doom có thể săn lùng hoặc thao túng các Anchor Being (như Tony Stark đã chết ở 616, hoặc Wolverine ở 10005) để ép các vũ trụ sụp đổ nhanh hơn, tạo tiền đề cho hắn đứng ra "cứu rỗi" bằng Battleworld.</p>
+          `
+        },
+        {
+          title: "3. Cấu trúc TVA – Sacred Timeline – Cây Yggdrasil",
+          badge: "Ngai vàng của God Loki",
+          content: `
+            <p class="mb-2">Trước đây, He Who Remains dùng Temporal Loom để cắt tỉa mọi nhánh thời gian thừa, chỉ giữ lại Sacred Timeline. Cuối <em>Loki Mùa 2</em>, Loki đã phá hủy Loom và tự mình dùng ma thuật giữ hàng tỷ nhánh thời gian sống sót dưới hình hài <strong>Cây Thế Giới Yggdrasil</strong>.</p>
+            <p><strong>Mục tiêu của Doom:</strong> Để gộp tàn tích các vũ trụ đang chết thành một hành tinh duy nhất (<strong>Battleworld</strong>) do mình làm Chúa tể, Doom bắt buộc phải tiếp cận hoặc chiếm đoạt ngai vàng của God Loki tại tận cùng thời gian.</p>
+          `
+        },
+        {
+          title: "4. Bản đồ 5 phương thức du hành Đa Vũ Trụ",
+          badge: "Bảng so sánh chuẩn",
+          content: `
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-700 text-avengers">
+                    <th class="py-2 pr-3">Phương thức</th>
+                    <th class="py-2 pr-3">Người sở hữu</th>
+                    <th class="py-2">Đặc điểm &amp; Rủi ro</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800 text-slate-300">
+                  <tr><td class="py-2 pr-3 font-semibold text-white">TemPad</td><td class="py-2 pr-3">TVA / Deadpool</td><td class="py-2">Mở cổng thời gian &amp; đa vũ trụ chính xác cao, ít gây rách thực tại.</td></tr>
+                  <tr><td class="py-2 pr-3 font-semibold text-white">Cổng ngôi sao</td><td class="py-2 pr-3">America Chavez</td><td class="py-2">Năng lực bẩm sinh duy nhất trong đa vũ trụ, không có biến thể.</td></tr>
+                  <tr><td class="py-2 pr-3 font-semibold text-white">Dreamwalking</td><td class="py-2 pr-3">Scarlet Witch / Strange</td><td class="py-2">Nhập hồn vào biến thể ở vũ trụ khác qua Darkhold. Cực kỳ dễ gây Incursion.</td></tr>
+                  <tr><td class="py-2 pr-3 font-semibold text-white">Cầu dịch chuyển / Phi thuyền F4</td><td class="py-2 pr-3">Reed Richards (828)</td><td class="py-2">Công nghệ khoa học siêu việt, đã đưa nhóm F4 xuyên thẳng sang Earth-616.</td></tr>
+                  <tr><td class="py-2 pr-3 font-semibold text-white">Quantum Realm / Bifrost</td><td class="py-2 pr-3">Ant-Man / Thor</td><td class="py-2">Vùng lượng tử nằm ngoài thời gian; giả thuyết Stormbreaker kết hợp công nghệ mới có thể phá vỡ rào cản.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `
+        },
+        {
+          title: "5. Tại sao Doctor Doom có gương mặt Tony Stark?",
+          badge: "Xác nhận từ Kevin Feige & Russo",
+          content: `
+            <p class="mb-2">Marvel Studios và anh em đạo diễn Russo đã nhấn mạnh: Robert Downey Jr. <strong>không đóng biến thể tà ác của Tony Stark</strong>. Nhân vật này là <strong>Victor von Doom</strong> đích thực — quốc vương Latveria tại Earth-828, nhà khoa học thiên tài kiêm phù thủy hắc ám mang nỗi đau mất con.</p>
+            <p><strong>Đòn đánh tâm lý hủy diệt:</strong> Khi Doom tháo mặt nạ trước mặt Thor, Steve Rogers, Bruce Banner hay Spider-Man, gương mặt giống hệt người đồng đội đã hy sinh sẽ khiến các Avengers chùn tay trong khoảnh khắc quyết định.</p>
+          `
+        },
+        {
+          title: "6. Cuộc đua kim loại Vibranium vs Adamantium",
+          badge: "Địa chính trị Earth-616",
+          content: `
+            <p class="mb-2">Sau sự kiện đảo Celestial Tiamut trong <em>Captain America: Brave New World (2025)</em>, kim loại siêu bền <strong>Adamantium</strong> chính thức xuất hiện tại Earth-616, phá vỡ thế độc quyền của <strong>Vibranium</strong> (Wakanda &amp; Talokan).</p>
+            <p>Sự xuất hiện của Adamantium không chỉ làm căng thẳng quan hệ giữa Mỹ và Wakanda mà còn là cầu nối vật lý trực tiếp với khung xương bất hoại của Wolverine từ Earth-10005.</p>
+          `
+        }
+      ],
+
+      // 6 Điểm Chờ Đợi Lớn (Tab 5)
+      anticipations: [
+        {
+          num: "01", title: "Cú sốc tâm lý khi Avengers đối diện gương mặt Iron Man",
+          desc: "Khoảnh khắc Victor von Doom tháo mặt nạ sắt trước mặt Thor, Steve Rogers và các Avengers sẽ là một trong những phân cảnh giàu cảm xúc và căng thẳng nhất lịch sử MCU."
+        },
+        {
+          num: "02", title: "Đại chiến 3 vũ trụ: Avengers vs Fantastic Four vs X-Men",
+          desc: "Màn đụng độ quy mô chưa từng có giữa Earth-616, Earth-828 và Earth-10005 vì áp lực sống còn của Incursion, trước khi họ buộc phải gạt bỏ hiềm khích để hợp lực."
+        },
+        {
+          num: "03", title: "Kế hoạch kiến tạo Battleworld mở màn Secret Wars (2027)",
+          desc: "Cách Doom kết hợp sức mạnh tái tạo thực tại của Franklin Richards, Chaos Magic của Scarlet Witch và ngai vàng Yggdrasil của God Loki để dựng nên Battleworld."
+        },
+        {
+          num: "04", title: "Rạn nứt nội bộ Earth-616 & ẩn số phản bội của Namor",
+          desc: "Mâu thuẫn giữa Avengers của Sam Wilson và New Avengers của Yelena, cộng thêm khả năng Namor bắt tay với Doom để bảo vệ vương quốc Talokan như trong nguyên tác truyện tranh."
+        },
+        {
+          num: "05", title: "Sự trở lại của Steve Rogers (Nomad) & bí ẩn năm 1940",
+          desc: "Giải đáp trọn vẹn hệ quả từ cú ở lại quá khứ cùng Peggy Carter ở cuối Endgame và lý do chính God Loki phải tới gõ cửa tìm anh."
+        },
+        {
+          num: "06", title: "Hai quân bài giấu kín: Doctor Strange & Spider-Man",
+          desc: "Doctor Strange đang ở Dark Dimension cùng Clea và Spider-Man đang ở ngoài Trái Đất sau Brand New Day — cả hai hứa hẹn sẽ tạo ra cú lật kèo kinh điển ở hồi cuối."
+        }
+      ],
+
+      // Checklist Ra Rạp
+      checklist: [
+        { id: "chk1", text: "Chọn định dạng phòng chiếu tối ưu: Ưu tiên Infinity Vision, Dolby Atmos, 4DX hoặc ScreenX (do phòng IMAX tháng 12/2026 phần lớn chiếu Dune: Part Three)." },
+        { id: "chk2", text: "Đặt vé sớm suất chiếu sớm 18:00 ngày 17/12 hoặc cuối tuần 18–20/12 để tránh dính Spoiler (#DoomDemandsYourSilence)." },
+        { id: "chk3", text: "Tuyệt đối không rời rạp sớm: Ngồi đến tận giây cuối cùng của credit để xem phân cảnh nối thẳng sang Avengers: Secret Wars (17/12/2027)." },
+        { id: "chk4", text: "Cày cấp tốc 6 phim lõi nếu còn thời gian: Loki (S1-2), No Way Home, Multiverse of Madness, Deadpool & Wolverine, Thunderbolts*, Fantastic Four: First Steps." },
+        { id: "chk5", text: "Chuẩn bị tâm lý cho thời lượng 150 phút (2 tiếng 30 phút) — đi vệ sinh trước giờ chiếu để không bỏ lỡ các nút thắt liên hoàn." }
+      ],
+
+      // Mini Quiz 5 Câu Hỏi
+      quiz: [
+        {
+          q: "1. Victor von Doom do Robert Downey Jr. thủ vai trong Avengers: Doomsday có nguồn gốc từ đâu?",
+          options: [
+            "Một biến thể Tony Stark bị tha hóa ở Earth-838",
+            "Bản thể Victor von Doom riêng biệt đến từ Latveria ở Earth-828",
+            "Một bản sao AI của Ultron tạo ra trong VisionQuest"
+          ],
+          correct: 1,
+          explain: "Chính xác! Kevin Feige và anh em Russo đã xác nhận đây là Victor von Doom đích thực từ Earth-828 (cùng vũ trụ với Fantastic Four)."
+        },
+        {
+          q: "2. Trong bản chiếu lại Endgame: Encore (09/2026), ai đã mặc đồ TVA tới gõ cửa nhà Steve Rogers và Peggy Carter?",
+          options: [
+            "Doctor Strange",
+            "Deadpool",
+            "God Loki"
+          ],
+          correct: 2,
+          explain: "Chuẩn xác! Chính Loki trong trang phục TVA đã đích thân tới gõ cửa tìm Steve và Peggy giữa lúc đa vũ trụ sụp đổ."
+        },
+        {
+          q: "3. Cậu bé 4 tuổi sở hữu Power Cosmic mà Doctor Doom đã tiếp cận ở cuối The Fantastic Four: First Steps là ai?",
+          options: [
+            "Franklin Richards",
+            "Billy Maximoff",
+            "Morgan Stark"
+          ],
+          correct: 0,
+          explain: "Đúng rồi! Franklin Richards (con trai Reed & Sue Storm) có khả năng hồi sinh và tái tạo thực tại — quân bài cực quan trọng của Doom."
+        },
+        {
+          q: "4. Vì sao bạn nên ưu tiên chọn phòng Infinity Vision, Dolby Atmos hoặc 4DX thay vì cố tìm phòng IMAX cho Avengers: Doomsday?",
+          options: [
+            "Phim không hỗ trợ màn hình lớn",
+            "Đa số phòng IMAX tháng 12/2026 đã dành suất cho Dune: Part Three",
+            "Rạp Việt Nam tạm đóng cửa phòng IMAX"
+          ],
+          correct: 1,
+          explain: "Chính xác! Tháng 12/2026 chứng kiến cuộc đụng độ phòng vé lịch sử với Dune: Part Three nên suất IMAX rất khan hiếm."
+        },
+        {
+          q: "5. Post-credit của series VisionQuest (10–11/2026) đã hé lộ hành động chấn động nào của Doctor Doom?",
+          options: [
+            "Đánh cắp Thập Nhẫn của Shang-Chi",
+            "Tự tay dọn đống đổ nát trên núi Wundagore và đánh thức Wanda Maximoff",
+            "Phá hủy trụ sở TVA"
+          ],
+          correct: 1,
+          explain: "Tuyệt vời! Doom đã đánh thức Scarlet Witch trên núi Wundagore với tuyên bố sức mạnh của cô sẽ thuộc về hắn."
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * 3. HÀM TẠO ĐỒ HỌA SVG CHÂN DUNG / BIỂU TƯỢNG NGHỆ THUẬT CHO 17 NHÂN VẬT
+     *    (Zero Broken Images - Sắc nét trên mọi màn hình)
+     * =========================================================================
+     */
+    function getCharacterSvg(key) {
+      const svgs = {
+        doom: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#06281e"/><path d="M16 68 C16 32 24 14 40 14 C56 14 64 32 64 68 Z" fill="#065f46" stroke="#10b981" stroke-width="2"/><path d="M27 32 L53 32 L50 56 L40 62 L30 56 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/><path d="M31 40 L38 42 L31 44 Z M49 40 L42 42 L49 44 Z" fill="#10b981"/><line x1="35" y1="51" x2="45" y2="51" stroke="#1e293b" stroke-width="2"/></svg>`,
+        wanda: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#2b090e"/><circle cx="40" cy="44" r="22" fill="#ef4444" fill-opacity="0.2"/><path d="M18 48 L28 20 L40 36 L52 20 L62 48 L52 40 L40 50 L28 40 Z" fill="#dc2626" stroke="#fca5a5" stroke-width="1.8"/><circle cx="40" cy="56" r="4" fill="#ef4444"/></svg>`,
+        hulk: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#0c2614"/><circle cx="40" cy="40" r="24" fill="#15803d" stroke="#4ade80" stroke-width="2"/><path d="M26 36 L36 40 M54 36 L44 40" stroke="#052e16" stroke-width="3.5" stroke-linecap="round"/><rect x="30" y="48" width="20" height="6" rx="2" fill="#dcfce7"/></svg>`,
+        steve: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#0f1d36"/><circle cx="40" cy="40" r="26" fill="#dc2626"/><circle cx="40" cy="40" r="20" fill="#f8fafc"/><circle cx="40" cy="40" r="14" fill="#dc2626"/><circle cx="40" cy="40" r="9" fill="#1d4ed8"/><polygon points="40,32 42,38 48,38 43,41 45,47 40,43 35,47 37,41 32,38 38,38" fill="#ffffff"/></svg>`,
+        sam: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#101c33"/><path d="M10 34 L30 44 L14 54 Z M70 34 L50 44 L66 54 Z" fill="#94a3b8" stroke="#f59e0b" stroke-width="1.5"/><circle cx="40" cy="40" r="16" fill="#1d4ed8" stroke="#ef4444" stroke-width="3"/><polygon points="40,31 42,37 48,37 43,41 45,47 40,43 35,47 37,41 32,37 38,37" fill="#fff"/></svg>`,
+        thor: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#0f172a"/><path d="M44 14 L26 42 L38 42 L34 66 L54 36 L42 36 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.8"/></svg>`,
+        yelena: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#1f0c12"/><polygon points="26,18 54,18 40,40 54,62 26,62 40,40" fill="#ef4444" stroke="#fca5a5" stroke-width="1.5"/></svg>`,
+        sentry: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#1f1706"/><circle cx="40" cy="40" r="24" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-width="2"/><text x="40" y="50" text-anchor="middle" fill="#fbbf24" font-size="32" font-weight="900">S</text></svg>`,
+        shangchi: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#241505"/><circle cx="40" cy="40" r="22" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="10 4"/><circle cx="40" cy="40" r="12" fill="none" stroke="#fb923c" stroke-width="2.5"/></svg>`,
+        shuri: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#170f29"/><path d="M24 22 L32 30 L48 30 L56 22 L54 54 L40 64 L26 54 Z" fill="#1e1b4b" stroke="#a855f7" stroke-width="2"/><path d="M31 42 L37 44 M49 42 L43 44" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+        namor: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#072227"/><path d="M40 16 L40 64 M26 24 L26 38 Q40 46 54 38 L54 24" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="18" r="3" fill="#f59e0b"/></svg>`,
+        reed: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#091d36"/><circle cx="40" cy="40" r="24" fill="#0284c7" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2.5"/><text x="40" y="51" text-anchor="middle" fill="#e0f2fe" font-size="34" font-weight="900">4</text></svg>`,
+        sue: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#081f38"/><circle cx="40" cy="40" r="25" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="5 3"/><circle cx="40" cy="40" r="16" fill="#38bdf8" fill-opacity="0.25" stroke="#bae6fd" stroke-width="2"/></svg>`,
+        franklin: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#130f2e"/><circle cx="40" cy="40" r="16" fill="#8b5cf6" fill-opacity="0.4"/><path d="M40 14 L44 36 L66 40 L44 44 L40 66 L36 44 L14 40 L36 36 Z" fill="#fde047"/></svg>`,
+        loki: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#062118"/><path d="M22 52 C14 28 24 14 34 22 C28 32 30 42 40 44 C50 42 52 32 46 22 C56 14 66 28 58 52 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/><path d="M40 44 L40 66" stroke="#10b981" stroke-width="3"/></svg>`,
+        xmenLeaders: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#1d1133"/><circle cx="40" cy="40" r="24" fill="none" stroke="#a78bfa" stroke-width="2.5"/><line x1="25" y1="25" x2="55" y2="55" stroke="#c4b5fd" stroke-width="4" stroke-linecap="round"/><line x1="55" y1="25" x2="25" y2="55" stroke="#c4b5fd" stroke-width="4" stroke-linecap="round"/></svg>`,
+        cyclopsGambit: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0"><rect width="80" height="80" rx="16" fill="#210d1b"/><rect x="16" y="31" width="48" height="16" rx="6" fill="#ef4444" stroke="#fca5a5" stroke-width="2"/><line x1="20" y1="39" x2="60" y2="39" stroke="#fef08a" stroke-width="3"/></svg>`
+      };
+      return svgs[key] || svgs.doom;
+    }
+
+    /**
+     * =========================================================================
+     * 4. CÁC HÀM TIỆN ÍCH (TOAST, COPY CLIPBOARD, URL &info=1)
+     * =========================================================================
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    // Sao chép an toàn tương thích iFrame (dùng document.execCommand('copy'))
+    function copyTextToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép link vào bộ nhớ tạm!');
+      } catch (e) {
+        showToast('Không thể tự động sao chép, vui lòng copy thủ công.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Gắn tham số &info=1 (hoặc ?info=1 nếu chưa có ?)
+    function buildInfoLink(rawUrl) {
+      const clean = (rawUrl || window.location.href).trim();
+      if (!clean) return window.location.href;
+      if (clean.includes('info=1')) return clean;
+      return clean.includes('?') ? `${clean}&info=1` : `${clean}?info=1`;
+    }
+
+    /**
+     * =========================================================================
+     * 5. QUẢN LÝ CHUYỂN TAB & ĐẾM NGƯỢC THỜI GIAN THỰC
+     * =========================================================================
+     */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.className = isActive
+          ? 'tab-btn whitespace-nowrap rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-doom text-obsidian shadow-glow-doom'
+          : 'tab-btn whitespace-nowrap rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-panel/80 text-slate-300 border border-slate-800 hover:border-doom/50 hover:text-white';
+      });
+    }
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const earlyTarget = new Date(DOSSIER_CONFIG.earlyScreeningISO).getTime();
+      const releaseTarget = new Date(DOSSIER_CONFIG.nationwideReleaseISO).getTime();
+      const diff = earlyTarget - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        document.getElementById('cd-release-status').textContent = now >= releaseTarget ? 'Đang chiếu toàn quốc!' : 'Đang chiếu sớm VN!';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    /**
+     * =========================================================================
+     * 6. RENDER NỘI DUNG CÁC TAB
+     * =========================================================================
+     */
+    function renderTab1() {
+      // 5 Sự thật
+      const factsEl = document.getElementById('fiveFactsGrid');
+      factsEl.innerHTML = MCU_DATA.fiveFacts.map(f => `
+        <div class="print-card compact-pad rounded-2xl border ${f.accent.split(' ')[0]} bg-panel/80 p-5 hover:bg-panelLight/80 transition">
+          <div class="text-xs font-extrabold tracking-widest ${f.accent.split(' ')[1]} mb-1.5">SỰ THẬT ${f.num}</div>
+          <h4 class="text-base font-bold text-white mb-2 leading-snug">${f.title}</h4>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${f.desc}</p>
+        </div>
+      `).join('');
+
+      // 3 Video YouTube
+      const ytEl = document.getElementById('youtubeVideosGrid');
+      ytEl.innerHTML = MCU_DATA.youtubeVideos.map(v => `
+        <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-obsidian/80 p-4 hover:border-scarlet/60 hover:bg-panelLight/60 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="rounded-md bg-scarlet/15 px-2 py-0.5 text-[11px] font-bold text-red-400">${v.channel}</span>
+              <span class="text-[11px] font-semibold text-slate-400">${v.duration} • ${v.date}</span>
+            </div>
+            <h4 class="text-sm font-bold text-white group-hover:text-avengers transition leading-snug mb-2">${v.title}</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">${v.desc}</p>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold">
+            <span class="text-doom">${v.tag}</span>
+            <span class="text-slate-300 group-hover:text-white">Xem trên YouTube →</span>
+          </div>
+        </a>
+      `).join('');
+
+      // Tương tác sơ đồ SVG
+      document.querySelectorAll('.map-node').forEach(node => {
+        node.addEventListener('click', () => {
+          const u = MCU_DATA.universes[node.dataset.universe];
+          if (!u) return;
+          document.getElementById('mapInfoPanel').innerHTML = `
+            <span class="inline-block rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-bold ${u.color} mb-2">${u.badge}</span>
+            <h4 class="text-lg font-extrabold text-white mb-2">${u.title}</h4>
+            <p class="text-sm text-slate-300 leading-relaxed">${u.desc}</p>
+          `;
+        });
+      });
+    }
+
+    // Tab 2: Dòng thời gian + Bộ lọc
+    let currentPriority = 'all';
+    let currentPhase = 'all';
+
+    function renderTimeline() {
+      const filtered = MCU_DATA.timeline.filter(item => {
+        const matchP = currentPriority === 'all' || item.priority === currentPriority;
+        const matchPh = currentPhase === 'all' || item.phase === currentPhase;
+        return matchP && matchPh;
+      });
+      document.getElementById('timelineCount').textContent = filtered.length;
+
+      const badgeStyle = {
+        'Bắt buộc nhớ': 'bg-scarlet/15 text-red-400 border-scarlet/40',
+        'Nên biết': 'bg-avengers/15 text-avengers border-avengers/40',
+        'Mảnh ghép 2026': 'bg-doom/15 text-doom border-doom/40'
+      };
+
+      document.getElementById('timelineList').innerHTML = filtered.map(item => `
+        <div class="relative sm:pl-12">
+          <div class="hidden sm:flex absolute left-2.5 top-5 h-5 w-5 items-center justify-center rounded-full border-2 border-doom bg-obsidian text-[10px] font-bold text-doom">${item.id}</div>
+          <div class="print-card compact-pad rounded-2xl border border-slate-800 bg-panel/80 p-5 hover:border-slate-700 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-lg bg-slate-800 px-2.5 py-0.5 text-xs font-bold text-white">${item.year}</span>
+                <span class="rounded-lg bg-multiverse/15 px-2.5 py-0.5 text-xs font-semibold text-violet-300">${item.phase}</span>
+              </div>
+              <span class="rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${badgeStyle[item.priority] || ''}">${item.priority}</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-1.5">${item.id}. ${item.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">${item.summary}</p>
+            <div class="compact-hide rounded-xl border border-doom/30 bg-doom/5 px-3.5 py-2.5 text-xs sm:text-sm text-emerald-200">
+              <strong class="text-doom">Mắt xích nối tới Doomsday:</strong> ${item.linkToDoomsday}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function initTimelineFilters() {
+      const updateBtns = () => {
+        document.querySelectorAll('.tl-priority-btn').forEach(b => {
+          const active = b.dataset.filterPriority === currentPriority;
+          b.className = active
+            ? 'tl-priority-btn rounded-lg px-3 py-1.5 text-xs font-bold bg-doom text-obsidian'
+            : 'tl-priority-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-obsidian text-slate-300 border border-slate-800 hover:border-doom/50';
+        });
+        document.querySelectorAll('.tl-phase-btn').forEach(b => {
+          const active = b.dataset.filterPhase === currentPhase;
+          b.className = active
+            ? 'tl-phase-btn rounded-lg px-3 py-1.5 text-xs font-bold bg-multiverse text-white'
+            : 'tl-phase-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-obsidian text-slate-300 border border-slate-800 hover:border-multiverse/50';
+        });
+      };
+
+      document.querySelectorAll('.tl-priority-btn').forEach(b => b.addEventListener('click', () => {
+        currentPriority = b.dataset.filterPriority;
+        updateBtns(); renderTimeline();
+      }));
+      document.querySelectorAll('.tl-phase-btn').forEach(b => b.addEventListener('click', () => {
+        currentPhase = b.dataset.filterPhase;
+        updateBtns(); renderTimeline();
+      }));
+      updateBtns();
+      renderTimeline();
+    }
+
+    // Tab 3: Hồ Sơ 4 Phe & Nhân Vật
+    let currentFaction = 'all';
+
+    function renderCharacters() {
+      const list = MCU_DATA.characters.filter(c => currentFaction === 'all' || c.faction === currentFaction);
+      document.getElementById('charCount').textContent = list.length;
+
+      const factionAccent = {
+        'Phe Doctor Doom': 'border-doom/40 text-doom',
+        'Liên Minh Earth-616': 'border-avengers/40 text-avengers',
+        'Fantastic Four (Earth-828)': 'border-sky-400/40 text-sky-300',
+        'X-Men (Earth-10005) & TVA': 'border-multiverse/40 text-violet-300'
+      };
+
+      document.getElementById('charactersGrid').innerHTML = list.map(c => {
+        const acc = factionAccent[c.faction] || 'border-slate-700 text-slate-300';
+        return `
+          <div class="char-card print-card compact-pad rounded-2xl border ${acc.split(' ')[0]} bg-panel/85 p-5 flex flex-col justify-between shadow-lg">
+            <div>
+              <div class="flex items-start gap-3.5 mb-3">
+                ${getCharacterSvg(c.svgKey)}
+                <div class="min-w-0">
+                  <span class="inline-block rounded-md bg-obsidian px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${acc.split(' ')[1]} mb-1">${c.universe}</span>
+                  <h3 class="text-base font-extrabold text-white leading-tight">${c.name}</h3>
+                  <p class="text-xs text-slate-400 mt-0.5">${c.actor}</p>
+                </div>
+              </div>
+              <div class="text-xs text-slate-300 mb-2"><strong class="text-slate-200">Năng lực:</strong> ${c.powers}</div>
+              <p class="compact-hide text-xs text-slate-400 leading-relaxed mb-4"><strong class="text-slate-200">Trạng thái 12/2026:</strong> ${c.status}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-800/80">
+              <div class="flex items-center justify-between text-[11px] mb-1">
+                <span class="text-slate-400">Ảnh hưởng tới Doomsday</span>
+                <span class="font-bold text-white">${c.impact}%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-doom via-avengers to-multiverse" style="width:${c.impact}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function initFactionFilters() {
+      const updateBtns = () => {
+        document.querySelectorAll('.faction-btn').forEach(b => {
+          const active = b.dataset.faction === currentFaction;
+          b.className = active
+            ? 'faction-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold bg-doom text-obsidian shadow-glow-doom'
+            : 'faction-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold bg-panel text-slate-300 border border-slate-800 hover:border-doom/50';
+        });
+      };
+      document.querySelectorAll('.faction-btn').forEach(b => b.addEventListener('click', () => {
+        currentFaction = b.dataset.faction;
+        updateBtns(); renderCharacters();
+      }));
+      updateBtns();
+      renderCharacters();
+    }
+
+    // Tab 4: Cơ Chế Đa Vũ Trụ (Accordion)
+    function renderMechanics() {
+      const container = document.getElementById('mechanicsAccordion');
+      container.innerHTML = MCU_DATA.mechanics.map((m, idx) => `
+        <div class="print-card rounded-2xl border border-slate-800 bg-panel/80 overflow-hidden">
+          <button type="button" class="acc-trigger w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-left hover:bg-panelLight/50 transition" data-idx="${idx}">
+            <div>
+              <span class="inline-block rounded-md bg-multiverse/15 px-2 py-0.5 text-[11px] font-bold text-violet-300 mb-1">${m.badge}</span>
+              <h3 class="text-sm sm:text-base font-bold text-white">${m.title}</h3>
+            </div>
+            <svg class="acc-icon h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200 ${idx === 0 ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="acc-body ${idx === 0 ? '' : 'hidden'} border-t border-slate-800/80 px-4 sm:px-5 py-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            ${m.content}
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.acc-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const body = btn.nextElementSibling;
+          const icon = btn.querySelector('.acc-icon');
+          body.classList.toggle('hidden');
+          icon.classList.toggle('rotate-180');
+        });
+      });
+    }
+
+    // Tab 5: Chờ Đợi, Checklist (localStorage) & Mini Quiz
+    function renderTab5() {
+      // 6 Điểm Chờ Đợi
+      document.getElementById('anticipationsGrid').innerHTML = MCU_DATA.anticipations.map(a => `
+        <div class="print-card rounded-2xl border border-slate-800 bg-panel/80 p-5 hover:border-avengers/40 transition">
+          <div class="text-xs font-extrabold text-avengers mb-1">CHỜ ĐỢI #${a.num}</div>
+          <h3 class="text-base font-bold text-white mb-1.5">${a.title}</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${a.desc}</p>
+        </div>
+      `).join('');
+
+      // Checklist lưu localStorage
+      const STORAGE_KEY = 'mcu_doomsday_checklist_v1';
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+
+      const renderChecklist = () => {
+        const total = MCU_DATA.checklist.length;
+        let done = 0;
+        document.getElementById('cinemaChecklist').innerHTML = MCU_DATA.checklist.map(item => {
+          const checked = !!saved[item.id];
+          if (checked) done++;
+          return `
+            <label class="flex items-start gap-3 rounded-xl border ${checked ? 'border-doom/50 bg-doom/10' : 'border-slate-800 bg-obsidian/70'} p-3.5 cursor-pointer transition">
+              <input type="checkbox" data-chk="${item.id}" ${checked ? 'checked' : ''} class="mt-0.5 h-4 w-4 rounded border-slate-600 accent-emerald-500" />
+              <span class="text-xs sm:text-sm ${checked ? 'text-emerald-200 line-through' : 'text-slate-200'} leading-relaxed">${item.text}</span>
+            </label>
+          `;
+        }).join('');
+
+        document.getElementById('checklistProgressText').textContent = `${done}/${total} hoàn thành`;
+        document.getElementById('checklistProgressBar').style.width = `${Math.round((done / total) * 100)}%`;
+
+        document.querySelectorAll('[data-chk]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            saved[cb.dataset.chk] = cb.checked;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+            renderChecklist();
+          });
+        });
+      };
+
+      document.getElementById('resetChecklistBtn').addEventListener('click', () => {
+        saved = {};
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        renderChecklist();
+        showToast('Đã đặt lại Checklist ra rạp.');
+      });
+      renderChecklist();
+
+      // Mini Quiz 5 câu
+      let answers = {};
+      const renderQuiz = () => {
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = MCU_DATA.quiz.map((q, qIdx) => {
+          const chosen = answers[qIdx];
+          return `
+            <div class="rounded-xl border border-slate-800 bg-obsidian/80 p-4">
+              <div class="text-sm font-bold text-white mb-3">${q.q}</div>
+              <div class="space-y-2">
+                ${q.options.map((opt, oIdx) => {
+                  let cls = 'border-slate-700 bg-panel text-slate-200 hover:border-multiverse';
+                  if (chosen !== undefined) {
+                    if (oIdx === q.correct) cls = 'border-doom bg-doom/20 text-emerald-200 font-semibold';
+                    else if (oIdx === chosen) cls = 'border-scarlet bg-scarlet/20 text-red-200';
+                    else cls = 'border-slate-800 bg-panel/40 text-slate-500';
+                  }
+                  return `
+                    <button type="button" data-q="${qIdx}" data-o="${oIdx}" ${chosen !== undefined ? 'disabled' : ''} class="quiz-opt w-full text-left rounded-lg border px-3.5 py-2.5 text-xs sm:text-sm transition ${cls}">
+                      ${opt}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${chosen !== undefined ? `<div class="mt-2.5 text-xs ${chosen === q.correct ? 'text-doom' : 'text-avengers'}">${q.explain}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            answers[Number(btn.dataset.q)] = Number(btn.dataset.o);
+            renderQuiz();
+            checkQuizDone();
+          });
+        });
+      };
+
+      const checkQuizDone = () => {
+        const resBox = document.getElementById('quizResultBox');
+        if (Object.keys(answers).length < MCU_DATA.quiz.length) {
+          resBox.classList.add('hidden');
+          return;
+        }
+        let score = 0;
+        MCU_DATA.quiz.forEach((q, i) => { if (answers[i] === q.correct) score++; });
+        const rank = score === 5
+          ? 'Chiến Binh Đa Vũ Trụ Sẵn Sàng Ra Rạp!'
+          : score >= 3 ? 'Đặc Vụ TVA Đạt Chuẩn!' : 'Cần Ôn Lại Tab 1 & Tab 2 Trước Giờ Chiếu!';
+        resBox.innerHTML = `
+          <div class="text-xs uppercase tracking-wider text-doom font-bold">Kết Quả Mini Quiz</div>
+          <div class="text-2xl font-extrabold text-white my-1">${score} / ${MCU_DATA.quiz.length} Câu Đúng</div>
+          <div class="text-sm font-semibold text-avengers">${rank}</div>
+        `;
+        resBox.classList.remove('hidden');
+      };
+
+      document.getElementById('resetQuizBtn').addEventListener('click', () => {
+        answers = {};
+        document.getElementById('quizResultBox').classList.add('hidden');
+        renderQuiz();
+      });
+      renderQuiz();
+    }
+
+    // Tab 6: About, &info=1 và Trình Tạo Link Gemini
+    function initTab6AndInfoParam() {
+      document.getElementById('headerLastUpdated').textContent = DOSSIER_CONFIG.lastUpdated;
+      document.getElementById('aboutLastUpdated').textContent = DOSSIER_CONFIG.lastUpdated;
+      document.getElementById('aboutBrandName').textContent = DOSSIER_CONFIG.brandName;
+
+      const GEMINI_KEY = 'mcu_doomsday_gemini_url';
+      const input = document.getElementById('geminiUrlInput');
+      const linkEl = document.getElementById('generatedInfoLink');
+
+      let savedUrl = DOSSIER_CONFIG.geminiSourceUrl;
+      try {
+        const stored = localStorage.getItem(GEMINI_KEY);
+        if (stored) savedUrl = stored;
+      } catch (e) {}
+
+      const refreshGeneratedLink = (urlVal) => {
+        const finalUrl = buildInfoLink(urlVal);
+        linkEl.href = finalUrl;
+        linkEl.textContent = finalUrl;
+      };
+
+      input.value = savedUrl;
+      refreshGeneratedLink(savedUrl);
+
+      document.getElementById('saveGeminiUrlBtn').addEventListener('click', () => {
+        const val = input.value.trim() || window.location.href;
+        try { localStorage.setItem(GEMINI_KEY, val); } catch (e) {}
+        refreshGeneratedLink(val);
+        showToast('Đã lưu & cập nhật Link Tham Khảo (&info=1)!');
+      });
+
+      document.getElementById('copyGeneratedLinkBtn').addEventListener('click', () => {
+        copyTextToClipboard(linkEl.textContent);
+      });
+
+      document.getElementById('copyCurrentInfoLinkBtn').addEventListener('click', () => {
+        copyTextToClipboard(buildInfoLink(window.location.href));
+      });
+
+      // Tự động kiểm tra tham số ?info=1 hoặc &info=1 trên URL hoặc Hash
+      const searchParams = new URLSearchParams(window.location.search);
+      const hashHasInfo = window.location.hash.includes('info=1');
+      if (searchParams.get('info') === '1' || hashHasInfo) {
+        document.getElementById('infoParamBanner').classList.remove('hidden');
+        switchTab('tab6');
+        setTimeout(() => {
+          document.getElementById('aboutReferenceBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 180);
+      } else {
+        switchTab('tab1');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 7. TÌM KIẾM NHANH TOÀN BỘ NỘI DUNG & CHẾ ĐỘ ĐỌC GỌN
+     * =========================================================================
+     */
+    function initGlobalSearch() {
+      const input = document.getElementById('globalSearchInput');
+      const box = document.getElementById('searchResultsBox');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      const buildIndex = () => {
+        const items = [];
+        MCU_DATA.timeline.forEach(t => items.push({ type: 'Dòng thời gian', tab: 'tab2', title: t.title, desc: `${t.summary} ${t.linkToDoomsday}` }));
+        MCU_DATA.characters.forEach(c => items.push({ type: 'Nhân vật', tab: 'tab3', title: `${c.name} (${c.actor})`, desc: `${c.faction} • ${c.status}` }));
+        MCU_DATA.mechanics.forEach(m => items.push({ type: 'Cơ chế Đa Vũ Trụ', tab: 'tab4', title: m.title, desc: m.badge }));
+        MCU_DATA.anticipations.forEach(a => items.push({ type: 'Chờ đợi', tab: 'tab5', title: a.title, desc: a.desc }));
+        return items;
+      };
+      const index = buildIndex();
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        clearBtn.classList.toggle('hidden', !q);
+        if (!q) { box.classList.add('hidden'); return; }
+
+        const hits = index.filter(i => i.title.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q)).slice(0, 8);
+        if (!hits.length) {
+          box.innerHTML = `<div class="text-xs text-slate-400 p-2">Không tìm thấy kết quả phù hợp cho "<strong>${q}</strong>".</div>`;
+        } else {
+          box.innerHTML = hits.map(h => `
+            <button type="button" data-go-tab="${h.tab}" class="search-hit w-full text-left rounded-xl p-2.5 hover:bg-obsidian transition block">
+              <div class="text-[10px] font-bold uppercase text-doom">${h.type}</div>
+              <div class="text-sm font-bold text-white">${h.title}</div>
+              <div class="text-xs text-slate-400 truncate">${h.desc}</div>
+            </button>
+          `).join('');
+          box.querySelectorAll('.search-hit').forEach(btn => {
+            btn.addEventListener('click', () => {
+              switchTab(btn.dataset.goTab);
+              box.classList.add('hidden');
+            });
+          });
+        }
+        box.classList.remove('hidden');
+      });
+
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        clearBtn.classList.add('hidden');
+        box.classList.add('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!box.contains(e.target) && e.target !== input) box.classList.add('hidden');
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 8. KHỞI CHẠY ỨNG DỤNG KHI TẢI TRANG
+     * =========================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      // Gắn sự kiện 6 nút Tab
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Nút chuyển chế độ đọc gọn / đầy đủ
+      document.getElementById('toggleCompactBtn').addEventListener('click', () => {
+        const isCompact = document.body.classList.toggle('compact-mode');
+        document.getElementById('compactLabel').textContent = isCompact ? 'Đọc đầy đủ' : 'Đọc gọn';
+        showToast(isCompact ? 'Đã bật chế độ Đọc gọn.' : 'Đã bật chế độ Đọc đầy đủ.');
+      });
+
+      // Khởi tạo toàn bộ dữ liệu & tính năng
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderTab1();
+      initTimelineFilters();
+      initFactionFilters();
+      renderMechanics();
+      renderTab5();
+      initGlobalSearch();
+      initTab6AndInfoParam();
+    });
+  </script>
+</body>
+</html>
