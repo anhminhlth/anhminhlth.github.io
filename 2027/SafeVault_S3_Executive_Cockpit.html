@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FshareStorage SafeVault S3 — Executive Cockpit & Proposal</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --primary: #1d4ed8;
+      --primary-light: #3b82f6;
+      --primary-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 14px 30px rgba(15, 23, 42, 0.10);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TOP NAV */
+    .topbar {
+      background: linear-gradient(125deg, #0b1120 0%, #0f172a 50%, #1e3a8a 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(15,23,42,0.22);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 1.1rem; color: #fff;
+      box-shadow: 0 4px 12px rgba(59,130,246,0.45);
+    }
+    .brand-title { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.78rem; color: #cbd5e1; }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-wrap input {
+      width: 260px;
+      max-width: 100%;
+      padding: 8px 14px 8px 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 0.85rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .search-wrap input:focus {
+      background: rgba(255,255,255,0.18);
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(96,165,250,0.25);
+    }
+    .search-wrap input::placeholder { color: #cbd5e1; }
+    .search-icon {
+      position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+      color: #cbd5e1; font-size: 0.9rem; pointer-events: none;
+    }
+
+    /* TABS */
+    .tabs-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 68px;
+      z-index: 90;
+    }
+    .tabs-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-inner::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 13px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--primary); background: #f8fafc; }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: linear-gradient(to top, rgba(29,78,216,0.06), transparent);
+    }
+
+    /* CONTAINER */
+    main {
+      max-width: 1280px;
+      margin: 22px auto 60px;
+      padding: 0 20px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeUp 0.25s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 65%, #0f766e 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 30px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .hero p { font-size: 0.96rem; color: #e2e8f0; margin-bottom: 16px; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-pill {
+      background: rgba(15,23,42,0.45);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* CARDS & GRIDS */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 20px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+    .card-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-sub { font-size: 0.83rem; color: var(--text-muted); margin-top: 2px; }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: var(--primary);
+    }
+    .kpi-card.teal::before { background: var(--teal); }
+    .kpi-card.amber::before { background: #d97706; }
+    .kpi-card.rose::before { background: var(--rose); }
+    .kpi-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; color: var(--navy); margin: 6px 0 4px; letter-spacing: -0.02em; }
+    .kpi-note { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    .badge.teal { background: var(--teal-soft); color: var(--teal); }
+    .badge.amber { background: var(--amber-soft); color: var(--amber); }
+    .badge.rose { background: var(--rose-soft); color: var(--rose); }
+    .badge.dark { background: var(--navy); color: #fff; }
+
+    /* BAR CHARTS (CSS) */
+    .chart-group { margin-bottom: 18px; }
+    .chart-group-title { font-size: 0.88rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 190px 1fr 110px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.83rem;
+    }
+    .bar-track {
+      height: 22px;
+      background: #e2e8f0;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-fill {
+      height: 100%;
+      display: flex; align-items: center; padding-left: 8px;
+      color: #fff; font-size: 0.72rem; font-weight: 700;
+      white-space: nowrap;
+    }
+    .bar-fill.navy { background: #334155; }
+    .bar-fill.blue { background: #2563eb; }
+    .bar-fill.teal { background: #0d9488; }
+    .bar-fill.rose { background: #e11d48; }
+    .bar-val { font-weight: 700; text-align: right; color: var(--navy); }
+
+    /* CALLOUT */
+    .callout {
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      color: #1e3a8a;
+    }
+    .callout.amber {
+      border-left-color: #d97706;
+      background: var(--amber-soft);
+      color: #78350f;
+    }
+    .callout.teal {
+      border-left-color: var(--teal);
+      background: var(--teal-soft);
+      color: #134e4a;
+    }
+
+    /* TABLES */
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.86rem; vertical-align: top; }
+    th { background: var(--navy); color: #fff; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    /* SLIDE SCRIPT CARDS */
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .fpill {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .fpill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .slide-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .slide-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .slide-badge {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: #fff;
+      border-radius: 10px;
+      height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .slide-badge span { font-size: 0.65rem; font-weight: 600; opacity: 0.85; text-transform: uppercase; }
+    .slide-note {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: var(--amber-soft);
+      border-left: 3px solid #d97706;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: #78350f;
+    }
+
+    /* STORY TIMELINE */
+    .story-step {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .step-num {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 0.9rem;
+    }
+    .step-num.teal { background: var(--teal); }
+    .step-num.amber { background: #d97706; }
+    .step-metric {
+      font-weight: 800; font-size: 1rem; color: var(--navy);
+      background: #fff; padding: 5px 12px; border-radius: 8px;
+      border: 1px solid var(--border); white-space: nowrap;
+    }
+
+    /* Q&A ACCORDION */
+    .qa-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .qa-q {
+      padding: 15px 18px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      font-size: 0.94rem;
+    }
+    .qa-q:hover { background: #f8fafc; }
+    .qa-a {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+    .qa-item.open .qa-a { display: block; }
+    .qa-item.open .qa-toggle { transform: rotate(45deg); }
+    .qa-toggle { font-size: 1.3rem; color: var(--primary); transition: transform 0.2s; font-weight: 400; }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .tabs-bar { top: 106px; }
+      .grid-4 { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 1fr; gap: 4px; }
+      .bar-val { text-align: left; }
+      .slide-card { grid-template-columns: 1fr; gap: 10px; }
+      .slide-badge { width: fit-content; padding: 0 14px; height: 34px; flex-direction: row; gap: 6px; }
+      .story-step { grid-template-columns: 34px 1fr; }
+      .step-metric { grid-column: 1 / -1; text-align: center; }
+      .search-wrap, .search-wrap input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">S3</div>
+        <div>
+          <div class="brand-title">FshareStorage SafeVault S3 — Executive Cockpit</div>
+          <div class="brand-sub">Bám sát FshareStorage_SafeVault_S3_2.pptx (20 Slide) • FTI • Trung tâm ODS • 12/2026</div>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="globalSearch" placeholder="Tìm slide, thuật ngữ, Q&A..." oninput="runSearch()" />
+      </div>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav class="tabs-bar">
+    <div class="tabs-inner">
+      <button class="tab-btn active" onclick="switchTab('overview', this)">1. Tổng quan &amp; Đề xuất</button>
+      <button class="tab-btn" onclick="switchTab('arch', this)">2. Sơ đồ Kiến trúc &amp; TCO</button>
+      <button class="tab-btn" onclick="switchTab('finance', this)">3. Giải mã Tài chính (Story)</button>
+      <button class="tab-btn" onclick="switchTab('slides', this)">4. Script 20 Slide</button>
+      <button class="tab-btn" onclick="switchTab('glossary', this)">5. Thuật ngữ &amp; Điều luật</button>
+      <button class="tab-btn" onclick="switchTab('qa', this)">6. Q&amp;A Đối đáp</button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="overview" class="panel active">
+      <div class="hero">
+        <div>
+          <div class="hero-tag">Đề xuất mô hình B2B • Đầu tư cuốn chiếu</div>
+          <h1>FshareStorage SafeVault S3</h1>
+          <p>Kho lưu trữ an toàn chuẩn <strong>S3 + Khóa WORM chống mã độc</strong>, đặt <strong>100% tại Data Center Việt Nam</strong>. Khóa sạch rủi ro B2C trước trong Q1/2027, tận dụng gọn hạ tầng DC5/DC7, chỉ mở rộng server mới khi đã có hợp đồng.</p>
+          <div class="hero-pills">
+            <div class="hero-pill">🛡️ Bồi hoàn &lt; 0,50 tỷ (giảm ~90%)</div>
+            <div class="hero-pill">⚡ 0đ phí rút dữ liệu</div>
+            <div class="hero-pill">🇻🇳 Luật 91/2025 &amp; 60/2024</div>
+          </div>
+        </div>
+        <!-- HERO ILLUSTRATION SVG -->
+        <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 14px;">
+          <svg viewBox="0 0 360 190" width="100%" height="190" aria-label="Minh họa SafeVault S3 Shield">
+            <defs>
+              <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </linearGradient>
+              <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2dd4bf"/>
+                <stop offset="100%" stop-color="#0f766e"/>
+              </linearGradient>
+            </defs>
+            <!-- Server racks -->
+            <rect x="20" y="34" width="66" height="118" rx="8" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+            <rect x="30" y="48" width="46" height="10" rx="3" fill="#334155"/><circle cx="68" cy="53" r="2.2" fill="#22c55e"/>
+            <rect x="30" y="66" width="46" height="10" rx="3" fill="#334155"/><circle cx="68" cy="71" r="2.2" fill="#22c55e"/>
+            <rect x="30" y="84" width="46" height="10" rx="3" fill="#334155"/><circle cx="68" cy="89" r="2.2" fill="#38bdf8"/>
+            <rect x="30" y="102" width="46" height="10" rx="3" fill="#334155"/><circle cx="68" cy="107" r="2.2" fill="#22c55e"/>
+            <rect x="30" y="120" width="46" height="10" rx="3" fill="#334155"/><circle cx="68" cy="125" r="2.2" fill="#f59e0b"/>
+            <text x="53" y="169" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">Veeam / NAS / Cam</text>
+
+            <!-- Arrow 1 -->
+            <path d="M94 93 L132 93" stroke="#38bdf8" stroke-width="3" stroke-dasharray="5 3"/>
+            <polygon points="130,87 142,93 130,99" fill="#38bdf8"/>
+            <text x="114" y="83" text-anchor="middle" fill="#93c5fd" font-size="9" font-weight="700">S3 API</text>
+
+            <!-- Shield WORM -->
+            <path d="M180 28 L224 44 L224 96 C224 128 202 146 180 156 C158 146 136 128 136 96 L136 44 Z" fill="url(#gBlue)" stroke="#e0f2fe" stroke-width="2"/>
+            <rect x="166" y="82" width="28" height="22" rx="4" fill="#fff"/>
+            <path d="M172 82 V75 A8 8 0 0 1 188 75 V82" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="180" cy="93" r="3" fill="#1d4ed8"/>
+            <text x="180" y="122" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">WORM</text>
+            <text x="180" y="172" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="700">Chặn xóa Backup</text>
+
+            <!-- Arrow 2 -->
+            <path d="M230 93 L264 93" stroke="#2dd4bf" stroke-width="3"/>
+            <polygon points="262,87 274,93 262,99" fill="#2dd4bf"/>
+
+            <!-- Ceph EC 4+2 -->
+            <rect x="276" y="34" width="66" height="118" rx="8" fill="url(#gTeal)" stroke="#ccfbf1" stroke-width="1.5"/>
+            <text x="309" y="57" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">CEPH</text>
+            <text x="309" y="72" text-anchor="middle" fill="#ccfbf1" font-size="9" font-weight="700">EC 4 + 2</text>
+            <rect x="288" y="84" width="19" height="16" rx="3" fill="rgba(255,255,255,0.9)"/><text x="297" y="95" text-anchor="middle" fill="#0f766e" font-size="7.5" font-weight="800">D1</text>
+            <rect x="311" y="84" width="19" height="16" rx="3" fill="rgba(255,255,255,0.35)" stroke="#fff" stroke-dasharray="2 1"/><text x="320" y="95" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="800">X</text>
+            <rect x="288" y="105" width="19" height="16" rx="3" fill="rgba(255,255,255,0.9)"/><text x="297" y="116" text-anchor="middle" fill="#0f766e" font-size="7.5" font-weight="800">D3</text>
+            <rect x="311" y="105" width="19" height="16" rx="3" fill="rgba(255,255,255,0.9)"/><text x="320" y="116" text-anchor="middle" fill="#0f766e" font-size="7.5" font-weight="800">D4</text>
+            <rect x="288" y="126" width="19" height="16" rx="3" fill="#fef08a"/><text x="297" y="137" text-anchor="middle" fill="#854d0e" font-size="7.5" font-weight="800">P1</text>
+            <rect x="311" y="126" width="19" height="16" rx="3" fill="rgba(255,255,255,0.35)" stroke="#fff" stroke-dasharray="2 1"/><text x="320" y="137" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="800">X</text>
+            <text x="309" y="169" text-anchor="middle" fill="#99f6e4" font-size="10" font-weight="700">Hỏng 2 vẫn sống</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- KPI STRIP -->
+      <div class="grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label">Chi phí bồi hoàn Q1</div>
+          <div class="kpi-val">&lt; 0,50 Tỷ</div>
+          <div class="kpi-note">Giảm từ 7,15 tỷ nhờ giữ đọc hết 2028</div>
+        </div>
+        <div class="kpi-card teal">
+          <div class="kpi-label">Lợi thế TCO 3 năm</div>
+          <div class="kpi-val">-13% ~ 65%</div>
+          <div class="kpi-note">0đ phí rút nội địa so với AWS/nhà mạng</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-label">Ngân sách PoC (DC7)</div>
+          <div class="kpi-val">≤ 150 Triệu</div>
+          <div class="kpi-note">Tận dụng 4–5 server DC7 sẵn có</div>
+        </div>
+        <div class="kpi-card rose">
+          <div class="kpi-label">Hoàn vốn Block 200 TB</div>
+          <div class="kpi-val">12,7–17,1T</div>
+          <div class="kpi-note">Ở giá mục tiêu 650k/TB/tháng</div>
+        </div>
+      </div>
+
+      <!-- 3 PROPOSALS + ROLES -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📌 03 Đề xuất chốt trình Ban Giám đốc</div>
+              <div class="card-sub">Gọn nhẹ, không chôn vốn tiền tỷ ban đầu</div>
+            </div>
+          </div>
+          <div class="story-step" style="grid-template-columns: 34px 1fr;">
+            <div class="step-num">1</div>
+            <div><strong>Duyệt Mô hình &amp; PoC:</strong> Thông qua FshareStorage SafeVault S3 cuốn chiếu (khóa sàn 450k/TB), sắp xếp server dư DC5 và cấp ngân sách PoC ≤ 150 tr trên DC7.</div>
+          </div>
+          <div class="story-step" style="grid-template-columns: 34px 1fr;">
+            <div class="step-num teal">2</div>
+            <div><strong>Cơ chế Co-sale 100%:</strong> Ghi nhận 100% doanh số cho Sales các PKD khi bán kèm để tạo động lực thị trường; ODS gánh hậu cần, PO/VAT &amp; CSKH &lt;4h.</div>
+          </div>
+          <div class="story-step" style="grid-template-columns: 34px 1fr; margin-bottom:0;">
+            <div class="step-num amber">3</div>
+            <div><strong>Phối hợp Tech / SIS:</strong> Giao khối Kỹ thuật SIS dựng lõi Ceph 20 Tentacle (0đ bản quyền) cùng cổng S3 &amp; khóa WORM trong giai đoạn PoC.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🤝 Mô hình phối hợp 3 bên (Giải phóng Sales)</div>
+              <div class="card-sub">Không trộn lẫn hạ tầng cũ, rõ trách nhiệm từng đơn vị</div>
+            </div>
+          </div>
+          <div class="grid-3" style="margin-bottom:0; gap:10px;">
+            <div style="background:var(--primary-soft); padding:14px; border-radius:10px; border:1px solid #bfdbfe;">
+              <div class="badge">1. SALES PKD</div>
+              <ul style="margin-left:16px; margin-top:6px; font-size:0.82rem; color:#1e3a8a;">
+                <li>Chào kèm kênh, M365, HiGIO, Camera</li>
+                <li>Ký PO nhận <strong>100% DS</strong></li>
+                <li>0% gánh giấy tờ, CSKH</li>
+              </ul>
+            </div>
+            <div style="background:var(--teal-soft); padding:14px; border-radius:10px; border:1px solid #99f6e4;">
+              <div class="badge teal">2. ODS (6 NS)</div>
+              <ul style="margin-left:16px; margin-top:6px; font-size:0.82rem; color:#134e4a;">
+                <li>Cấp PoC 14 ngày</li>
+                <li>Cài mẫu 30–60 phút</li>
+                <li>Lo SCM, PO/VAT &amp; <strong>CSKH &lt;4h</strong></li>
+              </ul>
+            </div>
+            <div style="background:#f8fafc; padding:14px; border-radius:10px; border:1px solid var(--border);">
+              <div class="badge dark">3. TECH / SIS</div>
+              <ul style="margin-left:16px; margin-top:6px; font-size:0.82rem; color:var(--navy-2);">
+                <li>Dựng lõi Ceph + WORM</li>
+                <li>Thẩm định PoC DC7</li>
+                <li>Trực 24/7 &amp; mở Block mới</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ARCHITECTURE & TCO -->
+    <section id="arch" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🏗️ Quy hoạch 54 Server DC5 / DC7</div>
+              <div class="card-sub">Tách ranh giới đỏ giữa đồ cũ (Tầng 1) &amp; server mới (Tầng 2)</div>
+            </div>
+          </div>
+          <!-- SVG INFRA -->
+          <svg viewBox="0 0 540 205" width="100%" height="205" aria-label="Sơ đồ quy hoạch DC5 DC7 và Block 200TB">
+            <!-- DC5 -->
+            <rect x="6" y="10" width="166" height="184" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="89" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">DC5 CŨ (38 Server)</text>
+            <rect x="18" y="48" width="142" height="36" rx="6" fill="#e2e8f0"/>
+            <text x="89" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">PIU: 6 server (2-3-4-7-10-13)</text>
+            <text x="89" y="77" text-anchor="middle" font-size="8.5" fill="#475569">SaaS / Sovereignty Cloud</text>
+            <rect x="18" y="92" width="142" height="40" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+            <text x="89" y="109" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">Tầng 1: 7–10 server (1:1)</text>
+            <text x="89" y="123" text-anchor="middle" font-size="8.5" fill="#1e3a8a">Quà Bundle • Không SLA cao</text>
+            <rect x="18" y="140" width="142" height="40" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="89" y="157" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Sắp xếp server dư thừa</text>
+            <text x="89" y="171" text-anchor="middle" font-size="8.5" fill="#78350f">Tiết kiệm ~1–1,3 tỷ/năm*</text>
+
+            <!-- DC7 -->
+            <rect x="186" y="10" width="166" height="184" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="269" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">DC7 (16 Server)</text>
+            <rect x="198" y="48" width="142" height="48" rx="6" fill="#e2e8f0"/>
+            <text x="269" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">7–8 server KHG cũ</text>
+            <text x="269" y="83" text-anchor="middle" font-size="8.5" fill="#475569">Chế độ đọc đến hết 2028</text>
+            <rect x="198" y="106" width="142" height="48" rx="6" fill="#ccfbf1" stroke="#14b8a6"/>
+            <text x="269" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">4–5 server (2017–2018)</text>
+            <text x="269" y="141" text-anchor="middle" font-size="8.5" fill="#115e59">Dựng PoC cùng SIS (≤150 tr)</text>
+            <text x="269" y="175" text-anchor="middle" font-size="8.5" fill="#64748b">+ 3–5 server dự phòng</text>
+
+            <!-- RED LINE -->
+            <line x1="360" y1="8" x2="360" y2="196" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <rect x="342" y="84" width="36" height="22" rx="4" fill="#e11d48"/>
+            <text x="360" y="98" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">RANH</text>
+
+            <!-- BLOCK 200TB -->
+            <rect x="370" y="10" width="164" height="184" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="452" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">TẦNG 2 (MỚI 100%)</text>
+            <rect x="382" y="48" width="140" height="58" rx="6" fill="#1d4ed8"/>
+            <text x="452" y="70" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Block 200 TB</text>
+            <text x="452" y="85" text-anchor="middle" font-size="8.5" fill="#dbeafe">6 server 2U mới cuốn chiếu</text>
+            <text x="452" y="98" text-anchor="middle" font-size="8.5" fill="#dbeafe">Ceph EC 4+2 + S3 + WORM</text>
+            <rect x="382" y="116" width="140" height="62" rx="6" fill="#fff" stroke="#93c5fd"/>
+            <text x="452" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Khách Bank / Y tế lớn</text>
+            <text x="452" y="150" text-anchor="middle" font-size="8.5" fill="#475569">→ Hợp lực FPT Smart Cloud</text>
+            <text x="452" y="165" text-anchor="middle" font-size="8.5" fill="#1d4ed8" font-weight="700">(Không tự nhận PCI-DSS)</text>
+          </svg>
+          <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">*Ý tế nhị: mức tiết kiệm ~1–1,3 tỷ/năm tiền Rack nói thêm khi trình bày miệng.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📊 Biểu đồ TCO 3 năm (36 tháng — Triệu VNĐ)</div>
+              <div class="card-sub">So sánh trực quan bẫy phí rút dữ liệu của AWS ($0,12/GB)</div>
+            </div>
+          </div>
+
+          <div class="chart-group">
+            <div class="chart-group-title">VD1: 100 TB Backup + 1 lần khôi phục</div>
+            <div class="bar-row">
+              <div>Viettel / VNPT (750k–800k)</div>
+              <div class="bar-track"><div class="bar-fill navy" style="width:100%;">2.700 – 2.880</div></div>
+              <div class="bar-val">2.880 tr</div>
+            </div>
+            <div class="bar-row">
+              <div>AWS S3 SG (+234 tr rút)</div>
+              <div class="bar-track">
+                <div class="bar-fill navy" style="width:82%;">2.371</div>
+                <div class="bar-fill rose" style="width:8.5%;">+234</div>
+              </div>
+              <div class="bar-val">2.605 tr</div>
+            </div>
+            <div class="bar-row">
+              <div><strong>SafeVault 650k (Chuẩn)</strong></div>
+              <div class="bar-track"><div class="bar-fill blue" style="width:81%;">0đ phí rút (-13~19%)</div></div>
+              <div class="bar-val" style="color:var(--primary);">2.340 tr</div>
+            </div>
+            <div class="bar-row">
+              <div><strong>SafeVault 450k (Sàn)</strong></div>
+              <div class="bar-track"><div class="bar-fill teal" style="width:56%;">0đ phí rút (-38~44%)</div></div>
+              <div class="bar-val" style="color:var(--teal);">1.620 tr</div>
+            </div>
+          </div>
+
+          <div class="chart-group" style="margin-bottom:0;">
+            <div class="chart-group-title">VD2: 10 TB Camera AI + xem 2 TB/tháng</div>
+            <div class="bar-row">
+              <div>AWS S3 SG (+221 tr rút!)</div>
+              <div class="bar-track">
+                <div class="bar-fill navy" style="width:52%;">242</div>
+                <div class="bar-fill rose" style="width:48%;">Phí rút 48%</div>
+              </div>
+              <div class="bar-val" style="color:var(--rose);">463 tr</div>
+            </div>
+            <div class="bar-row">
+              <div>Viettel / VNPT (800k–900k)</div>
+              <div class="bar-track"><div class="bar-fill navy" style="width:70%;">288 – 324</div></div>
+              <div class="bar-val">324 tr</div>
+            </div>
+            <div class="bar-row">
+              <div><strong>SafeVault 650k (Chuẩn)</strong></div>
+              <div class="bar-track"><div class="bar-fill blue" style="width:50%;">(-49% AWS)</div></div>
+              <div class="bar-val" style="color:var(--primary);">234 tr</div>
+            </div>
+            <div class="bar-row">
+              <div><strong>SafeVault 450k (Sàn)</strong></div>
+              <div class="bar-track"><div class="bar-fill teal" style="width:35%;">(-65% AWS)</div></div>
+              <div class="bar-val" style="color:var(--teal);">162 tr</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">⚔️ Tại sao bỏ MinIO sang Ceph 20 Tentacle (v20.2.5) EC 4+2?</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tiêu chí</th><th>MinIO Community (Loại bỏ)</th><th>Ceph 20 Tentacle EC 4+2 (Chọn)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Bản quyền &amp; Bảo mật</strong></td><td>Archived 2026 (ngừng vá CVE), cắt Web UI quản trị; AIStor Free cấm Production.</td><td><strong>Mã nguồn mở 0đ bản quyền</strong>, mã hóa AES-256, tương thích Veeam v12/v13.</td></tr>
+              <tr><td><strong>Độ an toàn dữ liệu</strong></td><td>Cấu hình cơ bản dễ rủi ro khi hỏng nhiều ổ đĩa cùng lúc.</td><td>Chia 6 mảnh trên 6 server mới: <strong>hỏng 2 server vẫn sống</strong>, tiết kiệm 50% ổ cứng (1,5x).</td></tr>
+              <tr><td><strong>S3 + WORM</strong></td><td>Phải trả tiền mua gói nâng cao mới dùng ổn định.</td><td>Tích hợp sẵn cổng S3 và khóa chống xóa WORM Compliance.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FINANCE STORY -->
+    <section id="finance" class="panel">
+      <div class="callout teal">
+        <strong>Câu gốc cần giải mã:</strong> “Với OPEX 25 tr/th (0,90 tỷ/36T), giá sàn 450k vẫn đạt EBITDA 65 tr/th và lãi ròng 0,54–1,01 tỷ/Block (16,7%–31,2%), chưa kể Block 2 cắm thêm ổ chỉ tốn ~0,28 tỷ.”
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🚗 Hiểu bằng câu chuyện đời thường: "Bãi giữ xe thông minh 200 chỗ"</div>
+            <div class="card-sub">1 Block (200 TB) = 200 chỗ đỗ xe cho thuê liên tục 3 năm (36 tháng) ở giá sàn kịch kim 450k/TB</div>
+          </div>
+        </div>
+
+        <div class="story-step">
+          <div class="step-num">1</div>
+          <div><strong>Doanh thu 36 tháng:</strong> Cho thuê 200 TB × 450.000đ/tháng = <strong>90 triệu/tháng</strong>. Thu liên tục 36 tháng.</div>
+          <div class="step-metric">3,24 Tỷ đ</div>
+        </div>
+        <div class="story-step">
+          <div class="step-num amber">2</div>
+          <div><strong>OPEX (Chi phí vận hành hàng tháng):</strong> Tiền điện, thuê tủ Rack, mạng, bảo trì để 6 server chạy 24/7 = <strong>25 triệu/tháng</strong> × 36 tháng.</div>
+          <div class="step-metric">-0,90 Tỷ đ</div>
+        </div>
+        <div class="story-step">
+          <div class="step-num teal">3</div>
+          <div><strong>EBITDA (Tiền mặt tạo ra trước khi trừ tiền mua máy):</strong> 90 tr − 25 tr = <strong>65 triệu/tháng</strong> × 36 tháng.</div>
+          <div class="step-metric">2,34 Tỷ đ</div>
+        </div>
+        <div class="story-step">
+          <div class="step-num">4</div>
+          <div><strong>Trừ CAPEX (Tiền mua 6 server mới ban đầu):</strong> Mua thực tế (<strong>BOM 1,33 tỷ</strong>) còn lãi <strong>+1,01 tỷ (31,2%)</strong>. Tính dự phòng (<strong>1,80 tỷ</strong>) vẫn lãi <strong>+0,54 tỷ (16,7%)</strong>.</div>
+          <div class="step-metric" style="color:var(--teal);">+0,54 ~ 1,01 Tỷ</div>
+        </div>
+        <div class="story-step" style="margin-bottom:0;">
+          <div class="step-num teal">5</div>
+          <div><strong>Đòn bẩy Block 2 (+200 TB):</strong> 6 vỏ server Block 1 còn trống sẵn <strong>24 khay ổ cứng</strong>. Đầy 200 TB đầu chỉ mua thêm ổ cắm vào, không mua lại 6 server.</div>
+          <div class="step-metric" style="color:var(--primary);">~0,28 Tỷ (-77% vốn/TB)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📋 Bảng ROI 36 tháng theo 3 kịch bản giá (Block 200 TB)</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Kịch bản giá</th><th>Doanh thu 36T</th><th>EBITDA / tháng</th><th>BOM thực (1,33 tỷ)</th><th>Dự phòng (1,80 tỷ)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Giá Sàn: 450k/TB</strong></td><td>3,24 tỷ</td><td>65 triệu</td><td>Hoàn vốn 20,5T | <strong>+1,01 tỷ</strong></td><td>Hoàn vốn 27,7T | <strong>+0,54 tỷ</strong></td></tr>
+              <tr><td><strong>Mục tiêu: 650k/TB</strong></td><td>4,68 tỷ</td><td>105 triệu</td><td>Hoàn vốn 12,7T | <strong>+2,45 tỷ</strong></td><td>Hoàn vốn 17,1T | <strong>+1,98 tỷ</strong></td></tr>
+              <tr><td><strong>Giá Trần: 850k/TB</strong></td><td>6,12 tỷ</td><td>145 triệu</td><td>Hoàn vốn 9,2T | <strong>+3,89 tỷ</strong></td><td>Hoàn vốn 12,4T | <strong>+3,42 tỷ</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SCRIPT 20 SLIDES -->
+    <section id="slides" class="panel">
+      <div class="callout amber">
+        <strong>Cách dùng khi thuyết trình:</strong> Mở song song file PowerPoint <code>FshareStorage_SafeVault_S3_2.pptx</code>. Liếc nhanh <strong>Keywords</strong> để nói tự nhiên; các hộp màu vàng <em>[Ghi chú miệng]</em> là những ý tế nhị bạn chủ động không đưa lên slide.
+      </div>
+      <div class="filter-pills">
+        <button class="fpill active" onclick="filterSlides('all', this)">Tất cả (20)</button>
+        <button class="fpill" onclick="filterSlides('1', this)">Mục 1: Vận hành (S1–S5)</button>
+        <button class="fpill" onclick="filterSlides('2', this)">Mục 2: Thị trường &amp; TCO (S6–S7)</button>
+        <button class="fpill" onclick="filterSlides('3', this)">Mục 3: Sản phẩm &amp; Lõi (S8–S12)</button>
+        <button class="fpill" onclick="filterSlides('4', this)">Mục 4: Sales &amp; Giá (S13–S17)</button>
+        <button class="fpill" onclick="filterSlides('5', this)">Mục 5: Vốn &amp; Đề xuất (S18–S20)</button>
+      </div>
+      <div id="slidesContainer"></div>
+    </section>
+
+    <!-- TAB 5: GLOSSARY & LAWS -->
+    <section id="glossary" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📖 Từ điển Kỹ thuật, Tài chính &amp; Điều luật</div>
+            <div class="card-sub">Giải thích bình dân để trả lời tự tin, không bị bắt bẻ thuật ngữ</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="glossaryTable">
+            <thead>
+              <tr><th style="width:230px;">Thuật ngữ / Điều luật</th><th style="width:120px;">Nhóm</th><th>Giải thích ngắn gọn, dễ hiểu</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>S3 API</strong></td><td><span class="badge">Kỹ thuật</span></td><td>Chuẩn giao tiếp quốc tế cho kho lưu trữ đám mây; giúp Veeam, NAS, Camera AI tự đẩy file mỗi đêm không cần người tải tay.</td></tr>
+              <tr><td><strong>WORM Compliance</strong></td><td><span class="badge">Bảo mật</span></td><td>Khóa chỉ-ghi-1-lần-đọc-nhiều-lần. Cấm lệnh DELETE qua S3 kể cả tài khoản Admin trong thời gian retention.</td></tr>
+              <tr><td><strong>Ceph 20 Tentacle (v20.2.5)</strong></td><td><span class="badge teal">Kỹ thuật</span></td><td>Lõi mã nguồn mở 0đ bản quyền, mã hóa AES-256, tương thích Veeam v12/v13.</td></tr>
+              <tr><td><strong>Ceph EC 4+2</strong></td><td><span class="badge teal">Kỹ thuật</span></td><td>Chia 4 mảnh dữ liệu + 2 mảnh kiểm tra lỗi trên 6 server. Hỏng đồng thời 2 server vẫn đọc đủ; tốn 1,5x ổ cứng (tiết kiệm 50%).</td></tr>
+              <tr><td><strong>MinIO Archived / CVE</strong></td><td><span class="badge rose">Rủi ro</span></td><td>Bản miễn phí ngừng cập nhật mã nguồn, hết vá lỗ hổng bảo mật (CVE), cắt Web UI từ 05/2025.</td></tr>
+              <tr><td><strong>OPEX vs CAPEX</strong></td><td><span class="badge amber">Tài chính</span></td><td>CAPEX là vốn mua máy móc ban đầu; OPEX là chi phí vận hành hàng tháng (điện, Rack, mạng, bảo trì).</td></tr>
+              <tr><td><strong>EBITDA</strong></td><td><span class="badge amber">Tài chính</span></td><td>Lợi nhuận vận hành trước khấu hao (Doanh thu − OPEX). Phản ánh dòng tiền mặt tạo ra hàng tháng.</td></tr>
+              <tr><td><strong>Luật 91/2025 &amp; NĐ 356/2025</strong></td><td><span class="badge dark">Pháp lý</span></td><td>Luật Bảo vệ dữ liệu cá nhân (từ 01/2026): phạt tới 5% DT hoặc 3 tỷ nếu chuyển DLCN xuyên biên giới sai luật; báo sự cố 72h.</td></tr>
+              <tr><td><strong>Luật 60/2024 &amp; NĐ 165/2025</strong></td><td><span class="badge dark">Pháp lý</span></td><td>Luật Dữ liệu: siết chuyển dữ liệu quan trọng / cốt lõi ra nước ngoài.</td></tr>
+              <tr><td><strong>TT 09/NHNN &amp; NĐ 174</strong></td><td><span class="badge dark">Pháp lý</span></td><td>Sao lưu tách rời 24h; lưu chứng từ kế toán 5–10 năm hoặc vĩnh viễn.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: Q&A -->
+    <section id="qa" class="panel">
+      <div class="qa-item open">
+        <div class="qa-q" onclick="this.parentElement.classList.toggle('open')">
+          <span>1. Chiết khấu về giá sàn 450k/TB có bị lỗ không?</span>
+          <span class="qa-toggle">+</span>
+        </div>
+        <div class="qa-a">Không ạ. Doanh thu 200 TB là 90 tr/th, trừ OPEX 25 tr/th còn EBITDA <strong>65 tr/th</strong> (2,34 tỷ/36T). Trừ CAPEX 1,33–1,80 tỷ vẫn lãi ròng <strong>0,54–1,01 tỷ/Block (16,7%–31,2%)</strong>, chưa kể Block 2 cắm thêm ổ chỉ tốn ~0,28 tỷ.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="this.parentElement.classList.toggle('open')">
+          <span>2. Nếu Ban Giám đốc hỏi sâu cấu hình Ceph / WORM / Veeam?</span>
+          <span class="qa-toggle">+</span>
+        </div>
+        <div class="qa-a">Trả lời đúng vai kinh doanh: <em>“Về nguyên lý đầu ra, Ceph Tentacle EC 4+2 0đ bản quyền, chịu hỏng 2 server và tương thích WORM Compliance của Veeam v12/v13. Còn thông số cấu hình chi tiết (bật Versioning, Object Lock Compliance, tắt Default Retention) sẽ do khối Kỹ thuật SIS thẩm định và chốt chuẩn trong bước PoC ạ.”</em></div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="this.parentElement.classList.toggle('open')">
+          <span>3. Khách hàng nói đã dùng OneDrive / Google Drive / AWS Glacier?</span>
+          <span class="qa-toggle">+</span>
+        </div>
+        <div class="qa-a">Drive văn phòng không chặn mã độc xóa backup; AWS Glacier niêm yết rẻ tiền gửi (~26k/TB) nhưng khi rút 100 TB tốn khoảng <strong>234–287 triệu</strong>, chờ 12–48h và vướng Luật 91/2025 khi đưa dữ liệu ra nước ngoài.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="this.parentElement.classList.toggle('open')">
+          <span>4. Có giẫm chân FPT Smart Cloud S3 hay FDrive không?</span>
+          <span class="qa-toggle">+</span>
+        </div>
+        <div class="qa-a">Không ạ. <strong>FDrive</strong> là cộng tác file văn phòng → bán kèm SafeVault làm kho backup WORM. <strong>FPT Smart Cloud S3</strong> (&gt;1 tr/TB, PCI-DSS) phục vụ tập đoàn/Bank lớn → hợp lực khi gặp khách phân khúc cao.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="this.parentElement.classList.toggle('open')">
+          <span>5. Khi nào cần chi mua server mới?</span>
+          <span class="qa-toggle">+</span>
+        </div>
+        <div class="qa-a">Tuyệt đối không chi trước 7,7 tỷ. Giai đoạn đầu chỉ chạy PoC tối đa <strong>150 triệu</strong> trên 4–5 server DC7 sẵn có. Chỉ đặt Block 200 TB (1,33–1,80 tỷ) khi đã có hợp đồng đầu ra đủ lớn.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const slideData = [
+      { id: "S1", sec: "1", title: "Trang bìa: Mô hình B2B SafeVault S3", kw: ["Khóa rủi ro Q1", "S3 + WORM", "0đ phí rút", "Cuốn chiếu"], say: "Chào anh chị BGĐ và các PKD. Hôm nay em báo cáo phương án chuyển đổi FshareStorage sang B2B SafeVault S3: khóa rủi ro cũ trước, tận dụng server sẵn có và chỉ đầu tư cuốn chiếu khi có hợp đồng.", note: "" },
+      { id: "S2", sec: "1", title: "Mục trình bày (5 mục)", kw: ["Vận hành", "Thị trường/TCO", "Sản phẩm", "Sales/Giá", "Đầu tư"], say: "Bài trình bày gói gọn 5 mục rõ ràng để anh chị dễ theo dõi mạch đề xuất từ khóa rủi ro Q1 đến kế hoạch đầu tư.", note: "" },
+      { id: "S3", sec: "1", title: "Khóa rủi ro Q1/2027", kw: ["7,15 tỷ → <0,50 tỷ", "4 chốt chặn", "VAT 8700", "2.200 VIP"], say: "Ưu tiên số 1 Q1/2027 là khóa sạch rủi ro B2C. Nhờ giữ đọc hết 2028, chi phí bồi hoàn dự kiến giảm từ 7,15 tỷ xuống <0,50 tỷ.", note: "Ghi chú miệng: Chốt 7 HĐ cổng TT (né phạt 8%), hóa đơn 8700 hạn cứng 28/02/2027, thu hồi mềm 2.200 VIP nội bộ ngày 04/01/2027." },
+      { id: "S4", sec: "1", title: "Quy hoạch server DC5 / DC7", kw: ["38 DC5 + 16 DC7", "PIU 6 con", "Không mua mới"], say: "DC5 (38 con): PIU đã dùng 6 con (2-3-4-7-10-13), ta khoanh 7–10 con bật sao lưu 1:1 làm Tầng 1. DC7 giữ 7–8 con cho KHG cũ hết 2028 và dành 4–5 con đời 2017–2018 chạy PoC với SIS.", note: "Ghi chú miệng: Trả server DC5 dư giúp tiết kiệm ~1–1,3 tỷ/năm tiền Rack." },
+      { id: "S5", sec: "1", title: "Hạn chế cũ → Thiếu gì thêm đấy", kw: ["Két cá nhân", "Tải tay", "Thiếu API", "Thiếu WORM"], say: "Mô hình cũ thiếu API tự động và khóa chống mã độc. Vì vậy giữ nền cũ làm Bundle Tầng 1 (200k–300k/TB), bổ sung S3 + WORM bán Tầng 2 (450k–850k/TB).", note: "" },
+      { id: "S6", sec: "2", title: "Động lực thị trường & Điều luật", kw: ["Cloud +21,6%/năm", "Luật 91/2025", "5% DT / 3 tỷ", "89% đánh Backup"], say: "Hai sức ép buộc DN Việt Nam nội địa hóa: Luật BVDLCN 91/2025 (phạt tới 5% DT hoặc 3 tỷ, báo sự cố 72h) kèm Luật 60/TT09/NĐ174; và 89% vụ mã độc tấn công thẳng vào kho sao lưu.", note: "" },
+      { id: "S7", sec: "2", title: "TCO 3 năm (0đ phí rút)", kw: ["Bẫy AWS $0,12/GB", "Camera 48%", "Rẻ 13%–65%"], say: "Điểm ăn tiền nhất là 0đ phí rút. Ở VD2 Camera AI, riêng tiền tải xem lại trên AWS mất 221 tr (48% hóa đơn). SafeVault rẻ hơn đối thủ 13%–65%.", note: "" },
+      { id: "S8", sec: "3", title: "Đề xuất sản phẩm 2 tầng", kw: ["Tầng 1 Bundle", "Tầng 2 S3+WORM", "3 tệp sẵn"], say: "Tầng 1 (DC5 cũ 1:1) làm quà giữ VIP/bán kèm. Tầng 2 (server mới S3+WORM) bán thương mại cho 3 tệp: Veeam/NAS, >3.700 DN Camera AI, HiGIO/MS365.", note: "" },
+      { id: "S9", sec: "3", title: "Tính năng B2B 3 cấp", kw: ["S3 API", "WORM Compliance", "Ceph EC 4+2", "Bucket riêng"], say: "Nhìn cột phải của bảng: kết nối S3 tự động, khóa WORM cấm xóa kể cả Admin, chịu hỏng 2 server, tách Bucket theo phòng ban và 0đ tải về.", note: "" },
+      { id: "S10", sec: "3", title: "Mô hình 1: Luồng S3, WORM & EC 4+2", kw: ["Ghi 1 lần", "Cấm DELETE", "Chia 6 mảnh", "Tiết kiệm 50%"], say: "Khách cắm Veeam/NAS/Camera 1 lần qua S3 → Khiên WORM chặn lệnh xóa mã độc → Ceph EC 4+2 chia 6 mảnh lên 6 server mới (hỏng 2 vẫn sống, tiết kiệm 50% ổ cứng).", note: "" },
+      { id: "S11", sec: "3", title: "Mô hình 2: Ranh giới & Phối hợp 3 bên", kw: ["Ranh giới đỏ", "Sales 100% DS", "ODS <4h", "SIS 24/7"], say: "Tách hẳn server cũ khỏi hợp đồng lớn (Bank/Y tế hợp lực FPT Cloud). Sales PKD nhận 100% doanh số, ODS lo hậu cần/PO/VAT/CSKH <4h, SIS lo lõi 24/7.", note: "" },
+      { id: "S12", sec: "3", title: "Bỏ MinIO → Ceph Tentacle 4+2", kw: ["MinIO Archived 2026", "Hết CVE", "Ceph v20.2.5 0đ"], say: "MinIO Community đóng băng mã, hết vá CVE, cắt Web UI nên ta chuyển sang Ceph 20 Tentacle: 0đ bản quyền, mã hóa AES-256, tương thích Veeam v12/v13.", note: "" },
+      { id: "S13", sec: "4", title: "Business Model Canvas (9 ô)", kw: ["9 ô", "Tệp KH sẵn", "0đ bản quyền", "Cộng hưởng"], say: "Tổng thể 9 mảnh ghép: tận dụng tệp khách FTI, vốn cuốn chiếu và cộng hưởng tăng chốt M365, Leased Line, HiGIO.", note: "" },
+      { id: "S14", sec: "4", title: "Gộp hay Tách hệ sinh thái FTI", kw: ["FDrive bán kèm", "Smart Cloud hợp lực", "Camera API"], say: "Tuyệt đối không giẫm chân nhau: FDrive dùng văn phòng bán kèm backup; FPT Smart Cloud S3 dành cho Bank/Y tế lớn; Camera AI & Starlink tích hợp API lưu dài ngày.", note: "" },
+      { id: "S15", sec: "4", title: "Sales Kit P1: 4 Key Sale", kw: ["0đ rút", "WORM", "100% VN", "Cắm thử 30p"], say: "4 câu dễ nhớ cho Sales PKD: 0đ phí rút, WORM chặn mã độc, dữ liệu 100% VN đủ VAT, ODS hỗ trợ cắm thử 30 phút.", note: "" },
+      { id: "S16", sec: "4", title: "Sales Kit P2: Xử lý 4 từ chối", kw: ["Drive", "AWS Glacier", "Giá rẻ", "Ngại cài"], say: "4 kịch bản đáp nhanh 15 giây cho OneDrive/GDrive, AWS Glacier, gói giá rẻ 150k–290k và tâm lý ngại cài đặt.", note: "" },
+      { id: "S17", sec: "4", title: "Khung giá & Co-sale 4 bước", kw: ["450k – 650k – 850k", "CK 5/10/15%", "Sàn ≥450k"], say: "Luật thép: sau chiết khấu AM 5% / TPP 10% / BGĐ 15% không dưới 450k/TB. Co-sale 4 bước gọn nhẹ cho PKD.", note: "" },
+      { id: "S18", sec: "5", title: "Đầu tư cuốn chiếu & ROI 200 TB", kw: ["PoC ≤150 tr", "Block 1: 1,33–1,80 tỷ", "HV 12,7–17,1T"], say: "Không chi trước 7,7 tỷ. PoC DC7 ≤150 tr → có HĐ mới mở Block 200 TB. Giá sàn 450k vẫn lãi 0,54–1,01 tỷ; Block 2 cắm thêm ổ chỉ tốn ~0,28 tỷ.", note: "" },
+      { id: "S19", sec: "5", title: "Lộ trình Q1→Q2/2027 & 3 Đề xuất", kw: ["Q1 khóa rủi ro", "Q2 B2B", "3 kiến nghị BGĐ"], say: "Q1 khóa sạch rủi ro cũ & chạy PoC; Q2 chuyển trục hậu cần B2B. Xin BGĐ duyệt 3 đề xuất chốt.", note: "" },
+      { id: "S20", sec: "5", title: "Cảm ơn & Q&A", kw: ["Mở hỏi đáp"], say: "Em xin cảm ơn Ban Giám đốc và anh chị. Em sẵn sàng trao đổi chi tiết từng phần ạ.", note: "" }
+    ];
+
+    function renderSlides(sec = 'all') {
+      const box = document.getElementById('slidesContainer');
+      const filtered = sec === 'all' ? slideData : slideData.filter(s => s.sec === sec);
+      box.innerHTML = filtered.map(s => `
+        <div class="slide-card searchable" data-sec="${s.sec}">
+          <div class="slide-badge">${s.id}<span>Mục ${s.sec}</span></div>
+          <div>
+            <div style="font-weight:800; color:var(--navy); font-size:1rem; margin-bottom:6px;">${s.title}</div>
+            <div style="margin-bottom:8px;">${s.kw.map(k => `<span class="badge">${k}</span>`).join('')}</div>
+            <div style="font-size:0.9rem; color:var(--text-muted);">${s.say}</div>
+            ${s.note ? `<div class="slide-note">💡 <strong>${s.note}</strong></div>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+    renderSlides();
+
+    function filterSlides(sec, btn) {
+      document.querySelectorAll('.fpill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderSlides(sec);
+      runSearch();
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function runSearch() {
+      const q = document.getElementById('globalSearch').value.toLowerCase().trim();
+      document.querySelectorAll('.searchable, #glossaryTable tbody tr, .qa-item').forEach(el => {
+        el.style.display = el.innerText.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
