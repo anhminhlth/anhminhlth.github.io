@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fshare Enterprise Vault & Exchange — Phương án Đầu tư & Kiến trúc B2B</title>
+<style>
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --surface2:#f8fafc; --ink:#0b1220; --ink2:#475569; --mute:#64748b;
+  --line:rgba(15,23,42,.10); --line-strong:rgba(15,23,42,.18);
+  --rail-bg:#090f1d; --rail-ink:#cbd5e1;
+  --blue:#0052cc; --blue-soft:rgba(0,82,204,.10); --blue-txt:#0041a3;
+  --coral:#f26522; --coral-soft:rgba(242,101,34,.11); --coral-txt:#c2460c;
+  --emerald:#059669; --emerald-soft:rgba(5,150,105,.11); --emerald-txt:#047857;
+  --violet:#6d28d9; --violet-soft:rgba(109,40,217,.10); --violet-txt:#5b21b6;
+  --amber:#d97706; --amber-soft:rgba(217,119,6,.12); --amber-txt:#b45309;
+  --rose:#e11d48; --rose-soft:rgba(225,29,72,.10); --rose-txt:#be123c;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px -12px rgba(15,23,42,.14);
+  --shadow-lg:0 20px 50px -18px rgba(15,23,42,.24);
+  --rail-w:240px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+[data-theme="dark"]{
+  --bg:#0b1120; --surface:#111a2e; --surface2:#17223a; --ink:#f1f5f9; --ink2:#94a3b8; --mute:#64748b;
+  --line:rgba(148,163,184,.16); --line-strong:rgba(148,163,184,.28);
+  --rail-bg:#060a14; --rail-ink:#94a3b8;
+  --blue:#3b82f6; --blue-soft:rgba(59,130,246,.18); --blue-txt:#93c5fd;
+  --coral:#fb923c; --coral-soft:rgba(251,146,60,.18); --coral-txt:#fdba74;
+  --emerald:#10b981; --emerald-soft:rgba(16,185,129,.18); --emerald-txt:#6ee7b7;
+  --violet:#a78bfa; --violet-soft:rgba(167,139,250,.18); --violet-txt:#c4b5fd;
+  --amber:#f59e0b; --amber-soft:rgba(245,158,11,.18); --amber-txt:#fcd34d;
+  --rose:#fb7185; --rose-soft:rgba(251,113,133,.18); --rose-txt:#fda4af;
+  --shadow:0 2px 10px rgba(0,0,0,.35); --shadow-lg:0 24px 60px rgba(0,0,0,.55);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:"Segoe UI Variable","Inter","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45}
+html{font-size:clamp(13.5px,min(1.06vw,1.88vh),18px)}
+button{font-family:inherit;color:inherit}
+a{color:var(--blue-txt);text-decoration:none}
+
+/* Chế độ ẩn toàn bộ thành phần nội bộ khi không có ?info=1 */
+body:not(.info-mode) .info-only{display:none!important}
+
+/* ===== Layout: Left Vertical Rail + Stage ===== */
+.app{display:flex;min-height:100vh}
+.rail{
+  position:fixed;inset:0 auto 0 0;width:var(--rail-w);background:var(--rail-bg);color:var(--rail-ink);
+  display:flex;flex-direction:column;z-index:40;border-right:1px solid rgba(255,255,255,.07);
+  transition:transform .3s var(--ease);
+}
+.rail-head{padding:1.05rem 1rem .85rem;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:.65rem}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0052cc,#f26522);display:grid;place-items:center;color:#fff;font-weight:900;font-size:.95rem;flex:none;box-shadow:0 6px 16px rgba(0,82,204,.4)}
+.rail-title{min-width:0}
+.rail-title b{display:block;color:#fff;font-size:.86rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail-title span{display:block;font-size:.69rem;color:#64748b;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.info-banner-rail{margin:.55rem .65rem 0;padding:.35rem .6rem;border-radius:8px;background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.45);color:#fcd34d;font-size:.7rem;font-weight:800;letter-spacing:.03em;text-align:center}
+
+.rail-nav{flex:1;overflow-y:auto;padding:.55rem .6rem;display:flex;flex-direction:column;gap:2px}
+.rail-nav::-webkit-scrollbar{width:4px}
+.rail-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
+.nav-sec{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;color:#64748b;font-weight:800;padding:.6rem .6rem .2rem}
+.nav-item{
+  display:flex;align-items:center;gap:.55rem;padding:.45rem .6rem;border-radius:9px;
+  font-size:.78rem;font-weight:600;color:var(--rail-ink);cursor:pointer;border:0;background:none;text-align:left;width:100%;
+  transition:background .15s,color .15s;
+}
+.nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav-item.active{background:linear-gradient(90deg,rgba(0,82,204,.95),rgba(37,99,235,.75));color:#fff;box-shadow:0 6px 16px -6px rgba(0,82,204,.7)}
+.nav-item.info-nav.active{background:linear-gradient(90deg,#d97706,#b45309)}
+.nav-no{font-variant-numeric:tabular-nums;font-size:.69rem;font-weight:800;opacity:.65;width:1.25rem;flex:none}
+.nav-item.active .nav-no{opacity:1}
+.nav-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.rail-foot{padding:.7rem;border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.rbtn{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#e2e8f0;
+  border-radius:8px;padding:.42rem .5rem;font-size:.72rem;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:.3rem;transition:background .15s;
+}
+.rbtn:hover{background:rgba(255,255,255,.16)}
+.rbtn.wide{grid-column:span 2}
+
+/* Mobile Header */
+.mob-bar{display:none;position:fixed;inset:0 0 auto 0;height:52px;background:var(--rail-bg);color:#fff;z-index:45;padding:0 .85rem;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.1)}
+.mob-bar button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:8px;padding:.35rem .65rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.rail-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:39;backdrop-filter:blur(3px)}
+
+/* Stage */
+.stage{flex:1;margin-left:var(--rail-w);min-width:0;position:relative;padding-bottom:4.2rem}
+.prog-line{position:fixed;top:0;left:var(--rail-w);right:0;height:3px;background:rgba(148,163,184,.18);z-index:35}
+.prog-fill{height:100%;background:linear-gradient(90deg,#0052cc,#f26522,#059669);transition:width .35s var(--ease)}
+
+.slide{max-width:1280px;margin:0 auto;padding:1.9rem 2.3rem 1.2rem;display:none}
+body:not(.scroll-mode) .slide.active{display:flex;flex-direction:column;min-height:calc(100vh - 4.2rem);animation:slideIn .36s var(--ease)}
+body.scroll-mode .slide{display:block;border-bottom:2px dashed var(--line-strong);padding-bottom:2.3rem;margin-bottom:1rem}
+body.scroll-mode .stage{padding-bottom:2rem}
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Floating Bottom Controller */
+.hud{
+  position:fixed;right:1.5rem;bottom:1.1rem;z-index:38;
+  display:flex;align-items:center;gap:.35rem;padding:.35rem .45rem;
+  background:rgba(9,15,29,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.14);border-radius:999px;color:#fff;
+  box-shadow:0 12px 32px rgba(0,0,0,.32);
+}
+.hud button{background:none;border:0;color:#e2e8f0;border-radius:999px;padding:.38rem .72rem;font-size:.78rem;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
+.hud button:hover{background:rgba(255,255,255,.15);color:#fff}
+.hud .hud-cnt{font-variant-numeric:tabular-nums;font-size:.8rem;font-weight:800;padding:0 .45rem;color:#93c5fd}
+.hud .sep{width:1px;height:16px;background:rgba(255,255,255,.18)}
+
+/* ===== Typography & Components ===== */
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.11em;color:var(--blue-txt);background:var(--blue-soft);padding:.22rem .72rem;border-radius:999px;width:fit-content;margin-bottom:.55rem}
+.eyebrow.coral{color:var(--coral-txt);background:var(--coral-soft)}
+.eyebrow.emerald{color:var(--emerald-txt);background:var(--emerald-soft)}
+.eyebrow.violet{color:var(--violet-txt);background:var(--violet-soft)}
+.eyebrow.rose{color:var(--rose-txt);background:var(--rose-soft)}
+.eyebrow.amber{color:var(--amber-txt);background:var(--amber-soft)}
+h1{font-size:3.05rem;line-height:1.06;letter-spacing:-.035em;font-weight:900}
+h2{font-size:1.92rem;line-height:1.15;letter-spacing:-.025em;font-weight:850;margin-bottom:.38rem}
+h3{font-size:1rem;line-height:1.25;font-weight:800;margin-bottom:.35rem}
+.sub{font-size:.98rem;color:var(--ink2);max-width:60rem;margin-bottom:1.05rem}
+.sub b{color:var(--ink)}
+
+.grid{display:grid;gap:.88rem} .grid>*{min-width:0}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g5{grid-template-columns:repeat(5,1fr)}
+
+.bento{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.15rem;box-shadow:var(--shadow);transition:transform .2s var(--ease),box-shadow .2s}
+.bento:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.bento.accent-blue{border-top:3.5px solid var(--blue)}
+.bento.accent-coral{border-top:3.5px solid var(--coral)}
+.bento.accent-emerald{border-top:3.5px solid var(--emerald)}
+.bento.accent-violet{border-top:3.5px solid var(--violet)}
+.bento.accent-amber{border-top:3.5px solid var(--amber)}
+.bento.accent-rose{border-top:3.5px solid var(--rose)}
+.bento.dark-card{background:linear-gradient(145deg,#0b1325,#13203b);color:#e2e8f0;border-color:rgba(255,255,255,.1)}
+.bento.dark-card h3,.bento.dark-card b{color:#fff}
+
+/* Hộp Ghi chú Nội bộ (Chỉ hiện khi ?info=1) */
+.info-note{
+  margin-top:.85rem;padding:.78rem 1rem;border-radius:12px;
+  background:var(--amber-soft);border:1.5px dashed var(--amber);color:var(--ink);
+  font-size:.82rem;line-height:1.45;
+}
+.info-note .ititle{display:inline-flex;align-items:center;gap:.35rem;font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--amber-txt);margin-bottom:.25rem}
+
+.pill{display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:700;padding:.17rem .58rem;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+.pill.blue{background:var(--blue-soft);color:var(--blue-txt);border-color:transparent}
+.pill.coral{background:var(--coral-soft);color:var(--coral-txt);border-color:transparent}
+.pill.emerald{background:var(--emerald-soft);color:var(--emerald-txt);border-color:transparent}
+.pill.violet{background:var(--violet-soft);color:var(--violet-txt);border-color:transparent}
+.pill.amber{background:var(--amber-soft);color:var(--amber-txt);border-color:transparent}
+.pill.rose{background:var(--rose-soft);color:var(--rose-txt);border-color:transparent}
+
+.kpi{font-size:2.05rem;font-weight:900;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.kpi-sm{font-size:1.5rem;font-weight:900;letter-spacing:-.025em;line-height:1.1;font-variant-numeric:tabular-nums}
+.sm{font-size:.85rem} .xs{font-size:.78rem;color:var(--ink2)}
+.list{list-style:none;display:flex;flex-direction:column;gap:.36rem;font-size:.85rem}
+.list li{position:relative;padding-left:1.1rem;color:var(--ink2)}
+.list li b{color:var(--ink)}
+.list li::before{content:"";position:absolute;left:0;top:.52em;width:6px;height:6px;border-radius:50%;background:var(--dc,var(--blue))}
+
+/* Segmented Tabs */
+.tabs{display:inline-flex;flex-wrap:wrap;gap:.3rem;background:var(--surface2);border:1px solid var(--line);padding:.26rem;border-radius:12px;margin-bottom:.95rem;width:fit-content}
+.tab-btn{border:0;background:none;padding:.44rem .88rem;border-radius:9px;font-size:.81rem;font-weight:700;color:var(--ink2);cursor:pointer;transition:all .18s}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(15,23,42,.12)}
+.tab-pane{display:none} .tab-pane.active{display:block;animation:slideIn .26s var(--ease)}
+
+.callout{
+  margin-top:auto;padding:.78rem 1.15rem;border-radius:12px;
+  background:linear-gradient(90deg,#0b1325,#162442);color:#e2e8f0;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.84rem;border:1px solid rgba(255,255,255,.08);
+}
+.callout b{color:#fff}
+
+.tbl-box{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th{background:var(--surface2);color:var(--ink2);text-align:left;font-size:.71rem;text-transform:uppercase;letter-spacing:.06em;font-weight:800;padding:.62rem .78rem;border-bottom:1px solid var(--line-strong)}
+td{padding:.58rem .78rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--surface2)}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+
+/* ===== SLIDE 1: HERO COVER ===== */
+.hero-wrap{
+  background:radial-gradient(1200px 600px at 85% 15%,rgba(0,82,204,.35),transparent 60%),
+             radial-gradient(800px 500px at 10% 90%,rgba(242,101,34,.22),transparent 55%),
+             #070c18;
+  color:#f8fafc;border-radius:24px;padding:2.2rem 2.4rem 1.9rem;box-shadow:var(--shadow-lg);
+  border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;justify-content:space-between;flex:1;position:relative;overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;margin:auto 0}
+.hero-badge{display:inline-flex;align-items:center;gap:.45rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#93c5fd;padding:.28rem .85rem;border-radius:999px;font-size:.73rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.95rem}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 10px #10b981}
+.hero-grad{background:linear-gradient(90deg,#60a5fa,#fb923c,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-lead{font-size:1.08rem;color:#cbd5e1;max-width:38rem;margin:.85rem 0 1.35rem;line-height:1.5}
+.hero-lead b{color:#fff}
+.hero-cta{display:inline-flex;align-items:center;gap:.5rem;background:#fff;color:#070c18;font-weight:800;font-size:.88rem;padding:.62rem 1.3rem;border-radius:999px;border:0;cursor:pointer;transition:transform .15s;box-shadow:0 8px 24px rgba(255,255,255,.18)}
+.hero-cta:hover{transform:translateY(-2px)}
+.hero-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem;margin-top:1.5rem}
+.hk{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:.85rem 1rem;backdrop-filter:blur(8px)}
+.hk b{display:block;font-size:1.6rem;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1}
+.hk span{display:block;font-size:.74rem;color:#94a3b8;margin-top:.22rem}
+.hk i{display:block;width:28px;height:3px;border-radius:2px;margin-bottom:.5rem;background:var(--c)}
+
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pulseDot{0%,100%{opacity:.25}50%{opacity:1}}
+.svg-float{animation:floatSlow 4.5s ease-in-out infinite}
+.svg-pulse{animation:pulseDot 2.2s ease-in-out infinite}
+
+/* ===== Pipeline, 2 DC, Bars, BMC ===== */
+.pipe{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:.75rem;margin:.95rem 0 1.05rem;position:relative}
+.pipe::before{content:"";position:absolute;left:2rem;right:2rem;top:1.35rem;height:2px;background:linear-gradient(90deg,var(--pc,var(--blue)),var(--line-strong));z-index:0}
+.pnode{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.85rem .95rem;position:relative;z-index:1;box-shadow:var(--shadow)}
+.pnum{width:28px;height:28px;border-radius:50%;background:var(--pc,var(--blue));color:#fff;font-size:.78rem;font-weight:900;display:grid;place-items:center;margin-bottom:.48rem;box-shadow:0 0 0 4px var(--bg)}
+.pnode b{display:block;font-size:.87rem;margin-bottom:.2rem}
+.pnode p{font-size:.78rem;color:var(--ink2);line-height:1.38}
+
+.dc-grid{display:grid;grid-template-columns:188px 30px 1fr 72px 1fr;gap:0;align-items:stretch}
+.dc-col{border-radius:16px;padding:.92rem;display:flex;flex-direction:column;gap:.45rem}
+.dc-col.src{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.dc-col.dc1{background:var(--blue-soft);border:1.5px solid var(--blue)}
+.dc-col.dc2{background:var(--amber-soft);border:1.5px dashed var(--amber)}
+.dc-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.48rem .68rem;font-size:.77rem}
+.dc-box b{display:block;font-size:.81rem}
+.dc-box.vault{border:1.5px solid var(--violet);background:var(--violet-soft)}
+.dc-arr{display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:var(--mute);font-size:1.1rem;text-align:center}
+.dc-arr span{font-size:.65rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.2rem}
+
+.bar-row{display:grid;grid-template-columns:13rem 1fr 7.8rem;align-items:center;gap:.75rem;padding:.34rem .48rem;border-radius:8px;transition:background .15s;cursor:pointer}
+.bar-row:hover,.bar-row.hi{background:var(--surface2)}
+.bar-track{height:19px;background:var(--surface2);border-radius:6px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.bar-fill{height:100%;border-radius:5px;transition:width .5s var(--ease)}
+.cogs-mark{position:absolute;top:0;bottom:0;border-left:2px dashed var(--rose);z-index:3}
+.gm-bar{display:flex;height:25px;border-radius:8px;overflow:hidden;font-size:.73rem;font-weight:800;font-variant-numeric:tabular-nums;margin-top:.5rem}
+.gm-cogs{background:#334155;color:#fff;display:flex;align-items:center;justify-content:center}
+.gm-prof{background:linear-gradient(90deg,#10b981,#34d399);color:#052e16;display:flex;align-items:center;justify-content:space-between;padding:0 .65rem}
+
+.bmc{display:grid;grid-template-columns:repeat(5,1fr);gap:.62rem}
+.bmc .tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.76rem .88rem;box-shadow:var(--shadow)}
+.bmc .tile h4{font-size:.71rem;text-transform:uppercase;letter-spacing:.08em;color:var(--blue-txt);margin-bottom:.38rem;font-weight:900}
+.bmc .r2{grid-row:span 2} .bmc .c3{grid-column:span 3} .bmc .c2{grid-column:span 2}
+.bmc ul{list-style:none;display:flex;flex-direction:column;gap:.26rem;font-size:.77rem;color:var(--ink2)}
+.bmc ul b{color:var(--ink)}
+
+.chart-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.12rem;box-shadow:var(--shadow)}
+.chart-card svg{width:100%;height:auto;display:block;overflow:visible}
+
+/* Checklist, Q&A, Prompt Box */
+.chk-list{display:grid;gap:.52rem}
+.chk-item{
+  display:grid;grid-template-columns:36px 1fr 28px;align-items:center;gap:.82rem;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.7rem .95rem;
+  cursor:pointer;transition:all .18s;box-shadow:var(--shadow);
+}
+.chk-item:hover{border-color:var(--blue)}
+.chk-num{width:34px;height:34px;border-radius:10px;background:var(--blue-soft);color:var(--blue-txt);font-weight:900;display:grid;place-items:center;font-size:.88rem}
+.chk-box{width:24px;height:24px;border-radius:7px;border:2px solid var(--line-strong);display:grid;place-items:center;font-weight:900;color:#fff;transition:all .18s}
+.chk-item.done{background:var(--emerald-soft);border-color:var(--emerald)}
+.chk-item.done .chk-num{background:var(--emerald);color:#fff}
+.chk-item.done .chk-box{background:var(--emerald);border-color:var(--emerald)}
+.chk-item.done .chk-box::after{content:"✓"}
+
+.qa-grid{display:grid;gap:.48rem}
+.qa-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.qa-head{width:100%;background:none;border:0;padding:.7rem .95rem;display:flex;align-items:center;gap:.62rem;text-align:left;cursor:pointer;font-size:.85rem;font-weight:700;color:var(--ink)}
+.qa-head:hover{background:var(--surface2)}
+.qa-body{display:none;padding:.52rem .95rem .78rem 3rem;font-size:.83rem;color:var(--ink2);line-height:1.48;border-top:1px dashed var(--line)}
+.qa-card.open .qa-body{display:block}
+.qa-chev{margin-left:auto;transition:transform .2s;color:var(--mute)}
+.qa-card.open .qa-chev{transform:rotate(180deg)}
+
+.prompt-wrap{position:relative;background:#0b1220;color:#e2e8f0;border-radius:14px;border:1px solid rgba(255,255,255,.14);overflow:hidden;box-shadow:var(--shadow)}
+.prompt-bar{display:flex;justify-content:space-between;align-items:center;padding:.55rem .9rem;background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.1);font-size:.76rem;font-weight:700;color:#93c5fd}
+.copy-btn{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:.35rem .8rem;font-size:.75rem;font-weight:800;cursor:pointer;transition:background .15s}
+.copy-btn:hover{background:#1d4ed8}
+.copy-btn.ok{background:#059669}
+.prompt-pre{padding:1rem;font-family:"Cascadia Code","Fira Code",Consolas,monospace;font-size:.76rem;line-height:1.5;white-space:pre-wrap;max-height:320px;overflow-y:auto;color:#e2e8f0}
+
+/* Overview Modal */
+.ov-modal{position:fixed;inset:0;z-index:60;background:rgba(7,12,24,.88);backdrop-filter:blur(12px);display:none;padding:2rem;overflow-y:auto}
+.ov-modal.open{display:block;animation:slideIn .2s var(--ease)}
+.ov-head{max-width:1180px;margin:0 auto 1.35rem;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.ov-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.88rem}
+.ov-tile{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.95rem;color:#e2e8f0;cursor:pointer;text-align:left;transition:all .18s}
+.ov-tile:hover{background:rgba(255,255,255,.13);transform:translateY(-3px);border-color:#60a5fa}
+.ov-tile.cur{border-color:#3b82f6;background:rgba(59,130,246,.22)}
+.ov-tile b{display:block;font-size:.89rem;color:#fff;margin:.28rem 0 .18rem}
+.ov-tile span{font-size:.73rem;color:#94a3b8}
+
+#tip{position:fixed;z-index:70;background:#0b1220;color:#fff;border:1px solid rgba(255,255,255,.18);padding:.55rem .78rem;border-radius:10px;font-size:.76rem;max-width:270px;pointer-events:none;display:none;box-shadow:0 12px 30px rgba(0,0,0,.35);line-height:1.4}
+
+/* Responsive */
+@media (max-width:1024px){
+  .rail{transform:translateX(-100%)} .rail.open{transform:none}
+  .rail-backdrop.open{display:block} .mob-bar{display:flex}
+  .stage{margin-left:0;padding-top:52px} .prog-line{left:0;top:52px}
+  .slide{padding:1.15rem 1.15rem 1.4rem}
+  .hero-grid,.dc-grid{grid-template-columns:1fr}
+  .dc-arr{transform:rotate(90deg);padding:.4rem 0}
+  .g4,.g5,.hero-kpis,.bmc{grid-template-columns:repeat(2,1fr)}
+  .bmc .r2,.bmc .c3,.bmc .c2{grid-row:auto;grid-column:auto}
+}
+@media (max-width:680px){
+  h1{font-size:2.05rem} h2{font-size:1.42rem}
+  .hero-wrap{padding:1.3rem}
+  .g2,.g3,.g4,.g5,.hero-kpis,.pipe,.bmc{grid-template-columns:1fr}
+  .pipe::before{display:none}
+  .bar-row{grid-template-columns:1fr;gap:.24rem}
+  .hud{left:50%;right:auto;transform:translateX(-50%);bottom:.7rem}
+  .hud .hide-sm{display:none}
+}
+
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  html{font-size:11px}
+  .rail,.mob-bar,.hud,.prog-line,.ov-modal,#tip,.tabs{display:none!important}
+  .stage{margin:0;padding:0}
+  .slide,.tab-pane{display:block!important;min-height:0!important;padding:0;margin:0;border:0}
+  body:not(.info-mode) .info-only{display:none!important}
+  .slide{break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto}
+  .hero-wrap,.callout,.bento.dark-card{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .qa-body{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<div class="mob-bar">
+  <button id="mMenu">☰ Danh mục</button>
+  <b style="font-size:.85rem">Fshare Vault &amp; Exchange</b>
+  <button id="mTheme">◐ Giao diện</button>
+</div>
+<div class="rail-backdrop" id="backdrop"></div>
+
+<div class="app">
+  <aside class="rail" id="rail">
+    <div class="rail-head">
+      <div class="logo-mark">FS</div>
+      <div class="rail-title">
+        <b>Fshare Enterprise</b>
+        <span>Vault &amp; Exchange · B2B</span>
+      </div>
+    </div>
+    <div class="info-banner-rail info-only">CHẾ ĐỘ NỘI BỘ (?info=1)</div>
+    <nav class="rail-nav" id="railNav"></nav>
+    <div class="rail-foot">
+      <button class="rbtn" id="bGrid" title="Lưới toàn cảnh (G)">⊞ Lưới (G)</button>
+      <button class="rbtn" id="bTheme" title="Sáng / Tối">◐ Sáng/Tối</button>
+      <button class="rbtn wide" id="bScroll" title="Xem cuộn để In PDF">⎙ Dạng cuộn / In PDF</button>
+    </div>
+  </aside>
+
+  <div class="prog-line"><div class="prog-fill" id="progFill"></div></div>
+
+  <main class="stage" id="stage">
+
+    <!-- ================= 01. COVER ================= -->
+    <section class="slide" data-sec="Tổng quan" data-t="Tóm tắt điều hành">
+      <div class="hero-wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge"><i></i> Đề xuất Đầu tư Sản phẩm B2B · Cổng Go/No-Go Quý 2/2027</div>
+            <h1>Fshare Enterprise<br><span class="hero-grad">Vault &amp; Exchange</span></h1>
+            <p class="hero-lead"><b>Một lõi S3 tại Việt Nam — Hai vùng vận hành tách biệt:</b> Két sắt lưu trữ bất biến (WORM) kết hợp Cổng bàn giao file 50GB+ đa nền tảng cho <b>Khối Nhà nước</b> &amp; các ngành đặc thù <b>Y tế · Kiến trúc BIM · Truyền hình</b>.</p>
+            <button class="hero-cta" onclick="go(1)">Xem phương án kinh doanh →</button>
+          </div>
+          <div>
+            <svg viewBox="0 0 460 320" class="svg-float" role="img" aria-label="Kiến trúc Một lõi S3 Hai vùng vận hành">
+              <defs>
+                <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+                <linearGradient id="gCoral" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/></linearGradient>
+                <linearGradient id="gBase" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+              </defs>
+              <path d="M125 182 V222 M335 182 V222" stroke="#475569" stroke-width="2" stroke-dasharray="4 4"/>
+              <path d="M210 105 H250" stroke="#10b981" stroke-width="2.5"/>
+              <polygon points="248,99 258,105 248,111" fill="#10b981"/>
+              <rect x="192" y="76" width="84" height="20" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+              <text x="234" y="89" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-weight="700">Read-Only Copy</text>
+              <rect x="24" y="34" width="186" height="148" rx="16" fill="rgba(30,58,138,.42)" stroke="#3b82f6" stroke-width="1.5"/>
+              <rect x="40" y="50" width="68" height="20" rx="10" fill="url(#gBlue)"/>
+              <text x="74" y="63" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">VÙNG A</text>
+              <text x="40" y="92" fill="#fff" font-size="15.5" font-weight="800">Immutable Vault</text>
+              <text x="40" y="112" fill="#93c5fd" font-size="11">• S3 Object Lock WORM</text>
+              <text x="40" y="130" fill="#93c5fd" font-size="11">• Backup Veeam / BYOK</text>
+              <text x="40" y="148" fill="#93c5fd" font-size="11">• Hồ sơ NN &amp; DICOM 30N</text>
+              <circle cx="192" cy="54" r="4" fill="#3b82f6" class="svg-pulse"/>
+              <rect x="256" y="34" width="186" height="148" rx="16" fill="rgba(154,52,18,.35)" stroke="#fb923c" stroke-width="1.5"/>
+              <rect x="272" y="50" width="68" height="20" rx="10" fill="url(#gCoral)"/>
+              <text x="306" y="63" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">VÙNG B</text>
+              <text x="272" y="92" fill="#fff" font-size="15.5" font-weight="800">File Exchange</text>
+              <text x="272" y="112" fill="#fdba74" font-size="11">• Truyền 50GB+ Resume</text>
+              <text x="272" y="130" fill="#fdba74" font-size="11">• App PC / Web / Mobile</text>
+              <text x="272" y="148" fill="#fdba74" font-size="11">• Truyền hình 4K &amp; BIM</text>
+              <circle cx="424" cy="54" r="4" fill="#fb923c" class="svg-pulse"/>
+              <rect x="24" y="220" width="418" height="74" rx="16" fill="url(#gBase)" stroke="rgba(255,255,255,.2)" stroke-width="1.2"/>
+              <text x="233" y="247" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">LÕI S3 STORAGE PLATFORM (CEPH RGW)</text>
+              <text x="233" y="266" text-anchor="middle" fill="#94a3b8" font-size="10.8">4 DC FPT Fornix Tier III Việt Nam · Peering 400G · RBAC · SSO · Audit Log → SIEM</text>
+              <text x="233" y="283" text-anchor="middle" fill="#34d399" font-size="10" font-weight="700">Partner Ecosystem: Veeam · PACS/HIS · CA/TSA · OCR Tiếng Việt</text>
+            </svg>
+          </div>
+        </div>
+        <div class="hero-kpis">
+          <div class="hk" style="--c:#3b82f6"><b>5 Nhóm chốt</b><span>Nhóm 7, 9, 10, 12, 13 · Loại SME đại trà</span></div>
+          <div class="hk" style="--c:#10b981"><b>818 Tỷ/năm</b><span>Thị trường SAM · Mục tiêu 24T: 31,2 Tỷ ARR</span></div>
+          <div class="hk" style="--c:#fb923c"><b>1,5 Tỷ VNĐ</b><span>Chi phí PoC 3T (CAPEX 0,3 Tỷ trên hạ tầng dư)</span></div>
+          <div class="hk" style="--c:#f59e0b"><b>+4,5 Tỷ</b><span>Dòng tiền dương Năm 2 · 200 KH · 5,4 PB</span></div>
+        </div>
+        <div class="info-note info-only" style="background:rgba(245,158,11,.15);color:#fef3c7;border-color:#f59e0b">
+          <div class="ititle" style="color:#fcd34d">★ Ghi chú nội bộ (Biên bản họp 22/12/2026)</div><br>
+          Bản này hợp nhất trực tiếp hai định hướng: <b>tính khả thi, ít vốn, tận dụng hạ tầng dư thừa</b> (Anh Sơn) và <b>tính khác biệt, workflow sâu cho khối Nhà nước/đặc thù, định lượng thị trường &amp; lộ trình 3T–6T–1N–2N</b> (Anh Chu Thế Anh), kế thừa nền kỹ thuật từ Tuấn SIS. Phụ trách kinh doanh: Minh &amp; Anh Tuấn KD. Xem Trang 14 để lấy Prompt chuyển sang Google Antigravity Web.
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02. 3 QUYẾT ĐỊNH KIẾN TRÚC & PHẠM VI ================= -->
+    <section class="slide" data-sec="Chiến lược" data-t="3 Quyết định Phạm vi & Kiến trúc">
+      <div class="eyebrow">01 · Định vị &amp; Ranh giới sản phẩm</div>
+      <h2>Ba quyết định kiến trúc cân bằng giữa Tính khác biệt và Tối ưu vốn đầu tư</h2>
+      <p class="sub">Nguyên tắc cốt lõi: <b>Lõi tối giản tự chủ – Biên tích hợp đối tác – Tách vùng vận hành</b> nhằm giảm CAPEX giai đoạn đầu nhưng vẫn tạo rào cản cạnh tranh sắc nét.</p>
+      <div class="grid g3" style="margin-bottom:.95rem">
+        <div class="bento accent-blue">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem"><span class="pill blue">Quyết định #1</span><span class="xs">Bảo mật × Tiện dụng</span></div>
+          <h3>Tách Vùng Két sắt (WORM) &amp; Vùng Bàn giao file lớn</h3>
+          <p class="xs" style="margin-bottom:.55rem">Hóa giải mâu thuẫn giữa yêu cầu lưu trữ bất biến và nhu cầu gửi file 50GB+ cho đối tác bên ngoài.</p>
+          <ul class="list" style="--dc:var(--blue)">
+            <li><b>Vùng A (Immutable Vault):</b> S3 Object Lock WORM cấm sửa/xóa tuyệt đối.</li>
+            <li><b>Vùng B (File Exchange):</b> Bàn giao 50GB+ có mật khẩu, OTP, giới hạn lượt &amp; watermark.</li>
+            <li><b>Cầu nối Read-Only:</b> Xuất hồ sơ từ Vùng A ra ngoài chỉ đẩy bản sao chỉ đọc sang Vùng B; không làm soạn thảo văn phòng.</li>
+          </ul>
+        </div>
+        <div class="bento accent-coral">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem"><span class="pill coral">Quyết định #2</span><span class="xs">Kiểm soát CAPEX GĐ1</span></div>
+          <h3>Không tự xây CDN &amp; Chữ ký số ở Giai đoạn 1</h3>
+          <p class="xs" style="margin-bottom:.55rem">Tránh dàn trải nguồn lực kỹ thuật ở giai đoạn PoC nhưng vẫn bảo đảm giá trị pháp lý khi mở rộng.</p>
+          <ul class="list" style="--dc:var(--coral)">
+            <li><b>Băng thông &amp; CDN:</b> GĐ1 dùng trực tiếp Peering 400G FTI; từ 6T–1N bán CDN dạng <i>Add-on Resell</i>.</li>
+            <li><b>Chữ ký số &amp; TSA:</b> GĐ1 lưu nguyên trạng + SHA-256 + WORM; từ 6T–1N gọi <b>API đối tác CA được cấp phép VN</b> (NĐ 23/2025) trả theo lượt.</li>
+          </ul>
+        </div>
+        <div class="bento accent-emerald">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem"><span class="pill emerald">Quyết định #3</span><span class="xs">Mở khóa Ngành Y tế</span></div>
+          <h3>Ngành Y tế theo mô hình Cold Archive + Partner PACS</h3>
+          <p class="xs" style="margin-bottom:.55rem">Đón nhu cầu thực tế của gần 1.300 bệnh viện triển khai EMR mà không sa lầy vào phần mềm lâm sàng.</p>
+          <ul class="list" style="--dc:var(--emerald)">
+            <li><b>Không tự viết HIS/PACS:</b> Hợp tác OEM trực tiếp với các hãng PACS/HIS tại Việt Nam.</li>
+            <li><b>Tầng Kho lạnh S3 10–30 năm:</b> Tự động offload DICOM cũ tuân thủ Thông tư 33/2025/TT-BYT.</li>
+            <li><b>Cổng Vùng B:</b> Xuất phim gốc mã hóa tự hủy 72h phục vụ hội chẩn tuyến trên &amp; bệnh nhân.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <div><span class="pill rose" style="margin-right:.5rem">RANH GIỚI KHÔNG LÀM</span><b>Không</b> cạnh tranh M365/Google Docs · <b>Không</b> tự viết PACS/HIS · <b>Không</b> thu trực tiếp AI Camera RTSP · <b>Không</b> nhận Bí mật Nhà nước (Mức D).</div>
+      </div>
+      <div class="info-note info-only">
+        <div class="ititle">★ Đối chiếu nội bộ 4 tài liệu gốc (?info=1)</div><br>
+        <b>Điểm lệch #1:</b> Dung hòa File 1 (Anh Sơn giữ Secure Sharing) với phản biện của Tuấn SIS (tách két sắt khỏi chia sẻ, File 4 loại trừ File Sync-Share). <b>Điểm lệch #2:</b> Dung hòa File 3 (đưa CDN + Digital Signature lên Bản đầu) với File 4 (loại trừ hẳn) theo yêu cầu ít vốn của Anh Sơn. <b>Điểm lệch #3:</b> Giữ Y tế/Medic đúng chỉ đạo Anh Thế Anh &amp; ưu tiên #4 của Anh Sơn nhưng hạ độ khó 3/3 mà File 2 (Fshare_next_v3) từng loại trừ.
+      </div>
+    </section>
+
+    <!-- ================= 03. PHẠM VI 5 NHÓM & 4 NGÀNH ================= -->
+    <section class="slide" data-sec="Chiến lược" data-t="5 Nhóm nghiệp vụ & 4 Ngành">
+      <div class="eyebrow emerald">02 · Tập trung thị trường ngách</div>
+      <h2>Chốt 5 nhóm nghiệp vụ (7, 9, 10, 12, 13) — Đón sóng luật bắt buộc 2025–2026</h2>
+      <p class="sub">Loại bỏ hoàn toàn SME đại trà và nhóm văn phòng phổ thông (Nhóm 1–4); tập trung dữ liệu dung lượng lớn buộc lưu trữ nội địa tại Việt Nam.</p>
+      <div class="grid g5" style="margin-bottom:.95rem">
+        <div class="bento accent-blue"><span class="pill blue">Nhóm 7</span><h3 style="margin-top:.35rem">Pháp lý &amp; Tuân thủ</h3><p class="xs">Hồ sơ số hóa hậu sáp nhập, HĐĐT ký số.</p></div>
+        <div class="bento accent-coral"><span class="pill coral">Nhóm 9</span><h3 style="margin-top:.35rem">Truyền thông</h3><p class="xs">Video 4K/8K, tư liệu phát sóng gốc.</p></div>
+        <div class="bento accent-violet"><span class="pill violet">Nhóm 10</span><h3 style="margin-top:.35rem">CNTT &amp; ATTT</h3><p class="xs">Backup bất biến, BYOK Mức C, Log ≥12T.</p></div>
+        <div class="bento accent-amber"><span class="pill amber">Nhóm 12</span><h3 style="margin-top:.35rem">An ninh vật lý</h3><p class="xs">Kho lạnh offload từ VMS (không RTSP).</p></div>
+        <div class="bento accent-emerald"><span class="pill emerald">Nhóm 13+</span><h3 style="margin-top:.35rem">Đặc thù &amp; BIM</h3><p class="xs">DICOM 10–30N, CAD/Revit/IFC 4.0.</p></div>
+      </div>
+      <div class="grid g4" style="margin-bottom:.85rem">
+        <div class="bento">
+          <div class="xs" style="font-weight:800;color:var(--blue-txt)">01 · KHỐI NHÀ NƯỚC &amp; ĐVSNCL</div>
+          <div class="kpi-sm" style="margin:.25rem 0">14 Bộ · 34 Tỉnh</div>
+          <p class="xs">Tinh gọn bộ máy tạo nhu cầu hợp nhất kho hồ sơ số hóa tuân thủ <b>Luật Lưu trữ 2024</b> &amp; <b>NĐ 331/2026</b>.</p>
+        </div>
+        <div class="bento">
+          <div class="xs" style="font-weight:800;color:var(--coral-txt)">02 · TRUYỀN HÌNH &amp; MEDIA</div>
+          <div class="kpi-sm" style="margin:.25rem 0">ANTV · 34 Đài</div>
+          <p class="xs">Truyền file 4K 20–200GB từ hiện trường; hợp nhất đài (VTV 22 đv, HTV 4→1) gom kho tư liệu lớn.</p>
+        </div>
+        <div class="bento">
+          <div class="xs" style="font-weight:800;color:var(--emerald-txt)">03 · KIẾN TRÚC – XÂY DỰNG BIM</div>
+          <div class="kpi-sm" style="margin:.25rem 0">NĐ 217/2026</div>
+          <p class="xs">Từ <b>01/07/2026</b> bắt buộc BIM cho mọi công trình xây mới cấp II+ không phân biệt vốn công/tư.</p>
+        </div>
+        <div class="bento">
+          <div class="xs" style="font-weight:800;color:var(--violet-txt)">04 · Y TẾ (DICOM) &amp; BACKUP</div>
+          <div class="kpi-sm" style="margin:.25rem 0">1.289 BV EMR</div>
+          <p class="xs"><b>TT 33/2025</b> buộc lưu bệnh án 10–30 năm (PACS 160–400+ TB/BV lớn); chống ransomware sau sự cố 2024.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <div><b>Ma trận 29 loại dữ liệu theo mức sẵn sàng thuê ngoài:</b> <span class="pill emerald" style="margin-left:.4rem">Mức A: 8 loại</span> <span class="pill blue">Mức B: 20 loại (Đặt VN + WORM + DPA)</span> <span class="pill amber">Mức C: 1 loại (BYOK Backup)</span> <span class="pill rose">Mức D: Loại trừ</span></div>
+      </div>
+    </section>
+
+    <!-- ================= 04. THẾ MẠNH FSHARE / FTI ================= -->
+    <section class="slide" data-sec="Chiến lược" data-t="Lợi thế Fshare & FTI">
+      <div class="eyebrow coral">03 · Lợi thế cạnh tranh nội tại</div>
+      <h2>Bốn tài sản sẵn có của Fshare / FTI tạo rào cản khó sao chép</h2>
+      <p class="sub">Khai thác hạ tầng trung tâm dữ liệu quốc gia, mạng trục nội địa và tệp khách hàng sẵn có thay vì đầu tư lại từ đầu.</p>
+      <div class="grid g2" style="margin-bottom:.95rem">
+        <div class="bento dark-card">
+          <span class="pill blue" style="margin-bottom:.5rem">Trụ cột 01 · Chủ quyền dữ liệu VN</span>
+          <h3>4 Trung tâm Dữ liệu FPT Fornix Tier III</h3>
+          <div style="display:flex;gap:1.5rem;margin:.6rem 0">
+            <div><div class="kpi" style="color:#60a5fa">17.000+ m²</div><span class="xs" style="color:#94a3b8">Tổng diện tích 4 DC (HN01–02, HCM01–02)</span></div>
+            <div><div class="kpi" style="color:#34d399">99,982%</div><span class="xs" style="color:#94a3b8">Uptime thiết kế HCM02 (3.600 rack)</span></div>
+          </div>
+          <p class="xs" style="color:#cbd5e1">Đạt sẵn <b>ISO 27001:2022, ISO 22301:2019, TIA-942, PCI DSS</b> — bệ phóng cho kiến trúc 2 Site (Primary &amp; Vault) 100% trong nước.</p>
+        </div>
+        <div class="bento dark-card">
+          <span class="pill coral" style="margin-bottom:.5rem">Trụ cột 02 · Tốc độ truyền file 50GB+</span>
+          <h3>Mạng trục FPT &amp; Peering Quốc tế 400G</h3>
+          <div style="display:flex;gap:1.5rem;margin:.6rem 0">
+            <div><div class="kpi" style="color:#fb923c">400G</div><span class="xs" style="color:#94a3b8">Cổng Peering HK/SG + nối thẳng VNNIC</span></div>
+            <div><div class="kpi" style="color:#fcd34d">50 GB+</div><span class="xs" style="color:#94a3b8">Multipart + Auto-Resume kinh nghiệm Fshare</span></div>
+          </div>
+          <p class="xs" style="color:#cbd5e1">Xóa điểm nghẽn cáp biển khi truyền video 4K/8K, hồ sơ BIM/CAD hay bộ phim DICOM so với cloud nước ngoài.</p>
+        </div>
+        <div class="bento accent-emerald">
+          <span class="pill emerald" style="margin-bottom:.45rem">Trụ cột 03 · Go-to-Market tốc độ cao</span>
+          <h3>Kênh bán Chính phủ &amp; Enterprise sẵn có của FTI</h3>
+          <p class="sm" style="color:var(--ink2)">Đi thẳng qua đội ngũ bán hàng dự án của FTI vào Bộ/Ngành, Bệnh viện, Đài truyền hình; bán chéo Leased Line &amp; Colocation mà không cần dựng đội sales từ đầu.</p>
+        </div>
+        <div class="bento accent-amber">
+          <span class="pill amber" style="margin-bottom:.45rem">Trụ cột 04 · Tối ưu vốn giai đoạn đầu</span>
+          <h3>Tận dụng 200–500 TB hạ tầng Fshare dư thừa</h3>
+          <p class="sm" style="color:var(--ink2)">Dùng dung lượng trống cho Vùng B &amp; 3–4 máy chủ trống dựng Lab Ceph/Veeam trong 6 tháng đầu, giữ CAPEX mới 3T đầu chỉ <b>0,3 tỷ VNĐ</b>.</p>
+        </div>
+      </div>
+      <div class="grid g5">
+        <div class="bento" style="padding:.65rem .8rem"><b class="xs" style="color:var(--blue-txt)">N1 · Ransomware</b><p class="xs">NAS nội bộ dễ mã hóa theo domain</p></div>
+        <div class="bento" style="padding:.65rem .8rem"><b class="xs" style="color:var(--emerald-txt)">N2 · Luật Lưu trữ</b><p class="xs">Buộc lưu 5–30 năm không sửa/xóa</p></div>
+        <div class="bento" style="padding:.65rem .8rem"><b class="xs" style="color:var(--coral-txt)">N3 · File cực nặng</b><p class="xs">4K/BIM 50–200GB gửi đa bên</p></div>
+        <div class="bento" style="padding:.65rem .8rem"><b class="xs" style="color:var(--violet-txt)">N4 · DLCN trong nước</b><p class="xs">Luật 91/2025 &amp; ANM 2025 hiệu lực</p></div>
+        <div class="bento" style="padding:.65rem .8rem"><b class="xs" style="color:var(--amber-txt)">N5 · TCO tối ưu</b><p class="xs">S3 nội địa 1–1,75tr/TB quá đắt</p></div>
+      </div>
+    </section>
+
+    <!-- ================= 05. KIẾN TRÚC & 2 DATA CENTER ================= -->
+    <section class="slide" data-sec="Sản phẩm" data-t="Kiến trúc 2 Vùng & 2 DC">
+      <div class="eyebrow">04 · Kiến trúc kỹ thuật tinh gọn</div>
+      <h2>Một lõi S3 (Ceph RGW) — Hai vùng nghiệp vụ — Mở rộng 2 Data Center</h2>
+      <div class="tabs" data-tabs="arch">
+        <button class="tab-btn active" data-tab="arch-layers">1. Kiến trúc 5 lớp tinh gọn</button>
+        <button class="tab-btn" data-tab="arch-dc">2. Triển khai 2 DC (HN ↔ HCM)</button>
+        <button class="tab-btn" data-tab="arch-stack">3. Lựa chọn Ceph RGW vs MinIO</button>
+      </div>
+
+      <div class="tab-pane active" id="arch-layers">
+        <div class="grid" style="gap:.65rem">
+          <div class="bento" style="padding:.75rem 1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+            <b>L5 · ĐA NỀN TẢNG &amp; API</b>
+            <div style="display:flex;flex-wrap:wrap;gap:.35rem"><span class="pill blue">PC App (50GB+ Resume)</span><span class="pill blue">Web Portal &amp; Viewer</span><span class="pill blue">Mobile App (Duyệt/Ingest)</span><span class="pill emerald">S3 API / SFTP / REST</span></div>
+          </div>
+          <div class="grid g2">
+            <div class="bento accent-blue" style="background:var(--blue-soft)">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem"><h3>L4A · Vùng A — Immutable Vault</h3><span class="pill blue">WORM</span></div>
+              <ul class="list" style="--dc:var(--blue)">
+                <li><b>Chống Ransomware:</b> S3 Object Lock Compliance/Governance + Veeam.</li>
+                <li><b>Kho tuân thủ 5–30 năm:</b> Hồ sơ Nhà nước, Kho lạnh DICOM, VMS.</li>
+                <li><b>Evidence Package:</b> Xuất ZIP + SHA-256 + Audit Log (Read-only → Vùng B).</li>
+              </ul>
+            </div>
+            <div class="bento accent-coral" style="background:var(--coral-soft)">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem"><h3>L4B · Vùng B — Large-File Exchange</h3><span class="pill coral">50GB+</span></div>
+              <ul class="list" style="--dc:var(--coral)">
+                <li><b>Truyền tải siêu tốc:</b> Multipart Upload, tự nối tiếp khi rớt mạng 4G/5G.</li>
+                <li><b>Bàn giao có kiểm soát:</b> Link mật khẩu, OTP, giới hạn lượt/hạn, Watermark.</li>
+                <li><b>Nghiệp vụ file lớn:</b> Versioning CAD/BIM, Proxy xem trước Video 4K.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="bento" style="padding:.75rem 1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;background:var(--violet-soft);border-color:var(--violet)">
+            <b style="color:var(--violet-txt)">L3 · DỊCH VỤ LÕI DÙNG CHUNG</b>
+            <div style="display:flex;flex-wrap:wrap;gap:.35rem"><span class="pill">Keycloak (IAM/SSO)</span><span class="pill">OpenBao KMS &amp; Opt-in BYOK</span><span class="pill">Audit Log → SIEM</span><span class="pill">OpenSearch (6T+)</span><span class="pill">Metering/Billing</span></div>
+          </div>
+          <div class="bento dark-card" style="padding:.8rem 1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+            <b>L2–L1 · STORAGE CORE &amp; HẠ TẦNG VN</b>
+            <div style="display:flex;flex-wrap:wrap;gap:.35rem"><span class="pill" style="background:rgba(255,255,255,.1);color:#fff;border-color:transparent">Ceph RADOS (EC 4+2) + RGW</span><span class="pill" style="background:rgba(255,255,255,.1);color:#fff;border-color:transparent">NVMe Index</span><span class="pill" style="background:rgba(255,255,255,.1);color:#93c5fd;border-color:transparent">4 DC FPT Fornix VN</span><span class="pill" style="background:rgba(255,255,255,.1);color:#fcd34d;border-color:transparent">HSM (Mốc 1N)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="arch-dc">
+        <div class="dc-grid" style="margin-bottom:.85rem">
+          <div class="dc-col src">
+            <h3>Nguồn Khách hàng</h3>
+            <span class="pill">Veeam / Commvault</span>
+            <span class="pill">PACS / HIS Bệnh viện</span>
+            <span class="pill">Studio 4K / BIM PC</span>
+            <span class="pill">Mobile / ERP / SIEM</span>
+            <p class="xs" style="margin-top:auto">TLS 1.2+ hoặc Kênh riêng FTI</p>
+          </div>
+          <div class="dc-arr">→</div>
+          <div class="dc-col dc1">
+            <div style="display:flex;justify-content:space-between;align-items:center"><h3>DC1 · Primary (FPT Fornix)</h3><span class="pill blue">0–6 Tháng</span></div>
+            <div class="dc-box"><b>Load Balancer &amp; S3 Gateway (RGW)</b>TLS tới tận RGW · Portal &amp; Exchange</div>
+            <div class="dc-box"><b>Ceph Object Store (EC 4+2, NVMe Index)</b>GĐ1 tận dụng Fshare dư + Cụm S3 500 TB</div>
+            <div class="dc-box vault"><b>Immutable Vault (Object Lock S3)</b>Account/Pool tách biệt · Admin PAM 2 người duyệt</div>
+            <div class="dc-box"><b>OpenBao KMS &amp; Audit Log</b>Khóa SSE-KMS theo tenant · Log song song WORM &amp; SIEM</div>
+          </div>
+          <div class="dc-arr"><span>Async<br>1 chiều</span>→</div>
+          <div class="dc-col dc2">
+            <div style="display:flex;justify-content:space-between;align-items:center"><h3>DC2 · Vault Site (HN ↔ HCM)</h3><span class="pill amber">Mốc 1 Năm</span></div>
+            <div class="dc-box"><b>GSLB &amp; RGW Multisite Zone</b>Chuyển đổi dự phòng liên vùng</div>
+            <div class="dc-box"><b>Bản sao DC1 &amp; Cold Archive Tier</b>Tối ưu COGS ~125k/TB ở quy mô 2–6 PB</div>
+            <div class="dc-box vault"><b>Isolated Recovery Vault (Air Gap)</b>Cluster &amp; Realm riêng · Kéo 1 chiều · Object Lock độc lập</div>
+            <div class="dc-box"><b>HSM 2 Site &amp; BYOK (KMIP)</b>Mở khóa dữ liệu trọng yếu Mức C</div>
+          </div>
+        </div>
+        <div class="grid g4">
+          <div class="bento" style="padding:.7rem .9rem"><span class="xs">SLO AVAILABILITY</span><div class="kpi-sm" style="color:var(--blue-txt)">99,9%</div><span class="xs">1 site mục tiêu (2 site sau DR Drill)</span></div>
+          <div class="bento" style="padding:.7rem .9rem"><span class="xs">RPO LIÊN SITE</span><div class="kpi-sm" style="color:var(--amber-txt)">&lt; 15 phút</div><span class="xs">Giám sát sync lag liên tục</span></div>
+          <div class="bento" style="padding:.7rem .9rem"><span class="xs">RTO FAILOVER</span><div class="kpi-sm">Thủ công</div><span class="xs">Công bố chỉ số sau diễn tập thực tế</span></div>
+          <div class="bento" style="padding:.7rem .9rem"><span class="xs">STATEFUL GĐ1</span><div class="kpi-sm" style="color:var(--emerald-txt)">Chỉ 4 hệ</div><span class="xs">Ceph, PG, Keycloak, OpenBao</span></div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="arch-stack">
+        <div class="grid g2">
+          <div class="tbl-box">
+            <table>
+              <thead><tr><th>Tiêu chí kỹ thuật</th><th>Ceph RGW (Đề xuất)</th><th>MinIO Community</th></tr></thead>
+              <tbody>
+                <tr><td><b>Giấy phép</b></td><td><span class="pill emerald">LGPL (Foundation)</span> Độc lập thương mại</td><td><span class="pill rose">AGPLv3</span> Rủi ro pháp lý mở rộng</td></tr>
+                <tr><td><b>Tính năng lõi</b></td><td>Đủ S3 Object Lock, Erasure Coding, Multisite</td><td>Bị cắt Console, hạn chế bảo trì từ 2025</td></tr>
+                <tr><td><b>Vận hành &amp; Đánh đổi</b></td><td>Phức tạp → Cần SRE Ceph &amp; Support Enterprise</td><td>Đơn giản hơn ở cụm nhỏ</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="bento accent-blue">
+            <h3>3 Hạng mục bắt buộc PoC (Trước Go/No-Go Q2/2027)</h3>
+            <ul class="list" style="--dc:var(--blue);margin-top:.5rem">
+              <li><b>Object Lock Negative Test:</b> 100% lệnh xóa/ghi đè qua API bị từ chối với Veeam/Commvault trên Ceph RGW.</li>
+              <li><b>Throughput &amp; 50GB Resume:</b> Đo tốc độ restore thực tế, RTO và tải file 50 GB nối tiếp sau ngắt mạng.</li>
+              <li><b>Sizing &amp; Small Object:</b> Chốt số host, EC 4+2 và giải pháp pool replica 3 cho hàng triệu XML/scan nhỏ.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 06. 4 WORKFLOW ĐẶC THÙ ================= -->
+    <section class="slide" data-sec="Sản phẩm" data-t="4 Workflow đặc thù ngành">
+      <div class="eyebrow violet">05 · Chiều sâu nghiệp vụ theo ngành</div>
+      <h2>4 Use Case &amp; Workflow đầu-cuối: Phân quyền · Audit Log · PC/Web/Mobile</h2>
+      <div class="tabs" id="ucTabs">
+        <button class="tab-btn active" data-uc="0">01 · Nhà nước (Nhóm 7)</button>
+        <button class="tab-btn" data-uc="1">02 · Truyền hình ANTV (Nhóm 9,13)</button>
+        <button class="tab-btn" data-uc="2">03 · Kiến trúc BIM (Nhóm 13)</button>
+        <button class="tab-btn" data-uc="3">04 · Y tế DICOM &amp; Backup (Nhóm 13,10)</button>
+      </div>
+      <div id="ucStage"></div>
+    </section>
+
+    <!-- ================= 07. 18 THÀNH PHẦN & MA TRẬN TRUY VẾT ================= -->
+    <section class="slide" data-sec="Sản phẩm" data-t="18 Thành phần & Truy vết">
+      <div class="eyebrow">06 · Truy vết kỹ thuật</div>
+      <h2>18 Thành phần tối giản (Build 13 · Partner 4 · Resell 1) &amp; Ma trận Truy vết</h2>
+      <div class="tabs" data-tabs="tr">
+        <button class="tab-btn active" data-tab="tr-mods">Danh mục 18 Thành phần (Lọc động)</button>
+        <button class="tab-btn" data-tab="tr-mx">Ma trận Truy vết (5 Nhu cầu × 8 Năng lực)</button>
+      </div>
+      <div class="tab-pane active" id="tr-mods">
+        <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.75rem" id="modFilters"></div>
+        <div class="tbl-box">
+          <table id="modTable">
+            <thead><tr><th style="width:14%">Lớp</th><th style="width:22%">Thành phần</th><th>Vai trò cốt lõi</th><th style="width:24%">Công nghệ / Giao thức</th><th style="width:15%">Mốc &amp; Cách làm</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tab-pane" id="tr-mx">
+        <div class="tbl-box"><table id="mxTable"></table></div>
+        <p class="xs" style="margin-top:.65rem">Kiểm chứng nhất quán: Cả 5 nhu cầu doanh nghiệp (N1–N5) đều có nghiệp vụ đáp ứng; không nghiệp vụ nào phụ thuộc năng lực kỹ thuật ra mắt sau giai đoạn của nó.</p>
+      </div>
+    </section>
+
+    <!-- ================= 08. QUY MÔ THỊ TRƯỜNG ================= -->
+    <section class="slide" data-sec="Thị trường & Vốn" data-t="Quy mô thị trường (TAM–SAM–SOM)">
+      <div class="eyebrow emerald">07 · Bài toán quy mô thị trường</div>
+      <h2>Thị trường khả dụng SAM đạt 817,7 Tỷ/năm — Mục tiêu 24T: 31,2 Tỷ ARR</h2>
+      <p class="sub">Phương pháp <b>Bottom-Up</b> trên thống kê 2025–2026 (di chuột vào thanh biểu đồ xem chi tiết biến số; tỷ lệ là ước lượng mẫu cần kiểm chứng thực địa).</p>
+      <div class="grid g3" style="margin-bottom:.95rem">
+        <div class="bento accent-blue"><div class="xs"><b>TAM · TỔNG THỊ TRƯỜNG</b></div><div class="kpi" style="margin:.25rem 0">2.307,4 Tỷ</div><div class="xs">~$90,5M · 13.880 tổ chức · 338,2 PB (Cloud VN 2030: $1,2–1,5B)</div></div>
+        <div class="bento accent-emerald"><div class="xs"><b>SAM · THỊ TRƯỜNG KHẢ DỤNG</b></div><div class="kpi" style="color:var(--emerald-txt);margin:.25rem 0">817,7 Tỷ</div><div class="xs">~$32,1M · 5.103 tổ chức (36,8%) · 121,3 PB</div></div>
+        <div class="bento accent-coral"><div class="xs"><b>SOM · MỤC TIÊU 24 THÁNG</b></div><div class="kpi" style="color:var(--coral-txt);margin:.25rem 0">31,2 Tỷ ARR</div><div class="xs">3,8% SAM · 203 KH · 4,74 PB (Upsell đạt <b>5,4 PB / 37,6 Tỷ</b>)</div></div>
+      </div>
+      <div class="grid g2" style="margin-bottom:.8rem">
+        <div class="bento">
+          <h3>1. Quy mô khả dụng SAM theo phân khúc (Tỷ VNĐ/năm)</h3>
+          <div id="samBars" style="margin-top:.65rem"></div>
+        </div>
+        <div class="bento">
+          <h3>2. Mục tiêu SOM 24 tháng (Tỷ VNĐ ARR · Số KH · TB)</h3>
+          <div id="somBars" style="margin-top:.65rem"></div>
+        </div>
+      </div>
+      <div class="callout">
+        <div><b>3 biến số cần khóa thực địa trong 14 ngày:</b> (1) Phỏng vấn 10–15 KH đại diện (ANTV, Medic, 3 BIM, 3 BQLDA/Sở, 3 đối tác PACS/Veeam); (2) Ngân sách &amp; chu kỳ thầu khối Nhà nước; (3) Kiểm kê TB dư thừa Fshare.</div>
+      </div>
+    </section>
+
+    <!-- ================= 09. KHUNG GIÁ & UNIT ECONOMICS ================= -->
+    <section class="slide" data-sec="Thị trường & Vốn" data-t="Khung giá & Biên lợi nhuận">
+      <div class="eyebrow coral">08 · Định giá &amp; Kinh tế đơn vị</div>
+      <h2>"Khoảng trống vàng" 350k–750k/TB: Rẻ hơn 30–50% S3 nội địa, biên gộp 64–83%</h2>
+      <p class="sub">Gói trọn gói dễ dự toán ngân sách (miễn phí tải ra nội địa hạn mức <b>3× dung lượng/tháng</b>), tách phân khúc rõ ràng với FPT Cloud IaaS.</p>
+      <div class="grid" style="grid-template-columns:1.2fr 1fr;gap:1rem">
+        <div class="bento">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.6rem">
+            <h3>Mặt bằng giá VN (Nghìn VNĐ / TB / tháng)</h3>
+            <span class="pill rose">Sàn COGS ~125k (≥2 PB)</span>
+          </div>
+          <div id="priceChart"></div>
+          <p class="xs" style="margin-top:.6rem">*COGS hạ tầng mẫu (~125k/TB): khấu hao phần cứng EC 4+2 (~50k) + Rack/Điện/Băng thông nội bộ FPT Fornix (~75k). Viettel Gold QĐ từ ưu đãi 10/2026 gồm VAT; VNPT tham khảo qua blog đối thủ; GreenNode chưa tính egress.</p>
+        </div>
+        <div class="grid" style="gap:.75rem;align-content:start">
+          <div class="bento accent-blue">
+            <div style="display:flex;justify-content:space-between;align-items:center"><h3>Gói 3 · Immutable Vault</h3><span class="kpi-sm" style="color:var(--blue-txt)">750k/TB</span></div>
+            <p class="xs" style="margin-top:.2rem">Min 5 TB (3,75 tr/tháng) · Nhà nước &amp; Backup WORM, Veeam, SIEM, Evidence Package. BYOK +15–20%.</p>
+            <div class="gm-bar"><div class="gm-cogs" style="width:16.7%">125k</div><div class="gm-prof" style="width:83.3%"><span>Lãi gộp 625k</span><span>GM 83,3%</span></div></div>
+          </div>
+          <div class="bento accent-coral">
+            <div style="display:flex;justify-content:space-between;align-items:center"><h3>Gói 2 · Large-File Exchange</h3><span class="kpi-sm" style="color:var(--coral-txt)">500k/TB</span></div>
+            <p class="xs" style="margin-top:.2rem">Min 5 TB (2,5 tr/tháng) · Truyền hình 4K &amp; Kiến trúc BIM. PC/Web/Mobile 50GB+ Resume, OTP, Versioning.</p>
+            <div class="gm-bar"><div class="gm-cogs" style="width:25%">125k</div><div class="gm-prof" style="width:75%"><span>Lãi gộp 375k</span><span>GM 75,0%</span></div></div>
+          </div>
+          <div class="bento accent-emerald">
+            <div style="display:flex;justify-content:space-between;align-items:center"><h3>Gói 1 · Cold Archive</h3><span class="kpi-sm" style="color:var(--emerald-txt)">350k/TB</span></div>
+            <p class="xs" style="margin-top:.2rem">Min 10 TB (3,5 tr/tháng) · Kho lạnh ảnh Y tế DICOM 10–30 năm, kho tư liệu Media &amp; VMS Archive.</p>
+            <div class="gm-bar"><div class="gm-cogs" style="width:35.7%">125k</div><div class="gm-prof" style="width:64.3%"><span>Lãi gộp 225k</span><span>GM 64,3%</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 10. BUSINESS MODEL CANVAS & ĐỐI THỦ ================= -->
+    <section class="slide" data-sec="Thị trường & Vốn" data-t="Business Model Canvas & Đối thủ">
+      <div class="eyebrow">09 · Mô hình kinh doanh</div>
+      <h2>Business Model Canvas tinh gọn &amp; Bản đồ 8 Đối thủ cạnh tranh</h2>
+      <div class="tabs" data-tabs="bm">
+        <button class="tab-btn active" data-tab="bm-canvas">Business Model Canvas (9 Khối)</button>
+        <button class="tab-btn" data-tab="bm-rivals">So sánh 8 Đối thủ VN &amp; Quốc tế</button>
+      </div>
+      <div class="tab-pane active" id="bm-canvas">
+        <div class="bmc">
+          <div class="tile r2">
+            <h4>Đối tác chính</h4>
+            <ul><li><b>FTI &amp; FPT Telecom:</b> DC Fornix, kênh dự án.</li><li><b>Veeam / Commvault:</b> Chứng nhận backup.</li><li><b>Hãng PACS / HIS:</b> Kênh OEM y tế.</li><li><b>CA / TSA &amp; OCR VN:</b> API pháp lý.</li></ul>
+          </div>
+          <div class="tile">
+            <h4>Hoạt động chính</h4>
+            <ul><li>PoC 50GB+ &amp; Veeam Object Lock.</li><li>Xin GCN NĐ 113/2025 &amp; Cấp độ ATTT.</li><li>Vận hành SRE &amp; Đào tạo Pre-sales FTI.</li></ul>
+          </div>
+          <div class="tile r2" style="background:var(--blue-soft);border-color:var(--blue)">
+            <h4>Giải pháp giá trị</h4>
+            <ul><li><b>Truyền 50GB+ siêu tốc</b> trên PC/Web/Mobile.</li><li><b>Két sắt WORM</b> chống ransomware + BYOK.</li><li><b>100% Data Residency VN</b> (FPT Fornix).</li><li><b>Rẻ hơn 30–50%</b> S3 nội địa, giá trọn gói.</li></ul>
+          </div>
+          <div class="tile">
+            <h4>Quan hệ KH</h4>
+            <ul><li>Pre-sales đồng hành Pilot &amp; Workflow.</li><li>SLA định lượng + NOC 24/7 FTI.</li><li>Báo cáo tuân thủ &amp; DR Drill 2 lần/năm.</li></ul>
+          </div>
+          <div class="tile r2">
+            <h4>Phân khúc KH</h4>
+            <ul><li><b>Nhà nước &amp; ĐVSNCL</b> (Nhóm 7,10,12).</li><li><b>Truyền hình ANTV/Media</b> (Nhóm 9,13).</li><li><b>Kiến trúc BIM</b> (NĐ 217/2026).</li><li><b>Bệnh viện DICOM &amp; DN lớn</b> (Nhóm 13,10).</li></ul>
+          </div>
+          <div class="tile">
+            <h4>Nguồn lực cốt lõi</h4>
+            <ul><li>Hạ tầng Fshare dư thừa (6T đầu).</li><li>4 DC FPT Fornix &amp; Peering 400G.</li><li>Đội kỹ thuật cuốn chiếu (4,5 → 15 FTE).</li></ul>
+          </div>
+          <div class="tile">
+            <h4>Kênh phân phối</h4>
+            <ul><li><b>Kênh FTI</b> (Chính phủ &amp; Enterprise).</li><li><b>OEM 1-đến-nhiều</b> (PACS, Veeam, BIM).</li><li><b>Nâng cấp</b> KH Fshare dung lượng lớn.</li></ul>
+          </div>
+          <div class="tile c3" style="background:var(--coral-soft);border-color:var(--coral)">
+            <h4 style="color:var(--coral-txt)">Cơ cấu chi phí (Kiểm soát Stage-Gate)</h4>
+            <p class="xs">6T đầu tận dụng hạ tầng dư (CAPEX mới 1,5 tỷ). Chỉ giải ngân cụm S3 lớn &amp; DC2 sau cổng Go/No-Go Q2/2027. COGS hạ tầng ≥2 PB ước ~125k/TB; hoa hồng kênh 15–20%.</p>
+          </div>
+          <div class="tile c2" style="background:var(--emerald-soft);border-color:var(--emerald)">
+            <h4 style="color:var(--emerald-txt)">Dòng doanh thu</h4>
+            <p class="xs">Thuê bao 3 gói (350k/500k/750k, HĐ 12–36T trả trước) + Add-on BYOK, API OCR/TSA, Leased Line FTI &amp; CDN Resell.</p>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane" id="bm-rivals">
+        <div class="tbl-box">
+          <table>
+            <thead><tr><th style="width:11%">Nhóm</th><th style="width:20%">Đối thủ</th><th style="width:20%">Giá tham chiếu</th><th>Khoảng trống Fshare B2B khai thác</th></tr></thead>
+            <tbody id="rivalBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 11. LỘ TRÌNH 4 MỐC & MÔ PHỎNG TÀI CHÍNH ================= -->
+    <section class="slide" data-sec="Thị trường & Vốn" data-t="Lộ trình 4 mốc (3T–6T–1N–2N)">
+      <div class="eyebrow emerald">10 · Kế hoạch đầu tư cuốn chiếu</div>
+      <h2>Chặn rủi ro 6T ở -3,65 Tỷ — Xoay chiều dòng tiền dương +4,5 Tỷ trong Năm 2</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;margin-bottom:.85rem">
+        <span class="xs">Mô hình dự phóng mẫu theo cơ chế <b>Stage-Gate (Go/No-Go Q2/2027)</b>. Chuyển kịch bản để kiểm tra độ nhạy:</span>
+        <div class="tabs" id="scenTabs" style="margin:0">
+          <button class="tab-btn" data-sc="cons">Thận trọng (-20% DT)</button>
+          <button class="tab-btn active" data-sc="base">Kịch bản Cơ sở</button>
+          <button class="tab-btn" data-sc="opt">Tăng trưởng (+20% DT)</button>
+        </div>
+      </div>
+      <div class="grid g4" style="margin-bottom:.9rem" id="mileCards"></div>
+      <div class="grid" style="grid-template-columns:1.25fr 1fr;gap:.9rem;margin-bottom:.8rem">
+        <div class="chart-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem;flex-wrap:wrap;gap:.4rem">
+            <h3 style="margin:0">Chi phí vs Doanh thu kỳ (Tỷ VNĐ)</h3>
+            <div style="display:flex;gap:.7rem;font-size:.73rem;color:var(--ink2)">
+              <span><b style="color:#94a3b8">■</b> Chi phí kỳ</span>
+              <span><b style="color:var(--blue)">■</b> Doanh thu</span>
+              <span><b style="color:var(--emerald)">■</b> Có lãi kỳ</span>
+              <span><b style="color:var(--coral)">┆</b> Go/No-Go Q2/27</span>
+            </div>
+          </div>
+          <div id="finSvgBox"></div>
+        </div>
+        <div class="tbl-box">
+          <table id="finTbl">
+            <thead><tr><th>Tỷ VNĐ</th><th class="num">3T</th><th class="num" style="color:var(--coral-txt)">6T Gate</th><th class="num">1N</th><th class="num" style="color:var(--emerald-txt)">2N</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="callout">
+        <div><b>4 Ngưỡng cứng vượt cổng Go/No-Go Q2/2027:</b> (1) 100% PoC 50GB &amp; Veeam Object Lock · (2) ≥15–20 KH trả phí (≥500 TB) · (3) ARPU ≥480k/TB · (4) Thủ tục GCN NĐ 113/2025 thông suốt.</div>
+      </div>
+    </section>
+
+    <!-- ================= 12. PHÁP LÝ 2024-2026 & RỦI RO ================= -->
+    <section class="slide" data-sec="Pháp lý & Chốt" data-t="Pháp lý VN 2024–2026 & Rủi ro">
+      <div class="eyebrow violet">11 · Tuân thủ &amp; Quản trị rủi ro</div>
+      <h2>Khung pháp lý VN 2024–2026 &amp; 7 Rủi ro kỹ thuật trọng yếu</h2>
+      <div class="tabs" data-tabs="lr">
+        <button class="tab-btn active" data-tab="lr-law">6 Trụ cột Pháp lý VN 2024–2026</button>
+        <button class="tab-btn" data-tab="lr-risk">7 Rủi ro Kỹ thuật &amp; Biện pháp giảm thiểu</button>
+      </div>
+      <div class="tab-pane active" id="lr-law">
+        <div class="grid g3">
+          <div class="bento accent-blue"><span class="pill blue">Chủ quyền dữ liệu</span><h3 style="margin-top:.4rem">Luật ANM 2025 &amp; Luật Dữ liệu</h3><p class="xs">Luật 116/2025 (hiệu lực 01/07/2026) &amp; NĐ 165/2025 → <b>100% data, log, key tại FPT Fornix VN</b>, báo cáo vị trí replica theo tenant.</p></div>
+          <div class="bento accent-rose"><span class="pill rose">Giấy phép bắt buộc</span><h3 style="margin-top:.4rem">Luật Lưu trữ 2024 &amp; NĐ 113/2025</h3><p class="xs">NĐ 31/2026 phạt <b>30–40 tr</b> nếu kinh doanh thiếu GCN → Cần ≥1 nhân sự có chứng chỉ hành nghề/địa điểm + an toàn vật lý 24/7.</p></div>
+          <div class="bento accent-violet"><span class="pill violet">WORM vs Quyền xóa</span><h3 style="margin-top:.4rem">Luật BVDLCN 91/2025 &amp; NĐ 356</h3><p class="xs">Hiệu lực 01/01/2026 (phản hồi xóa trong <b>2 ngày LV</b>) → Compliance cho luật buộc lưu; Governance + 2 người duyệt cho DLCN khác + DPA.</p></div>
+          <div class="bento accent-emerald"><span class="pill emerald">Y tế &amp; Chứng từ</span><h3 style="margin-top:.4rem">TT 33/2025/TT-BYT &amp; Luật Kế toán</h3><p class="xs">Lưu bệnh án <b>10–20–30 năm</b>; hóa đơn/chứng từ 5–10 năm/vĩnh viễn; ghi âm chứng khoán 10 năm (TT 73/2020) → Policy cấu hình linh hoạt.</p></div>
+          <div class="bento accent-amber"><span class="pill amber">An toàn hệ thống</span><h3 style="margin-top:.4rem">NĐ 331/2026/NĐ-CP Cấp độ ATTT</h3><p class="xs">Hợp nhất cấp độ (<b>6T thẩm định, 12T đáp ứng</b>) → SSO, MFA, PAM cho operator; Audit Log lưu ≥12 tháng ghi song song WORM &amp; SIEM.</p></div>
+          <div class="bento accent-coral"><span class="pill coral">Ký số &amp; Xây dựng</span><h3 style="margin-top:.4rem">NĐ 23/2025 (TSA) &amp; NĐ 217/2026</h3><p class="xs">Gọi API TSA từ CA cấp phép VN cho Evidence Package; hỗ trợ Versioning IFC 4.0 đón bắt buộc BIM từ 01/07/2026.</p></div>
+        </div>
+      </div>
+      <div class="tab-pane" id="lr-risk">
+        <div class="tbl-box">
+          <table>
+            <thead><tr><th style="width:5%">#</th><th style="width:34%">Rủi ro kỹ thuật &amp; Vận hành</th><th>Biện pháp giảm thiểu đã khóa trong thiết kế</th></tr></thead>
+            <tbody>
+              <tr><td><b>01</b></td><td><b>Thiếu 3 SRE vận hành Ceph production</b></td><td>GĐ1 chỉ nhận secondary copy; mua hợp đồng hỗ trợ Ceph Enterprise; staging giống prod; tuyển đủ 3 SRE sau Go/No-Go.</td></tr>
+              <tr><td><b>02</b></td><td><b>Small object (hàng triệu XML/scan nhỏ)</b></td><td>Storage class riêng trên pool replica 3/NVMe; gom lô theo kỳ &amp; hạn lưu kèm manifest hash; đưa vào sizing PoC.</td></tr>
+              <tr><td><b>03</b></td><td><b>Multisite lag &amp; Object Lock liên site</b></td><td>Bắt buộc PoC trước Mốc 1N; giám sát sync lag liên tục; chỉ công bố RTO/RPO cam kết sau diễn tập DR Drill.</td></tr>
+              <tr><td><b>04</b></td><td><b>Cấu hình sai Compliance Mode</b></td><td>Bật Object Lock cần 2 người duyệt; áp trần retention; mặc định Governance mode cho hồ sơ ngoài Backup.</td></tr>
+              <tr><td><b>05</b></td><td><b>Tương thích S3 với Veeam/Commvault</b></td><td>Tích hợp bộ s3-tests vào CI; lập ma trận tương thích và kiểm thử chứng nhận với vendor.</td></tr>
+              <tr><td><b>06</b></td><td><b>Operator xóa ở tầng RADOS</b></td><td>PAM, JIT, 2 người duyệt, đẩy log ra SIEM độc lập ngoài cluster; Isolated Recovery Vault tách realm tại DC2.</td></tr>
+              <tr><td><b>07</b></td><td><b>Rủi ro mất khóa BYOK / Hiệu lực chứng cứ</b></td><td>Dùng TSA từ CA cấp phép VN; BYOK chỉ mở dạng Opt-in Mức C kèm Biên bản miễn trừ trách nhiệm mất khóa.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 13. PHÊ DUYỆT & 10 CÂU HỎI THẨM ĐỊNH ================= -->
+    <section class="slide" data-sec="Pháp lý & Chốt" data-t="Phê duyệt & Thẩm định (Q&A)">
+      <div class="eyebrow rose">12 · Đề xuất Phê duyệt &amp; Thẩm định</div>
+      <h2>5 Quyết định xin phê duyệt ngay &amp; 10 Câu hỏi thẩm định trọng yếu</h2>
+      <div class="tabs" data-tabs="fin">
+        <button class="tab-btn active" data-tab="fin-dec">5 Quyết định Phê duyệt (<span id="chkCnt">0/5</span>)</button>
+        <button class="tab-btn" data-tab="fin-qa">10 Câu hỏi Thẩm định Hội đồng</button>
+      </div>
+
+      <div class="tab-pane active" id="fin-dec">
+        <div class="chk-list" id="chkList" style="margin-bottom:.9rem"></div>
+        <div class="grid g3">
+          <div class="bento accent-blue"><h3>14 ngày · Thị trường &amp; Pilot</h3><p class="xs"><b>Khối Kinh doanh &amp; FTI<span class="info-only"> (Minh, Anh Tuấn KD)</span>:</b> Phỏng vấn 10–15 KH (ANTV, Medic, BIM, Nhà nước), chốt 25–30 named pipeline &amp; 5–8 Pilot.</p></div>
+          <div class="bento accent-coral"><h3>14 ngày · PoC &amp; Hạ tầng dư</h3><p class="xs"><b>Khối Kỹ thuật &amp; Hạ tầng<span class="info-only"> (Tuấn SIS, Anh Sơn)</span>:</b> Kiểm kê TB &amp; server trống Fshare; chạy test 50GB Resume &amp; 100% Negative Test Veeam Object Lock.</p></div>
+          <div class="bento accent-violet"><h3>14 ngày · Pháp chế &amp; OEM</h3><p class="xs"><b>Ban Pháp chế &amp; Đối tác<span class="info-only"> (Pháp chế, Minh, SIS)</span>:</b> Khởi động hồ sơ GCN NĐ 113/2025, mẫu DPA Luật 91/2025 &amp; báo giá API PACS/CA/OCR.</p></div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="fin-qa">
+        <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.75rem" id="qaFilters"></div>
+        <div class="qa-grid" id="qaGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 14. INTERNAL ONLY (?info=1): GOOGLE ANTIGRAVITY WEB GUIDE & PROMPTS ================= -->
+    <section class="slide info-only" data-info-slide="1" data-sec="Nội bộ (?info=1)" data-t="HDSD & Prompt Antigravity Web">
+      <div class="eyebrow amber">★ Chế độ Nội bộ (?info=1) · Chuyển giao Google Antigravity Web</div>
+      <h2>Quy trình &amp; Bộ Prompt dựng Slide + Demo App như thật trên antigravity.google.com</h2>
+      <p class="sub">Trang này <b>tự động ẩn hoàn toàn</b> khi mở bản HTML bình thường không có <code>?info=1</code>. Dùng để đưa bộ hồ sơ sang <b>Google Antigravity Web (Remote Agents)</b> tạo bản trình bày hoàn chỉnh &amp; ứng dụng demo tương tác kèm HDSD.</p>
+
+      <div class="grid g4" style="margin-bottom:.9rem">
+        <div class="bento accent-blue">
+          <span class="pill blue">Bước 1 · Upload dự án</span>
+          <h3 style="margin-top:.35rem">Tạo Remote Project</h3>
+          <p class="xs">Mở <b>antigravity.google.com</b> → Đăng nhập Google → Thanh trái chọn <b>Projects (+) → Remote</b> → <b>+ Add resource</b> upload file HTML này + 2 file Excel/Docx nguồn.</p>
+        </div>
+        <div class="bento accent-coral">
+          <span class="pill coral">Bước 2 · Chọn Model &amp; Mode</span>
+          <h3 style="margin-top:.35rem">Orchestrator + /plan</h3>
+          <p class="xs">Chọn <b>Orchestrator</b> (lập kế hoạch <b>Gemini Neon</b> + code nhanh <b>Gemini Helium</b>; tài khoản Free chọn <b>Gemini Helium · High</b>). Quyền: <b>Request Review</b>.</p>
+        </div>
+        <div class="bento accent-emerald">
+          <span class="pill emerald">Bước 3 · Dựng song song</span>
+          <h3 style="margin-top:.35rem">Dùng /plan rồi /swarm</h3>
+          <p class="xs">Chạy <b>/plan</b> trước để duyệt cấu trúc 3 phần (Deck + Demo App 4 ngành + HDSD), rồi bấm <b>Proceed</b> (hoặc dùng <b>/swarm</b> để tách worker làm song song).</p>
+        </div>
+        <div class="bento accent-violet">
+          <span class="pill violet">Bước 4 · Test &amp; Xuất bản</span>
+          <h3 style="margin-top:.35rem">/browser &amp; Cloud Run</h3>
+          <p class="xs">Xem trực tiếp trong <b>Preview</b>, chạy <b>/browser</b> để AI tự bấm test toàn bộ nút/mobile, rồi bấm <b>Deploy (Antigravity Apps)</b> lấy link <code>.cloud.run</code> gửi Lãnh đạo.</p>
+        </div>
+      </div>
+
+      <div class="tabs" data-tabs="ag">
+        <button class="tab-btn active" data-tab="ag-p1">Prompt 1 · Master Brief (Dựng Deck + Demo App + HDSD)</button>
+        <button class="tab-btn" data-tab="ag-p2">Prompt 2 · QA tự động bằng /browser &amp; Đóng gói</button>
+      </div>
+
+      <div class="tab-pane active" id="ag-p1">
+        <div class="prompt-wrap">
+          <div class="prompt-bar">
+            <span>MASTER PROMPT — Dán vào ô chat của Google Antigravity Web (kèm lệnh /plan)</span>
+            <button class="copy-btn" data-copy="p1Text">Sao chép Prompt 1</button>
+          </div>
+          <pre class="prompt-pre" id="p1Text">/plan
+Vai trò: Bạn là Principal Product Designer &amp; Full-Stack Engineer.
+Ngữ cảnh: Tôi đã đính kèm trong Project file HTML phương án kinh doanh "Fshare Enterprise Vault &amp; Exchange" và các tài liệu liên quan. Hãy đọc kỹ toàn bộ số liệu, kiến trúc "Một lõi S3 – Hai vùng vận hành (Vùng A: Immutable Vault WORM; Vùng B: Large-File Exchange 50GB+)", 5 nhóm nghiệp vụ (7, 9, 10, 12, 13), 4 workflow đặc thù (Nhà nước, Truyền hình ANTV, Kiến trúc BIM, Y tế DICOM &amp; Backup), bảng TAM-SAM-SOM, khung giá 350k/500k/750k và lộ trình 4 mốc (3T–6T–1N–2N).
+
+Mục tiêu: Xây dựng một Web Application chuyên nghiệp (React + Tailwind CSS + Lucide Icons, tiếng Việt 100%, hỗ trợ Dark/Light mode &amp; responsive cả Desktop lẫn Mobile) gồm 3 phân hệ liền mạch trên thanh chuyển đổi trên cùng:
+
+1. PHÂN HỆ 1 — BẢN TRÌNH BÀY LÃNH ĐẠO (Executive Deck):
+   - Dựng bản trình bày hiện đại, tối giản chữ, tập trung vào biểu đồ tương tác (TAM/SAM/SOM, Pricing Benchmark vs COGS 125k, Mô phỏng tài chính 4 mốc có nút chuyển kịch bản Thận trọng/Cơ sở/Tăng trưởng).
+   - Lưu ý quan trọng: Chế độ mặc định hoàn toàn sạch thông tin nội bộ (không nêu tên cá nhân nội bộ hay ghi chú họp). CHỈ khi URL có tham số ?info=1 mới hiển thị các ghi chú bối cảnh nội bộ và tab Q&amp;A có gắn vai trò chất vấn.
+
+2. PHÂN HỆ 2 — DEMO ỨNG DỤNG NHƯ THẬT (Interactive Product Prototype):
+   - Giả lập trọn vẹn giao diện quản trị Fshare Enterprise Vault &amp; Exchange cho phép người xem bấm thử như sản phẩm thật với bộ chuyển đổi 4 Kịch bản ngành (Profile Switcher):
+     (a) Khối Nhà nước (Vùng A WORM): Nạp lô hồ sơ PDF/scan, tự sinh mã băm SHA-256, bấm nút "Mô phỏng xóa file WORM" → hệ thống chặn đỏ "Bị từ chối bởi S3 Object Lock Compliance", quy trình Lãnh đạo bấm duyệt trên khung giả lập Mobile App → xuất gói Evidence Package (ZIP + Audit Log) tạo link Vùng B hết hạn 48h.
+     (b) Truyền hình ANTV / Media (Vùng B 50GB+): Mô phỏng thanh tiến trình Upload file 4K 58,4 GB có nút "Ngắt mạng thử &amp; Auto-Resume", xem trước proxy video, quy tắc Lifecycle chuyển kho lạnh 350k/TB sau 30 ngày.
+     (c) Kiến trúc BIM (Vùng B + A): Cây thư mục dự án theo gói thầu (cô lập nhà thầu phụ), chuyển phiên bản bản vẽ Revit/IFC v1.0 → v2.1, tạo link chia sẻ có Mật khẩu + OTP + Watermark.
+     (d) Y tế DICOM &amp; Backup (Vùng A): Biểu đồ offload kho lạnh PACS (10–20–30 năm theo TT 33/2025), giả lập cảnh báo Ransomware Anomaly Detection và nút bật/tắt tùy chọn BYOK (hiện hộp thoại bắt buộc xác nhận Miễn trừ trách nhiệm mất khóa).
+   - Có trang Audit Log &amp; SIEM realtime ghi lại chính xác mọi thao tác người dùng vừa bấm trong buổi demo!
+
+3. PHÂN HỆ 3 — HƯỚNG DẪN SỬ DỤNG TƯƠNG TÁC (HDSD &amp; Demo Script):
+   - Tích hợp nút "Hướng dẫn / Tour Demo" (chỉ nổi bật khi ?info=1 hoặc mở từ menu trợ giúp) chỉ rõ kịch bản bấm demo 5 phút theo từng ngành cho người trình bày, kèm bảng giải thích 3 gói giá và chỉ số kỹ thuật.
+
+Yêu cầu kỹ thuật:
+- Trước khi viết code, hãy trình bày Implementation Plan chi tiết (cấu trúc thư mục, danh sách màn hình demo, kịch bản dữ liệu giả lập chuẩn xác theo file đính kèm — tuyệt đối không bịa thêm số liệu tài chính/pháp lý sai lệch).
+- Sau khi tôi bấm Proceed, hãy build hoàn chỉnh và mở chạy trên localhost để tôi xem trước.</pre>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="ag-p2">
+        <div class="prompt-wrap">
+          <div class="prompt-bar">
+            <span>QA &amp; BROWSER VERIFICATION PROMPT — Chạy sau khi Agent dựng xong ứng dụng</span>
+            <button class="copy-btn" data-copy="p2Text">Sao chép Prompt 2</button>
+          </div>
+          <pre class="prompt-pre" id="p2Text">/browser
+Hãy mở ứng dụng đang chạy trên localhost trong trình duyệt tích hợp và thực hiện kiểm thử toàn diện:
+1. Kiểm tra URL mặc định (không có ?info=1): xác nhận KHÔNG có tên cá nhân nội bộ hay ghi chú cuộc họp xuất hiện trên giao diện.
+2. Thêm ?info=1 vào URL: xác nhận các ghi chú bối cảnh nội bộ và chế độ hướng dẫn demo hiển thị chính xác.
+3. Chuyển sang Phân hệ Demo Ứng dụng và bấm kiểm thử lần lượt 4 kịch bản: (a) Thử xóa file WORM để xác nhận thông báo chặn S3 Object Lock, (b) Bấm ngắt mạng &amp; Auto-Resume upload file 58,4 GB, (c) Tạo link chia sẻ BIM có OTP, (d) Bật BYOK xem hộp thoại miễn trừ trách nhiệm, sau đó mở tab Audit Log xác nhận cả 4 hành động đã được ghi nhận.
+4. Kiểm tra giao diện ở chiều rộng 1440px (Desktop) và 390px (Mobile), báo cáo và tự sửa ngay nếu có lỗi console hoặc tràn bố cục.
+5. Cuối cùng hướng dẫn tôi 1 bước xuất bản lên URL trực tuyến (Antigravity Apps / Cloud Run) để gửi đường link dùng thử cho Ban Lãnh đạo.</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="hud">
+  <button id="hPrev" title="Trang trước (←)">◀</button>
+  <span class="hud-cnt" id="hCnt">01 / 13</span>
+  <button id="hNext" title="Trang sau (→)">▶</button>
+  <span class="sep hide-sm"></span>
+  <button id="hGrid" class="hide-sm" title="Lưới toàn cảnh (G)">⊞</button>
+  <button id="hFs" class="hide-sm" title="Toàn màn hình (F)">⛶</button>
+</div>
+
+<div class="ov-modal" id="ovModal">
+  <div class="ov-head">
+    <div><h2 style="color:#fff;margin:0" id="ovTitle">Toàn cảnh bộ trình bày</h2><span class="xs" style="color:#94a3b8">Bấm chọn bất kỳ trang nào để nhảy trực tiếp (Nhấn Esc để đóng)</span></div>
+    <button class="rbtn" id="ovClose" style="padding:.5rem 1rem">✕ Đóng</button>
+  </div>
+  <div class="ov-grid" id="ovGrid"></div>
+</div>
+
+<div id="tip"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+/* ===== 0. DETECT ?info=1 PARAMETER ===== */
+const URL_PARAMS=new URLSearchParams(window.location.search);
+const IS_INFO=URL_PARAMS.get('info')==='1';
+if(IS_INFO) document.body.classList.add('info-mode');
+
+/* ===== 1. 4 USE CASES INTERACTIVE DATA ===== */
+const UCS=[
+  {
+    color:'var(--blue)', tag:'Nhóm 7, 10, 12 · Khối Nhà nước & ĐVSNCL',
+    title:'Kho Lưu Trữ Số Hóa & Tra Cứu Hồ Sơ Hậu Sáp Nhập',
+    sub:'Hợp nhất kho hồ sơ địa chính, dự án đầu tư công, chứng từ quyết toán cho 14 Bộ, 3 CQNB & 34 tỉnh/thành theo Luật Lưu trữ 2024.',
+    steps:[
+      ['Batch Ingest','PC App/SFTP nạp lô hàng nghìn PDF/TIFF/CAD kèm metadata chuẩn hóa.'],
+      ['WORM & SHA-256','Khóa bất biến 5–10 năm/vĩnh viễn trong Vùng A; bật OCR Partner từ 6T.'],
+      ['Duyệt Mobile/Web','Lãnh đạo phê duyệt trích xuất từ xa; mọi thao tác ghi Audit Log → SIEM.'],
+      ['Evidence & Hủy','Xuất ZIP+Hash sang Vùng B (link 48h). Hủy hết hạn cần 2 người duyệt + Cert.']
+    ],
+    rbac:['Quản trị đơn vị: Quota, SSO SAML/OIDC','Văn thư: Nạp lô, gán hạn (không được xóa)','Chuyên viên: Tra cứu & gửi yêu cầu','Thanh tra ngoài: Chỉ xem link 48h'],
+    devices:['PC App: Nạp lô chục GB ổn định','Web Portal: Xem scan & tra cứu toàn văn','Mobile App: Duyệt quyền & nhận cảnh báo'],
+    edge:['100% Data Residency tại FPT Fornix VN','Lộ trình GCN NĐ 113/2025 & Cấp độ NĐ 331/2026','Chữ ký số & Dấu thời gian TSA (NĐ 23/2025)']
+  },
+  {
+    color:'var(--coral)', tag:'Nhóm 9, 13 · Truyền hình ANTV, VTV, HTV, 34 Đài tỉnh',
+    title:'Luồng Ingest 4K/8K Tốc Độ Cao & Kho Tư Liệu Phát Sóng',
+    sub:'Truyền file video thô 20–200 GB từ hiện trường về phòng dựng qua mạng FPT và tự động đẩy kho lạnh sau 30 ngày phát sóng.',
+    steps:[
+      ['Field Ingest 50GB+','Phóng viên đẩy 4K/8K qua PC/Mobile App có Auto-Resume qua 4G/5G.'],
+      ['Proxy & Metadata','Gắn chuyên mục, bản quyền; biên tập xem bản proxy nhẹ ngay trên Web/Mobile.'],
+      ['Hậu kỳ & Duyệt','Tổ dựng kéo file gốc tốc độ nội địa; Trưởng ban duyệt phát sóng có Audit Log.'],
+      ['Auto Cold Tier','Sau 30 ngày, Lifecycle tự đẩy gốc sang Vùng A Kho lạnh (350k/TB, WORM).']
+    ],
+    rbac:['Phóng viên: Upload-only, cấm xóa gốc','Dựng phim: Tải gốc & nộp bản dựng v1/v2','Trưởng ban: Duyệt & cấp link đài đối tác','Lưu trữ viên: Quản lý kho lạnh 5–20 năm'],
+    devices:['Mobile/PC App: Đẩy 50GB+ Resume ngoài hiện trường','Web Portal: Xem proxy nhẹ, không cần tải gốc','Audit Log: Ghi IP/tài khoản chống lộ trước giờ sóng'],
+    edge:['Không nghẽn cáp biển như Google Drive','>95% traffic nội địa + gói 350k kho lạnh','Chu kỳ chốt đơn nhanh 2–6 tuần (Q1–Q2/2027)']
+  },
+  {
+    color:'var(--emerald)', tag:'Nhóm 13, 7, 10 · Chủ đầu tư, Tư vấn, Tổng thầu & BQLDA',
+    title:'Phòng Dữ Liệu Dự Án & Lưu Trữ Hoàn Công BIM / CAD',
+    sub:'Đón Nghị định 217/2026/NĐ-CP (01/07/2026) bắt buộc BIM cho mọi công trình xây mới cấp II+ cả vốn công lẫn tư nhân.',
+    steps:[
+      ['Nộp BIM 10–100GB','Kiến trúc sư đẩy Revit/DWG/IFC 4.0 qua PC App, tự quản lý phiên bản v1→v2.'],
+      ['Bàn giao đa bên','Cô lập quyền theo gói thầu; xuất hồ sơ trên Vùng B có mật khẩu & OTP.'],
+      ['Mobile Công trường','Kỹ sư giám sát xem PDF bản vẽ & đẩy ảnh nghiệm thu thẳng về thư mục dự án.'],
+      ['Khóa Hoàn công','Đóng băng toàn bộ hồ sơ hoàn công BIM vào Vùng A WORM 10–20 năm.']
+    ],
+    rbac:['Chủ đầu tư: Tạo vòng đời & duyệt gói thầu','Tư vấn thiết kế: Nộp & đánh phiên bản BIM','Nhà thầu phụ: Cách ly chặt theo gói phụ trách','Cơ quan thẩm định: Link xem có thời hạn'],
+    devices:['PC Uploader: Đẩy mô hình 3D/Laser 50GB+','Web Viewer: Đối chiếu phiên bản bản vẽ','Mobile App: Xem PDF & đẩy ảnh nghiệm thu'],
+    edge:['Thay thế Synology NAS (~107–110tr/46TB hay nghẽn)','Audit Log chứng minh mốc bàn giao khi tranh chấp','Đáp ứng trọn vẹn 11 tiêu chí nghiệm thu thực tế (50GB, Resume, RBAC, Recovery)']
+  },
+  {
+    color:'var(--violet)', tag:'Nhóm 13, 10, 12 · 1.289 BV EMR & DN lớn / DNNN',
+    title:'Kho Lạnh Y Tế DICOM 10–30 Năm & Két Sắt Backup Chống Ransomware',
+    sub:'Giải quá tải PACS (160–400+ TB/BV lớn) theo Thông tư 33/2025/TT-BYT và bảo vệ hệ thống HIS/ERP/VMS bằng S3 Object Lock.',
+    steps:[
+      ['Offload & Backup','Đối tác PACS đẩy DICOM cũ >6T qua S3; Veeam/Commvault đẩy backup hệ lõi.'],
+      ['Object Lock & BYOK','Compliance Mode từ chối 100% lệnh xóa/ghi đè; Opt-in BYOK cho Mức C.'],
+      ['Cảnh báo Ransomware','Anomaly Detection gửi cảnh báo khi job trễ lịch hoặc change-rate bất thường.'],
+      ['Hội chẩn 72h','Xuất phim CT/MRI gốc qua link Vùng B tự hủy 72h cho tuyến trên/bệnh nhân.']
+    ],
+    rbac:['IT Bệnh viện: Chỉ quản lý backup/quota','Bác sĩ / KHTH: Quyền xem & xuất phim gốc','Tuyến trên / Bệnh nhân: Link mã hóa 72h','Audit Log: Phục vụ thanh tra Luật 91/2025'],
+    devices:['S3 Gateway: Tích hợp liền mạch PACS & Veeam','Web/Mobile: Xem & tải bộ phim hội chẩn','Dashboard: Báo cáo tình trạng bảo vệ định kỳ'],
+    edge:['Không phải tự viết phần mềm PACS lâm sàng','Lưu đúng hạn TT 33/2025 (10–20–30 năm)','Biến CAPEX phần cứng sang OPEX 350k/TB linh hoạt']
+  }
+];
+function renderUC(i){
+  const u=UCS[i];
+  $('#ucStage').innerHTML=`
+    <div class="bento" style="border-left:4px solid ${u.color};margin-bottom:.85rem;padding:.85rem 1.15rem">
+      <span class="pill" style="background:color-mix(in srgb,${u.color} 14%,transparent);color:${u.color};border:0">${u.tag}</span>
+      <h3 style="font-size:1.18rem;margin:.3rem 0 .15rem">${u.title}</h3>
+      <p class="xs">${u.sub}</p>
+    </div>
+    <div class="pipe" style="--n:4;--pc:${u.color}">
+      ${u.steps.map((s,idx)=>`<div class="pnode"><div class="pnum">${idx+1}</div><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')}
+    </div>
+    <div class="grid g3">
+      <div class="bento"><h3>Phân quyền RBAC</h3><ul class="list" style="--dc:${u.color}">${u.rbac.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div class="bento"><h3>Đa nền tảng PC · Web · Mobile</h3><ul class="list" style="--dc:${u.color}">${u.devices.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div class="bento" style="background:var(--surface2)"><h3>Lợi thế Fshare / FTI</h3><ul class="list" style="--dc:${u.color}">${u.edge.map(x=>`<li><b>${x}</b></li>`).join('')}</ul></div>
+    </div>`;
+  $$('#ucTabs .tab-btn').forEach(b=>b.classList.toggle('active',+b.dataset.uc===i));
+}
+$('#ucTabs').onclick=e=>{ const b=e.target.closest('[data-uc]'); if(b) renderUC(+b.dataset.uc); };
+renderUC(0);
+
+/* ===== 2. 18 COMPONENTS & TRACEABILITY MATRIX ===== */
+const MODS=[
+  ['Lõi S3','core','S3 Object Storage','Multi-tenant S3, EC 4+2, tiering Hot/Warm/Cold','Ceph RADOS + RGW','3T–6T','Build'],
+  ['Lõi S3','core','Ingestion Gateway','Tiếp nhận đa giao thức cho app & hệ thống nghiệp vụ','S3 API, SFTP, HTTPS, REST','3T','Build'],
+  ['Lõi S3','core','KMS & BYOK','Mã hóa TLS/AES-256 theo tenant; BYOK qua KMIP (1N)','OpenBao KMS, HSM','3T / 1N','Build'],
+  ['Lõi S3','core','Immutability WORM','Khóa chống sửa/xóa; hủy 2 người duyệt + Deletion Cert','S3 Object Lock, SHA-256','3T–6T','Build'],
+  ['Lõi S3','core','IAM, SSO & Audit Log','RBAC đến hồ sơ; xuất log song song WORM & SIEM','Keycloak (SAML/OIDC), Syslog','3T','Build'],
+  ['Lõi S3','core','Admin Portal & Billing','Quản trị tenant, quota, cảnh báo, tính cước','Web Portal, PG → ClickHouse','3T–6T','Build'],
+  ['Vùng A','va','Evidence & Search','Đóng gói ZIP+SHA-256+Log; tìm kiếm metadata/full-text','Manifest Hash, OpenSearch','6T–1N','Build'],
+  ['Vùng A','va','Isolated Recovery Vault','Bản sao cách ly logic tại DC2 kéo dữ liệu 1 chiều','RGW Multisite, Realm riêng','1N','Build'],
+  ['Vùng A','va','Backup Monitoring','Cảnh báo job trễ lịch & anomaly change-rate','Usage Log, Email/Webhook','6T','Build'],
+  ['Vùng B','vb','PC/Mobile 50GB+ App','Upload/Download 50GB+ ổn định, Auto-Resume','Multipart Upload, mạng FPT','3T','Build'],
+  ['Vùng B','vb','Controlled Sharing','Link mật khẩu, OTP, giới hạn lượt/hạn, watermark','Signed URL, Read-only copy','3T','Build'],
+  ['Vùng B','vb','Versioning & Viewer','Quản lý phiên bản CAD/BIM/PDF; xem trên web','S3 Versioning, Web Render','3T–6T','Build'],
+  ['Vùng B','vb','Media Proxy & Cold','Tạo proxy nhẹ cho 4K/8K; tự đẩy Cold sau 30 ngày','HLS Proxy, Lifecycle Policy','6T','Build'],
+  ['Đối tác','pt','Backup Compatibility','Tương thích phần mềm sao lưu doanh nghiệp','Veeam, Commvault, Veritas','3T–6T','Partner'],
+  ['Đối tác','pt','PACS / HIS S3 Gateway','Kết nối kho lạnh 10–30 năm cho bệnh viện','S3 API từ hãng PACS đối tác','6T','Partner'],
+  ['Đối tác','pt','OCR Tiếng Việt','Nhận dạng văn bản scan, tách số HĐ/MST','API OCR đối tác (theo lượt)','6T–1N','Partner'],
+  ['Đối tác','pt','Chữ ký số & TSA','Xác thực chữ ký & cấp dấu thời gian (NĐ 23/2025)','API CA/TSA cấp phép tại VN','6T–1N','Partner'],
+  ['Đối tác','pt','CDN & M365 Add-on','Bán kèm CDN phân phối & backup SaaS/Endpoint','Resell CDN / SaaS Backup','1N–2N','Resell']
+];
+function drawMods(f){
+  $('#modTable tbody').innerHTML=MODS.filter(m=>!f||m[1]===f||m[6]===f).map(m=>`<tr>
+    <td><span class="pill ${m[1]==='va'?'blue':m[1]==='vb'?'coral':m[1]==='pt'?'emerald':''}">${m[0]}</span></td>
+    <td><b>${m[2]}</b></td><td class="xs">${m[3]}</td><td class="xs">${m[4]}</td>
+    <td><span class="pill ${m[6]==='Build'?'blue':m[6]==='Partner'?'emerald':'amber'}">${m[6]}</span> <span class="xs">${m[5]}</span></td>
+  </tr>`).join('');
+  $$('#modFilters button').forEach(b=>b.classList.toggle('active',(b.dataset.f||'')===(f||'')));
+}
+$('#modFilters').innerHTML=[['','Tất cả (18)'],['core','Lõi S3 (6)'],['va','Vùng A (3)'],['vb','Vùng B (4)'],['pt','Đối tác (5)'],['Build','Build (13)'],['Partner','Partner (4)'],['Resell','Resell (1)']]
+  .map(x=>`<button class="tab-btn" style="border:1px solid var(--line)" data-f="${x[0]}">${x[1]}</button>`).join('');
+$('#modFilters').onclick=e=>{ if(e.target.dataset.f!==undefined) drawMods(e.target.dataset.f); };
+drawMods('');
+
+(function drawMatrix(){
+  const Ns=['N1','N2','N3','N4','N5'], Cs=[['C1','S3'],['C2','WORM'],['C3','50GB+'],['C4','IAM/Log'],['C5','BYOK'],['C6','2 DC'],['C7','OCR/TSA'],['C8','Cold']];
+  const rows=[
+    ['UC1 · Hồ sơ Nhà nước (N7)','6T–1N',['N2','N4'],'VA',['C1','C2','C4','C5','C6','C7']],
+    ['UC2 · Truyền hình 4K (N9,13)','3T',['N3','N5'],'VB',['C1','C3','C4','C8']],
+    ['UC3 · Kiến trúc BIM (N13)','3T–6T',['N2','N3','N5'],'VB',['C1','C2','C3','C4']],
+    ['UC4 · Kho lạnh DICOM (N13)','6T–1N',['N2','N4','N5'],'VA',['C1','C2','C4','C6','C8']],
+    ['UC5 · Backup Ransomware (N10)','3T–6T',['N1','N5'],'VA',['C1','C2','C4','C5','C6']],
+    ['UC6 · Offload VMS (N12)','6T–2N',['N2','N5'],'VA',['C1','C2','C4','C8']]
+  ];
+  const dot=c=>`<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c}"></span>`;
+  $('#mxTable').innerHTML=`<thead><tr><th>Nghiệp vụ</th><th>Mốc</th>${Ns.map(n=>`<th style="text-align:center">${n}</th>`).join('')}<th style="text-align:center">Vùng</th>${Cs.map(c=>`<th style="text-align:center">${c[0]}<br>${c[1]}</th>`).join('')}</tr></thead><tbody>`
+    +rows.map(r=>`<tr><td><b>${r[0]}</b></td><td><span class="pill">${r[1]}</span></td>${Ns.map(n=>`<td style="text-align:center">${r[2].includes(n)?dot('var(--blue)'):''}</td>`).join('')}<td style="text-align:center"><span class="pill ${r[3]==='VA'?'blue':'coral'}">${r[3]}</span></td>${Cs.map(c=>`<td style="text-align:center">${r[4].includes(c[0])?dot('var(--emerald)'):''}</td>`).join('')}</tr>`).join('')+'</tbody>';
+})();
+
+/* ===== 3. MARKET SIZING BARS (SLIDE 8) ===== */
+const MKT=[
+  {n:'DN lớn / DNNN (Backup)',orgs:'3.500 (68 DNNN)',samOrgs:'1.225 (35%)',tb:35,p:'600k',tam:882.0,sam:308.7,som:9.32,kh:37,stb:1295,c:'var(--blue)'},
+  {n:'Y tế – Bệnh viện (DICOM)',orgs:'1.680 (1.289 EMR)',samOrgs:'588 (35%)',tb:40,p:'550k',tam:443.5,sam:155.2,som:5.54,kh:21,stb:840,c:'var(--violet)'},
+  {n:'Khối Nhà nước & ĐVSNCL',orgs:'2.500 (14 Bộ/34 Tỉnh)',samOrgs:'750 (30%)',tb:25,p:'650k',tam:487.5,sam:146.3,som:5.85,kh:30,stb:750,c:'var(--emerald)'},
+  {n:'Kiến trúc – Xây dựng BIM',orgs:'5.000 (NĐ 217/2026)',samOrgs:'2.000 (40%)',tb:10,p:'500k',tam:300.0,sam:120.0,som:4.80,kh:80,stb:800,c:'var(--amber)'},
+  {n:'Truyền hình & Media',orgs:'1.200 (ANTV/34 Đài)',samOrgs:'540 (45%)',tb:30,p:'450k',tam:194.4,sam:87.5,som:5.67,kh:35,stb:1050,c:'var(--coral)'}
+];
+(function buildMarket(){
+  const tipOf=d=>`<b>${d.n}</b><br>Tổng VN: ${d.orgs}<br>SAM: ${d.samOrgs} · ${d.tb} TB/đv · ${d.p}/TB<br>TAM: ${d.tam} tỷ | SAM: ${d.sam} tỷ<br>SOM 24T: <b>${d.som} tỷ</b> (${d.kh} KH · ${d.stb} TB)`;
+  $('#samBars').innerHTML=MKT.map((d,i)=>`<div class="bar-row" data-m="${i}" data-tip="${tipOf(d)}" style="grid-template-columns:10.5rem 1fr 4.8rem"><span class="xs" style="font-weight:700;color:var(--ink)">${d.n}</span><div class="bar-track"><div class="bar-fill" style="width:${(d.sam/320*100).toFixed(1)}%;background:${d.c}"></div></div><span class="num xs">${d.sam.toFixed(1).replace('.',',')} tỷ</span></div>`).join('');
+  $('#somBars').innerHTML=MKT.map((d,i)=>`<div class="bar-row" data-m="${i}" data-tip="${tipOf(d)}" style="grid-template-columns:10.5rem 1fr 7.8rem"><span class="xs" style="font-weight:700;color:var(--ink)">${d.n}</span><div class="bar-track"><div class="bar-fill" style="width:${(d.som/10*100).toFixed(1)}%;background:${d.c}"></div></div><span class="num xs"><b>${d.som.toFixed(2).replace('.',',')}t</b> · ${d.kh} KH</span></div>`).join('');
+  $$('[data-m]').forEach(el=>{
+    el.onmouseenter=()=>$$(`[data-m="${el.dataset.m}"]`).forEach(x=>x.classList.add('hi'));
+    el.onmouseleave=()=>$$('[data-m]').forEach(x=>x.classList.remove('hi'));
+  });
+})();
+
+/* ===== 4. PRICING BENCHMARK (SLIDE 9) ===== */
+const PRICES=[
+  ['FPT Cloud (Gói 2 TB)',1750,'#94a3b8',false,'Niêm yết 3,5 tr/tháng cho 2 TB (chưa nêu Object Lock)'],
+  ['Viettel Cloud (Gold QĐ*)',1100,'#94a3b8',false,'Quy đổi từ gói 500 GB ưu đãi 10/2026 gồm VAT'],
+  ['CMC Cloud / FPT (10 TB)',1000,'#94a3b8',false,'CMC S3 Standard 100k/100GB · FPT 10 TB = 10 tr/tháng'],
+  ['VNPT Smart Cloud*',900,'#94a3b8',false,'Mức tham khảo ~900đ/GB qua trang đối chiếu thị trường'],
+  ['★ Fshare Immutable Vault',750,'var(--blue)',true,'WORM + Veeam + Evidence + SIEM · Biên gộp 83,3%'],
+  ['CMC Cold / GreenNode*',600,'#94a3b8',false,'CMC Cold ~600k · GreenNode từ 530k chưa gồm egress'],
+  ['★ Fshare File Exchange',500,'var(--coral)',true,'PC/Web/Mobile 50GB+ Resume + OTP · Biên gộp 75,0%'],
+  ['Viettel Data Archive (từ)',500,'#94a3b8',false,'Khởi điểm từ 500đ/GB/tháng'],
+  ['Veeam Vault (Quốc tế $14)',357,'#cbd5e1',false,'Đặt ngoài lãnh thổ VN, không đạt Data Residency'],
+  ['★ Fshare Cold Archive',350,'var(--emerald)',true,'Kho lạnh DICOM 10–30N & Media · Biên gộp 64,3%'],
+  ['Fshare B2C (Không SLA)',125,'#cbd5e1',false,'Gói cá nhân 1,5 tr/năm, không RBAC/Audit/WORM']
+];
+$('#priceChart').innerHTML=PRICES.map(p=>`<div class="bar-row" style="grid-template-columns:12.5rem 1fr 4.2rem;padding:.23rem .35rem" data-tip="<b>${p[0]}</b><br>${p[1].toLocaleString('vi-VN')}k VNĐ/TB/tháng<br>${p[4]}">
+  <span class="xs" style="${p[3]?'font-weight:800;color:var(--ink)':''}">${p[0]}</span>
+  <div class="bar-track" style="height:16px"><div class="cogs-mark" style="left:${(125/1800*100).toFixed(1)}%"></div><div class="bar-fill" style="width:${(p[1]/1800*100).toFixed(1)}%;background:${p[2]}"></div></div>
+  <span class="num xs" style="${p[3]?'color:'+p[2]:''}">${p[1].toLocaleString('vi-VN')}k</span>
+</div>`).join('');
+
+/* ===== 5. RIVALS TABLE (SLIDE 10) ===== */
+const RIVALS=[
+  ['VN','FPT Cloud Object Storage','1.000–1.750k/TB','Đối tác Platinum Veeam; giá cao cho kho lạnh 50–400TB, chưa có cổng chuyển 50GB+ PC/Mobile → Tách phân khúc, bán chéo IaaS/GPU.'],
+  ['VN','Viettel Cloud / IDC','~1.100k Gold / 500k+','Mạnh khối Nhà nước; chưa công bố Air-gapped Vault, các ứng dụng nghiệp vụ còn rời rạc.'],
+  ['VN','CMC Cloud S3','1.000k Std / ~600k Cold','Có Object Lock WORM; đắt ở quy mô chục-trăm TB, thiếu workflow Truyền hình/BIM.'],
+  ['VN','GreenNode (VNG)','Từ 530k (chưa egress)','4 lớp lưu trữ, 6 AZ; tách riêng phí tải ra/request khiến cơ quan Nhà nước khó dự toán cố định.'],
+  ['VN','VNPT Smart Cloud','~900k (tham khảo)','Quan hệ Nhà nước mạnh; đơn giá tham khảo cao, thông tin dịch vụ S3 công khai hạn chế.'],
+  ['QT','Google / Microsoft 365','206–284k / user','Dữ liệu ngoài VN (vướng Luật 91/2025 & ANM 2025); đắt khi ít user nhưng cần 50TB; thiếu WORM.'],
+  ['QT','Veeam Data Cloud Vault','$14/TB (~357k)','Chuyên dụng chống ransomware nhưng đặt ngoài Việt Nam, thanh toán ngoại tệ.'],
+  ['HW','Synology NAS (46 TB)','~107–110 tr mua đầu','Nghẽn băng thông gửi đa nhà thầu; vẫn bị mã hóa cùng domain nội bộ nếu dính ransomware.']
+];
+$('#rivalBody').innerHTML=RIVALS.map(r=>`<tr><td><span class="pill ${r[0]==='VN'?'blue':r[0]==='QT'?'violet':'amber'}">${r[0]}</span></td><td><b>${r[1]}</b></td><td class="xs"><b>${r[2]}</b></td><td class="xs">${r[3]}</td></tr>`).join('');
+
+/* ===== 6. 4-MILESTONE FINANCIAL SIMULATOR (SLIDE 11) ===== */
+const FIN=[
+  {t:'3 Tháng · Q1/27',tag:'PoC & MVP',c:'blue',fte:'4,5 FTE',cap:0.30,opx:1.20,cost:1.50,rev:0.15,kh:8,tb:150,arr:1.04,desc:'Tận dụng 200–500TB Fshare dư · MVP Vùng B + Lab Ceph/Veeam'},
+  {t:'6 Tháng · Q2/27',tag:'GO/NO-GO',c:'coral',fte:'7,0 FTE',cap:1.20,opx:2.00,cost:3.20,rev:0.90,kh:30,tb:650,arr:4.52,desc:'Cụm S3 DC1 (500TB) · App PC/Web/Mobile · Nộp GCN NĐ 113'},
+  {t:'1 Năm · Q4/27',tag:'2 DC & ISO',c:'violet',fte:'11,0 FTE',cap:4.50,opx:6.50,cost:11.00,rev:6.20,kh:95,tb:2400,arr:16.70,desc:'Kích hoạt DC2 HN↔HCM + BYOK/HSM + ISO 27001 + OCR/TSA'},
+  {t:'2 Năm · Q4/28',tag:'Scale 5,4 PB',c:'emerald',fte:'15,0 FTE',cap:7.50,opx:17.50,cost:25.00,rev:29.50,kh:200,tb:5400,arr:37.58,desc:'Mở rộng 6–7 PB + Cold Tier + ISO 27017/27018 · Hòa vốn Q1/29'}
+];
+const MUL={cons:.8,base:1,opt:1.2};
+function renderFin(sc){
+  const k=MUL[sc]; let cum=0;
+  const rows=FIN.map(d=>{ const rev=+(d.rev*k).toFixed(2), cf=+(rev-d.cost).toFixed(2); cum=+(cum+cf).toFixed(2); return {...d,rev,cf,cum,arr:+(d.arr*k).toFixed(1)}; });
+  $('#mileCards').innerHTML=rows.map(r=>`<div class="bento accent-${r.c}" style="padding:.8rem .95rem">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b class="xs" style="color:var(--ink)">${r.t}</b><span class="pill ${r.c}">${r.tag}</span></div>
+    <div style="display:flex;align-items:baseline;gap:.45rem;margin:.35rem 0 .2rem"><span class="kpi-sm">${r.tb.toLocaleString('vi-VN')} TB</span><span class="xs">· ${r.kh} KH · ${r.fte}</span></div>
+    <p class="xs">${r.desc}</p>
+  </div>`).join('');
+
+  const W=540, H=215, mL=34, mR=12, mT=28, mB=36, pW=W-mL-mR, pH=H-mT-mB;
+  const yMax=Math.max(36, Math.ceil(Math.max(...rows.map(r=>Math.max(r.cost,r.rev)))/5)*5+5);
+  const y=v=>mT+pH*(1-v/yMax), gW=pW/4, gateX=mL+gW*2;
+  let s=`<svg viewBox="0 0 ${W} ${H}">`;
+  [0,10,20,30].filter(v=>v<=yMax).forEach(v=>{
+    s+=`<line x1="${mL}" x2="${W-mR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/>`;
+    s+=`<text x="${mL-6}" y="${y(v)+3}" text-anchor="end" fill="var(--mute)" font-size="10">${v}</text>`;
+  });
+  s+=`<line x1="${gateX}" x2="${gateX}" y1="${mT-14}" y2="${mT+pH}" stroke="var(--coral)" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+  s+=`<rect x="${gateX-46}" y="2" width="92" height="16" rx="8" fill="var(--coral-soft)" stroke="var(--coral)" stroke-width="1"/>`;
+  s+=`<text x="${gateX}" y="13" text-anchor="middle" fill="var(--coral-txt)" font-size="9.5" font-weight="800">Go/No-Go Q2/27</text>`;
+  rows.forEach((r,i)=>{
+    const cx=mL+i*gW+gW/2, bw=24, gap=6;
+    const hC=Math.max(3,y(0)-y(r.cost)), hR=Math.max(3,y(0)-y(r.rev)), pos=r.cf>=0;
+    s+=`<rect x="${cx-bw-gap/2}" y="${y(r.cost)}" width="${bw}" height="${hC}" rx="4" fill="#94a3b8"/>`;
+    s+=`<rect x="${cx+gap/2}" y="${y(r.rev)}" width="${bw}" height="${hR}" rx="4" fill="${pos?'var(--emerald)':'var(--blue)'}"/>`;
+    s+=`<text x="${cx-bw/2-gap/2}" y="${y(r.cost)-4}" text-anchor="middle" fill="var(--ink2)" font-size="10" font-weight="700">${r.cost.toFixed(1).replace('.',',')}</text>`;
+    s+=`<text x="${cx+bw/2+gap/2}" y="${y(r.rev)-4}" text-anchor="middle" fill="${pos?'var(--emerald-txt)':'var(--blue-txt)'}" font-size="10" font-weight="800">${r.rev.toFixed(r.rev<1?2:1).replace('.',',')}</text>`;
+    s+=`<text x="${cx}" y="${H-18}" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="800">${r.t.split(' · ')[0]}</text>`;
+    s+=`<text x="${cx}" y="${H-5}" text-anchor="middle" fill="${pos?'var(--emerald-txt)':'var(--rose-txt)'}" font-size="9.5" font-weight="800">${pos?'+':''}${r.cf.toFixed(2).replace('.',',')}t</text>`;
+  });
+  $('#finSvgBox').innerHTML=s+'</svg>';
+
+  const f=v=>v.toFixed(2).replace('.',',');
+  const row=(l,vs,b)=>`<tr style="${b?'font-weight:800;background:var(--surface2)':''}"><td>${l}</td>${vs.map(v=>`<td class="num">${v}</td>`).join('')}</tr>`;
+  $('#finTbl tbody').innerHTML=
+    row('CAPEX mới',rows.map(r=>f(r.cap)))+
+    row('OPEX kỳ',rows.map(r=>f(r.opx)))+
+    row('Tổng chi phí',rows.map(r=>f(r.cost)),true)+
+    row('Doanh thu kỳ',rows.map(r=>`<span style="color:var(--blue-txt)">${f(r.rev)}</span>`),true)+
+    row('Dòng tiền kỳ',rows.map(r=>`<span style="color:${r.cf>=0?'var(--emerald-txt)':'var(--rose-txt)'}">${r.cf>=0?'+':''}${f(r.cf)}</span>`),true)+
+    row('Lũy kế',rows.map(r=>`${r.cum>=0?'+':''}${f(r.cum)}`))+
+    row('Exit ARR',rows.map(r=>`${r.arr.toFixed(1).replace('.',',')}t`));
+  $$('#scenTabs .tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.sc===sc));
+}
+$('#scenTabs').onclick=e=>{ const b=e.target.closest('[data-sc]'); if(b) renderFin(b.dataset.sc); };
+renderFin('base');
+
+/* ===== 7. CHECKLIST & 10 Q&As (CLEAN DEFAULT vs ?info=1 STAKEHOLDER TAGS) ===== */
+const DECS=[
+  ['Chốt định vị "Một lõi S3 – Hai vùng" & 5 nhóm nghiệp vụ (7, 9, 10, 12, 13)','Không làm SME đại trà; không tự viết PACS/CDN/Ký số ở GĐ1.'],
+  ['Phê duyệt ngân sách PoC 3 tháng đầu: 1,5 tỷ VNĐ (CAPEX mới 0,3 tỷ)','4,5 FTE kiêm nhiệm trên hạ tầng Fshare dư; chặn lỗ ròng 6T ở -3,65 tỷ.'],
+  ['Chốt khung giá 3 bậc (350k / 500k / 750k) & Tách phân khúc FPT Cloud','Fshare B2B đánh kho lạnh/file lớn 50GB+; chuyển chéo IaaS/GPU về FPT Cloud.'],
+  ['Kích hoạt Pháp chế: GCN NĐ 113/2025, Cấp độ NĐ 331/2026 & DPA','Bố trí nhân sự có chứng chỉ lưu trữ; chốt mẫu miễn trừ mất khóa BYOK.'],
+  ['Phê duyệt 4 ngưỡng Go/No-Go Q2/2027 & Mở cửa 8–10 KH Pilot','Tiếp cận ANTV, Đài PTTH, Medic/PACS, 3 DN BIM & 3 đơn vị Nhà nước qua FTI.']
+];
+$('#chkList').innerHTML=DECS.map((d,i)=>`<div class="chk-item"><div class="chk-num">${i+1}</div><div><b>${d[0]}</b><div class="xs">${d[1]}</div></div><div class="chk-box"></div></div>`).join('');
+$$('.chk-item').forEach(el=>el.onclick=()=>{ el.classList.toggle('done'); $('#chkCnt').textContent=$$('.chk-item.done').length+'/5'; });
+
+/* [nhóm, nhãn mặc định sạch, nhãn nội bộ (?info=1), câu hỏi, đáp án] */
+const QAS=[
+  ['diff','Chiến lược','Sếp Thế Anh · Khác biệt','FPT Cloud đã bán S3 & là đối tác Platinum Veeam — có bị dẫm chân nội bộ không?','Không dẫm chân mà lấp khoảng trống: FPT Cloud đánh phân khúc IaaS/Cloud Native (1–1,75 tr/TB), chưa công bố Object Lock công khai và không có App 50GB+ PC/Mobile. Fshare B2B đánh tầng 350k–750k/TB cho kho dữ liệu lớn 10–400 TB & chuyển giao file nặng; bán chéo GPU/Cloud Server về FPT Cloud & FTI.'],
+  ['feas','Hạ tầng','Anh Sơn · Hạ tầng dư','Hạ tầng Fshare hiện tại là file storage, không có Ceph RGW — 6T đầu tận dụng được gì?','Tách 2 luồng: Dung lượng Fshare dư chạy ngay lớp ứng dụng Vùng B cho ANTV/Media & BIM cần truyền 50GB+ có RBAC/Audit Log. Vùng A chỉ dùng 3–4 máy chủ trống dựng Lab PoC Ceph RGW + Veeam 90 ngày; chỉ giải ngân 1,2 tỷ mua cụm S3 sản xuất ở Mốc 6T khi PoC đạt 100%.'],
+  ['law','Pháp lý','Pháp chế · Nhà nước','Chưa có GCN dịch vụ lưu trữ (NĐ 113/2025, phạt 30–40tr) thì doanh thu Nhà nước lấy đâu?','Đi 2 chân: 6T đầu doanh thu đến từ Truyền hình, BIM & Backup DN (không vướng GCN lưu trữ NN) để qua cổng Go/No-Go. Song song hoàn tất chứng chỉ nhân sự & nộp hồ sơ trên nền FPT Fornix 24/7; nếu có thầu Nhà nước sớm sẽ liên danh/thầu phụ với đơn vị Tập đoàn hoặc đối tác số hóa đã có GCN.'],
+  ['tech','Kỹ thuật','Kỹ thuật · Ceph SRE','Thiếu 3 SRE Ceph production, 4,5–7 FTE kiêm nhiệm lỡ mất dữ liệu ai chịu trách nhiệm?','3 lớp bảo vệ: (1) Mốc 3T–6T định vị rõ với KH Pilot là bản sao thứ cấp (Secondary Copy), chưa nhận workload lõi tài chính/bệnh viện; (2) Mua gói hỗ trợ Ceph Enterprise kết hợp đào tạo trên staging giống prod; (3) Tuyển đủ 3 SRE & đạt ISO 27001 sau Go/No-Go Q2/2027.'],
+  ['diff','Cạnh tranh','Sếp Thế Anh · Rào cản','Nếu Viettel IDC hay VNG Cloud sao chép Workflow trong 6 tháng thì Fshare còn lợi thế gì?','3 rào cản cộng hưởng: (1) Thói quen truyền file 50GB+ sẵn có của Media/BIM tại VN; (2) Switching Cost cực cao khi đã tích hợp PACS/BIM & lưu dữ liệu 10–30 năm; (3) Bẫy tự ăn thịt giá: các Cloud đang bán 900k–1,1 tr/TB rất khó giảm xuống 350k–500k vì phá biên lợi nhuận tệp KH cũ.'],
+  ['law','Pháp lý','Pháp chế · WORM vs Xóa','Luật 91/2025 cho xóa DLCN (phản hồi 2 ngày LV) xung đột WORM 10–30 năm thì xử lý sao?','Quyền xóa DLCN không vô hiệu hóa nghĩa vụ lưu bắt buộc theo luật chuyên ngành (Kế toán 10N, TT 33/2025 bệnh án 10–30N, TT 73/2020 chứng khoán 10N). Compliance Mode chỉ áp cho dữ liệu luật buộc lưu; DLCN khác dùng Governance Mode (xóa qua 2 người duyệt + Deletion Cert) kèm DPA Data Processor.'],
+  ['feas','Tài chính','Anh Sơn · Băng thông','Truyền hình/BIM kéo file 50GB liên tục có làm chi phí băng thông ăn hết biên gộp 75%?','Kiểm soát bằng 3 van: (1) >95% là traffic nội địa (chi phí bằng 1/4–1/3 quốc tế); (2) Fair Usage Quota 3× dung lượng thuê/tháng, vượt ngưỡng tính phí trội hoặc bán chéo Leased Line FTI; (3) Gói Cold Archive 350k/TB có tần suất tải ra rất thấp.'],
+  ['tech','Kỹ thuật','Kỹ thuật · Build vs Buy','Tại sao không dựng nhanh Nextcloud mã nguồn mở để bán sau 1 tháng cho đỡ tốn công xây Vùng B?','Nextcloud dẫn vào 3 bẫy: (1) Kéo sản phẩm vào đại dương đỏ cạnh tranh trực diện M365/Google; (2) Nút cổ chai hiệu năng & multi-tenancy khi tải file 50–100 GB cho hàng trăm đơn vị; (3) Khó gắn sâu S3 Object Lock WORM & Evidence Package.'],
+  ['feas','Doanh số','Sếp Thế Anh · Mục tiêu','Chu kỳ thầu Nhà nước/BV công mất 6–12 tháng — mục tiêu 30 KH (6T) và 200 KH (2N) có khả thi không?','Phân bổ theo chu kỳ thật: 3T–6T (30 KH) kéo bởi Media/ANTV & BIM tư nhân chốt trong 2–6 tuần. Mốc 1N–2N (200 KH) dùng đòn bẩy 1-đến-nhiều qua OEM 3–4 hãng PACS/HIS & hợp đồng khung FTI với chuỗi y tế tư nhân (tới 14 BV/chuỗi) & Tổng công ty. 14 ngày tới nộp 25–30 named pipeline.'],
+  ['law','Bảo mật','Anh Sơn · Rủi ro BYOK','Khách hàng tự giữ khóa (BYOK) rồi IT nghỉ việc làm mất khóa, đổ lỗi cho Fshare thì sao?','3 lớp rào chắn: (1) Mặc định SSE-KMS cho 28/29 loại dữ liệu mức A–B (Fshare quản lý khóa có sao lưu quorum); (2) BYOK chỉ mở Opt-in Mức C từ Mốc 1N; (3) Đại diện có thẩm quyền bắt buộc ký Biên bản miễn trừ trách nhiệm mất khóa kèm hướng dẫn Key Escrow nội bộ.']
+];
+function drawQAs(f){
+  $('#qaGrid').innerHTML=QAS.filter(q=>!f||q[0]===f).map(q=>`<div class="qa-card"><button class="qa-head"><span class="pill ${q[0]==='diff'?'blue':q[0]==='feas'?'coral':q[0]==='law'?'violet':''}">${IS_INFO?q[2]:q[1]}</span><span>${q[3]}</span><span class="qa-chev">▼</span></button><div class="qa-body"><b>Phương án trả lời:</b> ${q[4]}</div></div>`).join('');
+  $$('.qa-head').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+  $$('#qaFilters button').forEach(b=>b.classList.toggle('active',(b.dataset.f||'')===(f||'')));
+}
+$('#qaFilters').innerHTML=[['','Tất cả (10)'],['diff','Chiến lược & Cạnh tranh'],['feas','Khả thi & Tài chính'],['law','Pháp lý & Bảo mật'],['tech','Kỹ thuật']].map(x=>`<button class="tab-btn" style="border:1px solid var(--line)" data-f="${x[0]}">${x[1]}</button>`).join('');
+$('#qaFilters').onclick=e=>{ if(e.target.dataset.f!==undefined) drawQAs(e.target.dataset.f); };
+drawQAs('');
+
+/* ===== 8. COPY PROMPT BUTTONS (?info=1) ===== */
+$$('.copy-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    const txt=$('#'+btn.dataset.copy).textContent;
+    const done=()=>{ const old=btn.textContent; btn.textContent='✓ Đã sao chép!'; btn.classList.add('ok'); setTimeout(()=>{ btn.textContent=old; btn.classList.remove('ok'); },1800); };
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(txt).then(done).catch(()=>{ fallbackCopy(txt); done(); });
+    } else { fallbackCopy(txt); done(); }
+  };
+});
+function fallbackCopy(t){
+  const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta);
+}
+
+/* ===== 9. GENERIC SUB-TABS ===== */
+$$('[data-tabs]').forEach(grp=>{
+  grp.onclick=e=>{
+    const btn=e.target.closest('[data-tab]'); if(!btn) return;
+    const sec=grp.closest('.slide');
+    $$('.tab-btn',grp).forEach(b=>b.classList.toggle('active',b===btn));
+    $$('.tab-pane',sec).forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab));
+  };
+});
+
+/* ===== 10. NAVIGATION (AUTO-EXCLUDE INTERNAL SLIDE UNLESS ?info=1) ===== */
+const slides=$$('.slide').filter(s=>IS_INFO || !s.dataset.infoSlide);
+let cur=0;
+(function buildNav(){
+  let nav='', ov='', lastSec='';
+  slides.forEach((s,i)=>{
+    const sec=s.dataset.sec, t=s.dataset.t, isInf=!!s.dataset.infoSlide;
+    if(sec!==lastSec){ nav+=`<div class="nav-sec">${sec}</div>`; lastSec=sec; }
+    nav+=`<button class="nav-item ${isInf?'info-nav':''}" data-i="${i}"><span class="nav-no">${String(i+1).padStart(2,'0')}</span><span class="nav-txt">${t}</span></button>`;
+    ov+=`<button class="ov-tile" data-i="${i}"><span>${String(i+1).padStart(2,'0')} · ${sec}</span><b>${t}</b></button>`;
+  });
+  $('#railNav').innerHTML=nav;
+  $('#ovGrid').innerHTML=ov;
+  $('#ovTitle').textContent=`Toàn cảnh ${slides.length} Slide trình bày`;
+  $('#railNav').onclick=e=>{ const b=e.target.closest('[data-i]'); if(b){ go(+b.dataset.i); closeRail(); } };
+  $('#ovGrid').onclick=e=>{ const b=e.target.closest('[data-i]'); if(b){ go(+b.dataset.i); $('#ovModal').classList.remove('open'); } };
+})();
+
+function go(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,idx)=>s.classList.toggle('active',idx===cur));
+  $$('.nav-item').forEach((n,idx)=>n.classList.toggle('active',idx===cur));
+  $$('.ov-tile').forEach((n,idx)=>n.classList.toggle('cur',idx===cur));
+  $('#hCnt').textContent=String(cur+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  $('#progFill').style.width=((cur+1)/slides.length*100)+'%';
+  if(document.body.classList.contains('scroll-mode')) slides[cur].scrollIntoView({behavior:'smooth'});
+  else window.scrollTo({top:0,behavior:'instant'});
+}
+function toggleTheme(){
+  const curT=document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme',curT==='dark'?'light':'dark');
+}
+function toggleFs(){
+  if(document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.().catch(()=>{});
+}
+function closeRail(){ $('#rail').classList.remove('open'); $('#backdrop').classList.remove('open'); }
+
+$('#hPrev').onclick=()=>go(cur-1); $('#hNext').onclick=()=>go(cur+1);
+$('#bTheme').onclick=toggleTheme; $('#mTheme').onclick=toggleTheme;
+$('#hFs').onclick=toggleFs;
+$('#bGrid').onclick=()=>$('#ovModal').classList.toggle('open');
+$('#hGrid').onclick=()=>$('#ovModal').classList.toggle('open');
+$('#ovClose').onclick=()=>$('#ovModal').classList.remove('open');
+$('#bScroll').onclick=()=>{
+  const on=document.body.classList.toggle('scroll-mode');
+  $('#bScroll').textContent=on?'◫ Chế độ từng Slide':'⎙ Dạng cuộn / In PDF';
+  closeRail(); go(cur);
+};
+$('#mMenu').onclick=()=>{ $('#rail').classList.toggle('open'); $('#backdrop').classList.toggle('open'); };
+$('#backdrop').onclick=closeRail;
+
+document.addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if(['ArrowRight','PageDown'].includes(e.key)){ go(cur+1); e.preventDefault(); }
+  else if(['ArrowLeft','PageUp'].includes(e.key)){ go(cur-1); e.preventDefault(); }
+  else if(e.key==='Home') go(0);
+  else if(e.key==='End') go(slides.length-1);
+  else if(e.key==='Escape'){ $('#ovModal').classList.remove('open'); closeRail(); }
+  else if((e.key==='g'||e.key==='G')&&!e.ctrlKey&&!e.metaKey) $('#ovModal').classList.toggle('open');
+  else if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey) toggleFs();
+});
+
+const tip=$('#tip');
+document.addEventListener('mousemove',e=>{
+  const el=e.target.closest('[data-tip]');
+  if(!el){ tip.style.display='none'; return; }
+  tip.innerHTML=el.dataset.tip; tip.style.display='block';
+  const r=tip.getBoundingClientRect();
+  tip.style.left=Math.min(e.clientX+14,innerWidth-r.width-12)+'px';
+  tip.style.top=Math.min(e.clientY+16,innerHeight-r.height-12)+'px';
+});
+
+go(0);
+</script>
+</body>
+</html>
