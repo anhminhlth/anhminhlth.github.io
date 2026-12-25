@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fshare Enterprise Vault (FEV) — Phương án Kinh doanh & Đầu tư B2B</title>
+<style>
+:root{
+  /* Hệ màu độc lập: Deep Forest Emerald + Warm Ivory + Copper Amber + Slate Indigo */
+  --bg:#f6f5f0; --paper:#ffffff; --subtle:#eceae1; --line:#d8d5c9;
+  --ink:#141c1b; --ink2:#465351; --mute:#6d7a78;
+  --forest:#072a28; --forest2:#0e3d3a; --emerald:#0d7a65; --emerald-t:#e3f5f0;
+  --copper:#c86416; --copper-t:#fdf0e4; --copper-b:#f5a662;
+  --indigo:#264673; --indigo-t:#e8eff8;
+  --crimson:#b82545; --crimson-t:#fce8ed;
+  --gold:#b58109; --gold-t:#fcf4dc;
+  --info-bg:#fff8e6; --info-bd:#d99a26; --info-ink:#6b4704;
+  --top-h:54px; --rad:14px;
+  --shadow:0 2px 6px rgba(7,42,40,.06), 0 12px 28px -14px rgba(7,42,40,.18);
+  --shadow-lg:0 4px 12px rgba(7,42,40,.09), 0 20px 36px -16px rgba(7,42,40,.28);
+  --ease:cubic-bezier(.22,.72,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;font-size:15.5px;-webkit-font-smoothing:antialiased}
+body[data-cur="s1"]:not(.scroll-mode){background:var(--forest)}
+
+/* Mặc định ẩn hoàn toàn lớp thông tin nội bộ; JS cũng xóa khỏi DOM khi không có ?info=1 */
+.info-only{display:none!important}
+body.info-mode .info-only{display:block!important}
+body.info-mode span.info-only{display:inline!important}
+body.info-mode .info-flex.info-only{display:flex!important}
+body.info-mode .slide.info-only{display:none!important}
+body.info-mode:not(.scroll-mode) .slide.info-only.active{display:flex!important}
+body.info-mode.scroll-mode .slide.info-only{display:flex!important}
+
+/* ===== Top Navigation Bar ===== */
+.topbar{position:fixed;inset:0 0 auto 0;height:var(--top-h);background:var(--forest);color:#e6f0ee;display:flex;align-items:center;gap:12px;padding:0 18px;z-index:40;border-bottom:1px solid rgba(255,255,255,.1)}
+.brand-badge{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;font-weight:700;font-size:14.5px;white-space:nowrap}
+.brand-icon{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--copper-b),var(--copper));display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;box-shadow:0 2px 8px rgba(200,100,22,.4)}
+.info-pill{background:#d99a26;color:#141c1b;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.04em;white-space:nowrap;text-decoration:none}
+.seg-nav{flex:1;display:flex;gap:8px;min-width:0;margin:0 8px}
+.seg-group{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0;opacity:.6;transition:opacity .2s}
+.seg-group.on,.seg-group:hover{opacity:1}
+.seg-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#b8d4cf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.seg-group.on .seg-label{color:#fff}
+.seg-bars{display:flex;gap:3px}
+.seg-bars a{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.22);transition:all .2s}
+.seg-bars a.done{background:rgba(245,166,98,.75)}
+.seg-bars a.cur{background:var(--copper-b);transform:scaleY(1.6)}
+.nav-controls{display:flex;align-items:center;gap:6px;flex:none}
+.nav-btn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
+.nav-btn:hover{background:rgba(255,255,255,.2)}
+.nav-count{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;min-width:48px;text-align:center;color:#f5a662}
+.progress-line{position:fixed;top:var(--top-h);left:0;height:3px;background:linear-gradient(90deg,var(--emerald),var(--copper-b));z-index:41;transition:width .35s var(--ease)}
+
+/* ===== Drawer TOC ===== */
+.drawer{position:fixed;top:var(--top-h);right:0;bottom:0;width:350px;max-width:92vw;background:var(--paper);border-left:1px solid var(--line);box-shadow:-12px 0 32px rgba(7,42,40,.22);z-index:39;transform:translateX(105%);transition:transform .28s var(--ease);overflow:auto;padding:16px}
+.drawer.open{transform:translateX(0)}
+.drawer h4{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin:14px 8px 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.drawer a{display:flex;gap:10px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:13.5px;font-weight:500;margin-bottom:2px}
+.drawer a:hover{background:var(--subtle)}
+.drawer a.cur{background:var(--forest);color:#fff;font-weight:700}
+.drawer a span{font-weight:800;color:var(--copper);min-width:22px}
+.drawer a.cur span{color:var(--copper-b)}
+
+/* ===== Main Deck & Slide Frame ===== */
+main{padding-top:var(--top-h);max-width:1380px;margin:0 auto}
+.slide{padding:26px 34px 22px;position:relative;display:none}
+body:not(.scroll-mode) .slide.active{display:flex;flex-direction:column;min-height:calc(100vh - var(--top-h))}
+body.scroll-mode .slide{display:flex;flex-direction:column;margin-bottom:28px;border-bottom:2px dashed var(--line);padding-bottom:36px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);margin-bottom:6px}
+.kicker::before{content:"";width:22px;height:4px;border-radius:2px;background:var(--copper)}
+h1{font-size:clamp(34px,4.2vw,56px);line-height:1.08;letter-spacing:-.025em;font-weight:800;margin-bottom:14px}
+h2{font-size:clamp(24px,2.5vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:800;margin-bottom:6px;color:var(--forest)}
+h3{font-size:17px;line-height:1.25;font-weight:700;margin-bottom:6px;color:var(--forest)}
+.lead{font-size:16.5px;color:var(--ink2);max-width:980px;margin-bottom:16px}
+.lead b{color:var(--ink)}
+
+/* ===== Info Box (?info=1 only) ===== */
+.info-box{background:var(--info-bg);border:1.5px dashed var(--info-bd);border-radius:11px;padding:10px 14px;margin-top:12px;color:var(--info-ink);font-size:13.2px;line-height:1.42}
+.info-box b{color:#452c00}
+#s1 .info-box{background:rgba(217,154,38,.14);border-color:rgba(245,166,98,.55);color:#fce8c2}
+#s1 .info-box b{color:#ffd27d}
+
+/* ===== Layout Utilities & Cards ===== */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g12{grid-template-columns:1.15fr .85fr}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--rad);padding:16px 18px;box-shadow:var(--shadow);transition:transform .18s var(--ease),box-shadow .18s}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.card.accent-em{border-top:5px solid var(--emerald)}
+.card.accent-cp{border-top:5px solid var(--copper)}
+.card.accent-in{border-top:5px solid var(--indigo)}
+.card.accent-cr{border-top:5px solid var(--crimson)}
+.card.accent-gd{border-top:5px solid var(--gold)}
+.card.side-em{border-left:5px solid var(--emerald)}
+.card.side-cp{border-left:5px solid var(--copper)}
+.card.side-cr{border-left:5px solid var(--crimson)}
+.card.dark-box{background:var(--forest);color:#eef5f4;border-color:var(--forest2)}
+.card.dark-box h3{color:#fff}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;margin-right:4px;white-space:nowrap}
+.b-em{background:var(--emerald-t);color:var(--emerald);border:1px solid rgba(13,122,101,.28)}
+.b-cp{background:var(--copper-t);color:var(--copper);border:1px solid rgba(200,100,22,.3)}
+.b-in{background:var(--indigo-t);color:var(--indigo);border:1px solid rgba(38,70,115,.28)}
+.b-cr{background:var(--crimson-t);color:var(--crimson);border:1px solid rgba(184,37,69,.28)}
+.b-gd{background:var(--gold-t);color:var(--gold);border:1px solid rgba(181,129,9,.3)}
+.b-dk{background:var(--forest);color:#fff}
+.kpi-val{font-size:clamp(26px,2.5vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:4px 0}
+.sm{font-size:13.8px;line-height:1.42}
+.xs{font-size:12.5px;line-height:1.38;color:var(--mute)}
+ul.clean{padding-left:18px;margin-top:6px}
+ul.clean li{margin-bottom:5px;font-size:14.2px}
+
+/* ===== Tables ===== */
+.tbl-wrap{overflow-x:auto;border-radius:var(--rad);border:1px solid var(--line);box-shadow:var(--shadow);background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:13.8px}
+th{background:var(--forest);color:#fff;text-align:left;padding:10px 12px;font-weight:700;font-size:13px;letter-spacing:.02em;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:hover{background:#faf9f4}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hl-row{background:var(--emerald-t)!important;font-weight:700}
+
+/* ===== Cover Slide ===== */
+#s1{background:radial-gradient(circle at 82% 24%, rgba(13,122,101,.35), transparent 46%), radial-gradient(circle at 18% 85%, rgba(200,100,22,.22), transparent 40%), var(--forest);color:#eef5f4}
+body.scroll-mode #s1{border-radius:18px;margin:16px 20px;border-bottom:none}
+#s1 .kicker{color:var(--copper-b)}
+#s1 .kicker::before{background:var(--copper-b)}
+#s1 h1{color:#fff}
+#s1 h1 span{color:var(--copper-b)}
+#s1 .lead{color:#c9dcd9;font-size:18px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;flex:1}
+.hero-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.hero-kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:14px 16px}
+.hero-kpi b{display:block;font-size:28px;color:#fff;line-height:1.1;margin-bottom:4px}
+.hero-kpi span{font-size:12.5px;color:#b8d4cf}
+.cover-art{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px}
+.arch-mini{display:grid;gap:9px}
+.arch-box{border-radius:10px;padding:11px 14px;font-size:13.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.arch-box span{font-weight:500;font-size:12px;opacity:.88}
+
+/* ===== Interactive Tabs & Filter Pills ===== */
+.tab-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab-btn{border:1.5px solid var(--forest);background:var(--paper);color:var(--forest);padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer;transition:all .15s}
+.tab-btn:hover{background:var(--subtle)}
+.tab-btn.active{background:var(--forest);color:#fff;box-shadow:0 4px 12px rgba(7,42,40,.22)}
+.wf-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.wf-step{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--emerald);border-radius:10px;padding:12px;position:relative}
+.wf-step .sno{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-bottom:4px}
+.wf-step b{display:block;font-size:14.5px;margin-bottom:4px;color:var(--forest)}
+
+/* ===== Pure CSS Bar Charts ===== */
+.bar-row{display:grid;grid-template-columns:230px 1fr 125px;align-items:center;gap:10px;margin-bottom:9px;font-size:13.5px}
+.bar-track{height:24px;background:var(--subtle);border-radius:6px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:11.5px;font-weight:700;white-space:nowrap;transition:width .4s var(--ease)}
+.bar-val{font-weight:800;text-align:right;font-variant-numeric:tabular-nums;color:var(--forest)}
+
+/* ===== Architecture Layers (Slide 4) ===== */
+.layer-stack{display:grid;gap:10px}
+.layer-row{border-radius:12px;padding:13px 16px;border:1.5px solid var(--line);background:var(--paper)}
+.layer-row h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.pill-list{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:5px 10px;font-size:13px;font-weight:600;color:var(--ink)}
+
+/* ===== BMC Grid (Slide 10) ===== */
+.bmc{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.bmc-cell{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--forest);border-radius:10px;padding:11px 12px;font-size:13px;box-shadow:var(--shadow)}
+.bmc-cell h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--copper);margin-bottom:6px}
+.bmc-wide{grid-column:span 2}
+.bmc-wide3{grid-column:span 3}
+
+/* ===== 4-Milestone Timeline (Slide 11) ===== */
+.ms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.ms-card{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:all .18s}
+.ms-card:hover,.ms-card.active{border-color:var(--emerald);box-shadow:0 6px 18px rgba(13,122,101,.16);transform:translateY(-2px)}
+.ms-card.gate{border-color:var(--copper);background:linear-gradient(180deg,#fff,#fffaf5)}
+.ms-tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ms-card h3{margin:4px 0 6px;font-size:16px}
+
+/* ===== Checklist Decisions (Slide 12) ===== */
+.dec-item{display:grid;grid-template-columns:46px 1fr 34px;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--forest);border-radius:12px;padding:12px 16px;cursor:pointer;transition:all .15s}
+.dec-item:hover{background:#fbfaf5}
+.dec-item.checked{background:var(--emerald-t);border-left-color:var(--emerald)}
+.dec-no{font-size:28px;font-weight:800;color:var(--copper);text-align:center}
+.dec-box{width:28px;height:28px;border:2px solid var(--forest);border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;background:#fff}
+.dec-item.checked .dec-box{background:var(--emerald);border-color:var(--emerald)}
+
+/* ===== Q&A Accordion & Prompt Box (Slides 14–15, ?info=1 only) ===== */
+.qa-item{background:var(--paper);border:1px solid var(--line);border-radius:11px;margin-bottom:8px;overflow:hidden}
+.qa-q{padding:11px 14px;font-weight:700;font-size:14px;color:var(--forest);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qa-q:hover{background:#faf9f4}
+.qa-a{display:none;padding:0 14px 12px;font-size:13.5px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:10px}
+.qa-item.open .qa-a{display:block}
+.prompt-box{background:#0b1e1d;color:#d9ebe8;border-radius:12px;padding:14px 16px;font-family:"Cascadia Code","Consolas",monospace;font-size:12.5px;line-height:1.5;max-height:310px;overflow:auto;white-space:pre-wrap;border:1px solid #1b4340}
+.copy-btn{background:var(--copper);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s}
+.copy-btn:hover{background:#a9510e}
+
+/* ===== Callout & Footer ===== */
+.callout{background:var(--forest);color:#eaf3f1;border-radius:12px;padding:12px 16px;margin-top:12px;font-size:14px;border-left:5px solid var(--copper-b)}
+.callout b{color:#fff}
+.slide-foot{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mute);border-top:1px solid rgba(20,28,27,.08)}
+#s1 .slide-foot{color:#9ab8b3;border-top-color:rgba(255,255,255,.12)}
+.slide-foot a{color:var(--emerald);font-weight:700;text-decoration:none}
+#s1 .slide-foot a{color:var(--copper-b)}
+body.scroll-mode .slide-foot .nav-links{display:none}
+
+/* ===== Responsive ===== */
+@media(max-width:1024px){
+  .hero-grid,.g4,.ms-grid,.wf-steps,.bmc{grid-template-columns:repeat(2,1fr)}
+  .bmc-wide,.bmc-wide3{grid-column:span 2}
+  .seg-nav{display:none}
+}
+@media(max-width:720px){
+  .slide{padding:18px 14px}
+  .hero-grid,.g2,.g3,.g4,.g12,.hero-kpis,.wf-steps,.ms-grid,.bmc{grid-template-columns:1fr}
+  .bmc-wide,.bmc-wide3{grid-column:span 1}
+  .bar-row{grid-template-columns:1fr;gap:4px}
+  .bar-val{text-align:left}
+  .brand-badge span{display:none}
+}
+
+/* ===== Print PDF A4 Landscape ===== */
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body{background:#fff!important;font-size:11.5px}
+  .topbar,.progress-line,.drawer,.slide-foot .nav-links{display:none!important}
+  main{padding-top:0;max-width:none}
+  .slide,body:not(.scroll-mode) .slide,body.scroll-mode .slide{display:flex!important;min-height:0!important;padding:8px 0!important;margin:0!important;border:0!important;break-after:page;page-break-after:always}
+  #s1{background:#072a28!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:18px!important;border-radius:12px}
+  .card,.tbl-wrap,.callout{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none}
+}
+</style>
+</head>
+<body data-cur="s1">
+
+<header class="topbar">
+  <a class="brand-badge" href="#s1"><div class="brand-icon">FV</div><span>Fshare Enterprise Vault · B2B</span></a>
+  <a class="info-pill info-only" id="infoPill" href="?" title="Bấm để chuyển về bản trình bày chuẩn (ẩn thông tin nội bộ)">INFO MODE (?info=1) · Bấm để ẩn</a>
+  <nav class="seg-nav" id="segNav"></nav>
+  <div class="nav-controls">
+    <button class="nav-btn" id="btnToc">☰ Mục lục</button>
+    <button class="nav-btn" id="btnMode">Dạng cuộn</button>
+    <button class="nav-btn" id="btnFs" title="Toàn màn hình (F)">⛶</button>
+    <button class="nav-btn" id="btnPrev">◀</button>
+    <span class="nav-count" id="navCount">01 / 12</span>
+    <button class="nav-btn" id="btnNext">▶</button>
+  </div>
+</header>
+<div class="progress-line" id="progLine"></div>
+<aside class="drawer" id="drawer"></aside>
+
+<main id="deck">
+
+<!-- SLIDE 1: COVER -->
+<section class="slide active" id="s1" data-p="1" data-t="Định vị Fshare Enterprise Vault">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">Đề xuất Sản phẩm &amp; Phương án Đầu tư B2B · Q1/2027</div>
+      <h1>Fshare Enterprise <span>Vault</span></h1>
+      <p class="lead"><b>Két sắt Lưu trữ File lớn Chuyên ngành đặt tại Việt Nam</b> — Tối ưu hóa chi phí đầu tư bằng hạ tầng lưu trữ sẵn có, kết hợp khác biệt hóa sâu về quy trình nghiệp vụ (Workflow) cho khối Nhà nước và doanh nghiệp đặc thù.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+        <a href="#s2" style="background:var(--copper);color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;text-decoration:none;font-size:14.5px">Xem Phạm vi &amp; Định vị →</a>
+        <a href="#s11" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);padding:10px 18px;border-radius:999px;font-weight:600;text-decoration:none;font-size:14.5px">Lộ trình Đầu tư 3T–2N</a>
+        <a class="info-only" href="#s15" style="background:#d99a26;color:#141c1b;padding:10px 16px;border-radius:999px;font-weight:800;text-decoration:none;font-size:13.5px">HDSD &amp; Prompt Antigravity →</a>
+      </div>
+      <div class="info-box info-only"><b>[Ghi chú nội bộ ?info=1]</b> Định vị này được thiết kế nhằm dung hòa hai yêu cầu cốt lõi sau buổi họp 22/12/2026: tính khả thi, ít tốn kém đầu tư, tận dụng hạ tầng Fshare dư thừa (<b>Anh Sơn</b>) và tính khác biệt nghiệp vụ sâu, có quy mô thị trường &amp; lộ trình 3T–2N rõ ràng (<b>Sếp Chu Thế Anh</b>).</div>
+    </div>
+    <div class="cover-art">
+      <div style="font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--copper-b);font-weight:800;margin-bottom:10px">Kiến trúc Két sắt Hợp nhất 4 Lớp</div>
+      <div class="arch-mini">
+        <div class="arch-box" style="background:rgba(255,255,255,.12);color:#fff">L4 · Truy cập Đa nền tảng<span>PC 50GB+ · Web · Mobile · S3/SFTP</span></div>
+        <div class="arch-box" style="background:var(--copper);color:#fff">L3 · 4 Workflow Đặc thù<span>Media · BIM · DICOM · Nhà nước</span></div>
+        <div class="arch-box" style="background:var(--emerald);color:#fff">L2 · Két sắt Bảo mật (Không Public Share)<span>RBAC · Audit · WORM · BYOK Option</span></div>
+        <div class="arch-box" style="background:#041a19;color:#b8d4cf;border:1px solid rgba(255,255,255,.18)">L1 · Hạ tầng FTI / Fshare tại Việt Nam<span>GĐ1: Hạ tầng sẵn có · GĐ2: 4 DC Tier III</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-kpis">
+    <div class="hero-kpi"><b>500 Triệu</b><span>Tổng CAPEX 6 tháng đầu trước Gate Q2/2027</span></div>
+    <div class="hero-kpi"><b>4 Workflow</b><span>Truyền hình · BIM/SX · Y tế · Nhà nước</span></div>
+    <div class="hero-kpi"><b>15,95 Tỷ</b><span>Mục tiêu ARR cuối Năm 2 (160 KH · 3,0 PB)</span></div>
+    <div class="hero-kpi"><b>Tháng 16</b><span>Điểm hòa vốn vận hành (~100 KH)</span></div>
+  </div>
+  <div class="slide-foot"><span>Fshare Enterprise Vault · Phương án Kinh doanh B2B</span><span class="nav-links">Dùng phím ← → hoặc <a href="#s2">Trang tiếp →</a></span></div>
+</section>
+
+<!-- SLIDE 2: RESOLVING 3 SCOPE DECISIONS -->
+<section class="slide" id="s2" data-p="1" data-t="Chốt 3 ranh giới kiến trúc & phạm vi">
+  <div class="kicker">Phần 1 · Định vị &amp; Phạm vi</div>
+  <h2>Chốt dứt điểm 3 ranh giới kiến trúc và phạm vi sản phẩm</h2>
+  <p class="lead">Thiết lập phạm vi thống nhất: loại bỏ tính năng gây xung đột bản chất bảo mật hoặc tốn vốn ở GĐ1, tập trung tối đa vào lợi thế cốt lõi và hàng rào nghiệp vụ.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%">Ranh giới cần chốt</th>
+          <th style="width:23%">Hướng Lưu trữ File cơ bản</th>
+          <th style="width:24%">Hướng Nền tảng S3 mở rộng</th>
+          <th style="width:34%">Định vị chốt: Fshare Enterprise Vault (FEV)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>1. Chia sẻ file ngoài tổ chức vs. Két sắt lưu trữ</b></td>
+          <td>Cung cấp link chia sẻ mật khẩu/hết hạn; cạnh tranh trực diện ổ đĩa cộng tác (Google Drive, OneDrive).</td>
+          <td>Loại trừ chia sẻ mở &amp; File Sync-Share vì mâu thuẫn bản chất "két sắt lưu trữ" và kéo theo bài toán cộng tác chỉnh sửa.</td>
+          <td><span class="badge b-cr">Gạt bỏ chia sẻ công khai</span> Chỉ giữ truy xuất định danh RBAC &amp; xuất gói bằng chứng (Evidence Export) duyệt 2 lớp. Không đối đầu mảng cộng tác văn phòng.</td>
+        </tr>
+        <tr>
+          <td><b>2. Gói CDN &amp; Kiểm tra chữ ký số (GĐ1 vs GĐ sau)</b></td>
+          <td>Không tích hợp CDN hay ký số; tập trung truyền tải file 50GB+, Resume, RBAC và Audit Log.</td>
+          <td>Đưa CDN vào lõi &amp; kiểm tra chữ ký số lên bản đầu làm tăng mạnh khối lượng kỹ thuật và nhân sự vận hành.</td>
+          <td><span class="badge b-cp">Loại khỏi GĐ1 (0–6T)</span> Tận dụng tốc độ truyền nội địa sẵn có thay vì tự làm CDN. Chữ ký số &amp; dấu thời gian TSA kết nối qua đối tác CA từ Mốc 3–4 cho khối Nhà nước.</td>
+        </tr>
+        <tr>
+          <td><b>3. Phạm vi ngành Y tế (Ảnh DICOM / PACS)</b></td>
+          <td>Đưa ngành Y tế (ảnh DICOM, bệnh án số 2–10 TB) vào nhóm ngành mục tiêu có nhu cầu thực tế cao.</td>
+          <td>Loại trừ vì tích hợp sâu PACS/HIS và xây dựng trình xem ảnh y tế chuyên dụng có độ phức tạp rất cao.</td>
+          <td><span class="badge b-em">Giữ nhưng thu hẹp vai trò</span> Không tự viết phần mềm PACS/Viewer; định vị là <b>Kho Lưu trữ Bất biến dài hạn 10–30 năm</b> nhận dữ liệu từ PACS qua S3/SFTP.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card side-em"><h3>Tính khả thi &amp; Kỷ luật vốn</h3><p class="sm">Tận dụng hạ tầng lưu trữ sẵn có trong 6 tháng đầu; không dàn trải đầu tư; Mã hóa tự giữ khóa (BYOK) triển khai dạng Add-on tùy chọn.</p></div>
+    <div class="card side-cp"><h3>Khác biệt hóa Nghiệp vụ sâu</h3><p class="sm">Đánh thẳng vào khối Nhà nước &amp; các ngành file nặng bằng 4 Workflow đặc thù tích hợp phân quyền RBAC, Audit Log và truy cập PC/Web/Mobile.</p></div>
+    <div class="card side-cr"><h3>Nguyên tắc "Không làm" GĐ1</h3><p class="sm">Không làm ổ đĩa cộng tác văn phòng, không tự xây CDN, không làm PACS Viewer, không tiếp nhận dữ liệu bí mật nhà nước (mức D).</p></div>
+  </div>
+  <div class="info-box info-only"><b>[Đối chiếu nội bộ ?info=1]</b> Cột "Lưu trữ File cơ bản" tương ứng file <i>Định hướng sp Fshare Storage B2B_21.12.26.xlsx</i> (Anh Sơn); cột "Nền tảng S3 mở rộng" tương ứng bộ hồ sơ <i>Fshare_next_v3.xlsx</i> &amp; 2 file HTML (Tuấn SIS). Chốt phạm vi này giúp vừa giữ chi phí nhẹ theo Anh Sơn, vừa tạo khác biệt cho khối Nhà nước &amp; Medic/ANTV theo Sếp Chu Thế Anh.</div>
+  <div class="slide-foot"><span>Fshare Enterprise Vault · Phần 1</span><span class="nav-links"><a href="#s1">← Trước</a> · <a href="#s3">Tiếp →</a></span></div>
+</section>
+
+<!-- SLIDE 3: FTI ADVANTAGES & MULTI-PLATFORM -->
+<section class="slide" id="s3" data-p="1" data-t="Thế mạnh FTI/Fshare & Đa nền tảng">
+  <div class="kicker">Phần 1 · Lợi thế cạnh tranh</div>
+  <h2>Thế mạnh nền tảng Fshare/FTI &amp; Trải nghiệm Đa nền tảng</h2>
+  <p class="lead">Tốc độ truyền file siêu nặng nội địa kết hợp 4 Data Center Tier III là nền tảng hạ tầng mà các giải pháp quốc tế khó vượt qua tại Việt Nam.</p>
+  <div class="grid g12">
+    <div class="grid g2">
+      <div class="card accent-em">
+        <span class="badge b-em">Hạ tầng chủ quyền</span>
+        <div class="kpi-val" style="color:var(--emerald)">4 DC Tier III</div>
+        <p class="sm"><b>FPT Fornix HN01, HN02, HCM01, HCM02</b> (&gt;17.000 m², &gt;7.000 racks, uptime công bố ≥99,982%). Dữ liệu, metadata và log đặt 100% tại Việt Nam.</p>
+      </div>
+      <div class="card accent-cp">
+        <span class="badge b-cp">Truyền file siêu nặng</span>
+        <div class="kpi-val" style="color:var(--copper)">100 MB/s</div>
+        <p class="sm">Lõi truyền tải file 50 GB+ (công bố Fshare/Fstorage), kết nối VNNIC/ISP nội địa &amp; peering quốc tế 400G; hỗ trợ <b>Resume Upload/Download</b> ổn định.</p>
+      </div>
+      <div class="card accent-in">
+        <span class="badge b-in">Mã hóa Option (BYOK)</span>
+        <h3 style="margin-top:4px">Tùy chọn 2 cấp độ khóa</h3>
+        <p class="sm"><b>Chuẩn:</b> TLS + AES-256 do FTI quản trị khóa (dễ Recovery).<br><b>Option (+50k/TB):</b> Khách hàng tự giữ khóa (BYOK/Client-side), kèm điều khoản miễn trừ rủi ro mất khóa.</p>
+      </div>
+      <div class="card accent-cr">
+        <span class="badge b-cr">Zero Public Share</span>
+        <h3 style="margin-top:4px">Két sắt kiểm soát chặt chẽ</h3>
+        <p class="sm">Tắt hoàn toàn link chia sẻ mở (Block Public Access). Truy xuất bắt buộc định danh RBAC/SSO, ghi Audit Log 100% &amp; khóa WORM chống ransomware.</p>
+      </div>
+    </div>
+    <div class="card dark-box" style="display:flex;flex-direction:column;justify-content:space-between">
+      <div>
+        <span class="badge b-cp" style="background:rgba(245,166,98,.2);color:var(--copper-b);border-color:rgba(245,166,98,.4)">Kiến trúc Trải nghiệm Đa nền tảng</span>
+        <h3 style="margin-top:10px;font-size:20px">Phân tách vai trò PC · Web · Mobile cho file 50 GB+</h3>
+        <p class="sm" style="color:#c4dad6;margin-top:4px">Không ép tải file 50 GB lên điện thoại — tối ưu đúng tác vụ nghiệp vụ trên từng thiết bị:</p>
+        <div style="display:grid;gap:10px;margin-top:14px">
+          <div style="background:rgba(255,255,255,.08);padding:11px 13px;border-radius:10px;border-left:4px solid var(--copper-b)">
+            <b>1. App PC (Windows/macOS Vault Agent)</b>
+            <div class="xs" style="color:#d2e5e2;margin-top:2px">Chuyên tải lên/xuống file 10–300 GB đa luồng, Resume tự động, kiểm tra SHA-256 và đồng bộ thư mục dự án.</div>
+          </div>
+          <div style="background:rgba(255,255,255,.08);padding:11px 13px;border-radius:10px;border-left:4px solid #4ad9b8">
+            <b>2. Web Portal (Quản trị &amp; Tra cứu)</b>
+            <div class="xs" style="color:#d2e5e2;margin-top:2px">Cấu hình RBAC, SSO, Quota theo phòng ban, Dashboard giám sát, tra cứu Audit Log và xem trước bản nhẹ (proxy preview).</div>
+          </div>
+          <div style="background:rgba(255,255,255,.08);padding:11px 13px;border-radius:10px;border-left:4px solid #7ab3ff">
+            <b>3. Mobile App (Phê duyệt &amp; Tác nghiệp hiện trường)</b>
+            <div class="xs" style="color:#d2e5e2;margin-top:2px">Lãnh đạo phê duyệt khóa/xuất hồ sơ từ xa; Phóng viên/Kỹ sư đẩy ảnh &amp; video hiện trường trực tiếp về két sắt; xem proxy có watermark.</div>
+          </div>
+        </div>
+      </div>
+      <div class="xs" style="color:#9ab8b3;margin-top:12px;padding-top:8px;border-top:1px solid rgba(255,255,255,.14)">Tích hợp hệ thống: S3 API &amp; SFTP Gateway cho Veeam, PACS/HIS, ERP.</div>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Fshare Enterprise Vault · Phần 1</span><span class="nav-links"><a href="#s2">← Trước</a> · <a href="#s4">Tiếp →</a></span></div>
+</section>
+
+<!-- SLIDE 4: ARCHITECTURE -->
+<section class="slide" id="s4" data-p="2" data-t="Kiến trúc Một lõi - Bốn nghiệp vụ">
+  <div class="kicker">Phần 2 · Sản phẩm &amp; Nghiệp vụ</div>
+  <h2>Kiến trúc tinh gọn: Một nền tảng lõi — Bốn gói nghiệp vụ</h2>
+  <p class="lead">Tối ưu chi phí đầu tư bằng cách dùng chung hoàn toàn tầng hạ tầng và bảo mật; chỉ tùy biến lớp quy trình nghiệp vụ theo từng ngành.</p>
+  <div class="layer-stack">
+    <div class="layer-row" style="border-color:var(--indigo);background:var(--indigo-t)">
+      <h4 style="color:var(--indigo)">Tầng 4 · Kênh truy cập &amp; Kết nối nguồn <span>Đa nền tảng &amp; Chuẩn mở</span></h4>
+      <div class="pill-list">
+        <span class="pill">PC Vault Agent (50GB+ &amp; Resume)</span><span class="pill">Web Workspace &amp; Admin Portal</span><span class="pill">Mobile Approval &amp; Field Upload</span><span class="pill">S3-Compatible API</span><span class="pill">SFTP Gateway</span><span class="pill">REST API (PACS/ERP)</span>
+      </div>
+    </div>
+    <div class="layer-row" style="border-color:var(--copper);background:var(--copper-t)">
+      <h4 style="color:var(--copper)">Tầng 3 · Bốn gói Workflow Đặc thù (Đóng gói giá trị khác biệt) <span>5 Nhóm dữ liệu trọng tâm</span></h4>
+      <div class="grid g4" style="gap:10px">
+        <div class="card" style="padding:10px 12px"><b>1. Media &amp; Truyền hình</b><p class="xs">Ingest 4K/8K → Proxy duyệt → Khóa Master WORM</p></div>
+        <div class="card" style="padding:10px 12px"><b>2. Kiến trúc BIM &amp; SX</b><p class="xs">Cấu trúc dự án → Versioning → Khóa hoàn công</p></div>
+        <div class="card" style="padding:10px 12px"><b>3. Y tế DICOM Archive</b><p class="xs">Nhận tự động PACS → Lưu lạnh 10–30 năm (TT 33)</p></div>
+        <div class="card" style="padding:10px 12px"><b>4. Nhà nước &amp; Backup</b><p class="xs">Immutable Backup (Veeam) → Kho số NĐ 113 + OCR</p></div>
+      </div>
+    </div>
+    <div class="layer-row" style="border-color:var(--emerald);background:var(--emerald-t)">
+      <h4 style="color:var(--emerald)">Tầng 2 · Lõi Két sắt Bảo mật &amp; Quản trị dùng chung <span>Xây một lần, dùng cho mọi gói</span></h4>
+      <div class="pill-list">
+        <span class="pill">RBAC &amp; SSO (SAML/OIDC)</span><span class="pill">Audit Log bất biến &amp; SIEM</span><span class="pill">Object Lock (WORM) &amp; Retention</span><span class="pill">Dashboard Quota &amp; Billing</span><span class="pill">SHA-256 Integrity &amp; Evidence Export</span><span class="pill" style="background:var(--copper);color:#fff;border-color:var(--copper)">Mã hóa BYOK (Add-on Option)</span>
+      </div>
+    </div>
+    <div class="layer-row" style="background:var(--forest);color:#fff;border-color:var(--forest)">
+      <h4 style="color:var(--copper-b)">Tầng 1 · Hạ tầng lưu trữ phân kỳ theo vốn đầu tư <span>Pay-as-you-grow</span></h4>
+      <div class="grid g2" style="gap:10px">
+        <div style="background:rgba(255,255,255,.08);padding:9px 12px;border-radius:8px;font-size:13.5px"><b>GĐ 0–6 Tháng (Mốc 1–2):</b> Tận dụng 300–600 TB dung lượng Fshare dư thừa (0 đ CAPEX mua mới storage).</div>
+        <div style="background:rgba(255,255,255,.08);padding:9px 12px;border-radius:8px;font-size:13.5px"><b>GĐ 6–24 Tháng (Mốc 3–4):</b> Cụm Object Storage 2 Site (Fornix HN02 &amp; HCM02), Erasure Coding 4+2, Air-gapped DR Vault.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Fshare Enterprise Vault · Phần 2</span><span class="nav-links"><a href="#s3">← Trước</a> · <a href="#s5">Tiếp →</a></span></div>
+</section>
+
+<!-- SLIDE 5: 4 INTERACTIVE USE CASES -->
+<section class="slide" id="s5" data-p="2" data-t="4 Use Case & Workflow đặc thù">
+  <div class="kicker">Phần 2 · Nghiệp vụ chuyên sâu (Tương tác)</div>
+  <h2>Bốn Use Case &amp; Workflow đặc thù theo ngành</h2>
+  <p class="lead">Bấm chọn từng nhóm khách hàng bên dưới để xem quy trình 4 bước, cơ chế phân quyền RBAC, Audit Log và lợi thế triển khai của Fshare/FTI.</p>
+  <div class="tab-bar" id="ucTabs">
+    <button class="tab-btn active" data-uc="media">1. Truyền hình &amp; Media</button>
+    <button class="tab-btn" data-uc="bim">2. Kiến trúc BIM &amp; Sản xuất</button>
+    <button class="tab-btn" data-uc="med">3. Y tế DICOM Archive</button>
+    <button class="tab-btn" data-uc="gov">4. Khối Nhà nước &amp; Backup Vault</button>
+  </div>
+  <div id="ucPanel" class="card" style="flex:1;display:flex;flex-direction:column;justify-content:space-between"></div>
+  <div class="info-box info-only"><b>[Ghi chú tín hiệu sớm ?info=1]</b> 4 Use Case này bám sát 5 nhóm nghiệp vụ đã lọc trong cuộc họp 22/12 (Nhóm 7, 9, 10, 12, 13) kết hợp 5 ngành file lớn trong Excel Anh Sơn và các đơn vị đã có tín hiệu đặt hàng thực tế (Truyền hình ANTV, hệ thống Y tế Medic, khối Kiến trúc).</div>
+  <div class="slide-foot"><span>Fshare Enterprise Vault · Phần 2</span><span class="nav-links"><a href="#s4">← Trước</a> · <a href="#s6">Tiếp →</a></span></div>
+</section>
+
+<!-- SLIDE 6: REGULATORY DRIVERS -->
+<section class="slide" id="s6" data-p="2" data-t="Động lực pháp lý 2025-2026">
+  <div class="kicker">Phần 2 · Lực đẩy thị trường Nhà nước &amp; Chuyên ngành</div>
+  <h2>Bốn cú hích pháp lý 2025–2026 biến lưu trữ từ "Nên có" thành "Bắt buộc"</h2>
+  <p class="lead">Khối Nhà nước, Y tế và Xây dựng đang bước vào chu kỳ tuân thủ mới, tạo lợi thế rõ rệt cho nhà cung cấp hạ tầng nội địa như FTI.</p>
+  <div class="grid g2">
+    <div class="card accent-em">
+      <span class="badge b-em">Hiệu lực 01/07/2025 &amp; 21/07/2025</span>
+      <h3 style="margin-top:6px">Luật Lưu trữ 33/2024/QH15 &amp; Nghị định 113/2025/NĐ-CP</h3>
+      <ul class="clean">
+        <li>Phân 4 cấp độ Kho lưu trữ số: Cấp độ 3 (30–60 TB) yêu cầu có <b>DC + DR độc lập + Hệ thống dự phòng RR</b>.</li>
+        <li>Mở hành lang cho doanh nghiệp cung cấp dịch vụ lưu trữ khi đạt <b>Giấy chứng nhận đủ điều kiện</b> (có nhân sự chứng chỉ hành nghề lưu trữ &amp; bảo vệ vật lý 24/7).</li>
+      </ul>
+    </div>
+    <div class="card accent-cp">
+      <span class="badge b-cp">Hiệu lực 01/01/2026 &amp; Giữa 2026</span>
+      <h3 style="margin-top:6px">Luật Bảo vệ DLCN 91/2025 &amp; Luật An ninh mạng 116/2025</h3>
+      <ul class="clean">
+        <li>Nghị định 356/2025 &amp; Luật Dữ liệu 60/2024 siết chặt chuyển dữ liệu cá nhân nhạy cảm và dữ liệu cốt lõi xuyên biên giới.</li>
+        <li>Hạn chế khả năng dùng dịch vụ cloud ngoại giá rẻ (Wasabi, Backblaze) trong các gói thầu cơ quan nhà nước, ngân hàng và y tế.</li>
+      </ul>
+    </div>
+    <div class="card accent-in">
+      <span class="badge b-in">Mốc 01/07/2025 &amp; 01/01/2027</span>
+      <h3 style="margin-top:6px">Thông tư 13/2025 &amp; Thông tư 33/2025/TT-BYT (Y tế)</h3>
+      <ul class="clean">
+        <li>Yêu cầu bệnh viện công/tư <b>không dùng bệnh án giấy từ 01/01/2027</b> (1.265 CSYT đã triển khai EMR đến 9/2026).</li>
+        <li>Bắt buộc lưu ảnh DICOM đi kèm bệnh án tối thiểu <b>10 năm</b> (thường), <b>20 năm</b> (tai nạn/ghép tạng) và <b>30 năm</b> (tử vong) — dung lượng tham khảo ~7 TB/năm/BV.</li>
+      </ul>
+    </div>
+    <div class="card accent-gd">
+      <span class="badge b-gd">GĐ2 Bắt buộc từ năm 2025</span>
+      <h3 style="margin-top:6px">Quyết định 258/QĐ-TTg về Lộ trình áp dụng BIM</h3>
+      <ul class="clean">
+        <li>Từ 2025, bước sang Giai đoạn 2 mở rộng phạm vi công trình bắt buộc áp dụng BIM trong hoạt động đầu tư xây dựng.</li>
+        <li>Kéo theo hàng chục nghìn hồ sơ mô hình 3D (.rvt, .ifc) dung lượng hàng chục GB cần lưu trữ, kiểm soát phiên bản và đóng băng hồ sơ hoàn công.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><b>Lộ trình chứng nhận của FEV để mở khóa thầu công:</b> GĐ1 (0–6T) lập hồ sơ cấp độ ATTT → GĐ2 (6–12T) triển khai <b>ISO 27001</b> &amp; bố trí nhân sự có chứng chỉ hành nghề lưu trữ nộp hồ sơ <b>Giấy chứng nhận dịch vụ lưu trữ (NĐ 113/2025)</b> tại Sở Nội vụ.</div>
+  <div class="slide-foot"><span>Fshare Enterprise Vault · Phần 2</span><span class="nav-links"><a href="#s5">← Trước</a> · <a href="#s7">Tiếp →</a></span></div>
+</section>
+
+<!-- SLIDE 7: MARKET SIZING -->
+<section class="slide" id="s7" data-p="3" data-t="Quy mô thị trường TAM / SAM / SOM">
+  <div class="kicker">Phần 3 · Quy mô thị trường &amp; Định giá</div>
+  <h2>Khung Quy mô thị trường mẫu: 410 Tỷ SAM · Mục tiêu N2 15,95 Tỷ ARR</h2>
+  <p class="lead">Ước lượng bottom-up dựa trên thống kê Việt Nam 2025–2026 (<b>TAM = N × p_need × TB × 12 × Giá</b>). Các hệ số tỷ lệ nhu cầu là giả định mẫu cần xác thực qua 10–15 phỏng vấn KH.</p>
+  <div class="grid g3" style="margin-bottom:12px">
+    <div class="card accent-in" style="padding:12px 16px"><span class="xs">TAM (Tổng thị trường 6 ngành)</span><div class="kpi-val" style="color:var(--indigo)">1.427,1 Tỷ</div><span class="xs">~56,0 triệu USD/năm · 267,8 PB</span></div>
+    <div class="card accent-em" style="padding:12px 16px"><span class="xs">SAM (Thị trường khả dụng Cloud VN)</span><div class="kpi-val" style="color:var(--emerald)">410,0 Tỷ</div><span class="xs">~16,1 triệu USD/năm · 4.880 tổ chức</span></div>
+    <div class="card accent-cp" style="padding:12px 16px"><span class="xs">SOM Mục tiêu cuối Năm 2 (3,89% SAM)</span><div class="kpi-val" style="color:var(--copper)">15,95 Tỷ ARR</div><span class="xs">160 KH · 3.002 TB (~3,0 PB) · ARPU 8,3 tr/T</span></div>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Phân khúc mục tiêu</th>
+          <th class="num">ĐV Mục tiêu</th>
+          <th class="num">TB / ĐV</th>
+          <th class="num">TAM (Tỷ/N)</th>
+          <th class="num">SAM (Tỷ/N)</th>
+          <th class="num">SOM N2 (KH)</th>
+          <th class="num">SOM N2 (TB)</th>
+          <th class="num">ARR N2 (Tỷ)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hl-row"><td>1. Truyền hình, Media &amp; Agency <span class="badge b-cp">Mũi nhọn</span></td><td class="num">1.800</td><td class="num">25</td><td class="num">237,6</td><td class="num">83,2</td><td class="num">35</td><td class="num">875</td><td class="num">4,62</td></tr>
+        <tr class="hl-row"><td>5. Cơ quan Nhà nước, ĐVSNCL &amp; DNNN <span class="badge b-cp">Mũi nhọn</span></td><td class="num">2.100</td><td class="num">25</td><td class="num">283,5</td><td class="num">70,9</td><td class="num">29</td><td class="num">725</td><td class="num">3,92</td></tr>
+        <tr class="hl-row"><td>2. Kiến trúc, Xây dựng &amp; BIM (QĐ 258) <span class="badge b-cp">Mũi nhọn</span></td><td class="num">5.500</td><td class="num">12</td><td class="num">364,3</td><td class="num">109,3</td><td class="num">46</td><td class="num">552</td><td class="num">3,05</td></tr>
+        <tr><td>4. Y tế: Bệnh viện (1.645 BV · TT 13 &amp; 33)</td><td class="num">1.316</td><td class="num">30</td><td class="num">199,0</td><td class="num">59,7</td><td class="num">18</td><td class="num">540</td><td class="num">2,72</td></tr>
+        <tr><td>3. Sản xuất, Cơ khí &amp; Kỹ thuật (CAD/CAM)</td><td class="num">6.000</td><td class="num">10</td><td class="num">316,8</td><td class="num">79,2</td><td class="num">27</td><td class="num">270</td><td class="num">1,43</td></tr>
+        <tr><td>6. Giáo dục ĐH/Đào tạo &amp; Bổ trợ</td><td class="num">600</td><td class="num">8</td><td class="num">25,9</td><td class="num">7,8</td><td class="num">5</td><td class="num">40</td><td class="num">0,22</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="xs" style="margin-top:8px"><b>Lưu ý kiểm chứng:</b> Điểm neo thực tế: 859.048 DN hoạt động (Cục Thống kê 7/2026), 1.645 BV (Bộ Y tế), 34 đài ĐP + 22 ĐV VTV, 68 DNNN trọng điểm (Công điện 191). Tỷ lệ sẵn sàng cloud (25–35%) là <i>giả định mẫu</i> cần khối Kinh doanh kiểm chứng qua 10–15 cuộc phỏng vấn thực địa trong giai đoạn đầu.</p>
+  <div class="info-box info-only"><b>[Đầu mối khảo sát nội bộ ?info=1]</b> Minh và Anh Tuấn KD chủ trì thực hiện 10–15 phỏng vấn CIO/Trưởng CNTT tại các đơn vị mục tiêu (ưu tiên ANTV, Medic, nhóm Kiến trúc BIM) để cập nhật lại hệ số <i>p_need</i> và <i>r_cloud</i> trước Cổng Q2/2027.</div>
+  <div class="slide-foot"><span>Fshare Enterprise Vault · Phần 3</span><span class="nav-links"><a href="#s6">← Trước</a> · <a href="#s8">Tiếp →</a></span></div>
+</section>
+
+<!-- SLIDE 8: COMPETITOR BENCHMARK & NAS TCO -->
+<section class="slide" id="s8" data-p="3" data-t="So sánh giá đối thủ & TCO NAS">
+  <div class="kicker">Phần 3 · So sánh cạnh tranh</div>
+  <h2>Lợi thế giá 48%–67% trước Cloud nội địa lớn &amp; Ngang TCO NAS 2-Site</h2>
+  <p class="lead">Chuẩn hóa theo kịch bản thực tế <b>1 TB lưu trữ + 1 TB tải ra/tháng</b> (khảo sát 10–12/2026, chưa VAT) và tổng chi phí sở hữu 3 năm cho gói 20 TB.</p>
+  <div class="tab-bar" id="compTabs">
+    <button class="tab-btn active" data-cf="all">Tất cả đối thủ (1 TB + 1× Egress)</button>
+    <button class="tab-btn" data-cf="vn">Chỉ Cloud nội địa VN</button>
+    <button class="tab-btn" data-cf="tco">So sánh TCO 3 năm (20 TB: FEV vs NAS)</button>
+  </div>
+  <div class="card" id="compChartBox" style="flex:1"></div>
+  <div class="callout"><b>Đánh trúng "nỗi đau phí ẩn":</b> Nhiều hãng Cloud VN lớn tính riêng phí Egress 150–280 đ/GB khiến tổng chi phí thực tế lên 730k–1.150k/TB/tháng. <b>FEV (380k/TB) gộp sẵn 2× Egress</b> giúp khách hàng dự toán cố định; còn Microsoft 365 Extra Storage tham chiếu tới ~5,22 triệu/TB/tháng.</div>
+  <div class="slide-foot"><span>Fshare Enterprise Vault · Phần 3</span><span class="nav-links"><a href="#s7">← Trước</a> · <a href="#s9">Tiếp →</a></span></div>
+</section>
+
+<!-- SLIDE 9: PRICING STRUCTURE -->
+<section class="slide" id="s9" data-p="3" data-t="Khung giá Fshare Enterprise Vault">
+  <div class="kicker">Phần 3 · Chiến lược định giá</div>
+  <h2>Khung giá 3 gói trọn gói + Add-on Option tối ưu biên lợi nhuận</h2>
+  <p class="lead">Đơn giản, minh bạch, miễn phí 100% tải lên và gộp sẵn lưu lượng tải ra gấp 2 lần dung lượng; bán riêng bảo mật nâng cao để mở rộng ARPU.</p>
+  <div class="grid g3">
+    <div class="card accent-in" style="display:flex;flex-direction:column;justify-content:space-between">
+      <div>
+        <span class="badge b-in">Cửa vào SME chuyên ngành</span>
+        <h3 style="margin-top:8px;font-size:21px">FEV Business</h3>
+        <div class="kpi-val" style="color:var(--indigo)">450.000 đ<span style="font-size:14px;font-weight:600;color:var(--mute)"> /TB/tháng</span></div>
+        <p class="xs">Quy mô: 2 – 10 TB (Tối thiểu 900k/tháng)</p>
+        <ul class="clean">
+          <li>Upload/Download 50 GB+ &amp; Resume (PC Agent)</li>
+          <li>Truy cập Web Portal &amp; Mobile App</li>
+          <li>Phân quyền RBAC 3 cấp + Audit Log 12 tháng</li>
+          <li>Mã hóa chuẩn AES-256 (FTI quản trị khóa)</li>
+          <li>Miễn phí Upload + Gộp sẵn <b>2× Egress</b></li>
+        </ul>
+      </div>
+      <div class="xs" style="margin-top:12px;padding-top:8px;border-top:1px solid var(--line)"><b>Mục tiêu:</b> Studio nhỏ, VP Kiến trúc, Phòng khám.</div>
+    </div>
+
+    <div class="card accent-em" style="border-width:2px;border-color:var(--emerald);background:linear-gradient(180deg,#f6fcfb,#fff);display:flex;flex-direction:column;justify-content:space-between">
+      <div>
+        <span class="badge b-em">Gói chủ lực · Tạo khác biệt</span>
+        <h3 style="margin-top:8px;font-size:21px">FEV Industry Pro</h3>
+        <div class="kpi-val" style="color:var(--emerald)">380.000 đ<span style="font-size:14px;font-weight:600;color:var(--mute)"> /TB/tháng</span></div>
+        <p class="xs">Quy mô: 11 – 50 TB (VD: 20 TB = 7,6 tr/tháng)</p>
+        <ul class="clean">
+          <li>Toàn bộ tính năng gói Business</li>
+          <li><b>Tặng kèm 1 Workflow chuyên ngành</b> (Media / BIM / DICOM Archive / Backup)</li>
+          <li><b>S3 Object Lock (WORM)</b> chống ransomware</li>
+          <li>Đăng nhập SSO (SAML/OIDC) &amp; xuất Log SIEM</li>
+          <li>Hỗ trợ tích hợp S3/SFTP (Veeam, PACS)</li>
+        </ul>
+      </div>
+      <div class="xs" style="margin-top:12px;padding-top:8px;border-top:1px solid var(--line)"><b>Mục tiêu:</b> Đài địa phương, Tổng thầu BIM, Bệnh viện tỉnh.</div>
+    </div>
+
+    <div class="card accent-cp" style="display:flex;flex-direction:column;justify-content:space-between">
+      <div>
+        <span class="badge b-cp">Khối Nhà nước &amp; Tập đoàn</span>
+        <h3 style="margin-top:8px;font-size:21px">FEV Gov &amp; Enterprise</h3>
+        <div class="kpi-val" style="color:var(--copper)">320.000 đ<span style="font-size:14px;font-weight:600;color:var(--mute)"> /TB/tháng</span></div>
+        <p class="xs">Quy mô: &gt; 50 TB (Chiết khấu 10–15% khi ký 2–3 năm)</p>
+        <ul class="clean">
+          <li>Toàn bộ tính năng gói Industry Pro</li>
+          <li>Vùng lưu trữ &amp; Namespace tách biệt riêng</li>
+          <li>Cam kết SLA định lượng có chế tài (Service Credit)</li>
+          <li>Hồ sơ tuân thủ <b>NĐ 113/2025</b> &amp; Hỗ trợ đấu thầu</li>
+          <li>Dịch vụ di chuyển dữ liệu (Data Migration) tận nơi</li>
+        </ul>
+      </div>
+      <div class="xs" style="margin-top:12px;padding-top:8px;border-top:1px solid var(--line)"><b>Mục tiêu:</b> Đài TW, 68 DNNN, Sở/Ngành, Bệnh viện TW.</div>
+    </div>
+  </div>
+  <div class="card dark-box" style="margin-top:12px;padding:13px 18px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+      <div><b>Gói Tùy chọn (Add-on Options) — Đẩy ARPU pha trộn lên ~440k/TB/tháng:</b></div>
+      <div class="pill-list">
+        <span class="badge b-cp" style="background:var(--copper);color:#fff;padding:5px 11px">Mã hóa BYOK / Tự giữ khóa: +50.000 đ/TB</span>
+        <span class="badge b-em" style="background:var(--emerald);color:#fff;padding:5px 11px">Multi-site DR / Air-gapped Vault: +120.000 đ/TB</span>
+        <span class="badge b-in" style="background:#3a5f94;color:#fff;padding:5px 11px">OCR Tiếng Việt &amp; TSA (GĐ3–4): Theo gói đối tác</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Fshare Enterprise Vault · Phần 3</span><span class="nav-links"><a href="#s8">← Trước</a> · <a href="#s10">Tiếp →</a></span></div>
+</section>
+
+<!-- SLIDE 10: BUSINESS MODEL CANVAS -->
+<section class="slide" id="s10" data-p="4" data-t="Business Model Canvas">
+  <div class="kicker">Phần 4 · Kế hoạch kinh doanh &amp; Đầu tư</div>
+  <h2>Business Model Canvas tinh gọn (Đòn bẩy hệ sinh thái FTI)</h2>
+  <p class="lead">Tối ưu cấu trúc chi phí bằng cách dùng chung đội ngũ bán hàng B2B, vận hành NOC 24/7 và hạ tầng sẵn có của FTI/Fshare.</p>
+  <div class="bmc" style="flex:1">
+    <div class="bmc-cell">
+      <h4>1. Đối tác chính</h4>
+      <ul class="clean">
+        <li><b>Nội bộ:</b> FTI DC, FTI Sales B2B, FPT IS (thầu Chính phủ/Y tế).</li>
+        <li><b>Kỹ thuật:</b> Hãng Backup (Veeam), hãng PACS/HIS, phần mềm BIM.</li>
+        <li><b>GĐ3–4:</b> Đối tác OCR tiếng Việt &amp; CA/TSA (NĐ 23/2025).</li>
+      </ul>
+    </div>
+    <div class="bmc-cell">
+      <h4>2. Hoạt động chính</h4>
+      <ul class="clean">
+        <li>Đóng gói PC Agent 50GB+, RBAC, Audit Log &amp; 4 Workflow trên lõi Fshare.</li>
+        <li>PoC tương thích S3/Veeam &amp; PACS.</li>
+        <li>Chứng nhận ISO 27001 &amp; Giấy phép dịch vụ lưu trữ (NĐ 113/2025).</li>
+      </ul>
+    </div>
+    <div class="bmc-cell" style="border-top-color:var(--emerald);background:#f7fcfa">
+      <h4 style="color:var(--emerald)">3. Giải pháp giá trị</h4>
+      <ul class="clean">
+        <li><b>Két sắt File lớn</b> (50 GB+, tới 100 MB/s, Resume).</li>
+        <li><b>4 Workflow chuyên ngành</b> + PC/Web/Mobile.</li>
+        <li><b>100% Data Residency VN</b> + WORM chống ransomware.</li>
+        <li>Giá rẻ hơn 48–67% Cloud lớn, 0 phí ẩn Egress.</li>
+      </ul>
+    </div>
+    <div class="bmc-cell">
+      <h4>4. Quan hệ KH &amp; Kênh</h4>
+      <ul class="clean">
+        <li><b>Kênh chính:</b> Đội AM B2B FTI sẵn có (chi hoa hồng, 0 tốn lương cố định sales).</li>
+        <li><b>Kênh phụ:</b> Upsell tệp Fshare VIP công ty; Đối tác SI/PACS.</li>
+        <li><b>Hỗ trợ:</b> PoC 14–30 ngày; NOC 24/7 dùng chung FTI.</li>
+      </ul>
+    </div>
+    <div class="bmc-cell">
+      <h4>5. Phân khúc KH</h4>
+      <ul class="clean">
+        <li>Truyền hình &amp; Media (34 đài ĐP, VTV, Studio).</li>
+        <li>Kiến trúc BIM &amp; Sản xuất kỹ thuật.</li>
+        <li>Y tế (1.645 BV cần lưu DICOM dài hạn).</li>
+        <li>Cơ quan Nhà nước, ĐVSNCL &amp; 68 DNNN trọng điểm.</li>
+      </ul>
+    </div>
+    <div class="bmc-cell bmc-wide" style="border-top-color:var(--copper)">
+      <h4>6. Tài nguyên cốt lõi &amp; 7. Cơ cấu chi phí (Pay-as-you-grow)</h4>
+      <p class="sm"><b>Tận dụng:</b> 300–600 TB Fshare dư thừa (6T đầu), 4 DC Fornix Tier III. <b>Chi phí:</b> 5→10 FTE tinh gọn; CAPEX 6T chỉ 500 tr, chỉ rót 4,0 tỷ CAPEX mở rộng cụm 2 DC từ Mốc 3–4 khi vượt Gate Q2/2027.</p>
+    </div>
+    <div class="bmc-cell bmc-wide3" style="border-top-color:var(--indigo)">
+      <h4 style="color:var(--indigo)">8. Dòng doanh thu (Recurring Revenue)</h4>
+      <p class="sm"><b>(1) Thuê bao TB định kỳ</b> (320k–450k/TB/tháng, ký 12–36T); <b>(2) Add-on biên cao</b> (BYOK +50k/TB, Multi-site DR +120k/TB, OCR/TSA đối tác); <b>(3) Phí Migration</b> dữ liệu từ NAS cũ. Biên lợi nhuận gộp mục tiêu Năm 2: <b>68,6%</b>.</p>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Fshare Enterprise Vault · Phần 4</span><span class="nav-links"><a href="#s9">← Trước</a> · <a href="#s11">Tiếp →</a></span></div>
+</section>
+
+<!-- SLIDE 11: 4-MILESTONE INVESTMENT PLAN -->
+<section class="slide" id="s11" data-p="4" data-t="Lộ trình đầu tư 3T - 6T - 1N - 2N">
+  <div class="kicker">Phần 4 · Kế hoạch đầu tư Stage-Gate</div>
+  <h2>Lộ trình 4 mốc (3T – 6T – 1N – 2N): Rủi ro thấp, hòa vốn Tháng 16</h2>
+  <p class="lead">Bấm vào từng mốc để xem trọng tâm triển khai. Quyết định rót vốn lớn chỉ kích hoạt sau khi vượt qua <b>Cổng kiểm định Q2/2027</b>.</p>
+  <div class="ms-grid" id="msCards">
+    <div class="ms-card active" data-ms="0"><div class="ms-tag">Mốc 1 · 0–3 Tháng (Q1/2027)</div><h3>PoC &amp; Pilot 0đ Storage</h3><p class="xs">5 FTE · CAPEX <b>120 tr</b> · 8 KH Pilot · Dùng 300–500 TB Fshare dư thừa.</p></div>
+    <div class="ms-card gate" data-ms="1"><div class="ms-tag" style="color:var(--copper)">Mốc 2 · 3–6 Tháng (Q2/2027) ★ GATE</div><h3>Cổng Thương mại Q2/2027</h3><p class="xs">6 FTE · CAPEX <b>380 tr</b> · 25 KH · 380 TB · ARR <b>1,74 tỷ</b>.</p></div>
+    <div class="ms-card" data-ms="2"><div class="ms-tag">Mốc 3 · 6–12 Tháng (H2/2027)</div><h3>Scale &amp; Cụm 2 DC Fornix</h3><p class="xs">8 FTE · CAPEX <b>1,80 tỷ</b> · 75 KH · 1,3 PB · ARR <b>6,48 tỷ</b>.</p></div>
+    <div class="ms-card" data-ms="3"><div class="ms-tag">Mốc 4 · 12–24 Tháng (2028)</div><h3>Mở rộng B2B &amp; Nhà nước</h3><p class="xs">10 FTE · CAPEX <b>2,20 tỷ</b> · 160 KH · 3,0 PB · ARR <b>15,95 tỷ</b>.</p></div>
+  </div>
+  <div class="card" id="msDetail" style="margin-bottom:12px;border-left:5px solid var(--emerald)"></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Chỉ tiêu tài chính (Triệu VNĐ)</th>
+          <th class="num">M1 (0–3T)</th>
+          <th class="num">M2 (3–6T)</th>
+          <th class="num">M3 (6–12T)</th>
+          <th class="num">M4 (12–24T)</th>
+          <th class="num">Tổng 24T</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Đầu tư CAPEX (Hạ tầng/Bản quyền)</td><td class="num">120</td><td class="num">380</td><td class="num">1.800</td><td class="num">2.200</td><td class="num"><b>4.500</b></td></tr>
+        <tr><td>Chi phí OPEX (Nhân sự + DC + Mkt/Cert + Biến phí)</td><td class="num">728</td><td class="num">1.051</td><td class="num">3.444</td><td class="num">10.237</td><td class="num"><b>15.459</b></td></tr>
+        <tr><td>Doanh thu thực nhận / <i>ARR cuối kỳ</i></td><td class="num">27 / <i>336</i></td><td class="num">287 / <i>1.740</i></td><td class="num">2.160 / <i>6.480</i></td><td class="num"><b>11.710</b> / <i><b>15.945</b></i></td><td class="num"><b>14.184</b></td></tr>
+        <tr class="hl-row"><td>EBITDA kỳ / <i>Biên gộp GM%</i></td><td class="num">-701 / <i>-77%</i></td><td class="num">-763 / <i>57%</i></td><td class="num">-1.284 / <i>61%</i></td><td class="num" style="color:var(--emerald)"><b>+1.473</b> / <i><b>69%</b></i></td><td class="num">-1.275</td></tr>
+        <tr><td>Dòng tiền thuần (Net CF) / <i>Lũy kế</i></td><td class="num">-821 / <i>-821</i></td><td class="num">-1.143 / <i><b>-1.964</b></i></td><td class="num">-3.084 / <i>-5.048</i></td><td class="num">-727 / <i>-5.775</i></td><td class="num"><b>Payback: T36</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-foot"><span>Fshare Enterprise Vault · Phần 4</span><span class="nav-links"><a href="#s10">← Trước</a> · <a href="#s12">Tiếp →</a></span></div>
+</section>
+
+<!-- SLIDE 12: 5 DECISIONS & NEXT STEPS -->
+<section class="slide" id="s12" data-p="4" data-t="5 Quyết định cần chốt & Hành động">
+  <div class="kicker">Phần 4 · Chốt chủ trương hành động</div>
+  <h2>Năm quyết định cần phê duyệt để khởi động Q1/2027</h2>
+  <p class="lead">Bấm trực tiếp vào từng mục để đánh dấu đã thống nhất. Toàn bộ ngân sách giai đoạn thử nghiệm được kiểm soát chặt dưới 2 tỷ đồng (CAPEX 500 triệu).</p>
+  <div class="grid" style="gap:10px;margin-bottom:14px" id="decList">
+    <div class="dec-item"><div class="dec-no">01</div><div><b>Chốt định vị Két sắt Chuyên ngành (FEV)</b><div class="xs">Loại bỏ chia sẻ link công khai; Mã hóa BYOK là Add-on Option; Lùi CDN &amp; Chữ ký số sang GĐ sau; Giữ Y tế ở vai trò DICOM Archive.</div></div><div class="dec-box">✓</div></div>
+    <div class="dec-item"><div class="dec-no">02</div><div><b>Cấp phát quỹ hạ tầng Fshare dư thừa (300–500 TB) cho GĐ 0–6 tháng</b><div class="xs">Đưa CAPEX mua mới phần cứng lưu trữ về 0 VNĐ trong giai đoạn PoC &amp; Pilot Q1–Q2/2027.</div></div><div class="dec-box">✓</div></div>
+    <div class="dec-item"><div class="dec-no">03</div><div><b>Phê duyệt ngân sách &amp; đội hình nòng cốt Mốc 1–2 (Q1–Q2/2027)</b><div class="xs">5–6 FTE chuyên trách, CAPEX 500 triệu VNĐ, thiết lập tiêu chí Cổng quyết định Q2/2027 (≥25 KH trả phí &amp; đạt kiểm thử 50 GB+).</div></div><div class="dec-box">✓</div></div>
+    <div class="dec-item"><div class="dec-no">04</div><div><b>Khởi động chiến dịch 10–15 phỏng vấn thực địa &amp; 5–8 khách hàng Pilot</b><div class="xs">Khối Kinh doanh phối hợp AM FTI tiếp cận nhóm tổ chức có tín hiệu sớm (Truyền hình, Y tế, Kiến trúc BIM) để chuẩn hóa số liệu thị trường &amp; giá.</div></div><div class="dec-box">✓</div></div>
+    <div class="dec-item"><div class="dec-no">05</div><div><b>Kích hoạt rà soát Pháp chế (NĐ 113/2025, BYOK &amp; DPA) ngay từ Q1/2027</b><div class="xs">Rà điều kiện Giấy chứng nhận kinh doanh dịch vụ lưu trữ (nhân sự chứng chỉ hành nghề), điều khoản miễn trừ mất khóa BYOK và thời hạn lưu theo ngành.</div></div><div class="dec-box">✓</div></div>
+  </div>
+  <div class="grid g4">
+    <div class="card" style="padding:10px 13px"><span class="badge b-dk">Ban Bảo trợ &amp; Hạ tầng</span><span class="info-only xs" style="font-weight:700;color:var(--copper)"> · Anh Sơn</span><p class="xs" style="margin-top:4px">Bảo trợ dự án, cấp quỹ hạ tầng Fshare dư thừa, duyệt khung kỹ thuật tinh gọn.</p></div>
+    <div class="card" style="padding:10px 13px"><span class="badge b-em">Quản trị Sản phẩm (PM/PO)</span><span class="info-only xs" style="font-weight:700;color:var(--copper)"> · Minh</span><p class="xs" style="margin-top:4px">Chủ trì Business Plan, khảo sát 10–15 KH chuẩn hóa TAM/SAM/Giá, điều phối GTM.</p></div>
+    <div class="card" style="padding:10px 13px"><span class="badge b-cp">Khối Kỹ thuật (SIS)</span><span class="info-only xs" style="font-weight:700;color:var(--copper)"> · Tuấn 30</span><p class="xs" style="margin-top:4px">Chủ trì PoC 50 GB+, Object Lock (Veeam), PC Agent &amp; kiến trúc nâng cấp DC2.</p></div>
+    <div class="card" style="padding:10px 13px"><span class="badge b-in">Kinh doanh B2B &amp; FTI</span><span class="info-only xs" style="font-weight:700;color:var(--copper)"> · Anh Tuấn KD</span><p class="xs" style="margin-top:4px">Khai thác tệp khách hàng mục tiêu, đồng hành Pre-sales chốt 5–8 đơn Pilot đầu tiên.</p></div>
+  </div>
+  <div class="slide-foot"><span>Fshare Enterprise Vault · Kết thúc phương án</span><span class="nav-links"><a href="#s11">← Trước</a> · <a href="#s1" id="endLink">Về trang bìa ↺</a></span></div>
+</section>
+
+<!-- ================= INTERNAL SLIDES (ONLY RENDERED WHEN ?info=1) ================= -->
+
+<!-- SLIDE 13 (INFO ONLY): STAKEHOLDER ALIGNMENT -->
+<section class="slide info-only" id="s13" data-p="5" data-t="[Nội bộ] Đối chiếu quan điểm họp 22/12">
+  <div class="kicker" style="color:var(--gold)">Phần 5 · Thông tin nội bộ (?info=1)</div>
+  <h2>Bối cảnh họp 22/12/2026 &amp; Cách dung hòa quan điểm các bên</h2>
+  <p class="lead">Trang này chỉ hiển thị khi gắn <code>?info=1</code> trên URL để đội ngũ nắm mạch nội bộ trước buổi bảo vệ phương án.</p>
+  <div class="grid g2">
+    <div class="card accent-cp">
+      <span class="badge b-cp">Lãnh đạo phê duyệt · Anh Chu Thế Anh</span>
+      <h3 style="margin-top:6px">Yêu cầu tính khác biệt, thị trường &amp; khối Nhà nước</h3>
+      <ul class="clean">
+        <li>Nhận định bản Excel Anh Sơn quá cơ bản (dễ bị sao chép), còn bản HTML Tuấn 30 lại ôm đồm quá nhiều.</li>
+        <li>Không dàn trải SME; tập trung <b>khối Nhà nước &amp; ngành đặc thù</b> (Y tế/Medic, Kiến trúc, Truyền hình ANTV).</li>
+        <li>Phải có Workflow sâu, phân quyền, Audit Log, truy cập PC/Web/Mobile cho file lớn.</li>
+        <li>Bắt buộc tính toán <b>quy mô thị trường</b>, <b>Business Model Canvas</b> và lộ trình đầu tư <b>3T – 6T – 1N – 2N</b>.</li>
+      </ul>
+    </div>
+    <div class="card accent-em">
+      <span class="badge b-em">Định hướng sản phẩm · Anh Sơn</span>
+      <h3 style="margin-top:6px">Ưu tiên tính khả thi, ít đầu tư &amp; tận dụng hạ tầng</h3>
+      <ul class="clean">
+        <li>Đề cương <i>Định hướng sp Fshare Storage B2B_21.12.26.xlsx</i>: tập trung truyền tải file 50GB+, Resume, 5 ngành ưu tiên, thẩm định thương mại Q2/2027.</li>
+        <li>Không làm hệ thống quá phức tạp tốn vốn; <b>tận dụng dung lượng Fshare dư thừa</b> giai đoạn đầu.</li>
+        <li>Chốt lọc 5 nhóm nghiệp vụ (<b>7, 9, 10, 12, 13</b>); gạt bỏ chia sẻ mở; để <b>Mã hóa là Option</b> kèm cảnh báo rủi ro mất khóa.</li>
+      </ul>
+    </div>
+    <div class="card accent-in">
+      <span class="badge b-in">Kỹ thuật · Tuấn 30 (Tuấn SIS)</span>
+      <h3 style="margin-top:6px">Kiến trúc S3 chuyên sâu &amp; ranh giới "Két sắt"</h3>
+      <ul class="clean">
+        <li>Phản đối chia sẻ file thoải mái vì mâu thuẫn bản chất "két sắt lưu trữ"; tách nhánh cộng tác sang Nextcloud nếu làm sau.</li>
+        <li>Đánh giá tự triển khai được &gt;80% (22 thành phần, Ceph RGW, Keycloak, OpenBao, Object Lock).</li>
+        <li>File <i>s3-platform-ky-thuat.html</i> cảnh báo rõ rủi ro thiếu 3 SRE Ceph production và cần PoC Object Lock với Veeam.</li>
+      </ul>
+    </div>
+    <div class="card accent-gd">
+      <span class="badge b-gd">Kinh doanh &amp; Tổng hợp · Minh &amp; Anh Tuấn KD</span>
+      <h3 style="margin-top:6px">Trọng tâm 2 tuần trước buổi bảo vệ đầu tư</h3>
+      <ul class="clean">
+        <li><b>Minh:</b> Chủ trì khung TAM/SAM/SOM, Business Plan, Canvas 3T–2N, bộ 3 tài liệu trình bày và báo cáo Anh Sơn.</li>
+        <li><b>Anh Tuấn KD:</b> Phối hợp khảo sát nhu cầu thực tế &amp; cơ hội thương mại với AM FTI.</li>
+        <li><b>Mẹo trình bày:</b> Khi gửi hoặc mở chiếu chính thức trước Sếp, dùng URL sạch (không có <code>?info=1</code>) để tập trung 100% vào bài toán sản phẩm &amp; kinh doanh.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Chế độ Nội bộ (?info=1) · Chỉ dùng nội bộ chuẩn bị họp</span><span class="nav-links"><a href="#s12">← Slide 12</a> · <a href="#s14">10 Q&amp;A Phản biện →</a></span></div>
+</section>
+
+<!-- SLIDE 14 (INFO ONLY): 10 TOUGH Q&A -->
+<section class="slide info-only" id="s14" data-p="5" data-t="[Nội bộ] 10 Câu hỏi Phản biện Hóc búa">
+  <div class="kicker" style="color:var(--gold)">Phần 5 · Phản biện trước buổi họp (?info=1)</div>
+  <h2>Bộ 10 Câu hỏi Chất vấn Hóc búa &amp; Phương án Trả lời</h2>
+  <p class="lead">Bấm lọc theo góc nhìn chất vấn và bấm vào từng câu hỏi để mở phương án trả lời chuẩn xác dựa trên dữ liệu đã kiểm chứng.</p>
+  <div class="tab-bar" id="qaTabs">
+    <button class="tab-btn active" data-qf="all">Tất cả (10 câu)</button>
+    <button class="tab-btn" data-qf="cta">Góc nhìn Sếp Thế Anh (Khác biệt · Thị trường · Nhà nước)</button>
+    <button class="tab-btn" data-qf="son">Góc nhìn Anh Sơn (Khả thi · Đầu tư · Hạ tầng Fshare)</button>
+  </div>
+  <div id="qaList" style="flex:1;overflow:auto"></div>
+  <div class="slide-foot"><span>Chế độ Nội bộ (?info=1) · Phòng vệ phản biện</span><span class="nav-links"><a href="#s13">← Trước</a> · <a href="#s15">HDSD &amp; Prompt Antigravity →</a></span></div>
+</section>
+
+<!-- SLIDE 15 (INFO ONLY): HDSD & GOOGLE ANTIGRAVITY WEB GUIDE + PROMPT -->
+<section class="slide info-only" id="s15" data-p="5" data-t="[Nội bộ] HDSD & Prompt Google Antigravity Web">
+  <div class="kicker" style="color:var(--gold)">Phần 5 · HDSD &amp; Chuyển giao Google Antigravity Web (?info=1)</div>
+  <h2>Hướng dẫn sử dụng &amp; Quy trình chuyển sang Google Antigravity Web</h2>
+  <p class="lead">Dùng quy trình 4 bước và bộ Prompt mẫu dưới đây tại <b>antigravity.google.com</b> để nâng cấp thành Bản trình bày + Demo Ứng dụng tương tác như thật kèm HDSD.</p>
+  <div class="grid g12" style="flex:1">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="card accent-em" style="padding:13px 15px">
+        <h3>1. HDSD Bản Slide HTML này</h3>
+        <ul class="clean">
+          <li><b>URL chuẩn trình chiếu:</b> Mở trực tiếp file (không thêm tham số) → chỉ hiển thị 12 slides sạch về sản phẩm &amp; kinh doanh.</li>
+          <li><b>URL nội bộ:</b> Thêm <code>?info=1</code> vào cuối URL để hiện quan điểm họp 22/12, 10 câu Q&amp;A, HDSD và Prompt này.</li>
+          <li><b>Phím tắt:</b> <code>← / →</code> chuyển trang · <code>F</code> toàn màn hình · <code>Ctrl+P</code> xuất PDF A4 ngang.</li>
+        </ul>
+      </div>
+      <div class="card accent-cp" style="padding:13px 15px">
+        <h3>2. Các bước mở Google Antigravity (Bản Web)</h3>
+        <ul class="clean">
+          <li><b>Bước 1 (Vào Web &amp; Tạo Project):</b> Truy cập <code>antigravity.google.com</code> → Đăng nhập Google Account → Sidebar trái bấm <b>New Project</b> chọn chế độ <b>Remote</b> (Remote Agents).</li>
+          <li><b>Bước 2 (Gắn tài liệu):</b> Ở mục <b>Resources</b>, bấm <b>Upload Files</b> (hoặc gắn Google Drive) tải file HTML này + các file Excel/Word gốc.</li>
+          <li><b>Bước 3 (Chọn Model &amp; Quyền):</b> Trong khung chat, chọn Model là <b>Orchestrator</b> (lập kế hoạch + code tối ưu) hoặc <b>Gemini</b> mới nhất; chọn Permission Preset là <b>Request review</b> (để duyệt kế hoạch trước khi chạy).</li>
+          <li><b>Bước 4 (Chạy lệnh &amp; Xem Demo):</b> Gõ <code>/plan</code> kèm Prompt bên phải → Kiểm tra <i>Implementation Plan</i> ở <b>Overview Side Panel</b> → bấm <b>Proceed</b> → Xem trực tiếp trên <b>Interactive Artifact Preview / Remote Browser</b>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card dark-box" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <h3 style="margin:0">3. Bộ Prompt gửi Google Antigravity Web</h3>
+        <button class="copy-btn" id="btnCopyPrompt">📋 Copy Prompt</button>
+      </div>
+      <div class="prompt-box" id="agPromptText">/plan Đóng vai Senior Product Designer &amp; Frontend Architect.
+Dựa trên file HTML đính kèm (Fshare-Enterprise-Vault-Executive-Deck.html) và các tài liệu đính kèm trong Resources, hãy xây dựng một ứng dụng Web hoàn chỉnh (Single-page App hiện đại, responsive, chạy mượt trên trình duyệt) gồm 3 chế độ chuyển đổi trên thanh điều hướng:
+
+1. [BẢN TRÌNH BÀY ĐIỀU HÀNH - EXECUTIVE DECK]:
+- Giữ trọn vẹn toàn bộ nội dung 12 slides sản phẩm/kinh doanh, biểu đồ TAM/SAM/SOM, so sánh giá đối thủ + TCO NAS 20TB, bảng giá 3 gói + Add-on, Business Model Canvas và Lộ trình tài chính 4 mốc (3T-6T-1N-2N).
+- QUY TẮC ẨN/HIỆN BẮT BUỘC (?info=1): Khi mở URL mặc định (không có ?info=1), ẩn và gỡ bỏ hoàn toàn mọi tên nhân sự nội bộ (Anh Thế Anh, Anh Sơn, Tuấn SIS, Minh, Anh Tuấn), quan điểm cuộc họp 22/12, bộ Q&amp;A phản biện và HDSD nội bộ — chỉ hiển thị sạch sẽ nội dung sản phẩm, phương án kinh doanh và nghiệp vụ. Khi URL có ?info=1 mới hiển thị đầy đủ lớp ghi chú nội bộ, 10 Q&amp;A phản biện và HDSD.
+
+2. [DEMO ỨNG DỤNG NHƯ THẬT - INTERACTIVE FEV SIMULATOR]:
+Tạo khu vực Demo mô phỏng trực quan 3 nền tảng của Fshare Enterprise Vault (FEV):
+- Tab A (PC Vault Agent): Mô phỏng kéo-thả upload file lớn 50GB-120GB (video 4K / file Revit BIM), thanh tiến trình tốc độ nội địa ~100 MB/s, nút giả lập "Ngắt mạng" -> "Resume Upload tự động", và xác thực mã băm SHA-256.
+- Tab B (Web Workspace &amp; Admin Portal): Cho phép chọn nhanh 4 Workflow (Truyền hình/Media, Kiến trúc BIM, Y tế DICOM Archive, Nhà nước NĐ 113 &amp; Backup Veeam), đổi vai trò RBAC (Admin/Biên tập/Trưởng ban/Kiểm toán), bật khóa bất biến WORM (Object Lock), chứng minh "Zero Public Share" (chỉ có Evidence Export duyệt 2 lớp), xem Audit Log sinh ra theo thời gian thực khi thao tác, và bật/tắt tùy chọn Mã hóa BYOK (hiện hộp thoại cảnh báo miễn trừ rủi ro mất khóa).
+- Tab C (Mobile Approval &amp; Field Upload): Khung mô phỏng điện thoại cho Lãnh đạo duyệt khóa Master/xuất hồ sơ 1 chạm và Phóng viên/Kỹ sư đẩy ảnh hiện trường gắn metadata về Két sắt.
+
+3. [HƯỚNG DẪN SỬ DỤNG - INTERACTIVE GUIDE]:
+- Tích hợp hướng dẫn sử dụng chi tiết cho người demo (kịch bản bấm demo 5 phút, giải thích từng tính năng nổi bật, phím tắt trình chiếu). Tự động ẩn mục HDSD nội bộ khi không có ?info=1.
+
+Yêu cầu kỹ thuật: Dùng hệ màu Deep Forest Emerald (#072a28), Warm Ivory (#f6f5f0), Copper Amber (#c86416), tuyệt đối không bịa đặt số liệu ngoài tài liệu đính kèm. Lập Implementation Plan trước để tôi duyệt.</div>
+      <div class="xs" style="color:#9ab8b3">Mẹo: Nếu muốn dựng song song cả Deck và Demo App nhanh hơn, có thể gõ <code>/swarm</code> hoặc bật <b>Remote Browser</b> để Antigravity tự bấm kiểm thử các nút Demo.</div>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Chế độ Nội bộ (?info=1) · HDSD &amp; Antigravity</span><span class="nav-links"><a href="#s14">← Trước</a> · <a href="#s1">Về trang bìa ↺</a></span></div>
+</section>
+
+</main>
+
+<script>
+/* ===== Kiểm tra chế độ URL ?info=1 ===== */
+const isInfoMode = new URLSearchParams(location.search).get('info') === '1';
+if (isInfoMode) {
+  document.body.classList.add('info-mode');
+  document.getElementById('endLink').setAttribute('href', '#s13');
+  document.getElementById('endLink').textContent = 'Phần Nội bộ (?info=1) →';
+} else {
+  // Gỡ hoàn toàn mọi phần tử nội bộ ra khỏi DOM ở URL chuẩn (sạch cả khi cuộn hoặc in PDF)
+  document.querySelectorAll('.info-only').forEach(el => el.remove());
+}
+
+const slides = [...document.querySelectorAll('.slide')];
+const parts = isInfoMode
+  ? {1:'1 · Định vị', 2:'2 · Nghiệp vụ', 3:'3 · Thị trường & Giá', 4:'4 · Đầu tư & Chốt', 5:'5 · Nội bộ & HDSD'}
+  : {1:'1 · Định vị', 2:'2 · Nghiệp vụ', 3:'3 · Thị trường & Giá', 4:'4 · Đầu tư & Chốt'};
+let cur = 0;
+
+(function buildNav(){
+  const segNav = document.getElementById('segNav');
+  const drawer = document.getElementById('drawer');
+  let sh = '', dh = '', lastP = null;
+  Object.keys(parts).forEach(p => {
+    const grp = slides.map((s,i)=>({s,i})).filter(x=>x.s.dataset.p===p);
+    if(!grp.length) return;
+    sh += `<div class="seg-group" data-p="${p}"><a class="seg-label" href="#${grp[0].s.id}">${parts[p]}</a><div class="seg-bars">${grp.map(x=>`<a href="#${x.s.id}" data-i="${x.i}" title="${x.i+1}. ${x.s.dataset.t}"></a>`).join('')}</div></div>`;
+  });
+  slides.forEach((s,i)=>{
+    if(s.dataset.p !== lastP){ dh += `<h4>${parts[s.dataset.p]}</h4>`; lastP = s.dataset.p; }
+    dh += `<a href="#${s.id}" data-i="${i}"><span>${String(i+1).padStart(2,'0')}</span>${s.dataset.t}</a>`;
+  });
+  segNav.innerHTML = sh; drawer.innerHTML = dh;
+})();
+
+function show(idx){
+  cur = Math.max(0, Math.min(slides.length - 1, idx));
+  slides.forEach((s,i)=>s.classList.toggle('active', i===cur));
+  document.body.dataset.cur = slides[cur].id;
+  document.getElementById('navCount').textContent = `${String(cur+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;
+  document.getElementById('progLine').style.width = `${(cur+1)/slides.length*100}%`;
+  const cp = slides[cur].dataset.p;
+  document.querySelectorAll('.seg-group').forEach(g=>g.classList.toggle('on', g.dataset.p===cp));
+  document.querySelectorAll('.seg-bars a').forEach(a=>{ const n=+a.dataset.i; a.classList.toggle('done', n<cur); a.classList.toggle('cur', n===cur); });
+  document.querySelectorAll('#drawer a').forEach((a,i)=>a.classList.toggle('cur', i===cur));
+  if(document.body.classList.contains('scroll-mode')) slides[cur].scrollIntoView({behavior:'smooth'});
+  else window.scrollTo(0,0);
+  document.getElementById('drawer').classList.remove('open');
+  const q = isInfoMode ? '?info=1' : '';
+  if(location.hash !== '#'+slides[cur].id) history.replaceState(null,'', q + '#'+slides[cur].id);
+}
+
+document.getElementById('btnPrev').onclick = ()=>show(cur-1);
+document.getElementById('btnNext').onclick = ()=>show(cur+1);
+document.getElementById('btnToc').onclick = ()=>document.getElementById('drawer').classList.toggle('open');
+document.getElementById('btnMode').onclick = ()=>{
+  const m = document.body.classList.toggle('scroll-mode');
+  document.getElementById('btnMode').textContent = m ? 'Từng trang' : 'Dạng cuộn';
+  if(!m) show(cur);
+};
+function toggleFS(){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(()=>{}); }
+document.getElementById('btnFs').onclick = toggleFS;
+window.addEventListener('hashchange', ()=>{ const i=slides.findIndex(s=>'#'+s.id===location.hash); if(i>=0) show(i); });
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'){ show(cur+1); e.preventDefault(); }
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){ show(cur-1); e.preventDefault(); }
+  else if(e.key==='Home') show(0);
+  else if(e.key==='End') show(slides.length-1);
+  else if(e.key==='Escape') document.getElementById('drawer').classList.remove('open');
+  else if((e.key==='f'||e.key==='F') && !e.ctrlKey && !e.metaKey) toggleFS();
+});
+document.addEventListener('click', e=>{
+  const d = document.getElementById('drawer');
+  if(d.classList.contains('open') && !e.target.closest('#drawer') && !e.target.closest('#btnToc')) d.classList.remove('open');
+});
+
+/* ===== Slide 5: Interactive 4 Use Cases ===== */
+const UC_DATA = {
+  media:{
+    badge:'Nhóm Truyền thông & Dữ liệu ngành · Ưu tiên GĐ1 (0–6 Tháng)',
+    title:'Kho Tư liệu & Hậu kỳ Truyền hình / Media Production',
+    target:'Đài truyền hình Trung ương & 34 Đài PTTH địa phương sau sáp nhập, 22 đơn vị VTV, Production House & Agency (5–50 TB/đơn vị).',
+    steps:[
+      ['Bước 1 · Nạp file gốc','Ingest 50–300 GB','Phóng viên/Quay phim đẩy video thô 4K/8K qua PC Agent (Resume) hoặc Mobile hiện trường.'],
+      ['Bước 2 · Kiểm duyệt','Xem Proxy & Gắn thẻ','Biên tập viên xem bản proxy nhẹ trên Web/Mobile, gắn metadata chương trình, ngày quay.'],
+      ['Bước 3 · Đóng băng','Khóa Master WORM','Trưởng ban duyệt từ xa trên Mobile → khóa bất biến chống xóa nhầm hoặc ghi đè.'],
+      ['Bước 4 · Tái khai thác','Truy xuất định danh','Tổ hậu kỳ tìm theo thẻ metadata và tải file gốc tốc độ cao về dựng (có Audit Log).']
+    ],
+    rbac:'Tách quyền Quay phim (Chỉ tải lên) · Biên tập (Đọc/Ghi nháp) · Trưởng ban (Duyệt/Khóa) · Lưu trữ (Archive). Không chia sẻ link public.',
+    edge:'Tốc độ nội địa tới 100 MB/s (công bố Fshare) vượt trội khi truyền file 4K; không phát sinh phí Egress ẩn khi tổ hậu kỳ tải nhiều lần.'
+  },
+  bim:{
+    badge:'Nhóm Kỹ thuật & Xây dựng · Ưu tiên GĐ1 (0–6 Tháng)',
+    title:'Két sắt Dự án Kiến trúc BIM & Bản vẽ Sản xuất Kỹ thuật',
+    target:'Công ty Kiến trúc, Tổng thầu xây dựng, Tư vấn BIM (lộ trình QĐ 258/QĐ-TTg), Nhà máy cơ khí CAD/CAM (2–20 TB/DN).',
+    steps:[
+      ['Bước 1 · Nộp thiết kế','PC Vault Agent','Kỹ sư/Kiến trúc sư đẩy file Revit (.rvt), CAD (.dwg), 3D (.ifc) vào thư mục dự án chuẩn.'],
+      ['Bước 2 · Phiên bản','Versioning tự động','Hệ thống lưu vết từng phiên bản nộp, cấm ghi đè bản đã duyệt, kiểm tra toàn vẹn SHA-256.'],
+      ['Bước 3 · Nghiệm thu','Duyệt Web/Mobile','Chỉ huy trưởng & Chủ đầu tư duyệt trên Web/Mobile, đính kèm ảnh/video hiện trường.'],
+      ['Bước 4 · Hoàn công','Khóa bất biến','Đóng băng toàn bộ hồ sơ hoàn công (WORM) phục vụ kiểm toán, thanh quyết toán & bảo hành.']
+    ],
+    rbac:'Phân quyền chặt theo mã Dự án & Vai trò (Thiết kế, Tư vấn giám sát, Chủ đầu tư chỉ xem/duyệt). Audit log chống chối bỏ trách nhiệm sai lệch bản vẽ.',
+    edge:'Loại bỏ rủi ro mất file khi dùng NAS văn phòng không có DR; thay thế hoàn toàn gửi ổ cứng di động hay đứt gãy upload trên OneDrive.'
+  },
+  med:{
+    badge:'Nhóm Y tế Chuyên ngành · GĐ1–GĐ2 (3–12 Tháng)',
+    title:'Kho Lưu trữ Dài hạn Ảnh Y tế DICOM & Hồ sơ Bệnh án (Cold/Warm Archive)',
+    target:'1.645 Bệnh viện công/tư (1.265 CSYT đã chạy EMR), Trung tâm chẩn đoán hình ảnh (ước tính tham khảo ~7 TB mới/năm, tích lũy 20–50 TB).',
+    steps:[
+      ['Bước 1 · Trích xuất đêm','S3/SFTP Gateway','Hệ thống PACS/HIS tại bệnh viện tự động đẩy ảnh CT/MRI/X-quang cũ (>6–12T) lên FEV.'],
+      ['Bước 2 · Bảo vệ DLCN','Mã hóa BYOK Option','Nén không mất dữ liệu & mã hóa khóa riêng theo bệnh viện, đáp ứng Luật Bảo vệ DLCN 2025.'],
+      ['Bước 3 · Lưu luật định','Retention TT 33/2025','Áp hạn lưu 10 năm (thường), 20 năm (tai nạn/ghép tạng) & 30 năm (tử vong) ở trạng thái WORM.'],
+      ['Bước 4 · Tái khám','Prefetch qua API','Khi bệnh nhân tái khám, PACS gọi API kéo lại đúng bộ ảnh cũ về ổ đĩa nóng tại viện.']
+    ],
+    rbac:'Chỉ cấp Service Account cho PACS/HIS & quyền kiểm soát cho Trưởng CNTT/DPO. Không mở truy cập người dùng cuối hay chia sẻ mở.',
+    edge:'Không tự viết phần mềm PACS (giữ chi phí thấp); giải phóng ổ đĩa đắt tiền tại bệnh viện và bảo vệ bệnh án khỏi ransomware.'
+  },
+  gov:{
+    badge:'Nhóm Pháp lý, CNTT & An ninh · GĐ1 (Backup) → GĐ2–3 (DMS NĐ 113)',
+    title:'Kho Lưu trữ Số Tuân thủ & Backup Bất biến khối Nhà nước / DNNN',
+    target:'Cơ quan Nhà nước, ĐVSNCL, 68 Tập đoàn/Tổng công ty Nhà nước trọng điểm (áp dụng Luật Lưu trữ 2024 & Nghị định 113/2025/NĐ-CP).',
+    steps:[
+      ['Bước 1 · Tiếp nhận','S3 Backup / Lô Scan','Phần mềm backup (Veeam/Commvault) đẩy ảnh VM/DB qua S3; hoặc nạp theo lô hồ sơ số hóa PDF/TIFF.'],
+      ['Bước 2 · Chống mã hóa','Object Lock + WORM','Khóa bất biến (Compliance/Governance) ngăn ransomware mã hóa; gắn Mã lưu trữ hồ sơ theo NĐ 113.'],
+      ['Bước 3 · Kiểm soát','SSO + Audit SIEM','Mọi thao tác xem/tải ghi log độc lập đẩy về SIEM; lệnh hủy hồ sơ hết hạn buộc 2 người duyệt.'],
+      ['Bước 4 · Thanh tra','Evidence Export','Xuất gói hồ sơ kiểm toán kèm mã băm SHA-256 & log; GĐ3–4 tích hợp OCR & TSA từ đối tác CA.']
+    ],
+    rbac:'Tối thiểu 4 vai trò (Admin hệ thống, Văn thư/Lưu trữ, Cán bộ khai thác, Thanh tra/Kiểm toán). Tách biệt hoàn toàn vùng dữ liệu từng đơn vị.',
+    edge:'Đáp ứng trọn vẹn cấu trúc DC + DR + RR của Kho lưu trữ số cấp độ 3 (NĐ 113/2025) trên 4 DC Fornix Tier III đặt tại Việt Nam.'
+  }
+};
+
+function renderUC(k){
+  const d = UC_DATA[k];
+  document.querySelectorAll('#ucTabs .tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.uc===k));
+  document.getElementById('ucPanel').innerHTML = `
+    <div>
+      <span class="badge b-em">${d.badge}</span>
+      <h3 style="font-size:21px;margin-top:6px">${d.title}</h3>
+      <p class="sm" style="color:var(--ink2);margin-top:2px"><b>Đối tượng:</b> ${d.target}</p>
+      <div class="wf-steps">
+        ${d.steps.map(s=>`<div class="wf-step"><div class="sno">${s[0]}</div><b>${s[1]}</b><p class="xs" style="color:var(--ink2)">${s[2]}</p></div>`).join('')}
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:8px">
+      <div style="background:var(--indigo-t);padding:11px 14px;border-radius:10px;border-left:4px solid var(--indigo)"><b style="font-size:13px;color:var(--indigo)">Phân quyền (RBAC) &amp; Audit Log:</b><p class="xs" style="color:var(--ink);margin-top:3px">${d.rbac}</p></div>
+      <div style="background:var(--copper-t);padding:11px 14px;border-radius:10px;border-left:4px solid var(--copper)"><b style="font-size:13px;color:var(--copper)">Thế mạnh thắng thầu của Fshare/FTI:</b><p class="xs" style="color:var(--ink);margin-top:3px">${d.edge}</p></div>
+    </div>`;
+}
+document.getElementById('ucTabs').onclick = e=>{ if(e.target.dataset.uc) renderUC(e.target.dataset.uc); };
+renderUC('media');
+
+/* ===== Slide 8: Interactive Competitor & TCO Benchmark ===== */
+const COMP_ITEMS = [
+  {n:'Backblaze B2 (Global · Ngoài VN)', v:177, cat:'gl', col:'#99a3a1', note:'$6.95/TB · Không Data Residency VN'},
+  {n:'Wasabi Hot Cloud (Global · Ngoài VN)', v:204, cat:'gl', col:'#99a3a1', note:'$7.99/TB · Lưu tối thiểu 90 ngày, ngoài VN'},
+  {n:'Cloudzone (SME · Gộp 1× Egress)', v:290, cat:'vn', col:'#7a8f8c', note:'290k/TB · Bóp băng thông khi vượt gói'},
+  {n:'Veeam Data Cloud Vault (Global)', v:357, cat:'gl', col:'#99a3a1', note:'$14/TB · Region quốc tế'},
+  {n:'Fshare Enterprise Vault (ĐỀ XUẤT)', v:380, cat:'vn', col:'#0d7a65', hl:true, note:'Gộp 2× Egress + Workflow + Audit + VN DC'},
+  {n:'VNG / GreenNode vStorage (1× Egress)', v:730, cat:'vn', col:'#c86416', note:'530k lưu trữ + 200k tải ra (mẫu)'},
+  {n:'Bizfly Simple Storage (Sub + 1× Egress)', v:918, cat:'vn', col:'#c86416', note:'637,5k lưu trữ + 280k tải ra'},
+  {n:'Viettel Cloud Object (>10TB + Egress)', v:950, cat:'vn', col:'#c86416', note:'800k lưu trữ + 150k vượt quota'},
+  {n:'FPT Cloud S3 (Gói 10 TB Unlimited)', v:1000, cat:'vn', col:'#264673', note:'10 tr/10 TB · IaaS thuần, chưa kèm Workflow'},
+  {n:'VNPT Smart Cloud S3 (Ước tính)', v:1050, cat:'vn', col:'#c86416', note:'~900k lưu trữ + ~150k egress ước tính'},
+  {n:'CMC Cloud S3 Standard (+ Egress)', v:1150, cat:'vn', col:'#c86416', note:'100k/100 GB + phí tải ra vượt mức'}
+];
+const TCO_ITEMS = [
+  {n:'Synology NAS 1-Site (DS1821+ · Rủi ro DR)', v:161.8, col:'#99a3a1', note:'HW 86,8 tr + 3 năm vận hành 75 tr (Chưa có DR offsite)'},
+  {n:'Fshare Enterprise Vault 20 TB (36 tháng)', v:273.6, col:'#0d7a65', hl:true, note:'7,6 tr/T × 36T · 0đ CAPEX ban đầu · Có RBAC/Audit/WORM'},
+  {n:'Synology NAS 2-Site Offsite DR (Tương đương)', v:275.0, col:'#264673', note:'Cần 2 bộ NAS + đường truyền + IT quản trị 2 địa điểm'},
+  {n:'VNG / GreenNode 20 TB (36T + 1× Egress)', v:525.6, col:'#c86416', note:'14,6 tr/tháng × 36 tháng'},
+  {n:'Viettel Cloud Object 20 TB (36T + 1× Egress)', v:684.0, col:'#b82545', note:'19,0 tr/tháng × 36 tháng'}
+];
+
+function renderComp(mode){
+  document.querySelectorAll('#compTabs .tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.cf===mode));
+  const box = document.getElementById('compChartBox');
+  if(mode==='tco'){
+    const maxV = 700;
+    box.innerHTML = `<h3 style="margin-bottom:12px">So sánh Tổng chi phí sở hữu 3 năm (TCO) cho 20 TB Usable (Đơn vị: Triệu VNĐ)</h3>` +
+      TCO_ITEMS.map(x=>`<div class="bar-row"><div style="${x.hl?'font-weight:800;color:var(--emerald)':''}">${x.n}</div><div class="bar-track"><div class="bar-fill" style="width:${x.v/maxV*100}%;background:${x.col}">${x.note}</div></div><div class="bar-val" style="${x.hl?'color:var(--emerald)':''}">${x.v.toFixed(1)} Tr</div></div>`).join('') +
+      `<p class="xs" style="margin-top:10px">Cơ sở ước tính NAS 20 TB Usable: Synology DS1821+ (32,75 tr) + 4×12TB Enterprise HDD RAID 6 (48 tr) + UPS/10GbE (6 tr) + OPEX vận hành 25 tr/năm (điện, bảo trì, 10% công IT).</p>`;
+  } else {
+    const list = mode==='vn' ? COMP_ITEMS.filter(x=>x.cat==='vn') : COMP_ITEMS;
+    const maxV = 1200;
+    box.innerHTML = `<h3 style="margin-bottom:10px">Chi phí thực tế 1 TB lưu trữ + 1 TB tải ra/tháng (Đơn vị: Nghìn VNĐ/tháng)</h3>` +
+      list.map(x=>`<div class="bar-row"><div style="${x.hl?'font-weight:800;color:var(--emerald)':''}">${x.n}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,x.v/maxV*100)}%;background:${x.col}">${x.v>=340?x.note:''}</div></div><div class="bar-val" style="${x.hl?'color:var(--emerald)':''}">${x.v.toLocaleString('vi-VN')} k</div></div>`).join('');
+  }
+}
+document.getElementById('compTabs').onclick = e=>{ if(e.target.dataset.cf) renderComp(e.target.dataset.cf); };
+renderComp('all');
+
+/* ===== Slide 11: Interactive 4 Milestones ===== */
+const MS_DATA = [
+  '<b>Trọng tâm Mốc 1 (0–3 Tháng · Q1/2027):</b> Không mua mới phần cứng lưu trữ — khai thác ngay 300–500 TB dung lượng Fshare dư thừa. Đóng gói PC Agent (50 GB+, Resume), RBAC, Audit Log và 2 Workflow nhẹ nhất (Media &amp; BIM). Triển khai Pilot có phí tượng trưng cho 5–8 khách hàng tiên phong và hoàn tất khảo sát 10–15 tổ chức mục tiêu.',
+  '<b>Trọng tâm Mốc 2 (3–6 Tháng · Q2/2027 — CỔNG QUYẾT ĐỊNH GO/NO-GO):</b> Hoàn thiện Web/Mobile phê duyệt, Billing, PoC S3 Object Lock với Veeam và tùy chọn Mã hóa cơ bản. <b>Điều kiện vượt Gate Q2/2027:</b> ≥25 khách hàng trả phí (≥380 TB, ARR ≥1,74 tỷ), tỷ lệ thành công upload file 50 GB ≥99,5%, biên gộp dương &gt;50%. Nếu không đạt, dừng giải ngân CAPEX lớn.',
+  '<b>Trọng tâm Mốc 3 (6–12 Tháng · H2/2027):</b> Mở khóa 1,80 tỷ CAPEX dựng cụm lưu trữ độc lập tại DC2 (FPT Fornix HCM02/HN02, 1,5 PB usable, Erasure Coding 4+2), bật Add-on BYOK/HSM và gói DICOM Archive cho Y tế. Khởi động kiểm định ISO 27001 và nộp hồ sơ xin Giấy chứng nhận kinh doanh dịch vụ lưu trữ (NĐ 113/2025).',
+  '<b>Trọng tâm Mốc 4 (12–24 Tháng · 2028):</b> Mở rộng cụm lên 3,5 PB usable + Air-gapped DR Vault; tích hợp đối tác OCR tiếng Việt &amp; TSA/Chữ ký số để đánh mạnh gói thầu khối Nhà nước &amp; 68 DNNN. Đạt hòa vốn vận hành tại <b>Tháng 16 (~100 KH)</b>, EBITDA Năm 2 đạt <b>+1,47 tỷ VNĐ</b> và hoàn vốn toàn dự án vào <b>Tháng 36</b>.'
+];
+function renderMS(i){
+  document.querySelectorAll('#msCards .ms-card').forEach((c,j)=>c.classList.toggle('active', j===i));
+  document.getElementById('msDetail').innerHTML = `<p class="sm">${MS_DATA[i]}</p>`;
+}
+document.getElementById('msCards').onclick = e=>{ const c=e.target.closest('.ms-card'); if(c) renderMS(+c.dataset.ms); };
+renderMS(0);
+
+/* ===== Slide 12: Interactive Decision Checkboxes ===== */
+document.getElementById('decList').onclick = e=>{
+  const item = e.target.closest('.dec-item');
+  if(item) item.classList.toggle('checked');
+};
+
+/* ===== Slides 14 & 15 (Only initialized when ?info=1) ===== */
+if (isInfoMode) {
+  const QA_DATA = [
+    {g:'cta', q:'1. Gạt bỏ chia sẻ file ngoài tổ chức liệu có làm mất sức bán với Media/BIM?', a:'Không cấm bàn giao, chỉ bỏ link công khai không định danh. Đối tác nhận file 50GB+ qua tài khoản dự án định danh có thời hạn (MFA + Audit Log) hoặc Evidence Export duyệt 2 lớp — vừa tiện bàn giao vừa giữ chuẩn két sắt cho Nhà nước & Y tế.'},
+    {g:'cta', q:'2. Nghị định 113/2025 đòi Giấy chứng nhận lưu trữ, chứng chỉ hành nghề và DC+DR+RR — FTI đã có chưa?', a:'Hạ tầng DC/DR bảo vệ 24/7 đã có sẵn tại 4 DC Fornix Tier III. Mốc 1–2 bán dịch vụ hạ tầng backup/tư liệu nội bộ (chưa vướng giấy phép lưu trữ lịch sử), đồng thời hoàn tất chứng chỉ hành nghề & hồ sơ Sở Nội vụ ở Mốc 3 để kịp thầu Nhà nước Năm 2.'},
+    {g:'cta', q:'3. TAM 1.427 tỷ & SAM 410 tỷ dựa trên giả định — nếu thực tế chỉ bằng 50% thì sao?', a:'Tất cả điểm neo (859.048 DN, 1.645 BV, 34 đài, 68 DNNN) là số liệu thực. Nếu SAM thực tế giảm một nửa còn 205 tỷ, mục tiêu SOM 15,95 tỷ ARR vẫn chỉ tương đương 7,8% SAM — hoàn toàn vừa sức mạng lưới AM B2B FTI, và sẽ được kiểm chứng qua 10–15 phỏng vấn ở Mốc 1.'},
+    {g:'cta', q:'4. Nếu đối thủ sao chép giao diện 4 Workflow trong 3–6 tháng thì lợi thế bền vững là gì?', a:'Ba rào cản cấu trúc khó sao chép đồng thời: tốc độ truyền file 50–300GB nội địa (tới 100 MB/s) trên 4 DC Fornix; cấu trúc giá 380k/TB gộp 2× Egress rẻ hơn 48–67% Cloud lớn; và định vị tầng lưu trữ không xung đột với hãng PACS/HIS, BIM hay FPT IS.'},
+    {g:'cta', q:'5. Doanh thu Năm 2 đạt 11,71 tỷ và Tháng 36 hoàn vốn có quá chậm không?', a:'Đây là kịch bản bảo thủ (6–8 KH mới/tháng) để đảm bảo kỷ luật vốn. Lưu trữ tuân thủ 5–30 năm có tỷ lệ rời bỏ thấp và dung lượng tự phình theo năm; cuối Năm 3 đạt ~26,7 tỷ ARR và có thể rút ngắn hoàn vốn dưới 2 năm nếu thắng các gói thầu lớn cấp Bộ/Chuỗi BV.'},
+    {g:'son', q:'6. Hạ tầng Fshare cũ cho cá nhân không có Object Lock — tận dụng 300–500 TB dư thừa bằng cách nào?', a:'Mốc 1–2 dùng hạ tầng Fshare dư thừa cho Media & BIM (nơi cần truyền file 50GB+, Resume, RBAC, Audit Log ở lớp App — CAPEX 500 tr đầu tư máy chủ App/Auth). Song song chạy PoC Object Lock trên staging, chỉ rót 1,8 tỷ dựng cụm Object Storage DC2 ở Mốc 3 sau khi vượt Gate Q2/2027.'},
+    {g:'son', q:'7. File kỹ thuật Tuấn SIS đòi 11 kỹ sư (3 SRE Ceph) — rút còn 5–6 FTE ở Mốc 1–2 có làm nổi không?', a:'Đội 11 người là để vận hành ngay 4 hệ stateful mới (Ceph, Keycloak, OpenBao, PG). Rút xuống 5–6 FTE khả thi vì hoãn vận hành cụm Ceph production đến Mốc 3, kế thừa lõi truyền file lớn Fshare cho PC Agent, dùng Mobile dạng PWA nhẹ ở GĐ1 và dùng chung NOC 24/7 FTI.'},
+    {g:'son', q:'8. Giá 320k–450k/TB có xung đột FPT Cloud S3 (1.000k/TB) và có lỗ băng thông khi Media tải nhiều không?', a:'FPT Cloud S3 là IaaS hiệu năng cao, còn FEV là kho lưu trữ file nặng/dài hạn (HDD + NVMe Index, EC 4+2) cạnh tranh NAS & Cloudzone. Băng thông được khóa trần ở 2× dung lượng gói (vượt ngưỡng thu phí/điều tiết), giữ biên lợi nhuận gộp trực tiếp 57%–69%.'},
+    {g:'son', q:'9. Khách hàng Nhà nước/Bệnh viện chọn BYOK rồi làm mất khóa vẫn sẽ khiếu nại — phòng ngừa thế nào?', a:'Áp dụng 3 lớp khóa rủi ro: mặc định bật SSE-KMS do FTI quản trị (có khôi phục 2 lớp) cho 80–90% KH; chỉ mở BYOK cho tổ chức có CISO/HSM riêng; và bắt buộc ký Biên bản bàn giao khóa + miễn trừ pháp lý sau khi diễn tập khôi phục khóa thành công.'},
+    {g:'son', q:'10. Tiêu chí định lượng Go/No-Go tại Gate Q2/2027 là gì? Nếu dừng có mất trắng 500 triệu CAPEX không?', a:'4 tiêu chí Go: ≥20–25 KH trả phí (≥350 TB, ARR ≥1,5 tỷ), đạt 100% 11 tiêu chí kỹ thuật 50GB+, biên gộp thực đo ≥50%, và ≥30% đơn từ kênh AM FTI. Nếu No-Go: 500 tr máy chủ App điều chuyển sang dịch vụ FTI khác, còn PC Agent/RBAC tích hợp ngược nâng cấp gói Fshare Storage hiện hữu.'}
+  ];
+  const qaList = document.getElementById('qaList');
+  function renderQA(f){
+    document.querySelectorAll('#qaTabs .tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.qf===f));
+    const items = f==='all' ? QA_DATA : QA_DATA.filter(x=>x.g===f);
+    qaList.innerHTML = items.map(x=>`<div class="qa-item"><div class="qa-q"><span>${x.q}</span><span class="badge ${x.g==='cta'?'b-cp':'b-em'}">${x.g==='cta'?'Sếp Thế Anh':'Anh Sơn'}</span></div><div class="qa-a">${x.a}</div></div>`).join('');
+  }
+  qaList.onclick = e=>{ const q = e.target.closest('.qa-q'); if(q) q.parentElement.classList.toggle('open'); };
+  document.getElementById('qaTabs').onclick = e=>{ if(e.target.dataset.qf) renderQA(e.target.dataset.qf); };
+  renderQA('all');
+
+  document.getElementById('btnCopyPrompt').onclick = ()=>{
+    const txt = document.getElementById('agPromptText').textContent;
+    navigator.clipboard?.writeText(txt).then(()=>{
+      const b = document.getElementById('btnCopyPrompt');
+      b.textContent = '✓ Đã copy Prompt!';
+      setTimeout(()=>b.textContent='📋 Copy Prompt', 2000);
+    });
+  };
+}
+
+const initIdx = Math.max(0, slides.findIndex(s=>'#'+s.id===location.hash));
+show(initIdx);
+</script>
+</body>
+</html>
